@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 
-config/name="斗神西游之日月同辉"
+config/name="DSWS"
 config/version="v0.13"
 run/main_scene="res://presentation/startup/intro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
