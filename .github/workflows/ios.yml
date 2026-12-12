@@ -30,10 +30,19 @@ env:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select newest Xcode (26.x)
+        run: |
+          set -euxo pipefail
+          ls -d /Applications/Xcode*.app || true
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "${XC:-}" ]; then sudo xcode-select -s "$XC"; fi
+          xcodebuild -version
+          xcode-select -p
 
       - name: Install Godot 4.7.2
         run: |
