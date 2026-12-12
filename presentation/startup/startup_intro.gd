@@ -18,12 +18,17 @@ var _requested : = false
 var _prepared : = false
 var _completed : = false
 var _view_size : = Vector2 . ZERO
+var _last_load_status : = -1
+var _last_load_log_msec : = 0
+var _last_heartbeat_msec : = 0
 func _ready ( ) -> void :
+ StartupDiagnostics . record ( "intro_ready" )
  get_tree ( ) . auto_accept_quit = false
  get_tree ( ) . quit_on_go_back = false
  var started_usec : = Time . get_ticks_usec ( )
  THEME . start ( self )
  _build_animation ( )
+ StartupDiagnostics . record ( "intro_animation_built" )
  get_viewport ( ) . size_changed . connect ( _relayout )
  _relayout ( )
  PresentationTiming . observe ( self , "StartupIntro" , started_usec )
@@ -97,29 +102,44 @@ func _update_animation ( ) -> void :
    source . scale = source . scale . lerp ( target . scale , blend )
   modulate . a = 1.0 - blend
 func _begin_preload ( ) -> void :
+ StartupDiagnostics . record ( "intro_preload_requested" , { "path" : loading_scene } )
  if is_instance_valid ( _retry_button ) :
   _retry_button . hide ( )
  if not ResourceLoader . exists ( loading_scene , "PackedScene" ) :
-  _fail ( )
+  _fail ( "missing resource: " + loading_scene )
   return
- if ResourceLoader . load_threaded_request ( loading_scene , "PackedScene" , false ) != OK :
-  _fail ( )
+ var request_error : = ResourceLoader . load_threaded_request ( loading_scene , "PackedScene" , false )
+ if request_error != OK :
+  _fail ( "load request failed: %s (%d)" % [ loading_scene , request_error ] )
   return
  _requested = true
+ _last_load_status = -1
+ _last_load_log_msec = 0
  set_process ( true )
 func _process ( delta : float ) -> void :
  _elapsed += delta
+ var now_msec : = Time . get_ticks_msec ( )
+ if now_msec - _last_heartbeat_msec >= 10000 :
+  StartupDiagnostics . record ( "intro_heartbeat" , { "elapsed_seconds" : snappedf ( _elapsed , 0.1 ) , "preload_requested" : _requested , "page_prepared" : _prepared , "viewport" : _view_size } )
+  _last_heartbeat_msec = now_msec
  if _requested :
-  var status : = ResourceLoader . load_threaded_get_status ( loading_scene )
+  var progress : = [ ]
+  var status : = ResourceLoader . load_threaded_get_status ( loading_scene , progress )
+  if status != _last_load_status or now_msec - _last_load_log_msec >= 5000 :
+   var progress_value : = float ( progress [ 0 ] ) if not progress . is_empty ( ) else -1.0
+   StartupDiagnostics . record ( "intro_preload_progress" , { "path" : loading_scene , "status" : status , "progress" : progress_value } )
+   _last_load_status = status
+   _last_load_log_msec = now_msec
   if status == ResourceLoader . THREAD_LOAD_LOADED :
    _requested = false
    var packed : = ResourceLoader . load_threaded_get ( loading_scene ) as PackedScene
    if packed == null :
-    _fail ( )
+    _fail ( "loaded resource is not a PackedScene: " + loading_scene )
    else :
+    StartupDiagnostics . record ( "intro_preload_complete" , { "path" : loading_scene } )
     _prepare_page ( packed )
   elif status in [ ResourceLoader . THREAD_LOAD_FAILED , ResourceLoader . THREAD_LOAD_INVALID_RESOURCE ] :
-   _fail ( )
+   _fail ( "threaded resource load failed: %s (status %d)" % [ loading_scene , status ] )
  if _prepared :
   _page . _celestial . set_elapsed ( _elapsed )
   if _elapsed >= INTRO_DURATION :
@@ -129,6 +149,7 @@ func _process ( delta : float ) -> void :
   _finish_intro . call_deferred ( )
   _completed = true
 func _prepare_page ( packed : PackedScene ) -> void :
+ StartupDiagnostics . record ( "intro_page_instantiating" )
  _page = packed . instantiate ( )
  _page . prepare_only = true
  get_tree ( ) . root . add_child ( _page )
@@ -138,8 +159,10 @@ func _prepare_page ( packed : PackedScene ) -> void :
  if DisplayServer . get_name ( ) != "headless" :
   await RenderingServer . frame_post_draw
  _prepared = true
+ StartupDiagnostics . record ( "intro_page_prepared" )
 func _finish_intro ( ) -> void :
  if process_mode == Node . PROCESS_MODE_DISABLED : return
+ StartupDiagnostics . record ( "intro_transition_to_loading" )
  var tree : = get_tree ( )
  var player : = get_node_or_null ( THEME . PLAYER_NAME )
  if player != null : player . reparent ( _page )
@@ -148,7 +171,8 @@ func _finish_intro ( ) -> void :
  get_parent ( ) . remove_child ( self )
  queue_free ( )
  tree . scene_changed . emit ( )
-func _fail ( ) -> void :
+func _fail ( reason : String = "" ) -> void :
+ StartupDiagnostics . record ( "intro_preload_failed" , { "reason" : reason } )
  _collect_pending_load ( )
  set_process ( false )
  if not is_instance_valid ( _retry_button ) :
