@@ -31,7 +31,10 @@ var _failed : = false
 var _transitioning : = false
 var _ready_app : Node
 var _elapsed : = 0.0
+var _last_load_status : = -1
+var _last_load_log_msec : = 0
 func _ready ( ) -> void :
+ StartupDiagnostics . record ( "loading_scene_ready" )
  get_tree ( ) . auto_accept_quit = false
  get_tree ( ) . quit_on_go_back = false
  _build_interface ( )
@@ -44,6 +47,7 @@ func _ready ( ) -> void :
  if not prepare_only :
   _begin_loading ( )
 func activate_from_intro ( ) -> void :
+ StartupDiagnostics . record ( "loading_scene_activated" )
  prepare_only = false
  _relayout ( )
  PresentationTiming . observe ( self , "StartupLoading" , Time . get_ticks_usec ( ) )
@@ -199,6 +203,7 @@ func _relayout ( ) -> void :
  _place ( _detail , Rect2 ( bar_left , bar_top + 20 , bar_width , 22 ) )
 func _begin_loading ( ) -> void :
  if process_mode == Node . PROCESS_MODE_DISABLED : return
+ StartupDiagnostics . record ( "game_scene_load_requested" , { "path" : next_scene } )
  THEME . start ( self )
  _failed = false
  _bar . value = 0.0
@@ -208,18 +213,27 @@ func _begin_loading ( ) -> void :
  _enter_button . text = "进入游戏"
  _enter_button . disabled = true
  if not ResourceLoader . exists ( next_scene , "PackedScene" ) :
-  _fail ( "找不到游戏资源，请检查游戏文件后重试。" )
+  _fail ( "找不到游戏资源，请检查游戏文件后重试。 missing resource: " + next_scene )
   return
- if ResourceLoader . load_threaded_request ( next_scene , "PackedScene" , false ) != OK :
-  _fail ( "暂时无法加载游戏，请点击「重新加载」。" )
+ var request_error : = ResourceLoader . load_threaded_request ( next_scene , "PackedScene" , false )
+ if request_error != OK :
+  _fail ( "暂时无法加载游戏，请点击「重新加载」。 load request error: %d" % request_error )
   return
  _menu_request_pending = true
+ _last_load_status = -1
+ _last_load_log_msec = 0
 func _process ( delta : float ) -> void :
  _elapsed += delta
  _background_material . set_shader_parameter ( "elapsed" , fposmod ( _elapsed , 12.0 ) )
  if not _menu_request_pending : return
  var progress : = [ ]
  var status : = ResourceLoader . load_threaded_get_status ( next_scene , progress )
+ var now_msec : = Time . get_ticks_msec ( )
+ if status != _last_load_status or now_msec - _last_load_log_msec >= 5000 :
+  var progress_value : = float ( progress [ 0 ] ) if not progress . is_empty ( ) else -1.0
+  StartupDiagnostics . record ( "game_scene_load_progress" , { "path" : next_scene , "status" : status , "progress" : progress_value } )
+  _last_load_status = status
+  _last_load_log_msec = now_msec
  if not progress . is_empty ( ) : _set_progress ( float ( progress [ 0 ] ) * 0.8 )
  if status == ResourceLoader . THREAD_LOAD_LOADED :
   var packed : = ResourceLoader . load_threaded_get ( next_scene ) as PackedScene
@@ -227,13 +241,15 @@ func _process ( delta : float ) -> void :
   if packed == null :
    _fail ( "游戏资源无法使用，请检查游戏文件后重试。" )
    return
+  StartupDiagnostics . record ( "game_scene_load_complete" , { "path" : next_scene } )
   _prepare_title ( packed )
  elif status in [ ResourceLoader . THREAD_LOAD_FAILED , ResourceLoader . THREAD_LOAD_INVALID_RESOURCE ] :
-  _fail ( "游戏资源加载失败，请点击「重新加载」。" )
+  _fail ( "游戏资源加载失败，请点击「重新加载」。 status: %d" % status )
 func _prepare_title ( packed : PackedScene ) -> void :
  _set_progress ( 0.8 )
  await get_tree ( ) . process_frame
  if process_mode == Node . PROCESS_MODE_DISABLED : return
+ StartupDiagnostics . record ( "game_scene_instantiating" )
  var candidate : = packed . instantiate ( )
  if not candidate is OfflineApplication :
   if candidate != null : candidate . free ( )
@@ -244,6 +260,7 @@ func _prepare_title ( packed : PackedScene ) -> void :
  if not tables is Array or tables . is_empty ( ) :
   _fail ( "游戏数据无法读取，请点击「重新加载」。" )
   return
+ StartupDiagnostics . record ( "game_data_ready" , { "table_count" : tables . size ( ) } )
  _bar . value = 1.0
  _percentage . text = "100%"
  _status . text = "加载完成"
@@ -269,6 +286,7 @@ func _release_menu_request ( ) -> void :
   if ResourceLoader . load_threaded_get_status ( next_scene ) != ResourceLoader . THREAD_LOAD_INVALID_RESOURCE :
    ResourceLoader . load_threaded_get ( next_scene )
 func _enter_menu ( ) -> void :
+ StartupDiagnostics . record ( "enter_game_pressed" )
  _transitioning = true
  _status . text = "加载完成，正在进入游戏…"
  _enter_button . disabled = true
@@ -292,6 +310,7 @@ func _on_enter_pressed ( ) -> void :
  if _ready_app != null :
   _enter_menu ( )
 func _fail ( message : String ) -> void :
+ StartupDiagnostics . record ( "game_scene_load_failed" , { "message" : message } )
  _release_menu_request ( )
  if is_instance_valid ( _ready_app ) : _ready_app . free ( )
  _ready_app = null
