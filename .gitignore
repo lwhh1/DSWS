@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.translation
+
+# Build outputs
+build/
+*.ipa
+*.apk
+*.pck
+*.zip
+
+# Local
+run.bat
+tool_*.gd
+verify_unlock.gd
+_sanity*
+*.log
