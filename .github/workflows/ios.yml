@@ -106,7 +106,7 @@ jobs:
           test "$(find "$GAME" -name '*.gd' | wc -l)" -ge 141
           test -f "$GAME/project.godot"
           test -f "$GAME/export_presets.cfg"
-          test -f "$GAME/assets/legacy/tables.json"
+          test -f "$GAME/assets/compiled/tables.bin"
           test -f "$GAME/presentation/pink_equipment_glow.tres"
 
       - name: Materialize asset sources

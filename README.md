@@ -41,7 +41,7 @@ iOS 版会在首次启动时创建 `xyds/startup.log`，记录引擎错误、缺
 
 ## 已做的移植改动
 
-- `content/legacy_library.gd`：iOS 读取 APK 自带 JSON 数据表；其他平台默认读取 `assets/compiled/*.bin`
+- `content/legacy_library.gd`：各平台读取 `assets/compiled/*.bin` 数据表；iOS 导出显式包含这些动态读取的二进制文件
 - 授权门槛解除（原版只放行主线前 5 关）：`GameLicense.is_active/stage_is_protected/requires_activation_for_stage/needs_upgrade` 与 `main._god_fight_requires_license` 全部放行，详见 `docs/unlock.md`
 - 安全区：`presentation/game_display.gd`、`presentation/startup/startup_loading.gd` 在 iOS 上也应用 `get_display_safe_area()`（刘海屏）
 - iOS 默认使用反向横屏，让游戏底边朝向音量键一侧
