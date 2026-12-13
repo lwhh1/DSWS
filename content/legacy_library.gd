@@ -28,7 +28,7 @@ var loading_profile : Array [ Dictionary ] = [ ]
 var loading_totals : Dictionary = { "content_usec" : 0 , "content_files" : 0 , "texture_usec" : 0 , "textures" : 0 }
 var last_content_loaded : String
 var last_texture_loaded : String
-var use_compiled : bool = true
+var use_compiled : bool = not OS . has_feature ( "ios" )
 var prefetch_enabled : bool = OS . has_feature ( "android" )
 var sprite_hd_enabled : bool = true
 var head_refinement_enabled : bool = true

@@ -96,6 +96,7 @@ jobs:
           find "$GAME" -name '*.gdc' -delete
           find "$GAME" -name '*.gd.remap' -delete
           find "$GAME" -name '*.tscn.remap' -delete
+          find "$GAME" -name '*.tres.remap' -delete
           rm -f "$GAME/project.binary" "$GAME/assets.sparsepck" "$GAME/_cl_"
           rsync -a --exclude '.git' --exclude '.github' --exclude 'build' --exclude 'ci-logs' \
             "$GITHUB_WORKSPACE/" "$GAME/"
@@ -105,6 +106,8 @@ jobs:
           test "$(find "$GAME" -name '*.gd' | wc -l)" -ge 141
           test -f "$GAME/project.godot"
           test -f "$GAME/export_presets.cfg"
+          test -f "$GAME/assets/legacy/tables.json"
+          test -f "$GAME/presentation/pink_equipment_glow.tres"
 
       - name: Materialize asset sources
         if: ${{ inputs.skip_import != 'true' }}
