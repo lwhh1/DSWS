@@ -2,7 +2,6 @@ extends Node2D
 const FLOW_SHADER = preload ( "res://assets/startup/SunMoonTitle.gdshader" )
 const FIRE_SHADER = preload ( "res://assets/startup/SunMoonTitleFire.gdshader" )
 const RADIANCE_SHADER = preload ( "res://assets/startup/SunMoonTitleRadiance.gdshader" )
-const NOISE = preload ( "res://assets/startup/fluid_noise.tres" )
 const WISPS = preload ( "res://assets/startup/fluid_wisps.png" )
 const TEXTURES : = {
  "sun" : preload ( "res://assets/startup/sun.png" ) ,
@@ -55,7 +54,6 @@ func _make_orb ( asset : String , cold : bool ) -> Node2D :
   var light : = ShaderMaterial . new ( )
   light . shader = RADIANCE_SHADER
   light . set_shader_parameter ( "radiance_bands" , TEXTURES [ "moon_radiance" ] )
-  light . set_shader_parameter ( "flow_noise" , NOISE )
   light . set_shader_parameter ( "canvas_size" , Vector2 ( 512 , 512 ) )
   light . set_shader_parameter ( "lunar_orb" , true )
   light . set_meta ( "fast_flow" , true )
@@ -65,7 +63,6 @@ func _make_orb ( asset : String , cold : bool ) -> Node2D :
  var fire : = ShaderMaterial . new ( )
  fire . shader = FIRE_SHADER
  fire . set_shader_parameter ( "flame_sheet" , WISPS )
- fire . set_shader_parameter ( "flow_noise" , NOISE )
  fire . set_shader_parameter ( "contour_field" , flame . texture )
  fire . set_shader_parameter ( "field_size" , flame . texture . get_size ( ) )
  fire . set_shader_parameter ( "intensity" , 1.2 if cold else 1.4 )

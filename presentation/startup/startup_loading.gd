@@ -1,7 +1,6 @@
 extends Control
 const CELESTIAL = preload ( "res://presentation/startup/startup_celestial.gd" )
 const THEME = preload ( "res://presentation/startup/startup_theme.gd" )
-const FLOW_NOISE = preload ( "res://assets/startup/fluid_noise.tres" )
 const ART_SOURCE_SIZE : = Vector2 ( 1672.0 , 940.0 )
 const ART_SUN_CENTER : = Vector2 ( 194.0 , 444.0 )
 const ART_MOON_CENTER : = Vector2 ( 1478.0 , 444.0 )
@@ -69,7 +68,6 @@ func _build_interface ( ) -> void :
  _background = background
  _background_material = ShaderMaterial . new ( )
  _background_material . shader = preload ( "res://assets/startup/StartupEnergy.gdshader" )
- _background_material . set_shader_parameter ( "flow_noise" , FLOW_NOISE )
  _background_material . set_shader_parameter ( "source_size" , ART_SOURCE_SIZE )
  _background_material . set_shader_parameter ( "sun_center" , ART_SUN_CENTER )
  _background_material . set_shader_parameter ( "moon_center" , ART_MOON_CENTER )
