@@ -1,6 +1,7 @@
 extends Control
 const CELESTIAL = preload ( "res://presentation/startup/startup_celestial.gd" )
 const THEME = preload ( "res://presentation/startup/startup_theme.gd" )
+const FLOW_NOISE = preload ( "res://assets/startup/fluid_noise.tres" )
 const FRAME = preload ( "res://assets/startup/frame.png" )
 const FLOW_MAP = preload ( "res://assets/startup/flow.png" )
 const INTRO_DURATION : = 3.2
@@ -41,7 +42,7 @@ func _build_animation ( ) -> void :
  backdrop . name = "OpeningSky"
  _backdrop_material = ShaderMaterial . new ( )
  _backdrop_material . shader = preload ( "res://assets/startup/StartupIntro.gdshader" )
- _backdrop_material . set_shader_parameter ( "flow_noise" , CELESTIAL . NOISE )
+ _backdrop_material . set_shader_parameter ( "flow_noise" , FLOW_NOISE )
  backdrop . material = _backdrop_material
  add_child ( backdrop )
  backdrop . set_anchors_and_offsets_preset ( Control . PRESET_FULL_RECT )
@@ -52,7 +53,7 @@ func _build_animation ( ) -> void :
  _ribbon_material = ShaderMaterial . new ( )
  _ribbon_material . shader = preload ( "res://assets/startup/StartupRibbon.gdshader" )
  _ribbon_material . set_shader_parameter ( "flow_map" , FLOW_MAP )
- _ribbon_material . set_shader_parameter ( "flow_noise" , CELESTIAL . NOISE )
+ _ribbon_material . set_shader_parameter ( "flow_noise" , FLOW_NOISE )
  _ribbon . material = _ribbon_material
  add_child ( _ribbon )
  _celestial = CELESTIAL . new ( )
