@@ -13,6 +13,12 @@ config/custom_user_dir_name="DSXYOffline"
 boot_splash/bg_color=Color(0.015, 0.035, 0.075, 1)
 boot_splash/show_image=false
 
+[audio]
+
+; iOS: use AVAudioSessionCategoryPlayback so game audio ignores the Ring/Silent switch
+; 0=Ambient 1=MultiRoute 2=PlayAndRecord 3=Playback 4=Record 5=SoloAmbient
+general/ios/session_category=3
+
 [autoload]
 
 StartupDiagnostics="*res://diagnostics/startup_diagnostics.gd"

@@ -45,6 +45,7 @@ iOS 版会在首次启动时创建 `xyds/startup.log`，记录引擎错误、缺
 - 授权门槛解除（原版只放行主线前 5 关）：`GameLicense.is_active/stage_is_protected/requires_activation_for_stage/needs_upgrade` 与 `main._god_fight_requires_license` 全部放行，详见 `docs/unlock.md`
 - 安全区：`presentation/game_display.gd`、`presentation/startup/startup_loading.gd` 在 iOS 上也应用 `get_display_safe_area()`（刘海屏）
 - iOS 默认使用反向横屏，让游戏底边朝向音量键一侧
+- iOS 音频会话设为 `Playback`（`audio/general/ios/session_category=3`）：Godot 默认是 `Ambient`，会被 iPhone 的静音拨片静音，设为 Playback 后静音开关不再影响游戏音效
 
 ## 说明
 
