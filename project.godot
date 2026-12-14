@@ -18,6 +18,8 @@ boot_splash/show_image=false
 ; iOS: use AVAudioSessionCategoryPlayback so game audio ignores the Ring/Silent switch
 ; 0=Ambient 1=MultiRoute 2=PlayAndRecord 3=Playback 4=Record 5=SoloAmbient
 general/ios/session_category=3
+; 与其它 App 的音频混音（不打断后台音乐/播客）
+general/ios/mix_with_others=true
 
 [autoload]
 
