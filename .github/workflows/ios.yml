@@ -170,11 +170,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euxo pipefail
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "iOS unsigned build" \
-              --notes "Unsigned .ipa built by GitHub Actions (Godot 4.7.2). Sign with Sideloadly/AltStore/ESign before installing."
-          gh release upload "$RELEASE_TAG" "$IPA" --repo "$GITHUB_REPOSITORY" --clobber
-          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/$IPA_NAME"
+          SHORT_SHA=$(printf '%s' "$GITHUB_SHA" | cut -c1-8)
+          TAG="ios-$GITHUB_RUN_NUMBER-$SHORT_SHA"
+          ASSET="DSWS-$SHORT_SHA-r$GITHUB_RUN_NUMBER.ipa"
+          cp "$IPA" "$GAME/build/$ASSET"
+          SUM=$(shasum -a 256 "$GAME/build/$ASSET" | awk '{print $1}')
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          cat > "$GAME/build/notes.md" <<EOF
+          Godot 4.7.2 · 未签名 .ipa（每次构建独立发布，不覆盖旧包）
+
+          - 构建: #$GITHUB_RUN_NUMBER
+          - 提交: $SHORT_SHA — $COMMIT_MSG
+          - 触发: $GITHUB_EVENT_NAME by $GITHUB_ACTOR
+          - 运行: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          - sha256: $SUM
+
+          安装前需用 Sideloadly / AltStore / ESign 以自己的 Apple ID 重新签名。
+          EOF
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$GAME/build/$ASSET" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$GAME/build/$ASSET" --repo "$GITHUB_REPOSITORY" \
+              --title "iOS build #$GITHUB_RUN_NUMBER ($SHORT_SHA)" --notes-file "$GAME/build/notes.md"
+          fi
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
           echo "### Download: $URL" >> "$GITHUB_STEP_SUMMARY"
           echo "DOWNLOAD_URL=$URL" >> "$GITHUB_ENV"
 
