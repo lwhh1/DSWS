@@ -3,6 +3,7 @@ extends RefCounted
 const PROPERTIES = [ 13 , 14 , 16 , 18 , 17 , 19 , 20 , 21 ]
 const BASE_COLUMNS = [ 46 , 47 , 51 , 50 , 48 , 52 , 53 , 49 ]
 const STAR_DAMAGE_COLUMNS = [ 75 , 22 , 23 , 25 , 27 , 29 ]
+const LEVEL_MULTIPLIER = 100
 var library : LegacyLibrary
 var saves : SaveStore
 func _init ( content : LegacyLibrary , store : SaveStore ) -> void :
@@ -13,6 +14,8 @@ static func linked_row ( content : LegacyLibrary , fragment : int ) -> Array :
  var link : Array = content . row ( 14 , fragment ) . values [ 5 ]
  if int ( link [ 0 ] ) != 11 or int ( link [ 1 ] ) < 0 or int ( link [ 1 ] ) >= content . tables [ 11 ] . rows . size ( ) : return [ ]
  return content . row ( 11 , int ( link [ 1 ] ) ) . values
+static func max_level ( row : Array ) -> int :
+ return int ( row [ 54 ] ) * LEVEL_MULTIPLIER
 static func level ( state : Dictionary , fragment : int ) -> int :
  var owned : Dictionary = state . get ( "souls" , { } )
  return int ( owned . get ( str ( fragment ) , owned . get ( fragment , -1 ) ) )
@@ -64,7 +67,7 @@ func quote ( action : String , fragment : int ) -> Dictionary :
     result . message = "此斗魂已出战。" if active else "此斗魂未出战。"
     return result
   "upgrade" :
-   if current_level >= int ( row [ 54 ] ) :
+   if current_level >= max_level ( row ) :
     result . message = strings . GT_SOUL_MAX_LEVEL
     return result
    result . currency = "coins"

@@ -2303,7 +2303,7 @@ func _finish_menu_guide_step ( step : int , guide : LegacyTutorial , already_don
   var unavailable_upgrade = false
   if id == 6 and step == 6 :
    var row = SoulService . linked_row ( content , 0 )
-   unavailable_upgrade = int ( saves . state . coins ) < int ( row [ 40 ] ) or SoulService . level ( saves . state , 0 ) >= int ( row [ 54 ] )
+   unavailable_upgrade = int ( saves . state . coins ) < int ( row [ 40 ] ) or SoulService . level ( saves . state , 0 ) >= SoulService . max_level ( row )
   if not unavailable_upgrade and ( id != 4 or not _refine_lesson_cannot_afford ( ) ) :
    guide . retry_step ( )
    return

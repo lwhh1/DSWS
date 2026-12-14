@@ -122,7 +122,7 @@ func _card ( fragment : int , position_in_parent : Vector2 , interactive : bool 
   card . add_child ( grade )
  card . label ( 25 , strings . GT_LEVEL if owned else strings . GT_NUMBER , 18 )
  card . label ( 26 , str ( level if owned else SoulService . fragment_count ( state , fragment ) ) , 18 , HORIZONTAL_ALIGNMENT_CENTER )
- card . label ( 27 , "/%d" % int ( row [ 54 ] if owned else scrap [ 4 ] ) , 18 )
+ card . label ( 27 , "/%d" % ( SoulService . max_level ( row ) if owned else int ( scrap [ 4 ] ) ) , 18 )
  var description = card . label ( 28 , str ( row [ 39 ] if owned else scrap [ 1 ] ) , 18 , HORIZONTAL_ALIGNMENT_CENTER )
  description . autowrap_mode = TextServer . AUTOWRAP_WORD_SMART
  return card

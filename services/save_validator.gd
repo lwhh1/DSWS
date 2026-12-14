@@ -232,7 +232,7 @@ func _soul_progress ( state : Dictionary ) -> bool :
  if not numeric_map ( ranks ) : return false
  for key in state . souls :
   var row = SoulService . linked_row ( library , int ( key ) )
-  if not row . is_empty ( ) and int ( state . souls [ key ] ) > int ( row [ 54 ] ) : return false
+  if not row . is_empty ( ) and int ( state . souls [ key ] ) > SoulService . max_level ( row ) : return false
  for key in ranks :
   if not str ( key ) . is_valid_int ( ) or SoulService . level ( state , int ( key ) ) < 0 : return false
   var row = SoulService . linked_row ( library , int ( key ) )

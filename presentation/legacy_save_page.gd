@@ -216,14 +216,14 @@ func _export ( ) -> void :
  elif OS . has_feature ( "android" ) :
   _finish ( "系统文件选择器不可用，请重新启动游戏后再试。" )
  else :
-  _desktop_dialog ( FileDialog . FILE_MODE_SAVE_FILE , filename )
+  _export_dialog ( filename )
 func _import ( ) -> void :
  if busy : return
  _next_request ( "import" )
  _status ( "请选择本游戏的 .sav 存档，自动识别加密档和旧版明文档。" )
  if bridge != null : bridge . open_import ( pending_id )
  elif OS . has_feature ( "android" ) : _finish ( "系统文件选择器不可用，请重新启动游戏后再试。" )
- else : _desktop_dialog ( FileDialog . FILE_MODE_OPEN_FILE , "" )
+ else : _import_dialog ( )
 func _desktop_dialog ( mode : FileDialog . FileMode , filename : String ) -> void :
  dialog = FileDialog . new ( )
  dialog . use_native_dialog = false
@@ -239,6 +239,107 @@ func _desktop_dialog ( mode : FileDialog . FileMode , filename : String ) -> voi
   else : _inspect_import ( path ) )
  dialog . canceled . connect ( func ( ) : _finish ( "已取消，当前存档保持不变。" ) )
  dialog . popup_centered_ratio ( 0.8 )
+const TRANSFER_DIR = "user://exports"
+func _ensure_transfer_dir ( ) -> void :
+ DirAccess . make_dir_recursive_absolute ( ProjectSettings . globalize_path ( TRANSFER_DIR ) )
+func _sanitize_name ( raw : String ) -> String :
+ var name : String = raw . strip_edges ( )
+ name = name . validate_filename ( )
+ if name . is_empty ( ) : return ""
+ if name . length ( ) > 80 : name = name . substr ( 0 , 80 )
+ if not name . to_lower ( ) . ends_with ( ".sav" ) : name += ".sav"
+ return name
+func _export_dialog ( suggested : String ) -> void :
+ _ensure_transfer_dir ( )
+ var panel := ConfirmationDialog . new ( )
+ panel . title = "导出存档"
+ panel . ok_button_text = "导出"
+ panel . min_size = Vector2i ( 640 , 220 )
+ var box := VBoxContainer . new ( )
+ box . add_theme_constant_override ( "separation" , 10 )
+ var hint := Label . new ( )
+ hint . text = "文件名可自定义；导出到 文件 App → DSWS → exports"
+ hint . autowrap_mode = TextServer . AUTOWRAP_WORD_SMART
+ hint . custom_minimum_size = Vector2 ( 580 , 0 )
+ var edit := LineEdit . new ( )
+ edit . text = suggested
+ edit . custom_minimum_size = Vector2 ( 580 , 40 )
+ box . add_child ( hint )
+ box . add_child ( edit )
+ panel . add_child ( box )
+ panel . register_text_enter ( edit )
+ panel . confirmed . connect ( func ( ) :
+  var name := _sanitize_name ( edit . text )
+  if name . is_empty ( ) :
+   _finish ( "文件名不能为空。" )
+  else :
+   var path := TRANSFER_DIR . path_join ( name )
+   var result = transfer . write_profile ( path , stores [ selected ] , unlocks . export_state ( stores [ selected ] . state ) )
+   if result . ok :
+    _finish ( "已导出：文件 App → DSWS → exports → " + name )
+   else :
+    _finish ( result . message )
+  panel . queue_free ( ) )
+ panel . canceled . connect ( func ( ) :
+  panel . queue_free ( )
+  _finish ( "已取消，当前存档保持不变。" ) )
+ add_child ( panel )
+ panel . popup_centered ( )
+func _transfer_files ( ) -> PackedStringArray :
+ var found := PackedStringArray ( )
+ for base_dir : String in [ TRANSFER_DIR , "user://" ] :
+  var dir = DirAccess . open ( base_dir )
+  if dir == null : continue
+  for file in dir . get_files ( ) :
+   if not file . to_lower ( ) . ends_with ( ".sav" ) : continue
+   var full : String = base_dir . path_join ( file )
+   if not found . has ( full ) : found . append ( full )
+ return found
+func _import_dialog ( ) -> void :
+ _ensure_transfer_dir ( )
+ var files := _transfer_files ( )
+ var panel := ConfirmationDialog . new ( )
+ panel . title = "导入存档"
+ panel . ok_button_text = "导入"
+ panel . min_size = Vector2i ( 660 , 440 )
+ var box := VBoxContainer . new ( )
+ box . add_theme_constant_override ( "separation" , 10 )
+ var hint := Label . new ( )
+ hint . text = "把 .sav 放到 文件 App → DSWS → exports，然后在这里选择（可放多份不同名字的存档）"
+ hint . autowrap_mode = TextServer . AUTOWRAP_WORD_SMART
+ hint . custom_minimum_size = Vector2 ( 600 , 0 )
+ var list := ItemList . new ( )
+ list . custom_minimum_size = Vector2 ( 600 , 300 )
+ list . allow_reselect = true
+ for path in files :
+  var index := list . add_item ( path . get_file ( ) )
+  list . set_item_metadata ( index , path )
+  list . set_item_tooltip ( index , path )
+ if files . is_empty ( ) :
+  list . add_item ( "（exports 里还没有 .sav 文件）" )
+  list . set_item_selectable ( 0 , false )
+ var refresh := Button . new ( )
+ refresh . text = "刷新列表"
+ box . add_child ( hint )
+ box . add_child ( list )
+ box . add_child ( refresh )
+ panel . add_child ( box )
+ refresh . pressed . connect ( func ( ) :
+  panel . queue_free ( )
+  _import_dialog ( ) )
+ panel . confirmed . connect ( func ( ) :
+  var picked := list . get_selected_items ( )
+  if picked . is_empty ( ) :
+   _finish ( "请先选择一个存档文件。" )
+   return
+  var path := str ( list . get_item_metadata ( picked [ 0 ] ) )
+  panel . queue_free ( )
+  _inspect_import ( path ) )
+ panel . canceled . connect ( func ( ) :
+  panel . queue_free ( )
+  _finish ( "已取消，当前存档保持不变。" ) )
+ add_child ( panel )
+ panel . popup_centered ( )
 func _native_result ( id : int , status : String , path : String , error : String ) -> void :
  if id != pending_id :
   if status == "selected" and bridge != null : bridge . release_import ( id )
