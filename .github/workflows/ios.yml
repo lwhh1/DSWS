@@ -170,6 +170,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
           SHORT_SHA=$(printf '%s' "$GITHUB_SHA" | cut -c1-8)
           TAG="ios-$GITHUB_RUN_NUMBER-$SHORT_SHA"
           ASSET="DSWS-$SHORT_SHA-r$GITHUB_RUN_NUMBER.ipa"
