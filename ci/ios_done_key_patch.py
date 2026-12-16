@@ -7,65 +7,109 @@ Why this exists:
   There is no KEYBOARD_TYPE_DONE; DisplayServerAppleEmbedded::virtual_keyboard_show()
   only sets keyboardType/textContentType and never sets returnKeyType, so a
   single-line LineEdit shows the grey "return/换行" key on iOS.
-  This script patches the exported Xcode project's app.swift (before xcodebuild)
-  to install a runtime hook that sets returnKeyType = UIReturnKeyDone on the
-  Godot keyboard view whenever the keyboard is about to show (and upgrades the
-  bare number pad to numbersAndPunctuation so it also gets a Done key).
 
-Usage: python3 ci/ios_done_key_patch.py <path/to/exported/app.swift>
-Idempotent: does nothing if the marker is already present.
+What the exported project actually contains (Godot 4.7.2 Apple Embedded):
+  $GAME/build/DSWS/ has only dummy.swift (just "import Foundation") and
+  dummy.cpp (plugin glue). The SwiftUI @main entry point is compiled into the
+  static libgodot xcframework, so there is no app.swift in the export tree.
+  We therefore patch the two editable exported source files:
+    * dummy.swift: add a UIKit/ObjC-runtime hook that swizzles
+      -[UITextView becomeFirstResponder] for GDTKeyboardInputView: sets
+      returnKeyType = .done and upgrades numberPad/decimalPad/phonePad to
+      numbersAndPunctuation (which has a Done key), before the keyboard shows.
+    * dummy.cpp: add a C++ constructor that dispatch_async_f()'s the Swift
+      @_cdecl installer onto the main queue once the app has launched.
+
+Usage: python3 ci/ios_done_key_patch.py <exported-app-dir>
+       (expects dummy.swift and dummy.cpp in that directory)
+Idempotent: does nothing if the DSWS marker is already present.
 """
+import os
 import sys
 import io
 
 MARKER = "DSWSKeyboardDonePatch"
 
-SWIFT_PATCH = (
-    "\n\n// MARK: - DSWS: iOS virtual keyboard shows a blue Done (\"\\u5b8c\\u6210\") action key\n"
-    "enum DSWSKeyboardDonePatch {\n"
-    "\tprivate static var installed = false\n"
-    "\n"
-    "\tstatic func install() {\n"
-    "\t\tif installed { return }\n"
-    "\t\tinstalled = true\n"
-    "\t\t_ = NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { _ in\n"
-    "\t\t\tlet rawController: GDTViewController? = GDTAppDelegateService.viewController\n"
-    "\t\t\tguard let controller = rawController else { return }\n"
-    "\t\t\tlet keyboardView: UIView = controller.keyboardView\n"
-    "\t\t\tlet traits: NSObject = keyboardView\n"
-    "\t\t\tif traits.responds(to: NSSelectorFromString(\"setReturnKeyType:\")) {\n"
-    "\t\t\t\tif let currentType = traits.value(forKey: \"keyboardType\") as? Int, currentType == UIKeyboardType.numberPad.rawValue {\n"
-    "\t\t\t\t\ttraits.setValue(UIKeyboardType.numbersAndPunctuation.rawValue, forKey: \"keyboardType\")\n"
-    "\t\t\t\t}\n"
-    "\t\t\t\ttraits.setValue(UIReturnKeyType.done.rawValue, forKey: \"returnKeyType\")\n"
-    "\t\t\t\tkeyboardView.reloadInputViews()\n"
-    "\t\t\t}\n"
-    "\t\t}\n"
-    "\t}\n"
-    "}\n"
-)
+SWIFT_PATCH = r'''
 
-ANCHOR = "@UIApplicationDelegateAdaptor(GDTApplicationDelegate.self) var appDelegate\n"
+// MARK: - DSWSKeyboardDonePatch: iOS virtual keyboard uses a blue "Done" (完成) action key
+import UIKit
+import ObjectiveC
+
+private typealias DSWSBecomeFirstResponderFn = @convention(c) (AnyObject, Selector) -> Bool
+
+private func dsws_configure_keyboard_text_view(_ tv: UITextView) {
+	let kt = tv.keyboardType
+	if kt == .numberPad || kt == .decimalPad || kt == .phonePad || kt == .asciiCapableNumberPad {
+		tv.keyboardType = .numbersAndPunctuation
+	}
+	tv.returnKeyType = .done
+	tv.enablesReturnKeyAutomatically = false
+}
+
+enum DSWSKeyboardDonePatch {
+	private static var installed = false
+
+	static func install() {
+		if installed { return }
+		installed = true
+		let cls: AnyClass = UITextView.self
+		let sel = #selector(UIResponder.becomeFirstResponder)
+		guard let method = class_getInstanceMethod(cls, sel) else { return }
+		let original = unsafeBitCast(method_getImplementation(method), to: DSWSBecomeFirstResponderFn.self)
+		let types = method_getTypeEncoding(method)
+		let block: @convention(block) (AnyObject) -> Bool = { obj in
+			if let tv = obj as? UITextView {
+				dsws_configure_keyboard_text_view(tv)
+			}
+			return original(obj, sel)
+		}
+		let imp = imp_implementationWithBlock(block)
+		class_replaceMethod(cls, sel, imp, types)
+	}
+}
+
+@_cdecl("DSWSKeyboardDonePatchInstall")
+public func DSWSKeyboardDonePatchInstall(_ context: UnsafeMutableRawPointer?) {
+	DSWSKeyboardDonePatch.install()
+}
+'''
+
+CPP_PATCH = r'''
+
+// MARK: - DSWSKeyboardDonePatch: schedule Swift Done-key hook after app launch
+#include <dispatch/dispatch.h>
+extern "C" void DSWSKeyboardDonePatchInstall(void *);
+__attribute__((constructor)) static void dsws_keyboard_done_patch_ctor() {
+	dispatch_async_f(dispatch_get_main_queue(), nullptr, DSWSKeyboardDonePatchInstall);
+}
+'''
+
+
+def patch_file(path, patch, marker_line):
+    with io.open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    if MARKER in text:
+        print("DSWS Done-key hook already present in %s" % path)
+        return True
+    with io.open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text + patch)
+    print("DSWS patched %s (%s)" % (path, marker_line))
+    return True
 
 
 def main():
     if len(sys.argv) != 2:
-        print("usage: ios_done_key_patch.py <app.swift>")
+        print("usage: ios_done_key_patch.py <exported-app-dir>")
         return 2
-    path = sys.argv[1]
-    with io.open(path, "r", encoding="utf-8") as f:
-        text = f.read()
-    if MARKER in text:
-        print("DSWS patched app.swift already includes the Done-key hook: %s" % path)
-        return 0
-    if ANCHOR not in text:
-        print("ERROR: anchor not found in %s" % path)
+    app_dir = sys.argv[1]
+    swift_path = os.path.join(app_dir, "dummy.swift")
+    cpp_path = os.path.join(app_dir, "dummy.cpp")
+    if not (os.path.isfile(swift_path) and os.path.isfile(cpp_path)):
+        print("ERROR: expected dummy.swift and dummy.cpp in %s" % app_dir)
         return 1
-    text = text.replace(ANCHOR, ANCHOR + "\tinit() {\n\t\tDSWSKeyboardDonePatch.install()\n\t}\n", 1)
-    text = text + SWIFT_PATCH
-    with io.open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    print("DSWS patched app.swift for Done key: %s" % path)
+    patch_file(swift_path, SWIFT_PATCH, "swizzle UITextView becomeFirstResponder")
+    patch_file(cpp_path, CPP_PATCH, "constructor -> dispatch_async_f installer")
     return 0
 
 

@@ -143,10 +143,12 @@ jobs:
         run: |
           set -euxo pipefail
           GAME="$RUNNER_TEMP/game"
-          APP_SWIFT=$(find "$GAME/build" -name 'app.swift' -print -quit)
+          APP_SWIFT=$(find "$GAME/build" -name 'dummy.swift' -print -quit)
           test -n "$APP_SWIFT"
-          python3 "$GITHUB_WORKSPACE/ci/ios_done_key_patch.py" "$APP_SWIFT"
-          grep -n "DSWSKeyboardDonePatch" "$APP_SWIFT"
+          APP_DIR=$(dirname "$APP_SWIFT")
+          echo "--- exported Swift sources ---"; find "$GAME/build" -maxdepth 3 -name '*.swift' -print || true
+          python3 "$GITHUB_WORKSPACE/ci/ios_done_key_patch.py" "$APP_DIR"
+          grep -n "DSWSKeyboardDonePatch" "$APP_DIR/dummy.swift" "$APP_DIR/dummy.cpp"
 
       - name: xcodebuild (no signing)
         run: |
