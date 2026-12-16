@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS read_json spawn_runtime scenes=226
+PASS applies s4 true 
+PASS applies spawn_options false 
+PASS applies money false 
+PASS applies god_fight false 
+PASS applies boss_rush false 
+PASS applies trial false 
+PASS applies training 220 false 
+PASS applies ending 318 false 
+PASS applies town flags false 
+PASS gate s4 created cf=1 en=5
+PASS s4 before trigger only mode5 a8 visible { "show": [8], "hide": [], "released": [], "closed": [], "changed": false }
+PASS s4 boundary point triggers CF1 (inclusive) 
+PASS s4 trigger shows mode1 a4 (mode5 a8 already visible) [4]
+PASS s4 after trigger a4 and a8 visible { 3: false, 4: true, 5: false, 7: false, 8: true }
+PASS s4 exit not released while children alive 
+PASS s4 a3 appears at hp<=16000 (inclusive) [3]
+PASS s4 a3 hides again above threshold [3]
+PASS s4 ui_busy blocks close 
+PASS s4 closes when all children dead and releases exit a2 { "show": [], "hide": [], "released": [2], "closed": [1], "changed": true }
+PASS rec15=1 not triggered far away 
+PASS rec15=1 triggered at touching edge 
+PASS hidden override count == 18 18
+PASS s90/a5 hidden_orphan never shows []
+PASS s296 dual_gated kids hidden while dual parent alive [4, 5, 6]
+PASS s296 dual_gated kids still hidden after only dual parent dead (target a6 alive) []
+PASS s296 dual_gated kids appear when dual parent a4 dead and target a6 dead [3, 9, 10]
+PASS snapshot has triggered [1] { "version": 1, "triggered": [1], "closed": [] }
+PASS validate ok 
+PASS validate bad version 
+PASS validate bad cf id 
+PASS validate closed not subset 
+PASS validate extra key 
+PASS validate non dict 
+PASS validate wrong scene rejects foreign CF id scene=9 msg=出怪门控触发状态无效。
+PASS restore re-triggers 
+PASS restored gate keeps trigger and visibility [4, 8]
+GATE_UNIT passed=37 failed=0

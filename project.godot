@@ -1,0 +1,52 @@
+; Engine configuration file (recovered from assets/project.binary)
+config_version=5
+
+[application]
+
+config/name="DSWS"
+config/version="v0.13"
+run/main_scene="res://presentation/startup/intro.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://assets/icon.png"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="DSXYOffline"
+boot_splash/bg_color=Color(0.015, 0.035, 0.075, 1)
+boot_splash/show_image=false
+
+[audio]
+
+; iOS: use AVAudioSessionCategoryPlayback so game audio ignores the Ring/Silent switch
+; 0=Ambient 1=MultiRoute 2=PlayAndRecord 3=Playback 4=Record 5=SoloAmbient
+general/ios/session_category=3
+; 与其它 App 的音频混音（不打断后台音乐/播客）
+general/ios/mix_with_others=true
+
+[autoload]
+
+StartupDiagnostics="*res://diagnostics/startup_diagnostics.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=2
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+common/physics_ticks_per_second=40
+common/physics_interpolation=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.07, 0.09, 0.14, 1)

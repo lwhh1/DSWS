@@ -1,0 +1,216 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      assets_tag:
+        description: "Release tag with apk-part-00..11 (empty = auto)"
+        required: false
+        default: "assets-v0.13"
+      skip_import:
+        description: "Skip materialize/import (debug only)"
+        required: false
+        default: "false"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_REL: 4.7.2-stable
+  GODOT_VER: 4.7.2
+  TEMPLATE_VER: 4.7.2.stable
+  RELEASE_TAG: ios-build
+  IPA_NAME: DSWS-unsigned.ipa
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode (26.x)
+        run: |
+          set -euxo pipefail
+          ls -d /Applications/Xcode*.app || true
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "${XC:-}" ]; then sudo xcode-select -s "$XC"; fi
+          xcodebuild -version
+          xcode-select -p
+
+      - name: Install Godot 4.7.2
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/godot" "$GITHUB_WORKSPACE/ci-logs"
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/godot.zip" \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_REL}/Godot_v${GODOT_VER}-stable_macos.universal.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT="$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot"
+          chmod +x "$GODOT"
+          echo "GODOT=$GODOT" >> "$GITHUB_ENV"
+          "$GODOT" --version
+
+      - name: Install export templates
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/templates.tpz" \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_REL}/Godot_v${GODOT_VER}-stable_export_templates.tpz"
+          unzip -q "$RUNNER_TEMP/templates.tpz" -d "$RUNNER_TEMP/tpz"
+          DEST="$HOME/Library/Application Support/Godot/export_templates/${TEMPLATE_VER}"
+          mkdir -p "$DEST"
+          cp -R "$RUNNER_TEMP/tpz/templates/." "$DEST/"
+          test -f "$DEST/ios.zip"
+          cat "$DEST/version.txt"
+
+      - name: Download game assets (APK parts)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          TAG="${{ inputs.assets_tag }}"
+          if [ -z "$TAG" ]; then TAG="assets-v0.13"; fi
+          mkdir -p "$RUNNER_TEMP/parts"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'apk-part-*' --dir "$RUNNER_TEMP/parts" --clobber
+          ls -l "$RUNNER_TEMP/parts"
+          test "$(ls "$RUNNER_TEMP/parts" | wc -l | tr -d ' ')" = "12"
+          cat "$RUNNER_TEMP"/parts/apk-part-* > "$RUNNER_TEMP/dsxy.apk"
+          shasum -a 256 "$RUNNER_TEMP/dsxy.apk"
+          unzip -t "$RUNNER_TEMP/dsxy.apk" > /dev/null
+          mkdir -p "$RUNNER_TEMP/apk"
+          unzip -q "$RUNNER_TEMP/dsxy.apk" 'assets/*' -d "$RUNNER_TEMP/apk"
+
+      - name: Assemble project
+        run: |
+          set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
+          rm -rf "$GAME"; mkdir -p "$GAME"
+          cp -R "$RUNNER_TEMP/apk/assets/." "$GAME/"
+          # remove compiled scripts / remaps / android-only bits; our sources win
+          find "$GAME" -name '*.gdc' -delete
+          find "$GAME" -name '*.gd.remap' -delete
+          find "$GAME" -name '*.tscn.remap' -delete
+          find "$GAME" -name '*.tres.remap' -delete
+          rm -f "$GAME/project.binary" "$GAME/assets.sparsepck" "$GAME/_cl_"
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'build' --exclude 'ci-logs' \
+            "$GITHUB_WORKSPACE/" "$GAME/"
+          mkdir -p "$GAME/ci"
+          cp "$GITHUB_WORKSPACE/ci/materialize.gd" "$GAME/ci/materialize.gd"
+          echo "scripts: $(find "$GAME" -name '*.gd' | wc -l)"
+          test "$(find "$GAME" -name '*.gd' | wc -l)" -ge 141
+          test -f "$GAME/project.godot"
+          test -f "$GAME/export_presets.cfg"
+          test -f "$GAME/assets/compiled/tables.bin"
+          test -f "$GAME/presentation/pink_equipment_glow.tres"
+
+      - name: Materialize asset sources
+        if: ${{ inputs.skip_import != 'true' }}
+        run: |
+          set -euxo pipefail
+          "$GODOT" --headless --path "$RUNNER_TEMP/game" --script res://ci/materialize.gd \
+            2>&1 | tee "$GITHUB_WORKSPACE/ci-logs/materialize.log"
+          grep -c 'MAT-FAIL' "$GITHUB_WORKSPACE/ci-logs/materialize.log" || true
+
+      - name: Re-import resources
+        if: ${{ inputs.skip_import != 'true' }}
+        run: |
+          set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
+          rm -rf "$GAME/.godot/imported" "$GAME/.godot/uid_cache.bin" "$GAME/.godot/global_script_class_cache.cfg"
+          "$GODOT" --headless --path "$GAME" --import 2>&1 | tee "$GITHUB_WORKSPACE/ci-logs/import.log" || true
+          echo "--- imported count ---"
+          find "$GAME/.godot/imported" -type f | wc -l || true
+
+      - name: Export Xcode project (unsigned)
+        run: |
+          set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
+          mkdir -p "$GAME/build"
+          "$GODOT" --headless --path "$GAME" --export-release "iOS" "$GAME/build/DSWS.ipa" \
+            2>&1 | tee "$GITHUB_WORKSPACE/ci-logs/export.log" || true
+          echo "--- build dir ---"; ls -la "$GAME/build" || true
+          XCODEPROJ=$(find "$GAME/build" -maxdepth 2 -name '*.xcodeproj' -print -quit)
+          if [ -z "$XCODEPROJ" ]; then echo "::error::no xcodeproj produced"; tail -80 "$GITHUB_WORKSPACE/ci-logs/export.log"; exit 1; fi
+          echo "XCODEPROJ=$XCODEPROJ" >> "$GITHUB_ENV"
+
+      - name: Patch iOS keyboard Done key
+        run: |
+          set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
+          APP_SWIFT=$(find "$GAME/build" -name 'app.swift' -print -quit)
+          test -n "$APP_SWIFT"
+          python3 "$GITHUB_WORKSPACE/ci/ios_done_key_patch.py" "$APP_SWIFT"
+          grep -n "DSWSKeyboardDonePatch" "$APP_SWIFT"
+
+      - name: xcodebuild (no signing)
+        run: |
+          set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
+          xcodebuild -project "$XCODEPROJ" -scheme DSWS -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$GAME/build/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            EXPANDED_CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" \
+            build 2>&1 | tee "$GITHUB_WORKSPACE/ci-logs/xcodebuild.log"
+          APP=$(find "$GAME/build/DerivedData/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          echo "APP=$APP" >> "$GITHUB_ENV"
+
+      - name: Package IPA
+        run: |
+          set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
+          rm -rf "$GAME/build/ipa"; mkdir -p "$GAME/build/ipa/Payload"
+          cp -R "$APP" "$GAME/build/ipa/Payload/"
+          ( cd "$GAME/build/ipa" && zip -qry "$GAME/build/$IPA_NAME" Payload )
+          ls -lh "$GAME/build/$IPA_NAME"
+          shasum -a 256 "$GAME/build/$IPA_NAME"
+          echo "IPA=$GAME/build/$IPA_NAME" >> "$GITHUB_ENV"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          GAME="$RUNNER_TEMP/game"
+          SHORT_SHA=$(printf '%s' "$GITHUB_SHA" | cut -c1-8)
+          TAG="ios-$GITHUB_RUN_NUMBER-$SHORT_SHA"
+          ASSET="DSWS-$SHORT_SHA-r$GITHUB_RUN_NUMBER.ipa"
+          cp "$IPA" "$GAME/build/$ASSET"
+          SUM=$(shasum -a 256 "$GAME/build/$ASSET" | awk '{print $1}')
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          cat > "$GAME/build/notes.md" <<EOF
+          Godot 4.7.2 · 未签名 .ipa（每次构建独立发布，不覆盖旧包）
+
+          - 构建: #$GITHUB_RUN_NUMBER
+          - 提交: $SHORT_SHA — $COMMIT_MSG
+          - 触发: $GITHUB_EVENT_NAME by $GITHUB_ACTOR
+          - 运行: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          - sha256: $SUM
+
+          安装前需用 Sideloadly / AltStore / ESign 以自己的 Apple ID 重新签名。
+          EOF
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$GAME/build/$ASSET" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$GAME/build/$ASSET" --repo "$GITHUB_REPOSITORY" \
+              --title "iOS build #$GITHUB_RUN_NUMBER ($SHORT_SHA)" --notes-file "$GAME/build/notes.md"
+          fi
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
+          echo "### Download: $URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "DOWNLOAD_URL=$URL" >> "$GITHUB_ENV"
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-logs-${{ github.run_id }}
+          path: ci-logs/
+          if-no-files-found: ignore
