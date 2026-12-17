@@ -64,3 +64,10 @@
 修改：`presentation/combat_arena.gd`、`presentation/main.gd`、`services/save_validator.gd`、`presentation/legacy_confirmation.gd`、`presentation/legacy_hero_select.gd`、`presentation/profile_rename_dialog.gd`、`presentation/game_activation_page.gd`、`presentation/legacy_save_page.gd`、`.github/workflows/ios.yml`
 
 详细原理、行为与键盘说明见 `01_改动说明.md`、`00_统一改造方案与讨论纪要.md`、`02_测试报告.md`（也已提交到仓库 `docs/spawn_rework/`）。
+
+## 6. 2026-12-17 二次修复（实机反馈：mode1 整批出）
+
+- 现象定位：同一父 CF 下的 mode1 怪共用 `parent_cf.triggered`，CF 一触发即同帧整批显示（如 s61 的 8 只 mode1）。
+- 修复：`SpawnGate` mode1 改为每只怪各自的锚点触发区（96×96，夹回父 CF 框内），父 CF 仍为前置门；刷出后锁存不再因离开范围消失；快照 version 2 增加 `spawned` 并兼容 version 1。详见 `04_按怪独立判定修复_20261217.md`。
+- 测试：unit 41/41、integration 43/43、bulk 21/21。
+

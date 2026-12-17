@@ -44,7 +44,12 @@ func _init() -> void:
 	arena.camera_center = Vector2(965, 429)
 	arena.tick(Vector2.ZERO)
 	check("s4 tick triggers CF1", arena.spawn_gate.is_triggered(1))
-	check("s4 mode1 a4 shown after trigger", a4.visible and not a4.waiting_for_activation)
+	check("s4 CF trigger alone does not show mode1 a4", not a4.visible and a4.waiting_for_activation)
+	# walk to a4's own trigger zone (anchor 1356,515) -> only a4 shows
+	arena.hero.position = Vector2(1356, 515)
+	arena.camera_center = Vector2(1356, 515)
+	arena.tick(Vector2.ZERO)
+	check("s4 mode1 a4 shown in own trigger zone", a4.visible and not a4.waiting_for_activation)
 	check("s4 mode3 a3 still hidden while a4 hp > threshold", not a3.visible)
 	# drop a4 hp below threshold 16000 and wait a tick -> a3 shows
 	a4.stats.hp = 16000
@@ -63,7 +68,7 @@ func _init() -> void:
 	check("s4 exit released after CF closed", arena._exit_released(arena.exits[0]) and arena.spawn_gate.is_released(2))
 	# snapshot contains spawn_gate
 	var snap := arena.snapshot()
-	check("s4 snapshot has spawn_gate", snap.has("spawn_gate") and snap["spawn_gate"].version == 1 and snap["spawn_gate"].triggered.has(1) and snap["spawn_gate"].closed.has(1), str(snap.get("spawn_gate")))
+	check("s4 snapshot has spawn_gate", snap.has("spawn_gate") and snap["spawn_gate"].version == 2 and snap["spawn_gate"].triggered.has(1) and snap["spawn_gate"].closed.has(1) and snap["spawn_gate"].spawned.has(4) and snap["spawn_gate"].spawned.has(3), str(snap.get("spawn_gate")))
 	# restore CLOSED snapshot into fresh arena
 	var arena2 := CombatArena.new()
 	get_root().add_child(arena2)
@@ -145,7 +150,7 @@ func _init() -> void:
 	s4["map_id"] = 4
 	var no_gate_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0"}, 4, s4)
 	check("validator requires spawn_gate on gate scene", no_gate_msg == "出怪门控检查点缺失。", no_gate_msg)
-	var bad_gate := {"version": 2, "triggered": [], "closed": []}
+	var bad_gate := {"version": 3, "triggered": [], "closed": [], "spawned": []}
 	var bad_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": bad_gate}, 4, s4)
 	check("validator rejects bad spawn_gate snapshot", bad_msg != "" and bad_msg != "出怪门控检查点缺失。", bad_msg)
 	var ok_msg: String = sv._combat(live_snap, 4, s4)
@@ -157,7 +162,7 @@ func _init() -> void:
 	check("validator rejects spawn_gate on non-gate scene", town_msg == "出怪门控场景无效。", town_msg)
 	check("validator accepts non-gate scene without spawn_gate", sv._combat({}, 2, town_state) == "", sv._combat({}, 2, town_state))
 	check("validate_snapshot accepts legal s4 gate", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [1], "closed": []}) == "")
-	check("validate_snapshot rejects bad version", SpawnGate.validate_snapshot(lib, 4, {"version": 2, "triggered": [], "closed": []}) != "")
+	check("validate_snapshot rejects bad version", SpawnGate.validate_snapshot(lib, 4, {"version": 3, "triggered": [], "closed": [], "spawned": []}) != "")
 	check("validate_snapshot rejects closed without trigger", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [], "closed": [1]}) != "")
 	check("validate_snapshot rejects unknown key", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [], "closed": [], "x": 1}) != "")
 	check("validate_snapshot rejects duplicate trigger", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [1, 1], "closed": []}) != "")

@@ -47,9 +47,12 @@ func _init() -> void:
 	# boundary inclusive: box [208,44,1663,684], point (208,44) exactly
 	ev = gate.evaluate(Vector2(208, 44), Rect2(0, 0, 1280, 720), hp, dead, false)
 	check("s4 boundary point triggers CF1 (inclusive)", gate.is_triggered(1))
-	# a8 was already shown on the first frame, so only newly shown a4 is reported here
-	check("s4 trigger shows mode1 a4 (mode5 a8 already visible)", ev.show.has(4) and not ev.show.has(3) and not ev.show.has(5) and not ev.show.has(7) and not ev.show.has(8), str(ev.show))
-	check("s4 after trigger a4 and a8 visible", bool(gate._last_visibility.get(4, false)) and bool(gate._last_visibility.get(8, false)), str(gate._last_visibility))
+	# mode1 no longer shares the CF bucket: entering CF box must NOT spawn a4
+	check("s4 CF trigger alone does not show mode1 a4", not ev.show.has(4) and not ev.show.has(3) and not ev.show.has(5) and not ev.show.has(7) and not ev.show.has(8), str(ev.show))
+	check("s4 after trigger a4 still hidden, a8 visible", not bool(gate._last_visibility.get(4, false)) and bool(gate._last_visibility.get(8, false)), str(gate._last_visibility))
+	# enter a4's own trigger zone (anchor 1356,515) -> only a4 shows
+	ev = gate.evaluate(Vector2(1356, 515), Rect2(0, 0, 1280, 720), hp, dead, false)
+	check("s4 a4 own trigger zone shows a4 only", ev.show == [4], str(ev.show))
 	check("s4 exit not released while children alive", not gate.is_exit_released(2) and not gate.is_released(2))
 	# target a4 reduced to threshold 16000 -> a3 mode3 appears (th 16000 hp a4 23340)
 	hp[4] = 16000
@@ -57,7 +60,7 @@ func _init() -> void:
 	check("s4 a3 appears at hp<=16000 (inclusive)", ev.show.has(3), str(ev.show))
 	hp[4] = 16001
 	ev = gate.evaluate(Vector2(208, 44), Rect2(0, 0, 1280, 720), hp, dead, false)
-	check("s4 a3 hides again above threshold", ev.hide.has(3), str(ev.hide))
+	check("s4 a3 stays spawned above threshold (one-shot latch)", not ev.hide.has(3) and bool(gate._last_visibility.get(3, false)), str(ev.hide))
 	# kill all linked children -> close triggers release only when ui not busy
 	for e in index[4]["enemies"]:
 		dead[int(e["actor_index"])] = true
@@ -138,10 +141,14 @@ func _init() -> void:
 	# ---- snapshot/restore/validate
 	var gate3 := SpawnGate.create(lib, 4, room4, state, {})
 	gate3.evaluate(Vector2(965, 429), Rect2(0, 0, 1280, 720), hp, {}, false)
+	gate3.evaluate(Vector2(1356, 515), Rect2(0, 0, 1280, 720), hp, {}, false)
 	var snap: Dictionary = gate3.snapshot()
-	check("snapshot has triggered [1]", snap.version == 1 and snap.triggered == [1] and snap.closed.is_empty(), str(snap))
+	check("snapshot has triggered [1] and spawned a4/a8", snap.version == 2 and snap.triggered == [1] and snap.closed.is_empty() and snap.spawned == [4, 8], str(snap))
 	check("validate ok", SpawnGate.validate_snapshot(lib, 4, snap) == "")
-	check("validate bad version", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [] }) != "")
+	check("validate legacy version 1 ok", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [1], "closed": [] }) == "")
+	check("validate bad version", SpawnGate.validate_snapshot(lib, 4, { "version": 3, "triggered": [1], "closed": [], "spawned": [] }) != "")
+	check("validate v2 missing spawned", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [] }) != "")
+	check("validate bad spawned id", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [], "spawned": [99] }) != "")
 	check("validate bad cf id", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [99], "closed": [] }) != "")
 	check("validate closed not subset", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [], "closed": [1] }) != "")
 	check("validate extra key", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [1], "closed": [], "x": 1 }) != "")
@@ -160,7 +167,7 @@ func _init() -> void:
 	gate4.restore_state(snap)
 	check("restore re-triggers", gate4.is_triggered(1))
 	var ev4: Dictionary = gate4.evaluate(Vector2(10, 700), Rect2(2000, 2000, 1280, 720), hp, {}, false)
-	check("restored gate keeps trigger and visibility", gate4.is_triggered(1) and ev4.show.has(4) and ev4.show.has(8), str(ev4.show))
+	check("restored gate keeps trigger and spawned visibility", gate4.is_triggered(1) and ev4.show.has(4) and ev4.show.has(8) and not ev4.show.has(3), str(ev4.show))
 
 	print("GATE_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(0 if failed == 0 else 1)

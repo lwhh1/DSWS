@@ -5,9 +5,13 @@ extends RefCounted
 ## Rules implemented (schema r7-1):
 ##  A. each real CF: one-time trigger when hero point is inside its box (rec15=0) or
 ##     the 1280x720 camera rect intersects its box (rec15=1); both edges inclusive.
-##  B. each dt4 enemy: mode 5 = visible while alive; mode 1 = parent CF triggered;
-##     mode 2 = parent CF triggered and hero point inside own box;
-##     mode 3 = parent CF triggered and target hp <= absolute threshold (0 = target dead).
+##  B. each dt4 enemy is gated independently (per-enemy granularity):
+##     mode 5 = visible while alive;
+##     mode 1 = parent CF triggered AND hero point inside this enemy's own trigger zone
+##              (a square around its spawn anchor, clamped into the parent CF box);
+##     mode 2 = parent CF triggered AND hero point inside own box;
+##     mode 3 = parent CF triggered AND target hp <= absolute threshold (0 = target dead).
+##     Once an enemy is shown it stays spawned (one-shot latch); only death hides it.
 ##     runtime_override hidden_orphan / dead_hidden stay hidden by default (orphan switches off).
 ##  C. each CF closes when triggered, every linked child is dead, not yet closed and ui not busy;
 ##     closing releases its "ok" slots (kind44 exit doors).
@@ -16,7 +20,9 @@ extends RefCounted
 
 const RUNTIME_KEY := "spawn_runtime.json"
 const VIEW_SIZE := Vector2(1280, 720)
-const SNAPSHOT_VERSION := 1
+const SNAPSHOT_VERSION := 2
+const LEGACY_SNAPSHOT_VERSION := 1
+const ENEMY_TRIGGER_HALF := 48.0
 const SPECIAL_KINDS := ["money", "god_fight", "boss_rush"]
 
 var scene_id: int = -1
@@ -29,6 +35,7 @@ var _triggered: Dictionary = {}
 var _closed: Dictionary = {}
 var _released: Dictionary = {}
 var _last_visibility: Dictionary = {}
+var _spawned: Dictionary = {}
 
 
 static func find_scene(library: Variant, id: int) -> Dictionary:
@@ -88,6 +95,7 @@ func setup(runtime_scene: Dictionary) -> void:
 	_closed.clear()
 	_released.clear()
 	_last_visibility.clear()
+	_spawned.clear()
 	for cf in runtime_scene.get("cfs", []):
 		var cf_id := int(cf.get("actor_index", -1))
 		var slots: Array[int] = []
@@ -108,11 +116,46 @@ func setup(runtime_scene: Dictionary) -> void:
 	for enemy in runtime_scene.get("enemies", []):
 		var actor_index := int(enemy.get("actor_index", -1))
 		_enemies[actor_index] = enemy
-		_enemy_boxes[actor_index] = _box_of(enemy.get("box", [0, 0, 0, 0]))
+		_enemy_boxes[actor_index] = _trigger_box(enemy)
 		if str(enemy.get("parent_class", "")) == "real_cf" and enemy.get("parent_actor") != null:
 			var parent_id := int(enemy.get("parent_actor"))
 			if _cfs.has(parent_id):
 				_cfs[parent_id].children.append(actor_index)
+
+
+## Per-enemy trigger zone. Mode 1/3 raw boxes are legacy hit boxes (often 30x30 or
+## stale/out-of-room), so each mode 1 enemy gets its own trigger square around its
+## spawn anchor, clamped into the parent CF box to guarantee reachability. Mode 2 keeps
+## its original wide activation box when it is usable.
+func _trigger_box(enemy: Dictionary) -> Rect2:
+	var mode := int(enemy.get("mode", 0))
+	var parent_class := "" if enemy.get("parent_class") == null else str(enemy.get("parent_class"))
+	var has_cf := parent_class == "real_cf" and enemy.get("parent_actor") != null and _cfs.has(int(enemy.get("parent_actor")))
+	var cf_box := Rect2()
+	if has_cf:
+		cf_box = _cfs[int(enemy.get("parent_actor"))]["box"]
+	if mode == 2:
+		var raw := _box_of(enemy.get("box", [0, 0, 0, 0]))
+		if not has_cf or (raw.size.x > 0.0 and raw.size.y > 0.0 and box_intersects(raw, cf_box)):
+			return raw
+	var anchor := Vector2(float(enemy.get("x", 0.0)), float(enemy.get("y", 0.0)))
+	if has_cf:
+		anchor.x = clampf(anchor.x, cf_box.position.x, cf_box.end.x)
+		anchor.y = clampf(anchor.y, cf_box.position.y, cf_box.end.y)
+	var box := Rect2(anchor - Vector2(ENEMY_TRIGGER_HALF, ENEMY_TRIGGER_HALF), Vector2(ENEMY_TRIGGER_HALF * 2.0, ENEMY_TRIGGER_HALF * 2.0))
+	if has_cf:
+		box = _clip_box(box, cf_box)
+	return box
+
+
+static func _clip_box(box: Rect2, limits: Rect2) -> Rect2:
+	var x1 := maxf(box.position.x, limits.position.x)
+	var y1 := maxf(box.position.y, limits.position.y)
+	var x2 := minf(box.end.x, limits.end.x)
+	var y2 := minf(box.end.y, limits.end.y)
+	if x2 < x1 or y2 < y1:
+		return Rect2(limits.position, Vector2.ZERO)
+	return Rect2(x1, y1, x2 - x1, y2 - y1)
 
 
 static func _rec15_value(value: Variant) -> int:
@@ -191,12 +234,16 @@ func evaluate(hero_point: Vector2, camera_rect: Rect2, hp_by_actor: Dictionary, 
 			hit = box_intersects(cf["box"], camera_rect)
 		if hit:
 			_triggered[cf_id] = true
-	# B. per-enemy visibility rule
+	# B. per-enemy visibility rule (independent conditions, one-shot spawn latch)
 	for actor_index: int in _enemies:
 		var dead := bool(dead_by_actor.get(actor_index, false))
 		var visible := false
 		if not dead:
-			visible = _enemy_should_show(_enemies[actor_index], hero_point, hp_by_actor, dead_by_actor)
+			if _spawned.has(actor_index):
+				visible = true
+			elif _enemy_should_show(_enemies[actor_index], hero_point, hp_by_actor, dead_by_actor):
+				_spawned[actor_index] = true
+				visible = true
 		var previous := bool(_last_visibility.get(actor_index, false))
 		if visible and not previous:
 			show.append(actor_index)
@@ -249,7 +296,7 @@ func _enemy_should_show(enemy: Dictionary, hero_point: Vector2, hp_by_actor: Dic
 		return false
 	match mode:
 		1:
-			return true
+			return box_contains(_enemy_boxes.get(int(enemy.get("actor_index", -1)), Rect2()), hero_point)
 		2:
 			return box_contains(_enemy_boxes.get(int(enemy.get("actor_index", -1)), Rect2()), hero_point)
 		3:
@@ -280,16 +327,24 @@ func snapshot() -> Dictionary:
 			triggered.append(cf_id)
 		if _closed.has(cf_id):
 			closed.append(cf_id)
-	return { "version": SNAPSHOT_VERSION, "triggered": triggered, "closed": closed }
+	var spawned: Array[int] = []
+	for actor_index: int in _enemies:
+		if _spawned.has(actor_index):
+			spawned.append(actor_index)
+	return { "version": SNAPSHOT_VERSION, "triggered": triggered, "closed": closed, "spawned": spawned }
 
 
 func restore_state(saved: Variant) -> bool:
-	if not saved is Dictionary or int(saved.get("version", 0)) != SNAPSHOT_VERSION:
+	if not saved is Dictionary:
+		return false
+	var version := int(saved.get("version", 0))
+	if version != SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
 		return false
 	_triggered.clear()
 	_closed.clear()
 	_released.clear()
 	_last_visibility.clear()
+	_spawned.clear()
 	for raw in saved.get("triggered", []):
 		var cf_id := int(raw)
 		if _cfs.has(cf_id):
@@ -302,6 +357,11 @@ func restore_state(saved: Variant) -> bool:
 	for cf_id in _closed:
 		for target: int in _cfs[cf_id]["slots"]:
 			_released[target] = true
+	if version >= 2:
+		for raw in saved.get("spawned", []):
+			var actor_index := int(raw)
+			if _enemies.has(actor_index):
+				_spawned[actor_index] = true
 	return true
 
 
@@ -309,17 +369,26 @@ func restore_state(saved: Variant) -> bool:
 static func validate_snapshot(library: Variant, id: int, saved: Variant) -> String:
 	if not saved is Dictionary:
 		return "出怪门控检查点无效。"
-	if not _is_whole_number(saved.get("version", null)) or int(saved.get("version", 0)) != SNAPSHOT_VERSION:
+	if not _is_whole_number(saved.get("version", null)):
+		return "出怪门控版本无效。"
+	var version := int(saved.get("version", 0))
+	if version != SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
 		return "出怪门控版本无效。"
 	for key in saved:
-		if key != "version" and key != "triggered" and key != "closed":
-			return "出怪门控检查点字段无效。"
+		if key == "version" or key == "triggered" or key == "closed":
+			continue
+		if key == "spawned" and version >= 2:
+			continue
+		return "出怪门控检查点字段无效。"
 	var runtime_scene := find_scene(library, id)
 	if runtime_scene.is_empty():
 		return "出怪门控场景无效。"
 	var cf_ids: Dictionary = {}
+	var enemy_ids: Dictionary = {}
 	for cf in runtime_scene.get("cfs", []):
 		cf_ids[int(cf.get("actor_index", -1))] = true
+	for enemy in runtime_scene.get("enemies", []):
+		enemy_ids[int(enemy.get("actor_index", -1))] = true
 	var triggered_raw: Variant = saved.get("triggered", null)
 	if not triggered_raw is Array:
 		return "出怪门控触发状态无效。"
@@ -342,8 +411,19 @@ static func validate_snapshot(library: Variant, id: int, saved: Variant) -> Stri
 		if not cf_ids.has(cf_id) or closed.has(cf_id) or not triggered.has(cf_id):
 			return "出怪门控关场状态无效。"
 		closed[cf_id] = true
+	if version >= 2:
+		var spawned_raw: Variant = saved.get("spawned", null)
+		if not spawned_raw is Array:
+			return "出怪门控刷出状态无效。"
+		var spawned: Dictionary = {}
+		for raw in spawned_raw:
+			if not _is_whole_number(raw):
+				return "出怪门控刷出状态无效。"
+			var actor_index := int(raw)
+			if not enemy_ids.has(actor_index) or spawned.has(actor_index):
+				return "出怪门控刷出状态无效。"
+			spawned[actor_index] = true
 	return ""
-
 
 static func _is_whole_number(value: Variant) -> bool:
 	if value is int:
