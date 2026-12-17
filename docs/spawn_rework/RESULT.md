@@ -1,6 +1,6 @@
 # RESULT.md — XYDS / DSWS 出怪机制还原 + 全输入框 Done 键改造
 
-完成日期：2026-12-16　执行环境：云主机 `env_id=vm`（Linux，`/home/user/XYDS_work`）
+完成日期：2026-12-16（2026-12-17 补充 IPA 构建结果）　执行环境：云主机 `env_id=vm`（Linux，`/home/user/XYDS_work`）
 
 ## 1. 结论摘要
 
@@ -23,7 +23,7 @@
 
 未验证/限制：
 - 云主机无美术媒体资源，headless 测试工程放置了 1x1 PNG/静音 MP3/系统 TTF 等占位素材仅用于脚本编译和逻辑跑通，**未验证实际画面/动画/音频**；占位素材不在交付源码中。完整资源工程需回归一次画面表现。
-- iOS Swift 补丁无法在 Linux 编译验证，需明天 GitHub Actions macOS 构建确认；如 xcodebuild 报错可先去掉 workflow 的 “Patch iOS keyboard Done key” 步骤回退到 GDScript 层（仍能收起键盘，只是回车键可能显示换行）。
+- iOS Swift 补丁已通过 GitHub Actions macOS 构建验证（见第 4 节，xcodebuild 编译成功并产出 IPA）；真机上的键盘 UI 与出怪画面仍需用户安装后自测。
 - `changes.patch` 的基线是依据改造点反向还原的「改造前源码」生成（原改造前副本未随迁云主机），已通过 `git apply --check`；如与上游 main 有微小上下文差异，以 `final/DSWS_01_源代码/` 完整源码为准。
 
 ## 3. 最终产物（`/home/user/XYDS_work/final/`）
@@ -36,39 +36,27 @@
 - `RESULT.md`：本文件
 - 交付 zip：`/home/user/XYDS_work/final/XYDS_final_delivery_20261216.zip`（上传后的云端链接见给用户的回复/上传结果）
 
-## 4. Git / GitHub Actions 状态（今天未推送）
+## 4. Git / GitHub Actions 状态（已完成）
 
-今天用户决定不提供 GitHub token，因此**没有执行 `git push`，也没有触发 GitHub Actions**。
-云主机检查结果（2026-12-16）：`GITHUB_TOKEN` 环境变量为空，`gh auth status` 显示未登录；无法访问私有仓库 `https://github.com/lwhh1/DSWS.git` 进行拉取/推送。
+- 仓库：`https://github.com/lwhh1/DSWS.git`
+- 分支：`feature/original-spawn-system`（未改动 `main`）
+- 已推送提交：
+  - `392823f` feat: restore original spawn gating (SpawnGate) and DONE-key input handling
+  - `0ebb642` docs: add RESULT.md and final reports to docs/spawn_rework
+  - `4a83d62` fix(ios): patch exported dummy.swift/dummy.cpp for DONE keyboard hook
+- 说明：Godot 4.7.2 iOS 导出工程没有 `app.swift`（SwiftUI 入口编译在 libgodot 静态库中），导出目录只有 `DSWS/dummy.swift` 与 `DSWS/dummy.cpp`。因此补丁改为：向 `dummy.swift` 追加 UIKit/ObjC Runtime 钩子（swizzle `UITextView becomeFirstResponder`，设置 `returnKeyType = .done`，数字键盘升级为 `numbersAndPunctuation`），向 `dummy.cpp` 追加入口构造函数用 `dispatch_async_f` 在主队列调用 Swift 安装函数。CI 中 “Patch iOS keyboard Done key” 步骤已改为定位 `dummy.swift` 所在导出目录并注入。
 
-已在云主机本地完成的 Git 信息：
-- 仓库目录：`/home/user/XYDS_work/final/DSWS_01_源代码`（即 `DSWS/01_源代码` 的拷贝，含 `.git`）
-- 分支：`feature/original-spawn-system`（未动 main；上游 main 需用户推送时才会被合并）
-- remote：`origin` → `https://github.com/lwhh1/DSWS.git`
-- 提交：`392823f`（实现：SpawnGate + 键盘 + 文档，344 files）；随后追加 `docs: add RESULT.md` 收尾提交（最终 HEAD 以 `git log -1` 为准）
-- 工作区：clean（`git status --short` 为空）
+### GitHub Actions 构建结果
 
-### 明天拿到 token 后的操作（二选一）
-
-方式 A（脚本）：
-```bash
-export GITHUB_TOKEN=ghp_xxx   # 需 repo + workflow 权限
-bash /home/user/XYDS_work/final/push_and_build_ios.sh /home/user/XYDS_work/final/DSWS_01_源代码
-```
-方式 B（手动）：
-```bash
-cd /home/user/XYDS_work/final/DSWS_01_源代码
-git push -u origin feature/original-spawn-system
-# 触发 iOS 构建（workflow_dispatch，指定该分支；assets_tag 默认 assets-v0.13，需对应 Release 存在 apk-part-00..11）
-gh workflow run "Build iOS IPA" --repo lwhh1/DSWS --ref feature/original-spawn-system -f assets_tag=assets-v0.13
-gh run list --repo lwhh1/DSWS --workflow "Build iOS IPA" --branch feature/original-spawn-system --limit 3
-gh run watch <RUN_ID> --repo lwhh1/DSWS
-```
-- 或网页：GitHub → Actions → “Build iOS IPA” → Run workflow → Branch 选 `feature/original-spawn-system` → Run。
-- 构建成功后工作流自动创建/更新 Release，tag 形如 `ios-<RUN_NUMBER>-<SHORT_SHA>`，资产名 `DSWS-<SHORT_SHA>-r<RUN_NUMBER>.ipa`，下载链接形如：
-  `https://github.com/lwhh1/DSWS/releases/download/ios-<RUN_NUMBER>-<SHORT_SHA>/DSWS-<SHORT_SHA>-r<RUN_NUMBER>.ipa`
-  完成后把实际 run 链接 / IPA 下载链接填入本节即可。
-- 注意：`ios.yml` 的 “Assemble project” 会 `rsync "$GITHUB_WORKSPACE/" "$GAME/"`，仓库内已放置 `assets/compiled/spawn_runtime.bin`，会覆盖 APK 资源中的旧 compiled 目录，确保 iOS 包读取到新出怪表。
+- 工作流：`Build iOS IPA`（`.github/workflows/ios.yml`）
+- 成功运行：https://github.com/lwhh1/DSWS/actions/runs/49814574030
+- 运行编号：`#29`　提交：`4a83d622`
+- Release：https://github.com/lwhh1/DSWS/releases/tag/ios-29-4a83d622
+- **IPA 下载链接**：
+  https://github.com/lwhh1/DSWS/releases/download/ios-29-4a83d622/DSWS-4a83d622-r29.ipa
+- IPA 大小：469,020,668 B（约 447 MB），未签名；安装前用 Sideloadly / AltStore / ESign 以自己 Apple ID 重签
+- IPA sha256：`4fd5d62868aea053c727bbcb08b1c3b4447b5616787d63c5686cff93fb621dcc`
+- 备注：首次运行 `49811487588` 失败于补丁步骤找不到 `app.swift`；修复后重跑排队超时被取消两次，`run_attempt=2` 成功完成全部步骤（含 xcodebuild 与 Release 发布）。
 
 ## 5. 关键改动文件
 
