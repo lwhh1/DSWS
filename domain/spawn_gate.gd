@@ -1,17 +1,21 @@
 class_name SpawnGate
 extends RefCounted
-## Original spawn-gate runtime (spawn_runtime r7-1, 226 scenes).
+## Original spawn-gate runtime (spawn_runtime r8-1, 226 scenes).
 ## Pure logic: CombatArena owns the fighters and applies the events returned by evaluate().
-## Rules implemented (schema r7-1):
+## Rules implemented (schema r8-1, Round 8 ruling Y1-Y7):
 ##  A. each real CF: one-time trigger when hero point is inside its box (rec15=0) or
 ##     the 1280x720 camera rect intersects its box (rec15=1); both edges inclusive.
 ##  B. each dt4 enemy is gated independently (per-enemy granularity):
 ##     mode 5 = visible while alive;
-##     mode 1 = parent CF triggered AND hero point inside this enemy's own trigger zone
-##              (a square around its spawn anchor, clamped into the parent CF box);
-##     mode 2 = parent CF triggered AND hero point inside own box;
-##     mode 3 = parent CF triggered AND target hp <= absolute threshold (0 = target dead).
-##     Once an enemy is shown it stays spawned (one-shot latch); only death hides it.
+##     mode 1 = parent CF triggered ONLY (original zero-geometry parent gate: once the
+##              parent CF is triggered every mode 1 child under it shows on the same frame;
+##              no per-enemy trigger square);
+##     mode 2 = parent CF triggered AND hero point inside this enemy's own 2D activation
+##              box (closed interval, original raw box; re-evaluated every tick so leaving
+##              the box hides it again);
+##     mode 3 = parent CF triggered AND target current raw hp <= threshold (inclusive,
+##              0 = target dead); once shown this enemy latches on (per-enemy, +0x2a0)
+##              and does not hide again when the target heals above the threshold.
 ##     runtime_override hidden_orphan / dead_hidden stay hidden by default (orphan switches off).
 ##  C. each CF closes when triggered, every linked child is dead, not yet closed and ui not busy;
 ##     closing releases its "ok" slots (kind44 exit doors).
@@ -20,8 +24,10 @@ extends RefCounted
 
 const RUNTIME_KEY := "spawn_runtime.json"
 const VIEW_SIZE := Vector2(1280, 720)
-const SNAPSHOT_VERSION := 2
+const SNAPSHOT_VERSION := 3
 const LEGACY_SNAPSHOT_VERSION := 1
+const LEGACY_V2_SNAPSHOT_VERSION := 2
+## Only used as a fallback for a malformed mode 2 box; mode 1 is zero-geometry (parent gate).
 const ENEMY_TRIGGER_HALF := 48.0
 const SPECIAL_KINDS := ["money", "god_fight", "boss_rush"]
 
@@ -35,7 +41,8 @@ var _triggered: Dictionary = {}
 var _closed: Dictionary = {}
 var _released: Dictionary = {}
 var _last_visibility: Dictionary = {}
-var _spawned: Dictionary = {}
+## Per-enemy one-shot latch for mode 3 only (original +0x2a0: shown once, never reverts).
+var _mode3_latched: Dictionary = {}
 
 
 static func find_scene(library: Variant, id: int) -> Dictionary:
@@ -95,7 +102,7 @@ func setup(runtime_scene: Dictionary) -> void:
 	_closed.clear()
 	_released.clear()
 	_last_visibility.clear()
-	_spawned.clear()
+	_mode3_latched.clear()
 	for cf in runtime_scene.get("cfs", []):
 		var cf_id := int(cf.get("actor_index", -1))
 		var slots: Array[int] = []
@@ -123,29 +130,28 @@ func setup(runtime_scene: Dictionary) -> void:
 				_cfs[parent_id].children.append(actor_index)
 
 
-## Per-enemy trigger zone. Mode 1/3 raw boxes are legacy hit boxes (often 30x30 or
-## stale/out-of-room), so each mode 1 enemy gets its own trigger square around its
-## spawn anchor, clamped into the parent CF box to guarantee reachability. Mode 2 keeps
-## its original wide activation box when it is usable.
+## Per-enemy activation box for mode 2 only. Mode 1 is a pure parent-CF gate with zero
+## geometry (its raw box is a legacy hit box, never read by the activation chain); modes
+## 3/5 do not use geometry either. Mode 2 keeps its original 2D activation box (closed
+## interval, raw[10..13] normalized). ENEMY_TRIGGER_HALF is retained solely as a malformed
+## mode 2 fallback so broken data stays reachable.
 func _trigger_box(enemy: Dictionary) -> Rect2:
 	var mode := int(enemy.get("mode", 0))
+	if mode != 2:
+		return Rect2()
 	var parent_class := "" if enemy.get("parent_class") == null else str(enemy.get("parent_class"))
 	var has_cf := parent_class == "real_cf" and enemy.get("parent_actor") != null and _cfs.has(int(enemy.get("parent_actor")))
 	var cf_box := Rect2()
 	if has_cf:
 		cf_box = _cfs[int(enemy.get("parent_actor"))]["box"]
-	if mode == 2:
-		var raw := _box_of(enemy.get("box", [0, 0, 0, 0]))
-		if not has_cf or (raw.size.x > 0.0 and raw.size.y > 0.0 and box_intersects(raw, cf_box)):
-			return raw
+	var raw := _box_of(enemy.get("box", [0, 0, 0, 0]))
+	if not has_cf or (raw.size.x > 0.0 and raw.size.y > 0.0 and box_intersects(raw, cf_box)):
+		return raw
 	var anchor := Vector2(float(enemy.get("x", 0.0)), float(enemy.get("y", 0.0)))
-	if has_cf:
-		anchor.x = clampf(anchor.x, cf_box.position.x, cf_box.end.x)
-		anchor.y = clampf(anchor.y, cf_box.position.y, cf_box.end.y)
+	anchor.x = clampf(anchor.x, cf_box.position.x, cf_box.end.x)
+	anchor.y = clampf(anchor.y, cf_box.position.y, cf_box.end.y)
 	var box := Rect2(anchor - Vector2(ENEMY_TRIGGER_HALF, ENEMY_TRIGGER_HALF), Vector2(ENEMY_TRIGGER_HALF * 2.0, ENEMY_TRIGGER_HALF * 2.0))
-	if has_cf:
-		box = _clip_box(box, cf_box)
-	return box
+	return _clip_box(box, cf_box)
 
 
 static func _clip_box(box: Rect2, limits: Rect2) -> Rect2:
@@ -234,16 +240,24 @@ func evaluate(hero_point: Vector2, camera_rect: Rect2, hp_by_actor: Dictionary, 
 			hit = box_intersects(cf["box"], camera_rect)
 		if hit:
 			_triggered[cf_id] = true
-	# B. per-enemy visibility rule (independent conditions, one-shot spawn latch)
+	# B. per-enemy visibility rule:
+	#    mode 1/2/5 are re-evaluated every tick (mode 2 hides when the hero leaves its box);
+	#    mode 3 is the only mode with a per-enemy one-shot latch (shown once, never reverts).
 	for actor_index: int in _enemies:
+		var enemy: Dictionary = _enemies[actor_index]
 		var dead := bool(dead_by_actor.get(actor_index, false))
 		var visible := false
 		if not dead:
-			if _spawned.has(actor_index):
-				visible = true
-			elif _enemy_should_show(_enemies[actor_index], hero_point, hp_by_actor, dead_by_actor):
-				_spawned[actor_index] = true
-				visible = true
+			var override := str(enemy.get("runtime_override", "none"))
+			var always_hidden := override == "hidden_orphan" or override == "dead_hidden"
+			if not always_hidden:
+				var mode := int(enemy.get("mode", 0))
+				if mode == 3 and _mode3_latched.has(actor_index):
+					visible = true
+				elif _enemy_should_show(enemy, hero_point, hp_by_actor, dead_by_actor):
+					visible = true
+					if mode == 3:
+						_mode3_latched[actor_index] = true
 		var previous := bool(_last_visibility.get(actor_index, false))
 		if visible and not previous:
 			show.append(actor_index)
@@ -277,12 +291,12 @@ func evaluate(hero_point: Vector2, camera_rect: Rect2, hp_by_actor: Dictionary, 
 
 
 func _enemy_should_show(enemy: Dictionary, hero_point: Vector2, hp_by_actor: Dictionary, dead_by_actor: Dictionary) -> bool:
-	var mode := int(enemy.get("mode", 0))
-	if mode == 5:
-		return true
 	var override := str(enemy.get("runtime_override", "none"))
 	if override == "hidden_orphan" or override == "dead_hidden":
 		return false
+	var mode := int(enemy.get("mode", 0))
+	if mode == 5:
+		return true
 	var parent_class := "" if enemy.get("parent_class") == null else str(enemy.get("parent_class"))
 	var parent_triggered := false
 	if parent_class == "real_cf" and enemy.get("parent_actor") != null:
@@ -296,8 +310,10 @@ func _enemy_should_show(enemy: Dictionary, hero_point: Vector2, hp_by_actor: Dic
 		return false
 	match mode:
 		1:
-			return box_contains(_enemy_boxes.get(int(enemy.get("actor_index", -1)), Rect2()), hero_point)
+			# Original mode 1: pure parent-CF gate (zero geometry; whole group shows same frame).
+			return true
 		2:
+			# Original mode 2: hero point inside own 2D activation box (closed interval).
 			return box_contains(_enemy_boxes.get(int(enemy.get("actor_index", -1)), Rect2()), hero_point)
 		3:
 			if enemy.get("target_actor") == null:
@@ -327,24 +343,24 @@ func snapshot() -> Dictionary:
 			triggered.append(cf_id)
 		if _closed.has(cf_id):
 			closed.append(cf_id)
-	var spawned: Array[int] = []
+	var latched: Array[int] = []
 	for actor_index: int in _enemies:
-		if _spawned.has(actor_index):
-			spawned.append(actor_index)
-	return { "version": SNAPSHOT_VERSION, "triggered": triggered, "closed": closed, "spawned": spawned }
+		if _mode3_latched.has(actor_index):
+			latched.append(actor_index)
+	return { "version": SNAPSHOT_VERSION, "triggered": triggered, "closed": closed, "mode3_latched": latched }
 
 
 func restore_state(saved: Variant) -> bool:
 	if not saved is Dictionary:
 		return false
 	var version := int(saved.get("version", 0))
-	if version != SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
+	if version != SNAPSHOT_VERSION and version != LEGACY_V2_SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
 		return false
 	_triggered.clear()
 	_closed.clear()
 	_released.clear()
 	_last_visibility.clear()
-	_spawned.clear()
+	_mode3_latched.clear()
 	for raw in saved.get("triggered", []):
 		var cf_id := int(raw)
 		if _cfs.has(cf_id):
@@ -357,12 +373,30 @@ func restore_state(saved: Variant) -> bool:
 	for cf_id in _closed:
 		for target: int in _cfs[cf_id]["slots"]:
 			_released[target] = true
-	if version >= 2:
+	if version == SNAPSHOT_VERSION:
+		for raw in saved.get("mode3_latched", []):
+			var actor_index := int(raw)
+			if _is_latchable_mode3(actor_index):
+				_mode3_latched[actor_index] = true
+	elif version == LEGACY_V2_SNAPSHOT_VERSION:
+		# Legacy v2 stored every shown enemy in "spawned" (global latch). Only mode 3
+		# keeps a permanent latch now; mode 1 is rebuilt from triggered and mode 2 is
+		# re-evaluated against the restored hero position / its own box.
 		for raw in saved.get("spawned", []):
 			var actor_index := int(raw)
-			if _enemies.has(actor_index):
-				_spawned[actor_index] = true
+			if _is_latchable_mode3(actor_index):
+				_mode3_latched[actor_index] = true
 	return true
+
+
+func _is_latchable_mode3(actor_index: int) -> bool:
+	if not _enemies.has(actor_index):
+		return false
+	var enemy: Dictionary = _enemies[actor_index]
+	if int(enemy.get("mode", 0)) != 3:
+		return false
+	var override := str(enemy.get("runtime_override", "none"))
+	return override != "hidden_orphan" and override != "dead_hidden"
 
 
 ## Validator helper: returns "" when valid, otherwise a save error message.
@@ -372,12 +406,14 @@ static func validate_snapshot(library: Variant, id: int, saved: Variant) -> Stri
 	if not _is_whole_number(saved.get("version", null)):
 		return "出怪门控版本无效。"
 	var version := int(saved.get("version", 0))
-	if version != SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
+	if version != SNAPSHOT_VERSION and version != LEGACY_V2_SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
 		return "出怪门控版本无效。"
 	for key in saved:
 		if key == "version" or key == "triggered" or key == "closed":
 			continue
-		if key == "spawned" and version >= 2:
+		if key == "spawned" and version == LEGACY_V2_SNAPSHOT_VERSION:
+			continue
+		if key == "mode3_latched" and version == SNAPSHOT_VERSION:
 			continue
 		return "出怪门控检查点字段无效。"
 	var runtime_scene := find_scene(library, id)
@@ -411,7 +447,7 @@ static func validate_snapshot(library: Variant, id: int, saved: Variant) -> Stri
 		if not cf_ids.has(cf_id) or closed.has(cf_id) or not triggered.has(cf_id):
 			return "出怪门控关场状态无效。"
 		closed[cf_id] = true
-	if version >= 2:
+	if version == LEGACY_V2_SNAPSHOT_VERSION:
 		var spawned_raw: Variant = saved.get("spawned", null)
 		if not spawned_raw is Array:
 			return "出怪门控刷出状态无效。"
@@ -423,7 +459,31 @@ static func validate_snapshot(library: Variant, id: int, saved: Variant) -> Stri
 			if not enemy_ids.has(actor_index) or spawned.has(actor_index):
 				return "出怪门控刷出状态无效。"
 			spawned[actor_index] = true
+	elif version == SNAPSHOT_VERSION:
+		var latched_raw: Variant = saved.get("mode3_latched", null)
+		if not latched_raw is Array:
+			return "出怪门控锁存状态无效。"
+		var latched: Dictionary = {}
+		for raw in latched_raw:
+			if not _is_whole_number(raw):
+				return "出怪门控锁存状态无效。"
+			var actor_index := int(raw)
+			if not enemy_ids.has(actor_index) or latched.has(actor_index):
+				return "出怪门控锁存状态无效。"
+			if not _is_latchable_mode3_in_scene(runtime_scene, actor_index):
+				return "出怪门控锁存状态无效。"
+			latched[actor_index] = true
 	return ""
+
+static func _is_latchable_mode3_in_scene(runtime_scene: Dictionary, actor_index: int) -> bool:
+	for enemy in runtime_scene.get("enemies", []):
+		if int(enemy.get("actor_index", -1)) != actor_index:
+			continue
+		if int(enemy.get("mode", 0)) != 3:
+			return false
+		var override := str(enemy.get("runtime_override", "none"))
+		return override != "hidden_orphan" and override != "dead_hidden"
+	return false
 
 static func _is_whole_number(value: Variant) -> bool:
 	if value is int:

@@ -1,20 +1,22 @@
 {
- "schema_version": "r7-1",
+ "schema_version": "r8-1",
  "generated_at": "2026-12-16",
- "source_round": 7,
+ "source_round": 8,
  "title": "出怪运行时数据契约（stage_room 199 房 + 镇妖塔 27 层）",
- "description": "给 Godot 版出怪判定层直接消费的读表契约。按 X1–X6 裁定生成：触发几何=英雄坐标点∈box（闭区间）；逻辑 tick 40Hz；+0x3a4 归属门默认旁路；dead_link 不作隐藏开关；五槽只读真 CF。",
+ "description": "给 Godot 版出怪判定层直接消费的读表契约。按 X1–X6 + Y1–Y7 裁定生成：mode1=父 CF 触发纯父门（无自身几何）；mode2=父 CF 触发且英雄坐标点∈自身 box（闭区间）；mode3=父 CF 触发且目标当前裸 HP≤阈值（闭区间，th==0=目标死亡）；逻辑 tick 40Hz；+0x3a4 归属门默认旁路；dead_link 不作隐藏开关；五槽只读真 CF。",
  "sources": {
   "spawn_master": "data/spawn_master.json",
   "cf_index": "data/cf_index.json",
   "出怪量分解_逐关": "data/出怪量分解_逐关.csv（塔 27 层 floor→scene 映射）",
   "stages_full": "05_关卡出怪导出/data/stages_full.json",
-  "debate": "debate/X1..X6/*（r1–r3 五角色）+ 裁决/_总裁定_轮7.md + 裁决/_勘误补丁_轮7.md"
+  "debate": "debate/X1..X6/*（r1–r3 五角色）+ 裁决/_总裁定_轮7.md + 裁决/_勘误补丁_轮7.md + debate/Y1..Y7/*（r1–r3 五角色）+ 裁决/_总裁定_轮8.md + 裁决/_勘误补丁_轮8.md"
  },
  "read_rules": [
   "真 CF = kind∈{26,27} 且 data_type≠4；stage_room 353 个（cf_index 356 条中另 3 条非真 CF 单列在 non_cf_candidates）。",
   "五槽 = raw_values[18..22]，只对真 CF 读；槽值=actorId=actor_index；raw<=0 → empty 跳过；raw>=n_actors → oob（target=null，不崩）；raw 缺失 → null。",
   "真 CF 的 rec15=raw_values[15]（0=英雄坐标点∈box 闭区间；1=相机矩形∩box；null/其它→无几何分派）。",
+  "Y2：mode1 子怪块 0x977ef4 零几何（只判父指针 +0x2dc / 自身闩 +0x2a0 / 父锁 +0x3a5）——父 CF 一触发整组同帧显示；hero_point_in_box 只属 mode2 与 CF rec15=0。box 对 mode1/mode3/mode5 不参与触发。",
+  "Y7：mode3 比的是目标属性树键0 当前 HP（运行时节点存值=当前HP+73，0x977fe6 subs #0x49 还原裸 HP；Godot 直接用 enemy_hp_col12 裸值比较，不 ±73）≤ raw[21]，闭区间含等号；th==0 即 HP≤0 目标死亡；目标解析失败隐藏（fail-closed），缺 key0 兜底 fail-open 恒显。",
   "父链接 = 子.dt4.parent_slot_v16 → 父 actor_index；父须为真 CF 才进 group_edges(mode1/2) 或 mode3_edges(mode3)；父非真 CF 的 7 条进 excluded_edges。",
   "dt4 双身份对象（data_type=4 且 cf_index 列 unc：stage_room 2 个 s296/a4、s341/a22）默认 dual：可打可死的怪 + 门组件；其 raw[18..22] 是敌字段，禁止当五槽。",
   "s306/a2（kind44，dt-1，rec15=null）是门/变换对象，不是 CF：不跑 checkActive/initLinkedObjData；挂在其下的 s306/a8,a9 默认 dead_hidden。",
@@ -50,7 +52,11 @@
   "fuben_unlock_whitelist": false,
   "wire_outer_group_edges": false,
   "camera_snap_on_enter": true,
-  "mode5_rule": "visible_when_not_dead"
+  "mode5_rule": "visible_when_not_dead",
+  "mode1_trigger_geometry": "parent_gate",
+  "mode2_trigger_axis": "xy",
+  "cf_rec15_0_trigger_axis": "xy",
+  "mode2_x_padding_px": 0
  },
  "counts": {
   "stage_room": {

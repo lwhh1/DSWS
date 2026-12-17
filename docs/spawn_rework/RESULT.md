@@ -65,9 +65,24 @@
 
 详细原理、行为与键盘说明见 `01_改动说明.md`、`00_统一改造方案与讨论纪要.md`、`02_测试报告.md`（也已提交到仓库 `docs/spawn_rework/`）。
 
-## 6. 2026-12-17 二次修复（实机反馈：mode1 整批出）
+## 6. 2026-12-17 二次修复（已被第 8 轮裁决推翻，仅作历史记录）
 
-- 现象定位：同一父 CF 下的 mode1 怪共用 `parent_cf.triggered`，CF 一触发即同帧整批显示（如 s61 的 8 只 mode1）。
-- 修复：`SpawnGate` mode1 改为每只怪各自的锚点触发区（96×96，夹回父 CF 框内），父 CF 仍为前置门；刷出后锁存不再因离开范围消失；快照 version 2 增加 `spawned` 并兼容 version 1。详见 `04_按怪独立判定修复_20261217.md`。
-- 测试：unit 41/41、integration 43/43、bulk 21/21。
+- ⚠️ 本节记录的 96×96 mode1 锚点触发区与全局 one-shot 锁存为错误实现，**已被第 8 轮结论包（Y1–Y7）推翻并替代**，详见 §7 与 `05_第8轮位置判定与血量阈值修复_20261217.md`。
+- 原 74ec350 测试基线：unit 41/41、integration 43/43、bulk 21/21。
+
+## 7. 2026-12-17 第 8 轮修复（最终口径，替代 §6）
+
+依据 `/home/user/XYDS_work/round8_pkg/extracted2/`（`00_先看_第8轮结论说明.md`、`裁决/_总裁定_轮8.md`、`裁决/验收清单_轮8.md`、`裁决/_勘误补丁_轮8.md`、`data/spawn_runtime.json` schema **r8-1**），先开 4 个只读子线程核对规则/数据/代码/存档测试后统一修改：
+
+- **规则**：mode1 原版零几何、纯父 CF 门（父 CF 触发→同父 CF 的 mode1 整组同帧显示，撤销 96×96 锚点方块）；mode2 父 CF + 英雄点∈自身原始 2D 激活框（四边闭区间，每帧重算，离开框隐藏）；mode3 父 CF + 目标当前裸 HP ≤ `threshold`（含等号，0=目标死亡），**显示后逐只锁存不回退**（目标回血不隐藏，对应 +0x2a0）；mode5 未死恒显；不添加 x-only、不做 ±73；CF rec15=0/1 与关场释放 ok 槽（kind44 出口门）不变。
+- **代码**：`domain/spawn_gate.gd`：`_enemy_should_show()` mode1 改回 `return true`；`_trigger_box()` 仅 mode2 建框（`if mode != 2: return Rect2()`；`ENEMY_TRIGGER_HALF` 仅作异常 mode2 回退）；删除全局 `_spawned`，改为仅 mode3 的 `_mode3_latched`；`runtime_override` 检查先于 mode5/锁存；快照升 **version 3**（`version/triggered/closed/mode3_latched`），兼容读取 version 1 与先前 version 2（旧 v2 `spawned` 仅迁移 mode3 id；mode1 由 triggered 重建，mode2 按恢复后的位置/自身框重算），校验器接受 v1/v2/v3 并严格校验 v3 锁存项；`services/save_validator.gd` 经委托自动兼容。
+- **数据**：仓库 `docs/spawn_rework/analysis/spawn_runtime.json` 升级为 r8-1（2,484,011 B，SHA256 `CF90A19BF84EB59BC42A3931F4C8FB0326E5CA180C2B6632DE3F9AABBA15EA58`）；`assets/compiled/spawn_runtime.bin` 用 `compile_spawn_runtime.gd` 重编（2,565,904 B，SHA256 `6870437a75a5c1ed021797678447a196742ff72b5a5840b1e12500961b97b287`，schema r8-1，226 场景，与源 JSON 回读深比较 0 差异）；编译脚本源路径改为仓库内 JSON 并加入 schema/场景数断言。
+- **测试（Godot 4.7.2 headless，`build/dsxy` 真实 compiled 表）**：
+  - `test_gate_unit.gd`：**95 passed / 0 failed**（含 s14 CF 同帧 a8/a9/a21、s9 a3 压线/离开隐藏/再入/框重叠 a3+a4、s17 同列同帧、s50 反例扫描、s32 7000/4000、s55 30000/20000/10000、s38 8000/6000/5000、s188 普通怪二级链、mode3 回血锁存、快照 v1/v2/v3 兼容与校验）。
+  - `test_arena_integration.gd`：**60 passed / 0 failed**（s4/s9/s14 CombatArena 集成、快照恢复、SaveValidator v1/v2/v3）。
+  - `test_bulk_scenes.gd`：**21 passed / 0 failed**。
+  - 新增 `test_all_scenes_runtime.gd`：**7/7 类检查通过 / 0 failed**（226 场景、439 CF、2290 敌、187 mode2 框中心/离开、693 非隐藏 mode3 目标死亡解锁、226 场 snapshot v3 roundtrip，setup/initial/trigger/far/mode2/mode3/snapshot 失败计数全 0）。
+  - `verify_all_scenes_map.gd`：`checked=226 enemies=2290 mismatches=0`。
+- **文档**：`04_按怪独立判定修复_20261217.md` 已标注被第 8 轮推翻；新增 `05_第8轮位置判定与血量阈值修复_20261217.md`（含四路子线程核对纪要、改动、验收覆盖、测试数字与限制）；本节为最终口径。
+- 未启动游戏界面；验收清单 #13 的 boss/精英金边肉眼核对留待用户实机确认。
 

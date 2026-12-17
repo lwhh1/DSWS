@@ -7,13 +7,13 @@ ERROR: Resource file not found: res://assets/map_art/rooms/room-4.png (expected 
        [0] map_art_texture (res://content/legacy_library.gd:212)
        [1] configure (res://presentation/legacy_map.gd:39)
        [2] load_room (res://presentation/combat_arena.gd:333)
-       [3] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [3] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
           at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
           GDScript backtrace (most recent call first):
               [0] configure (res://presentation/legacy_map.gd:41)
               [1] load_room (res://presentation/combat_arena.gd:333)
-              [2] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [2] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/102.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -28,7 +28,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/102.png (expected t
        [8] configure (res://presentation/combat_fighter.gd:125)
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] load_room (res://presentation/combat_arena.gd:351)
-       [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -43,7 +43,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [8] configure (res://presentation/combat_fighter.gd:125)
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] load_room (res://presentation/combat_arena.gd:351)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -56,7 +56,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [6] configure (res://presentation/combat_fighter.gd:125)
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] load_room (res://presentation/combat_arena.gd:351)
-              [9] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [9] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/231.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -70,7 +70,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/231.png (expect
        [7] ground_shadow (res://presentation/legacy_actor.gd:65)
        [8] setup (res://presentation/combat_fighter.gd:145)
        [9] load_room (res://presentation/combat_arena.gd:351)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/210.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -84,7 +84,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/210.png (expect
        [7] configure (res://presentation/legacy_actor.gd:81)
        [8] _add_decoration (res://presentation/combat_arena.gd:592)
        [9] load_room (res://presentation/combat_arena.gd:407)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/211.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -98,7 +98,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/211.png (expect
        [7] configure (res://presentation/legacy_actor.gd:81)
        [8] _add_decoration (res://presentation/combat_arena.gd:592)
        [9] load_room (res://presentation/combat_arena.gd:407)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/181.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -114,7 +114,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/181.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -130,7 +130,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -144,7 +144,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/30.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -159,7 +159,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/30.png (expecte
        [8] add_boss_circle (res://presentation/combat_fighter.gd:583)
        [9] _add_enemy (res://presentation/combat_arena.gd:539)
        [10] load_room (res://presentation/combat_arena.gd:396)
-       [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/177.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -175,7 +175,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/177.png (expect
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/177.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -191,7 +191,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/177.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -207,7 +207,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -221,7 +221,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/195.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -237,7 +237,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/195.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -253,7 +253,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -267,7 +267,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -281,7 +281,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/213.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -297,8 +297,8 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/213.png (expect
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:29)
-DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":28,"content_usec":113243,"texture_usec":15585,"textures":11},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":131.966,"hero_ms":44.187,"map_ms":6.813,"prepare_cache_ms":4.31,"release_actors_ms":0.018,"scene_content_ms":0.006},"total_ms":187.319}
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:29)
+DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":28,"content_usec":181449,"texture_usec":65845,"textures":11},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":192.651,"hero_ms":78.957,"map_ms":19.373,"prepare_cache_ms":11.888,"release_actors_ms":0.023,"scene_content_ms":0.008},"total_ms":302.913}
 DSXY_ROOM scene=4 map=4 enemies=4 actors=6
 PASS s4 spawn_gate created 
 PASS s4 gate fighters exist 
@@ -315,12 +315,12 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371965836818972.gd:7)
+              [7] state_0 (gdscript://-9223371965702601244.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:40)
-PASS s4 far tick keeps a4 hidden and shows mode5 a8 
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:40)
+PASS s4 far tick keeps CF untriggered and shows mode5 a8 
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -333,11 +333,11 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [6] play (res://presentation/legacy_actor.gd:93)
               [7] play_ai (res://presentation/combat_fighter.gd:451)
               [8] ai_action (res://presentation/combat_fighter.gd:519)
-              [9] state_0 (gdscript://-9223371964695968170.gd:7)
+              [9] state_0 (gdscript://-9223371964561750442.gd:7)
               [10] tick (res://domain/legacy_ai.gd:62)
               [11] tick (res://presentation/combat_fighter.gd:201)
               [12] tick (res://presentation/combat_arena.gd:731)
-              [13] _init (/home/user/XYDS_work/work/test_arena_integration.gd:45)
+              [13] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:45)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -348,13 +348,13 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371964695968170.gd:7)
+              [7] state_0 (gdscript://-9223371964561750442.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:45)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:45)
 PASS s4 tick triggers CF1 
-PASS s4 mode1 a4 shown after trigger 
+PASS s4 CF trigger shows mode1 a4 same tick (pure parent gate) 
 PASS s4 mode3 a3 still hidden while a4 hp > threshold 
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
@@ -366,27 +366,13 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371965182507489.gd:7)
+              [7] state_10 (gdscript://-9223371964561750442.gd:249)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:51)
-SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
-          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
-          GDScript backtrace (most recent call first):
-              [0] frame_commands (res://content/legacy_library.gd:469)
-              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
-              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
-              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
-              [4] play (res://presentation/legacy_actor.gd:93)
-              [5] play_ai (res://presentation/combat_fighter.gd:451)
-              [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_2 (gdscript://-9223371964695968170.gd:83)
-              [8] tick (res://domain/legacy_ai.gd:62)
-              [9] tick (res://presentation/combat_fighter.gd:201)
-              [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:51)
-PASS s4 mode3 a3 shown when a4 hp<=16000 
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:52)
+PASS s4 mode1 a4 stays visible away from spawn anchor 
+PASS s4 mode3 a3 still hidden while a4 hp > threshold (after walk) 
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -397,16 +383,77 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] advance (res://presentation/legacy_actor.gd:257)
               [5] tick (res://presentation/combat_fighter.gd:223)
               [6] tick (res://presentation/combat_arena.gd:731)
-              [7] _init (/home/user/XYDS_work/work/test_arena_integration.gd:61)
+              [7] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:57)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371965048289761.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:57)
+PASS s4 mode3 a3 shown when a4 hp<=16000 
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] play_ai (res://presentation/combat_fighter.gd:451)
+              [8] ai_action (res://presentation/combat_fighter.gd:519)
+              [9] state_12 (gdscript://-9223371965048289761.gd:282)
+              [10] tick (res://domain/legacy_ai.gd:62)
+              [11] tick (res://presentation/combat_fighter.gd:201)
+              [12] tick (res://presentation/combat_arena.gd:731)
+              [13] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:61)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_12 (gdscript://-9223371965048289761.gd:282)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:61)
+PASS s4 mode3 a3 stays visible after target heals to 16001 
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] advance (res://presentation/legacy_actor.gd:257)
+              [5] tick (res://presentation/combat_fighter.gd:223)
+              [6] tick (res://presentation/combat_arena.gd:731)
+              [7] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:64)
+PASS s4 live snapshot spawn_gate v3: triggered [1], mode3_latched [3] { "version": 3, "triggered": [1], "closed": [], "mode3_latched": [3] }
 PASS s4 CF closed when children dead 
 PASS s4 exit released after CF closed 
-PASS s4 snapshot has spawn_gate { "version": 1, "triggered": [1], "closed": [1] }
+PASS s4 snapshot has spawn_gate v3 closed [1], mode3_latched [3] { "version": 3, "triggered": [1], "closed": [1], "mode3_latched": [3] }
 SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
           at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
           GDScript backtrace (most recent call first):
               [0] configure (res://presentation/legacy_map.gd:41)
               [1] load_room (res://presentation/combat_arena.gd:333)
-              [2] _init (/home/user/XYDS_work/work/test_arena_integration.gd:70)
+              [2] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:84)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -419,7 +466,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [6] configure (res://presentation/combat_fighter.gd:125)
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] load_room (res://presentation/combat_arena.gd:351)
-              [9] _init (/home/user/XYDS_work/work/test_arena_integration.gd:70)
+              [9] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:84)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -433,7 +480,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:70)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:84)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -447,7 +494,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:70)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:84)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -461,7 +508,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:70)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:84)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -475,8 +522,8 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:70)
-DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":1.098,"hero_ms":0.347,"map_ms":0.273,"prepare_cache_ms":0.021,"release_actors_ms":0.012,"scene_content_ms":0.004},"total_ms":1.769}
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:84)
+DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":1.049,"hero_ms":0.54,"map_ms":0.357,"prepare_cache_ms":0.031,"release_actors_ms":0.019,"scene_content_ms":0.006},"total_ms":2.009}
 DSXY_ROOM scene=4 map=4 enemies=4 actors=6
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
@@ -487,7 +534,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [3] _enter_frame (res://presentation/legacy_actor.gd:110)
               [4] restore_animation (res://presentation/legacy_actor.gd:102)
               [5] restore (res://presentation/combat_arena.gd:1880)
-              [6] _init (/home/user/XYDS_work/work/test_arena_integration.gd:71)
+              [6] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:85)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -497,7 +544,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [3] _enter_frame (res://presentation/legacy_actor.gd:110)
               [4] restore_animation (res://presentation/legacy_actor.gd:102)
               [5] restore (res://presentation/combat_arena.gd:1880)
-              [6] _init (/home/user/XYDS_work/work/test_arena_integration.gd:71)
+              [6] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:85)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -507,7 +554,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [3] _enter_frame (res://presentation/legacy_actor.gd:110)
               [4] restore_animation (res://presentation/legacy_actor.gd:102)
               [5] restore (res://presentation/combat_arena.gd:1880)
-              [6] _init (/home/user/XYDS_work/work/test_arena_integration.gd:71)
+              [6] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:85)
 PASS s4 restore keeps trigger/closed 
 PASS s4 restore closed: dead gate fighter hidden, mode5 a8 visible 
 PASS s4 restore exit released 
@@ -516,7 +563,7 @@ SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a n
           GDScript backtrace (most recent call first):
               [0] configure (res://presentation/legacy_map.gd:41)
               [1] load_room (res://presentation/combat_arena.gd:333)
-              [2] _init (/home/user/XYDS_work/work/test_arena_integration.gd:78)
+              [2] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:92)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -529,7 +576,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [6] configure (res://presentation/combat_fighter.gd:125)
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] load_room (res://presentation/combat_arena.gd:351)
-              [9] _init (/home/user/XYDS_work/work/test_arena_integration.gd:78)
+              [9] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:92)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -543,7 +590,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:78)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:92)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -557,7 +604,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:78)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:92)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -571,7 +618,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:78)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:92)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -585,8 +632,8 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:78)
-DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":0.974,"hero_ms":0.282,"map_ms":0.283,"prepare_cache_ms":0.015,"release_actors_ms":0.008,"scene_content_ms":0.004},"total_ms":1.579}
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:92)
+DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":0.877,"hero_ms":0.281,"map_ms":0.254,"prepare_cache_ms":0.016,"release_actors_ms":0.008,"scene_content_ms":0.003},"total_ms":1.445}
 DSXY_ROOM scene=4 map=4 enemies=4 actors=6
 PASS s4 fresh arena loads hidden 
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
@@ -598,7 +645,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [3] _enter_frame (res://presentation/legacy_actor.gd:110)
               [4] restore_animation (res://presentation/legacy_actor.gd:102)
               [5] restore (res://presentation/combat_arena.gd:1880)
-              [6] _init (/home/user/XYDS_work/work/test_arena_integration.gd:80)
+              [6] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:94)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -608,7 +655,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [3] _enter_frame (res://presentation/legacy_actor.gd:110)
               [4] restore_animation (res://presentation/legacy_actor.gd:102)
               [5] restore (res://presentation/combat_arena.gd:1880)
-              [6] _init (/home/user/XYDS_work/work/test_arena_integration.gd:80)
+              [6] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:94)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -618,10 +665,595 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [3] _enter_frame (res://presentation/legacy_actor.gd:110)
               [4] restore_animation (res://presentation/legacy_actor.gd:102)
               [5] restore (res://presentation/combat_arena.gd:1880)
-              [6] _init (/home/user/XYDS_work/work/test_arena_integration.gd:80)
+              [6] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:94)
 PASS s4 restore live: trigger kept 
 PASS s4 restore live: a4/a3/a8 visible & activated 
 PASS s4 restore live: a5/a7 still hidden 
+PASS s4 restore v3 mode3 a3 stays latched after heal 
+ERROR: Resource file not found: res://assets/map_art/rooms/room-9.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] map_art_texture (res://content/legacy_library.gd:212)
+       [1] configure (res://presentation/legacy_map.gd:39)
+       [2] load_room (res://presentation/combat_arena.gd:333)
+       [3] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
+          at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
+          GDScript backtrace (most recent call first):
+              [0] configure (res://presentation/legacy_map.gd:41)
+              [1] load_room (res://presentation/combat_arena.gd:333)
+              [2] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] load_room (res://presentation/combat_arena.gd:351)
+              [9] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/223.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] _add_decoration (res://presentation/combat_arena.gd:592)
+       [9] load_room (res://presentation/combat_arena.gd:413)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/188.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:537)
+       [11] load_room (res://presentation/combat_arena.gd:396)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] configure (res://presentation/combat_fighter.gd:125)
+              [9] setup (res://presentation/combat_fighter.gd:135)
+              [10] _add_enemy (res://presentation/combat_arena.gd:537)
+              [11] load_room (res://presentation/combat_arena.gd:396)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/153.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:537)
+       [11] load_room (res://presentation/combat_arena.gd:396)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] configure (res://presentation/combat_fighter.gd:125)
+              [9] setup (res://presentation/combat_fighter.gd:135)
+              [10] _add_enemy (res://presentation/combat_arena.gd:537)
+              [11] load_room (res://presentation/combat_arena.gd:396)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/212.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] _add_decoration (res://presentation/combat_arena.gd:592)
+       [9] load_room (res://presentation/combat_arena.gd:413)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/273.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:537)
+       [11] load_room (res://presentation/combat_arena.gd:396)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] configure (res://presentation/combat_fighter.gd:125)
+              [9] setup (res://presentation/combat_fighter.gd:135)
+              [10] _add_enemy (res://presentation/combat_arena.gd:537)
+              [11] load_room (res://presentation/combat_arena.gd:396)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:107)
+DSXY_ROOM_LOAD {"cache":{},"decorations":14,"fighters":10,"loads":{"content_files":17,"content_usec":88603,"texture_usec":35000,"textures":6},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":14,"sections":{"actors_ms":136.88,"hero_ms":0.384,"map_ms":10.904,"prepare_cache_ms":4.834,"release_actors_ms":0.007,"scene_content_ms":0.004},"total_ms":153.021}
+DSXY_ROOM scene=14 map=14 enemies=8 actors=10
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371965702601244.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:113)
+PASS s14 before CF: CF4 not triggered, mode1 a8/a9 hidden 
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371961457965371.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:117)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371961457965371.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:117)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371960182896910.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:117)
+PASS s14 CF4 triggers at boundary 
+PASS s14 mode1 a8/a9 visible same tick at CF boundary 
+PASS s14 mode3 a5 still hidden 
+SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
+          at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
+          GDScript backtrace (most recent call first):
+              [0] configure (res://presentation/legacy_map.gd:41)
+              [1] load_room (res://presentation/combat_arena.gd:333)
+              [2] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] load_room (res://presentation/combat_arena.gd:351)
+              [9] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/255.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] _add_decoration (res://presentation/combat_arena.gd:592)
+       [9] load_room (res://presentation/combat_arena.gd:413)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:537)
+              [9] load_room (res://presentation/combat_arena.gd:396)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:126)
+DSXY_ROOM_LOAD {"cache":{},"decorations":13,"fighters":10,"loads":{"content_files":4,"content_usec":17818,"texture_usec":5844,"textures":1},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":9,"sections":{"actors_ms":17.169,"hero_ms":0.491,"map_ms":5.056,"prepare_cache_ms":4.658,"release_actors_ms":0.013,"scene_content_ms":0.007},"total_ms":27.399}
+DSXY_ROOM scene=9 map=9 enemies=7 actors=10
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371965702601244.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:133)
+PASS s9 CF2 triggers; mode2 a3/a4/a15 stay hidden; mode5 a20 visible 
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371961155975475.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:137)
+PASS s9 mode2 a3 shown at box corner (651,400) 
+PASS s9 mode2 a3 hidden after leaving box to (650,400) 
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] advance (res://presentation/legacy_actor.gd:257)
+              [5] tick (res://presentation/combat_fighter.gd:223)
+              [6] tick (res://presentation/combat_arena.gd:731)
+              [7] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:145)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_3 (gdscript://-9223371961155975475.gd:102)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:145)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371961155975475.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:145)
+PASS s9 overlapping mode2 a3/a4 both shown at (682,500) 
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] play_ai (res://presentation/combat_fighter.gd:451)
+              [8] ai_action (res://presentation/combat_fighter.gd:519)
+              [9] state_12 (gdscript://-9223371961155975475.gd:282)
+              [10] tick (res://domain/legacy_ai.gd:62)
+              [11] tick (res://presentation/combat_fighter.gd:201)
+              [12] tick (res://presentation/combat_arena.gd:731)
+              [13] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:149)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_12 (gdscript://-9223371961155975475.gd:282)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:149)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371961155975475.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:149)
+PASS s9 mode3 a5 shown when target a3 dies 
 PASS s90 has hidden orphan ids [5]
 ERROR: Resource file not found: res://assets/map_art/rooms/room-86.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
@@ -629,13 +1261,13 @@ ERROR: Resource file not found: res://assets/map_art/rooms/room-86.png (expected
        [0] map_art_texture (res://content/legacy_library.gd:212)
        [1] configure (res://presentation/legacy_map.gd:39)
        [2] load_room (res://presentation/combat_arena.gd:333)
-       [3] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [3] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
           at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
           GDScript backtrace (most recent call first):
               [0] configure (res://presentation/legacy_map.gd:41)
               [1] load_room (res://presentation/combat_arena.gd:333)
-              [2] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [2] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/102.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -650,7 +1282,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/102.png (expected t
        [8] configure (res://presentation/combat_fighter.gd:125)
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] load_room (res://presentation/combat_arena.gd:351)
-       [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -665,7 +1297,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [8] configure (res://presentation/combat_fighter.gd:125)
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] load_room (res://presentation/combat_arena.gd:351)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -678,7 +1310,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [6] configure (res://presentation/combat_fighter.gd:125)
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] load_room (res://presentation/combat_arena.gd:351)
-              [9] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [9] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/231.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -692,7 +1324,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/231.png (expect
        [7] ground_shadow (res://presentation/legacy_actor.gd:65)
        [8] setup (res://presentation/combat_fighter.gd:145)
        [9] load_room (res://presentation/combat_arena.gd:351)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/267.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -708,7 +1340,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/267.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -724,7 +1356,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -738,7 +1370,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -752,7 +1384,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -768,7 +1400,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -782,7 +1414,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -796,7 +1428,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/269.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -812,7 +1444,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/269.png (expect
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/269.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -828,7 +1460,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/269.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -844,7 +1476,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -858,7 +1490,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -872,7 +1504,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/192.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -888,7 +1520,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/192.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -904,7 +1536,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -918,7 +1550,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -932,7 +1564,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/214.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -946,7 +1578,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/214.png (expect
        [7] configure (res://presentation/legacy_actor.gd:81)
        [8] _add_decoration (res://presentation/combat_arena.gd:592)
        [9] load_room (res://presentation/combat_arena.gd:413)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/210.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -960,7 +1592,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/210.png (expect
        [7] configure (res://presentation/legacy_actor.gd:81)
        [8] _add_decoration (res://presentation/combat_arena.gd:592)
        [9] load_room (res://presentation/combat_arena.gd:407)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/211.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -974,8 +1606,8 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/211.png (expect
        [7] configure (res://presentation/legacy_actor.gd:81)
        [8] _add_decoration (res://presentation/combat_arena.gd:592)
        [9] load_room (res://presentation/combat_arena.gd:407)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:101)
-DSXY_ROOM_LOAD {"cache":{},"decorations":9,"fighters":9,"loads":{"content_files":26,"content_usec":64285,"texture_usec":14131,"textures":10},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":90,"sections":{"actors_ms":89.769,"hero_ms":52.993,"map_ms":4.513,"prepare_cache_ms":1.614,"release_actors_ms":0.026,"scene_content_ms":0.006},"total_ms":148.939}
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:167)
+DSXY_ROOM_LOAD {"cache":{},"decorations":9,"fighters":9,"loads":{"content_files":26,"content_usec":109106,"texture_usec":60589,"textures":10},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":90,"sections":{"actors_ms":152.198,"hero_ms":58.842,"map_ms":13.724,"prepare_cache_ms":2.895,"release_actors_ms":0.035,"scene_content_ms":0.008},"total_ms":227.717}
 DSXY_ROOM scene=90 map=90 enemies=7 actors=9
 PASS s90 spawn_gate created 
 PASS s90 hidden orphan 5 not counted for clear 
@@ -986,13 +1618,13 @@ ERROR: Resource file not found: res://assets/map_art/rooms/room-293.png (expecte
        [0] map_art_texture (res://content/legacy_library.gd:212)
        [1] configure (res://presentation/legacy_map.gd:39)
        [2] load_room (res://presentation/combat_arena.gd:333)
-       [3] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+       [3] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
           at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
           GDScript backtrace (most recent call first):
               [0] configure (res://presentation/legacy_map.gd:41)
               [1] load_room (res://presentation/combat_arena.gd:333)
-              [2] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [2] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1005,7 +1637,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [6] configure (res://presentation/combat_fighter.gd:125)
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] load_room (res://presentation/combat_arena.gd:351)
-              [9] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [9] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/265.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -1021,7 +1653,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/265.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -1037,7 +1669,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1051,7 +1683,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 ERROR: Resource file not found: res://assets/sprite_hd/atlas/246.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -1067,7 +1699,7 @@ ERROR: Resource file not found: res://assets/sprite_hd/atlas/246.png (expected t
        [9] setup (res://presentation/combat_fighter.gd:135)
        [10] _add_enemy (res://presentation/combat_arena.gd:537)
        [11] load_room (res://presentation/combat_arena.gd:396)
-       [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+       [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -1083,7 +1715,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1097,7 +1729,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1111,7 +1743,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1125,7 +1757,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -1141,7 +1773,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] setup (res://presentation/combat_fighter.gd:135)
               [10] _add_enemy (res://presentation/combat_arena.gd:537)
               [11] load_room (res://presentation/combat_arena.gd:396)
-              [12] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [12] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1155,7 +1787,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1169,7 +1801,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1183,7 +1815,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1197,7 +1829,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] setup (res://presentation/combat_fighter.gd:135)
               [8] _add_enemy (res://presentation/combat_arena.gd:537)
               [9] load_room (res://presentation/combat_arena.gd:396)
-              [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
+              [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
 ERROR: Resource file not found: res://assets/legacy/graphics/ani/219.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -1211,8 +1843,8 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/219.png (expect
        [7] configure (res://presentation/legacy_actor.gd:81)
        [8] _add_decoration (res://presentation/combat_arena.gd:592)
        [9] load_room (res://presentation/combat_arena.gd:413)
-       [10] _init (/home/user/XYDS_work/work/test_arena_integration.gd:117)
-DSXY_ROOM_LOAD {"cache":{},"decorations":5,"fighters":9,"loads":{"content_files":12,"content_usec":33490,"texture_usec":5522,"textures":4},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":296,"sections":{"actors_ms":70.984,"hero_ms":0.396,"map_ms":3.251,"prepare_cache_ms":1.521,"release_actors_ms":0.014,"scene_content_ms":0.006},"total_ms":76.19}
+       [10] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:182)
+DSXY_ROOM_LOAD {"cache":{},"decorations":5,"fighters":9,"loads":{"content_files":12,"content_usec":64281,"texture_usec":24103,"textures":4},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":296,"sections":{"actors_ms":102.067,"hero_ms":0.663,"map_ms":11.101,"prepare_cache_ms":4.628,"release_actors_ms":0.02,"scene_content_ms":0.007},"total_ms":118.497}
 DSXY_ROOM scene=296 map=296 enemies=8 actors=9
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
@@ -1224,11 +1856,11 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371965836818972.gd:7)
+              [7] state_0 (gdscript://-9223371965702601244.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:119)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:184)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1239,11 +1871,11 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958740056304.gd:7)
+              [7] state_0 (gdscript://-9223371954663192674.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:122)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:187)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1254,11 +1886,11 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958740056304.gd:7)
+              [7] state_0 (gdscript://-9223371954663192674.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:122)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:187)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1269,12 +1901,42 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958740056304.gd:7)
+              [7] state_0 (gdscript://-9223371954663192674.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:122)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:187)
 PASS s296 dual_gated hidden initially 
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_12 (gdscript://-9223371954663192674.gd:291)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:193)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_14 (gdscript://-9223371954663192674.gd:343)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:731)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:193)
 PASS s296 dual kids hidden while target a6 alive 
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
@@ -1286,7 +1948,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] advance (res://presentation/legacy_actor.gd:257)
               [5] tick (res://presentation/combat_fighter.gd:223)
               [6] tick (res://presentation/combat_arena.gd:731)
-              [7] _init (/home/user/XYDS_work/work/test_arena_integration.gd:132)
+              [7] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:197)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1297,11 +1959,23 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371959025268983.gd:7)
+              [7] state_0 (gdscript://-9223371954948405353.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:132)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:197)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] advance (res://presentation/legacy_actor.gd:257)
+              [5] _advance_death_art (res://presentation/combat_fighter.gd:251)
+              [6] tick (res://presentation/combat_fighter.gd:179)
+              [7] tick (res://presentation/combat_arena.gd:731)
+              [8] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:197)
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -1314,11 +1988,11 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [6] play (res://presentation/legacy_actor.gd:93)
               [7] play_ai (res://presentation/combat_fighter.gd:451)
               [8] ai_action (res://presentation/combat_fighter.gd:519)
-              [9] state_0 (gdscript://-9223371958354180319.gd:7)
+              [9] state_0 (gdscript://-9223371954277316689.gd:7)
               [10] tick (res://domain/legacy_ai.gd:62)
               [11] tick (res://presentation/combat_fighter.gd:201)
               [12] tick (res://presentation/combat_arena.gd:731)
-              [13] _init (/home/user/XYDS_work/work/test_arena_integration.gd:132)
+              [13] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:197)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1329,11 +2003,11 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958354180319.gd:7)
+              [7] state_0 (gdscript://-9223371954277316689.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:132)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:197)
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -1344,28 +2018,416 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958354180319.gd:7)
+              [7] state_0 (gdscript://-9223371954277316689.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:731)
-              [11] _init (/home/user/XYDS_work/work/test_arena_integration.gd:132)
+              [11] _init (/home/user/XYDS_work/final/DSWS_01_源代码/docs/spawn_rework/tests/test_arena_integration.gd:197)
 PASS s296 dual kids visible once a4 and a6 dead 
 PASS s239 kind boss_rush skips gate 
 PASS s220 training skips gate 
 PASS s318 ending skips gate 
 PASS validator requires spawn_gate on gate scene 出怪门控检查点缺失。
 PASS validator rejects bad spawn_gate snapshot 出怪门控版本无效。
-PASS validator accepts real live snapshot with spawn_gate 
+PASS validator accepts real live snapshot v3 with spawn_gate 
+PASS validator accepts legacy v2 snapshot 
+PASS validator accepts legacy v1 snapshot 
 PASS validator rejects spawn_gate on non-gate scene 出怪门控场景无效。
 PASS validator accepts non-gate scene without spawn_gate 
-PASS validate_snapshot accepts legal s4 gate 
-PASS validate_snapshot rejects bad version 
+PASS validate_snapshot accepts legal s4 gate v1 
+PASS validate_snapshot accepts legal s4 gate v2 
+PASS validate_snapshot accepts legal s4 gate v3 
+PASS validate_snapshot rejects bad version v4 
 PASS validate_snapshot rejects closed without trigger 
 PASS validate_snapshot rejects unknown key 
 PASS validate_snapshot rejects duplicate trigger 
 PASS validate_snapshot rejects non-array 
 PASS validate_snapshot rejects bool version 
-ARENA_INTEGRATION passed=42 failed=0
+ARENA_INTEGRATION passed=60 failed=0
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
 ERROR: Required object "rp_texture" is null.
    at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
    GDScript backtrace (most recent call first):
