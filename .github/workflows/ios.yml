@@ -196,7 +196,7 @@ jobs:
           - 版本类型: ${BUILD_LABEL}
           - 功能: 元宝获得入口（不限次数免费领取，每次+100）+ 击败敌怪经验×20
           - Bundle ID: com.lwhh1.dsws.easy（与正常版 com.lwhh1.dsws 共存，独立存档容器）
-          - 显示名: 斗神西游-低难度
+          - 显示名: DSWS-Easy（桌面/ SideStore appIdName 使用此 ASCII 标识；中文说明见“低难度版本”）
           - 构建: #$GITHUB_RUN_NUMBER
           - 提交: $SHORT_SHA — $COMMIT_MSG
           - 触发: $GITHUB_EVENT_NAME by $GITHUB_ACTOR

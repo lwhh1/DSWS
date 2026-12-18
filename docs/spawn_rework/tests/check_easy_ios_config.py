@@ -12,7 +12,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 NORMAL_BUNDLE = "com.lwhh1.dsws"
 EASY_BUNDLE = "com.lwhh1.dsws.easy"
-EASY_DISPLAY_NAME = "斗神西游-低难度"
+EASY_DISPLAY_NAME = "DSWS-Easy"
 
 passed = 0
 failed = 0
@@ -48,12 +48,16 @@ def main():
     plist_text = plist.group(1) if plist else ""
     name_m = re.search(r"<key>CFBundleName</key><string>([^<]+)</string>", plist_text)
     display_m = re.search(r"<key>CFBundleDisplayName</key><string>([^<]+)</string>", plist_text)
-    check("CFBundleName is easy display name", name_m is not None and name_m.group(1) == EASY_DISPLAY_NAME, name_m.group(1) if name_m else "missing")
-    check("CFBundleDisplayName is easy display name", display_m is not None and display_m.group(1) == EASY_DISPLAY_NAME and display_m.group(1) != "DSWS", display_m.group(1) if display_m else "missing")
+    check("easy display name constant is valid ASCII appIdName identifier", EASY_DISPLAY_NAME.isascii() and re.fullmatch(r"[A-Za-z0-9.-]+", EASY_DISPLAY_NAME) is not None, EASY_DISPLAY_NAME)
+    check("CFBundleName is ASCII DSWS-Easy (valid SideStore appIdName)", name_m is not None and name_m.group(1) == EASY_DISPLAY_NAME and name_m.group(1).isascii() and re.fullmatch(r"[A-Za-z0-9.-]+", name_m.group(1)) is not None, name_m.group(1) if name_m else "missing")
+    check("CFBundleDisplayName is ASCII DSWS-Easy (distinct from normal DSWS)", display_m is not None and display_m.group(1) == EASY_DISPLAY_NAME and display_m.group(1) != "DSWS" and display_m.group(1).isascii() and re.fullmatch(r"[A-Za-z0-9.-]+", display_m.group(1)) is not None, display_m.group(1) if display_m else "missing")
+    check("iOS additional plist content contains no non-ASCII app name", plist_text.isascii() and "斗神" not in plist_text, "non-ascii" if not plist_text.isascii() else "")
     check("Android preset untouched", 'package/unique_name="com.drh.dsxy.offline"' in export_text)
 
     # project.godot: keep engine/project name DSWS for xcode scheme, isolate user dir
-    check("project.godot keeps config/name DSWS for xcode scheme", 'config/name="DSWS"' in project_text)
+    project_name_m = re.search(r'^config/name="([^"]*)"', project_text, re.M)
+    check("project.godot keeps config/name DSWS for xcode scheme", project_name_m is not None and project_name_m.group(1) == "DSWS" and project_name_m.group(1).isascii(), project_name_m.group(1) if project_name_m else "missing")
+    check("iOS preset name is ASCII", re.search(r'^name="([^"]*)"', ios_section, re.M) is not None and re.search(r'^name="([^"]*)"', ios_section, re.M).group(1).isascii(), re.search(r'^name="([^"]*)"', ios_section, re.M).group(1) if re.search(r'^name="([^"]*)"', ios_section, re.M) else "missing")
     check("project.godot custom user dir is easy-isolated", 'config/custom_user_dir_name="DSXYOfflineEasy"' in project_text and 'config/custom_user_dir_name="DSXYOffline"' not in project_text)
 
     # workflow: same single workflow, manual dispatch for branch, no auto-trigger on easy branch
@@ -71,7 +75,7 @@ def main():
     check("workflow IPA file name marks easy", str(env.get("IPA_NAME", "")) == "DSWS-easy-unsigned.ipa")
     check("publish tag/asset use easy prefixes", 'TAG="${RELEASE_TAG_PREFIX}-$GITHUB_RUN_NUMBER-$SHORT_SHA"' in workflow_text and 'ASSET="${ASSET_PREFIX}-$SHORT_SHA-r$GITHUB_RUN_NUMBER.ipa"' in workflow_text)
     check("release title marks easy label", '--title "${BUILD_LABEL} · iOS build #$GITHUB_RUN_NUMBER ($SHORT_SHA)"' in workflow_text)
-    check("release notes include coexistence identity and unlimited yuanbao", "Bundle ID: com.lwhh1.dsws.easy" in workflow_text and "显示名: 斗神西游-低难度" in workflow_text and "不覆盖正常版" in workflow_text and "不限次数免费领取" in workflow_text and "每次+100" in workflow_text, "missing notes fragment" if not ("不限次数免费领取" in workflow_text and "每次+100" in workflow_text) else "")
+    check("release notes include coexistence identity, ASCII display name and unlimited yuanbao", "Bundle ID: com.lwhh1.dsws.easy" in workflow_text and "显示名: DSWS-Easy" in workflow_text and "不覆盖正常版" in workflow_text and "不限次数免费领取" in workflow_text and "每次+100" in workflow_text and "显示名: 斗神" not in workflow_text, "missing notes fragment" if not ("不限次数免费领取" in workflow_text and "每次+100" in workflow_text) else "")
     check("failure artifact name marks easy", "name: ios-easy-logs-${{ github.run_id }}" in workflow_text)
     check("same workflow keeps Godot export and scheme DSWS", '--export-release "iOS"' in workflow_text and "-scheme DSWS" in workflow_text)
 

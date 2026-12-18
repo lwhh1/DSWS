@@ -2,10 +2,13 @@ PASS iOS preset exists
 PASS iOS bundle identifier is easy suffix com.lwhh1.dsws.easy
 PASS iOS short version is numeric dotted 0.13
 PASS iOS build number distinct from normal 142 143
-PASS CFBundleName is easy display name 斗神西游-低难度
-PASS CFBundleDisplayName is easy display name 斗神西游-低难度
+PASS easy display name constant is valid ASCII appIdName identifier DSWS-Easy
+PASS CFBundleName is ASCII DSWS-Easy (valid SideStore appIdName) DSWS-Easy
+PASS CFBundleDisplayName is ASCII DSWS-Easy (distinct from normal DSWS) DSWS-Easy
+PASS iOS additional plist content contains no non-ASCII app name
 PASS Android preset untouched
-PASS project.godot keeps config/name DSWS for xcode scheme
+PASS project.godot keeps config/name DSWS for xcode scheme DSWS
+PASS iOS preset name is ASCII iOS
 PASS project.godot custom user dir is easy-isolated
 PASS single iOS workflow reused ['ios.yml']
 PASS workflow YAML parses and has workflow_dispatch
@@ -16,7 +19,7 @@ PASS workflow asset prefix isolated from normal DSWS-
 PASS workflow IPA file name marks easy
 PASS publish tag/asset use easy prefixes
 PASS release title marks easy label
-PASS release notes include coexistence identity and unlimited yuanbao
+PASS release notes include coexistence identity, ASCII display name and unlimited yuanbao
 PASS failure artifact name marks easy
 PASS same workflow keeps Godot export and scheme DSWS
-EASY_IOS_CONFIG passed=21 failed=0
+EASY_IOS_CONFIG passed=24 failed=0
