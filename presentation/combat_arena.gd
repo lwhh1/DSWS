@@ -395,9 +395,10 @@ func load_room ( library : LegacyLibrary , id : int , state : Dictionary , entry
    continue
   if int ( definition [ 4 ] ) == 4 and int ( v [ 14 ] ) >= 0 :
    if queued . has ( int ( actor . id ) ) : continue
-   var enemy = _add_enemy ( actor , definition )
+   var gate_excluded = spawn_gate != null and spawn_gate . has_enemy ( int ( actor . id ) ) and spawn_gate . is_clear_excluded ( int ( actor . id ) )
+   var enemy = _add_enemy ( actor , definition , 0 , false , gate_excluded )
    if spawn_gate != null and spawn_gate . has_enemy ( int ( actor . id ) ) :
-    if spawn_gate . is_default_hidden ( int ( actor . id ) ) : enemy . set_meta ( "counts_for_clear" , false )
+    if gate_excluded : enemy . set_meta ( "counts_for_clear" , false )
     enemy . waiting_for_activation = true
     enemy . hide ( )
    if enemy . get_meta ( "counts_for_clear" ) :
@@ -511,7 +512,7 @@ func warm_dense_frames ( tree : SceneTree ) -> int :
     deadline = Time . get_ticks_usec ( ) + DENSE_WARM_BUDGET_USEC
  LegacyGroundDrop . collect_room_art ( content , { } , scene , profile , true )
  return frames . size ( )
-func _add_enemy ( actor : Dictionary , definition : Array , copy : int = 0 , restoring : bool = false ) -> CombatFighter :
+func _add_enemy ( actor : Dictionary , definition : Array , copy : int = 0 , restoring : bool = false , clear_excluded : bool = false ) -> CombatFighter :
  var values : Array = actor . values
  var row = content . row ( 4 , int ( values [ 14 ] ) )
  var enemy_row : Array = row . values
@@ -544,14 +545,15 @@ func _add_enemy ( actor : Dictionary , definition : Array , copy : int = 0 , res
  enemy . visible = not restoring
  actors . add_child ( enemy )
  enemy . hit_coin_base = int ( enemy_row [ 27 ] )
- var registered = _settlement_enabled and enemy . loot_type == 2
+ var registered = _settlement_enabled and enemy . loot_type == 2 and not clear_excluded
  if registered :
   _bosses_registered += 1
   _bosses_remaining += 1
  if int ( enemy_row [ 30 ] [ 1 ] ) >= 0 :
   enemy . blood_remaining = int ( enemy_row [ 32 ] )
  if _room_has_soul : enemy . soul_remaining = int ( enemy_row [ 34 ] )
- enemy . set_meta ( "counts_for_clear" , enemy . boss_actor or str ( machine . get ( "name" , "" ) ) . begins_with ( "e" ) )
+ enemy . set_meta ( "counts_for_clear" , ( not clear_excluded ) and ( enemy . boss_actor or str ( machine . get ( "name" , "" ) ) . begins_with ( "e" ) ) )
+ if clear_excluded : enemy . set_meta ( "spawn_excluded" , true )
  fighters . append ( enemy )
  invalidate_fighter_groups ( )
  return enemy
@@ -671,7 +673,7 @@ func exits_available ( ) -> bool :
  return not _has_live_boss ( )
 func _has_live_boss ( ) -> bool :
  for fighter in fighters :
-  if not fighter . hero_controlled and fighter . boss_actor and not fighter . dead : return true
+  if not fighter . hero_controlled and fighter . boss_actor and not fighter . dead and not bool ( fighter . get_meta ( "spawn_excluded" , false ) ) : return true
  return false
 func _respawn_money_wave ( ) -> void :
  for index in range ( projectiles . size ( ) - 1 , -1 , -1 ) :
@@ -1931,7 +1933,7 @@ func restore ( saved : Dictionary , tree : SceneTree = null ) -> void :
    fighter . clear_attack_buffer ( )
   if not fighter . dead and fighter . get_meta ( "counts_for_clear" , false ) :
    remaining += 1
-  if _settlement_enabled and not fighter . dead and fighter . loot_type == 2 :
+  if _settlement_enabled and not fighter . dead and fighter . loot_type == 2 and not bool ( fighter . get_meta ( "spawn_excluded" , false ) ) :
    _bosses_remaining += 1
   if fighter . breakable_prop and fighter . dead : fighter . hide ( )
   elif tree != null and index >= first_restored_spawn : fighter . show ( )

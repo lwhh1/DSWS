@@ -180,4 +180,12 @@ PASS R11 legacy v4 restored room triggers CF29 on first eval [27, 28]
 PASS R11 gate=false entry frame0 suspended (no CF8/22/29) []
 PASS R11 gate=false after 96px non-owner CF8/22 trigger by point [5, 6, 7, 9, 23, 24, 27, 28]
 PASS R11 mode5 a16 visible at entry while CF4 suspended [16]
-GATE_UNIT passed=180 failed=0
+PASS R12 s20 non-owner CF8/22 blocked, owner CF29 not 
+PASS R12 s20 14 non-owner children owner-blocked & clear-excluded (not static default-hidden) 
+PASS R12 s20 owner chain children not excluded 
+PASS R12 s20 exit17 owned only by blocked CF8 is derived-released without trigger/close 
+PASS R12 s20 derived exit release leaves snapshot v5 untouched { "version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [], "entry_armed": true }
+PASS R12 s342 empty blocked CF26 releases exit21 
+PASS R12 s75 shared exit14 stays gated by owner CF1 
+PASS R12 gate=false baseline disables owner-blocked exclusions 
+GATE_UNIT passed=188 failed=0

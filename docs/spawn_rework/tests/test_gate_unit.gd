@@ -610,5 +610,31 @@ func _init() -> void:
 	ev = g14e.evaluate(ew14, Rect2(ew14 - Vector2(640, 360), Vector2(1280, 720)), st14r11["hp"], st14r11["dead"], false)
 	check("R11 mode5 a16 visible at entry while CF4 suspended", not g14e.is_entry_armed() and not g14e.is_triggered(4) and bool(g14e._last_visibility.get(16, false)) and ev.show.has(16) and not ev.show.has(8) and not ev.show.has(9), str(ev.show))
 
+	# ---- Round 12: owner-blocked CF children / exit auto-release (no soft-lock)
+	var g20x := SpawnGate.new()
+	g20x.setup(index[20], owner_index_for(lib, 20))
+	check("R12 s20 non-owner CF8/22 blocked, owner CF29 not", g20x.is_cf_owner_blocked(8) and g20x.is_cf_owner_blocked(22) and not g20x.is_cf_owner_blocked(29))
+	var r12_all_blocked_children := true
+	for aid21 in [3, 4, 5, 6, 7, 9, 18, 19, 23, 24, 25, 26, 34, 35]:
+		if not g20x.is_owner_blocked_enemy(aid21) or not g20x.is_clear_excluded(aid21) or g20x.is_default_hidden(aid21):
+			r12_all_blocked_children = false
+	check("R12 s20 14 non-owner children owner-blocked & clear-excluded (not static default-hidden)", r12_all_blocked_children)
+	check("R12 s20 owner chain children not excluded", not g20x.is_owner_blocked_enemy(27) and not g20x.is_clear_excluded(27) and not g20x.is_owner_blocked_enemy(33) and not g20x.is_clear_excluded(33))
+	check("R12 s20 exit17 owned only by blocked CF8 is derived-released without trigger/close", g20x.is_exit_released(17) and not g20x.is_triggered(8) and not g20x.is_closed(8))
+	check("R12 s20 derived exit release leaves snapshot v5 untouched", g20x.snapshot() == SpawnGate.default_snapshot(), str(g20x.snapshot()))
+	# s342 empty children non-owner CF26 -> exit21 derived-released
+	var g342x := SpawnGate.new()
+	g342x.setup(index[342], owner_index_for(lib, 342))
+	check("R12 s342 empty blocked CF26 releases exit21", g342x.is_cf_owner_blocked(26) and g342x.is_exit_released(21) and not g342x.is_triggered(26) and not g342x.is_closed(26))
+	# s75 exit14 is shared by owner CF1 and non-owner CF16: must stay gated by owner CF1
+	var g75x := SpawnGate.new()
+	g75x.setup(index[75], owner_index_for(lib, 75))
+	check("R12 s75 shared exit14 stays gated by owner CF1", g75x.is_cf_owner_blocked(16) and not g75x.is_cf_owner_blocked(1) and g75x.is_clear_excluded(4) and not g75x.is_exit_released(14))
+	# gate=false baseline keeps all CF children countable and exits gated
+	var g20offx := SpawnGate.new()
+	g20offx.setup(index[20], owner_index_for(lib, 20))
+	g20offx.set_cf_hero_owner_gate(false)
+	check("R12 gate=false baseline disables owner-blocked exclusions", not g20offx.is_cf_owner_blocked(8) and not g20offx.is_owner_blocked_enemy(3) and not g20offx.is_clear_excluded(3) and not g20offx.is_exit_released(17))
+
 	print("GATE_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(0 if failed == 0 else 1)

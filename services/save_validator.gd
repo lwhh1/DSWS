@@ -370,10 +370,12 @@ func _combat ( value : Variant , scene : int , state : Dictionary ) -> String :
  elif value . has ( "spawn_elapsed" ) :
   return "出怪场景无效。"
  var gate_expected = SpawnGate . applies ( library , scene , room , state , stage )
+ var gate : SpawnGate = null
  if gate_expected :
   var gate_saved : Variant = value . get ( "spawn_gate" , SpawnGate . default_snapshot ( ) )
   var gate_error = SpawnGate . validate_snapshot ( library , scene , gate_saved )
   if not gate_error . is_empty ( ) : return gate_error
+  gate = SpawnGate . create ( library , scene , room , state , stage )
  elif value . has ( "spawn_gate" ) :
   return "出怪门控场景无效。"
  var soul_animation = -1
@@ -386,6 +388,7 @@ func _combat ( value : Variant , scene : int , state : Dictionary ) -> String :
   if int ( value . soul . phase ) == CombatSoul . Phase . ACTIVE : animations [ -1 ] = soul_animation
  for actor in room . actors :
   if int ( definitions [ int ( actor . values [ 0 ] ) ] [ 4 ] ) == 4 and int ( actor . values [ 14 ] ) >= 0 :
+   var clear_excluded : bool = gate != null and gate . is_clear_excluded ( int ( actor . id ) )
    var scheduled = slots . has ( int ( actor . id ) )
    for copy in amount if scheduled else 1 :
     if scheduled :
@@ -395,8 +398,8 @@ func _combat ( value : Variant , scene : int , state : Dictionary ) -> String :
     if scheduled : scheduled_ids [ id ] = true
     animations [ id ] = int ( actor . values [ 6 ] )
     if soul_animation >= 0 : soul_enemies [ id ] = int ( actor . values [ 14 ] )
-    if int ( actor . values [ 22 ] ) == 2 : boss_ids [ id ] = true
-    if StageRules . boss_actor ( actor . values , library . row ( 4 , int ( actor . values [ 14 ] ) ) . values ) : protection_boss_ids [ id ] = true
+    if not clear_excluded and int ( actor . values [ 22 ] ) == 2 : boss_ids [ id ] = true
+    if not clear_excluded and StageRules . boss_actor ( actor . values , library . row ( 4 , int ( actor . values [ 14 ] ) ) . values ) : protection_boss_ids [ id ] = true
  var check_victory : bool = value . has ( "victory_ticks" ) and not money
  if check_victory and ( boss_ids . is_empty ( ) or not SettlementRules . stage_has_room ( library , state . get ( "active_stage" , { } ) , scene ) ) :
   return "战斗结算场景无效。"

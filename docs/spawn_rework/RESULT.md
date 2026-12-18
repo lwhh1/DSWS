@@ -121,3 +121,20 @@
 - **文档**：新增 `07_第11轮进场起步门_20261218.md`（4 路只读子线程纪要、口径、改动、测试、验收、风险）；本节为当前可玩默认口径。
 - **风险/限制**：原版逻辑层并无起步门；96px=0.25–0.6s 步速未坐实；`entry_world_first_frame.json` 含 s318 数据行（运行期 31 房）；v5 缺 `entry_armed` 按 restore 缺省 true（待确认是否收紧必带）；静态复算不覆盖真实相机 zoom/黑边、碰撞/走位方向、帧序与 `ui_busy`；未启动游戏界面，真机验收留待用户；未触发 GitHub Actions/iOS 构建。
 
+## 10. 2026-12-18 第 12 轮 非 owner 子怪清房/出口卡死修复（补充 §9，不回退第 10/11 轮）
+
+用户实机反馈 s20 龙宫前殿3“打死一些怪后不刷怪、只能来回游荡”。先并行 4 路只读子线程（场景数据、运行逻辑、原版语义、测试复现扫描）确认根因后最小修复：
+
+- **根因**：owner gate=true 后非 owner CF 永不触发，但其 `real_cf` 子怪仍被 `CombatArena` 计入 `remaining`（s20 CF8 的 3/4/5/6/7/9/18/19 + CF22 的 23/24/25/26/34/35 共 14 只），永不出生/永不死亡导致 `remaining` 停在 14、`cleared` 永不为 true；其中 a3/a18 为首领还被登记为存活首领（`_bosses_registered/_bosses_remaining=2`）；CF8 唯一 ok 槽指向的出口 17 永不释放。全库 113 个 `applies=true` 房间 / 903 只同类非 owner 子怪受影响；113 个 applies 出口仅由 owner-blocked CF 持有（s342 空 children CF26→出口21 含在内），s318 ENDING 另有 1 个数据级出口行；s75 出口14 为 owner CF1+非 owner CF16 共享出口，应继续由 CF1 关门释放。
+- **原版语义取舍**：资料包未明文规定原版全局清房是否统计非 owner 子怪或其独占出口是否另有开门路径（证据缺口）；按“不卡死通关 + 最小偏离已证实规则”采用保守方案 C：owner gate 下被压制的非 owner CF 的 real_cf 子怪不计清房/不计首领；仅当出口的**所有** owning CF 都被 owner gate 压制时派生视为已释放；`gate=false` 忠实基线不启用排除。不改第 10/11 轮已证实规则。
+- **代码**：`domain/spawn_gate.gd` 新增 `_exit_cfs`（出口→全部 owning CF）与 `is_cf_owner_blocked/is_owner_blocked_enemy/is_clear_excluded`，`is_exit_released` 在所有 owning CF 均 blocked 时派生释放（共享出口仍 gated）；`presentation/combat_arena.gd` `_add_enemy` 新增 `clear_excluded` 尾参，load_room 对 `is_clear_excluded` 子怪设 `counts_for_clear=false` / `spawn_excluded=true` / 不登记首领，`_has_live_boss` 与 restore 的 `_bosses_remaining` 跳过 `spawn_excluded`；`services/save_validator.gd` 创建 gate 并在 `boss_ids`/`protection_boss_ids` 跳过 `is_clear_excluded` actor。快照仍 v5，无字段变更，v1–v5 兼容保持。
+- **测试（Godot 4.7.2 headless，`build/dsxy`）**：
+  - 修复前：s20 独立探针 **5 FAIL / 9 PASS**（remaining=14、cleared=false、出口17 锁定、bosses_remaining=2）；全库扫描 113 房 / 903 只 owner-blocked 子怪（其中 901 只修复前实际计入 remaining）、114 个 blocked 槽、113 个 applies 派生释放出口。
+  - `test_gate_unit.gd`：**188 passed / 0 failed**（新增 s20 blocked CF/14 子怪/出口17 派生释放、s342 空 CF26 出口21、s75 共享出口14 仍 gated、gate=false 基线）。
+  - `test_arena_integration.gd`：**116 passed / 0 failed**（s20 真实可达流程：remaining 6→4→2→0、cleared true、出口17 released/visible、14 只保持 waiting/hidden 且 counted_alive=0、bosses_registered/remaining=0、SaveValidator 接受、v5 恢复保持清房/出口）。
+  - `test_bulk_scenes.gd`：**21 passed / 0 failed**。
+  - `test_all_scenes_runtime.gd`：**11/11 类通过 / 0 failed**；`OWNER_EXCLUSIONS rooms=113 enemies=903 auto_exits=114 shared_exits=1 bad=0`（auto_exits 含 s318 数据行；s75 shared=1 保持 gated）；`ENTRY_FIRST_FRAME rooms=32 bad=0 grace_bad=0`。
+  - 日志已刷新 `docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out}.txt`。
+- **文档**：新增 `08_第12轮非owner子怪清房出口卡死修复_20261218.md`（4 路只读子线程纪要、根因、原版证据缺口与取舍、改动、修复前后测试、验收覆盖、风险）。
+- **风险/限制**：清房排除与独占出口派生释放为防卡死工程取舍（非原版明文）；共享出口 s75 不提前放行；`OWNER_EXCLUSIONS auto_exits=114` 含 s318 数据行（运行期 applies 113 出口）；全量 226 场为 gate 级 sweep，完整 CombatArena 流程以 s20 集成 + s75/s342 unit 为主；未启动游戏界面，真机验收留待用户；未触发 GitHub Actions/iOS 构建。
+

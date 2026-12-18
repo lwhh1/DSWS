@@ -62,6 +62,7 @@ var _cfs: Dictionary = {}
 var _enemies: Dictionary = {}
 var _enemy_boxes: Dictionary = {}
 var _cf_of_exit: Dictionary = {}
+var _exit_cfs: Dictionary = {}
 var _triggered: Dictionary = {}
 var _closed: Dictionary = {}
 var _released: Dictionary = {}
@@ -162,6 +163,7 @@ func setup(runtime_scene: Dictionary, owner_index: int = -1) -> void:
 	_enemies.clear()
 	_enemy_boxes.clear()
 	_cf_of_exit.clear()
+	_exit_cfs.clear()
 	_reset_runtime_state()
 	for cf in runtime_scene.get("cfs", []):
 		var cf_id := int(cf.get("actor_index", -1))
@@ -172,6 +174,9 @@ func setup(runtime_scene: Dictionary, owner_index: int = -1) -> void:
 				slots.append(target)
 				if not _cf_of_exit.has(target):
 					_cf_of_exit[target] = cf_id
+				if not _exit_cfs.has(target):
+					_exit_cfs[target] = []
+				_exit_cfs[target].append(cf_id)
 		var cf_owner_index := cf_id
 		var owner_gate: Variant = cf.get("owner_gate", null)
 		if owner_gate is Dictionary and owner_gate.get("hero_attr19_must_equal") != null:
@@ -320,11 +325,50 @@ func is_default_hidden(actor_index: int) -> bool:
 	return override == "hidden_orphan" or override == "dead_hidden"
 
 
-## Exits that are not targeted by any CF ok slot keep the legacy behaviour (released).
+## Round 12: a CF whose owner does not match hero.owner_index can never trigger under the
+## faithful owner gate (Round 10 P1/P2). Its children never show and its ok-slot exits can
+## never release; callers use these predicates to avoid soft-locking clear/exit progress.
+func is_cf_owner_blocked(cf_id: int) -> bool:
+	if not cf_hero_owner_gate or hero_owner_index < 0:
+		return false
+	if not _cfs.has(cf_id):
+		return false
+	return int(_cfs[cf_id].get("owner_index", -1)) != hero_owner_index
+
+
+func is_owner_blocked_enemy(actor_index: int) -> bool:
+	if not _enemies.has(actor_index):
+		return false
+	var enemy: Dictionary = _enemies[actor_index]
+	if str(enemy.get("parent_class", "")) != "real_cf":
+		return false
+	if enemy.get("parent_actor") == null:
+		return false
+	return is_cf_owner_blocked(int(enemy.get("parent_actor")))
+
+
+## Enemies that can never become active/countable under the current gate configuration:
+## static hidden overrides plus real-CF children of owner-blocked CFs. This is intentionally
+## broader than is_default_hidden(); it does not include dual_gated children.
+func is_clear_excluded(actor_index: int) -> bool:
+	return is_default_hidden(actor_index) or is_owner_blocked_enemy(actor_index)
+
+
+## Exits not targeted by any CF ok slot stay released (legacy). An exit whose every owning
+## ok-slot CF is owner-blocked can never be released by a close event, so treat it as
+## already released; an exit also owned by a triggerable CF remains gated until that CF closes.
 func is_exit_released(exit_actor: int) -> bool:
-	if not _cf_of_exit.has(exit_actor):
+	if not _exit_cfs.has(exit_actor):
 		return true
-	return _released.has(exit_actor)
+	if _released.has(exit_actor):
+		return true
+	var owners: Array = _exit_cfs[exit_actor]
+	if owners.is_empty():
+		return true
+	for cf_id in owners:
+		if not is_cf_owner_blocked(int(cf_id)):
+			return false
+	return true
 
 
 func cf_count() -> int:

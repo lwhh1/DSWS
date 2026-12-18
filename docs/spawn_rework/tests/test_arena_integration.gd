@@ -24,6 +24,12 @@ func use_faithful_entry(arena: CombatArena) -> void:
 		arena.spawn_gate.set_entry_grace_distance(0.0)
 		arena.spawn_gate.begin_entry(arena.hero.position)
 
+func kill_and_tick(arena: CombatArena, actor_id: int) -> void:
+	var f := enemy_by_actor(arena, actor_id)
+	if f != null and not f.dead:
+		f.receive_damage(int(f.stats.hp), {}, false, arena.hero)
+	arena.tick(Vector2.ZERO)
+
 func _init() -> void:
 	var lib := LegacyLibrary.new()
 	lib.load_tables()
@@ -375,6 +381,74 @@ func _init() -> void:
 	arenaR11v4.tick(Vector2.ZERO)
 	check("R11 legacy v4 restore armed=true and s20 triggers on first frame", arenaR11v4.spawn_gate != null and arenaR11v4.spawn_gate.is_entry_armed() and arenaR11v4.spawn_gate.is_triggered(29) and enemy_by_actor(arenaR11v4, 27) != null and enemy_by_actor(arenaR11v4, 27).visible)
 	arenaR11v4.queue_free()
+
+	# ---- Round 12: s20 龙宫前殿3 full reachable flow; owner-blocked children/exits must not soft-lock
+	var state61 := state.duplicate(true)
+	state61["active_stage"] = {"id": 61, "quest_id": 0}
+	var arenaR12 := CombatArena.new()
+	get_root().add_child(arenaR12)
+	arenaR12.load_room(lib, 20, state61, ew20_r11)
+	var gateR12 = arenaR12.spawn_gate
+	var r12_nonowner := [3, 4, 5, 6, 7, 9, 18, 19, 23, 24, 25, 26, 34, 35]
+	var r12_all_excluded := true
+	var r12_all_waiting_hidden := true
+	for aid in r12_nonowner:
+		var hf := enemy_by_actor(arenaR12, aid)
+		if hf == null or bool(hf.get_meta("counts_for_clear", true)) or not bool(hf.get_meta("spawn_excluded", false)):
+			r12_all_excluded = false
+		if hf == null or not hf.waiting_for_activation or hf.visible:
+			r12_all_waiting_hidden = false
+	check("R12 s20 load: remaining counts only owner chain 6 (14 non-owner children excluded)", gateR12 != null and arenaR12.remaining == 6, "remaining=%d" % arenaR12.remaining)
+	check("R12 s20 load: 14 non-owner children counts_for_clear=false and spawn_excluded=true", r12_all_excluded)
+	check("R12 s20 load: 14 non-owner children stay waiting/hidden", r12_all_waiting_hidden)
+	check("R12 s20 load: hidden non-owner bosses 3/18 not registered as live bosses", arenaR12._bosses_registered == 0 and arenaR12._bosses_remaining == 0 and not arenaR12._has_live_boss(), "reg=%d rem=%d" % [arenaR12._bosses_registered, arenaR12._bosses_remaining])
+	check("R12 s20 load: exit 17 owned only by blocked CF8 is already released", gateR12.is_cf_owner_blocked(8) and gateR12.is_cf_owner_blocked(22) and not gateR12.is_cf_owner_blocked(29) and gateR12.is_exit_released(17) and arenaR12._exit_released(arenaR12.exits[0]))
+	# default D=96 frame0: still suspended, no trigger, remaining untouched
+	arenaR12.camera_center = arenaR12.hero.position
+	arenaR12.tick(Vector2.ZERO)
+	check("R12 s20 frame0: entry suspended, CF29 untriggered, remaining 6", not gateR12.is_entry_armed() and not gateR12.is_triggered(29) and arenaR12.remaining == 6)
+	# move 96 px -> CF29 triggers; 27/28 show
+	arenaR12.hero.position = ew20_r11 + Vector2(96, 0)
+	arenaR12.camera_center = arenaR12.hero.position
+	arenaR12.tick(Vector2.ZERO)
+	check("R12 s20 96px: armed, CF29 triggered, a27/a28 visible", gateR12.is_entry_armed() and gateR12.is_triggered(29) and enemy_by_actor(arenaR12, 27).visible and enemy_by_actor(arenaR12, 28).visible)
+	# kill 27/28 -> 30/31 show; kill 30/31 -> 32/33 show; kill 32/33 -> clear
+	kill_and_tick(arenaR12, 27)
+	kill_and_tick(arenaR12, 28)
+	var r12_30 := enemy_by_actor(arenaR12, 30)
+	var r12_31 := enemy_by_actor(arenaR12, 31)
+	check("R12 s20 after 27/28 dead: a30/a31 show, remaining 4", r12_30 != null and r12_30.visible and r12_31 != null and r12_31.visible and arenaR12.remaining == 4, "remaining=%d" % arenaR12.remaining)
+	kill_and_tick(arenaR12, 30)
+	kill_and_tick(arenaR12, 31)
+	var r12_32 := enemy_by_actor(arenaR12, 32)
+	var r12_33 := enemy_by_actor(arenaR12, 33)
+	check("R12 s20 after 30/31 dead: a32/a33 show, remaining 2", r12_32 != null and r12_32.visible and r12_33 != null and r12_33.visible and arenaR12.remaining == 2, "remaining=%d" % arenaR12.remaining)
+	kill_and_tick(arenaR12, 32)
+	kill_and_tick(arenaR12, 33)
+	var r12_still_waiting := true
+	var r12_counted_alive := 0
+	for aid in r12_nonowner:
+		var hf2 := enemy_by_actor(arenaR12, aid)
+		if hf2 == null or not hf2.waiting_for_activation or hf2.visible or hf2.dead:
+			r12_still_waiting = false
+		if hf2 != null and not hf2.dead and bool(hf2.get_meta("counts_for_clear", false)):
+			r12_counted_alive += 1
+	check("R12 s20 owner chain cleared: remaining 0, cleared true, CF29 closed", arenaR12.remaining == 0 and arenaR12.cleared and gateR12.is_closed(29), "remaining=%d cleared=%s" % [arenaR12.remaining, str(arenaR12.cleared)])
+	check("R12 s20 exits available and exit 17 released/visible", arenaR12.exits_available() and arenaR12._exit_released(arenaR12.exits[0]) and arenaR12.exits[0].art != null and arenaR12.exits[0].art.visible)
+	check("R12 s20 14 non-owner children still waiting/hidden and none counted alive", r12_still_waiting and r12_counted_alive == 0, "counted_alive=%d" % r12_counted_alive)
+	check("R12 s20 non-owner CF8/22 never trigger/close but exit17 remains derived-released", not gateR12.is_triggered(8) and not gateR12.is_closed(8) and not gateR12.is_triggered(22) and not gateR12.is_closed(22) and gateR12.is_exit_released(17))
+	# SaveValidator accepts the cleared s20 snapshot even though hidden non-owner bosses 3/18 are alive
+	var snap_r12: Dictionary = arenaR12.snapshot()
+	var sv_r12 = SaveValidator.new(lib)
+	var sv_r12_msg: String = sv_r12._combat(snap_r12, 20, state61)
+	check("R12 SaveValidator accepts s20 snapshot with excluded bosses alive", sv_r12_msg == "", sv_r12_msg)
+	# v5 snapshot restore keeps excluded flags/remaining/exit release
+	var arenaR12r := CombatArena.new()
+	get_root().add_child(arenaR12r)
+	arenaR12r.load_room(lib, 20, state61, ew20_r11)
+	arenaR12r.restore(snap_r12)
+	check("R12 s20 restore v5 cleared snapshot: remaining 0, cleared, exit released, no live boss", arenaR12r.remaining == 0 and arenaR12r.cleared and arenaR12r.exits_available() and arenaR12r._exit_released(arenaR12r.exits[0]) and not arenaR12r._has_live_boss(), "remaining=%d cleared=%s" % [arenaR12r.remaining, str(arenaR12r.cleared)])
+	arenaR12r.queue_free(); arenaR12.queue_free()
 
 	# ---- gate skip decisions (special stages covered via SpawnGate.applies in unit tests)
 	check("s239 kind boss_rush skips gate", not SpawnGate.applies(lib, 239, {"flags": 4}, {"hero": 2, "active_stage": {"id": 13, "kind": "boss_rush"}}, {}))
