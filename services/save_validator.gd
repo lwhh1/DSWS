@@ -371,8 +371,8 @@ func _combat ( value : Variant , scene : int , state : Dictionary ) -> String :
   return "出怪场景无效。"
  var gate_expected = SpawnGate . applies ( library , scene , room , state , stage )
  if gate_expected :
-  if not value . has ( "spawn_gate" ) : return "出怪门控检查点缺失。"
-  var gate_error = SpawnGate . validate_snapshot ( library , scene , value . spawn_gate )
+  var gate_saved : Variant = value . get ( "spawn_gate" , SpawnGate . default_snapshot ( ) )
+  var gate_error = SpawnGate . validate_snapshot ( library , scene , gate_saved )
   if not gate_error . is_empty ( ) : return gate_error
  elif value . has ( "spawn_gate" ) :
   return "出怪门控场景无效。"

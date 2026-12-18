@@ -62,10 +62,10 @@ func _init() -> void:
 	check("s4 mode3 a3 stays visible after target heals to 16001", a3.visible and not a3.waiting_for_activation)
 	a4.stats.hp = 16000
 	arena.tick(Vector2.ZERO)
-	# live snapshot BEFORE killing: v3 stores triggered + only mode3 latch
+	# live snapshot BEFORE killing: v4 stores triggered + mode3 latch and empty mode2 latch
 	var live_snap := arena.snapshot()
 	var live_gate = live_snap["spawn_gate"]
-	check("s4 live snapshot spawn_gate v3: triggered [1], mode3_latched [3]", int(live_gate.version) == 3 and live_gate.triggered.has(1) and live_gate.closed.is_empty() and live_gate.mode3_latched == [3], str(live_gate))
+	check("s4 live snapshot spawn_gate v4: triggered [1], mode3_latched [3], mode2_latched []", int(live_gate.version) == 4 and live_gate.triggered.has(1) and live_gate.closed.is_empty() and live_gate.mode3_latched == [3] and live_gate.mode2_latched.is_empty(), str(live_gate))
 	# kill all gate children -> CF closes, exit released (needs cleared/remaining too for actual availability but gate-level released)
 	for id in [3,4,5,7]:
 		var f := enemy_by_actor(arena, id)
@@ -75,9 +75,9 @@ func _init() -> void:
 	arena.tick(Vector2.ZERO)
 	check("s4 CF closed when children dead", arena.spawn_gate.is_closed(1))
 	check("s4 exit released after CF closed", arena._exit_released(arena.exits[0]) and arena.spawn_gate.is_released(2))
-	# snapshot contains spawn_gate v3
+	# snapshot contains spawn_gate v4
 	var snap := arena.snapshot()
-	check("s4 snapshot has spawn_gate v3 closed [1], mode3_latched [3]", snap.has("spawn_gate") and int(snap["spawn_gate"].version) == 3 and snap["spawn_gate"].triggered.has(1) and snap["spawn_gate"].closed.has(1) and snap["spawn_gate"].mode3_latched.has(3) and not snap["spawn_gate"].mode3_latched.has(4), str(snap.get("spawn_gate")))
+	check("s4 snapshot has spawn_gate v4 closed [1], mode3_latched [3]", snap.has("spawn_gate") and int(snap["spawn_gate"].version) == 4 and snap["spawn_gate"].triggered.has(1) and snap["spawn_gate"].closed.has(1) and snap["spawn_gate"].mode3_latched.has(3) and not snap["spawn_gate"].mode3_latched.has(4) and snap["spawn_gate"].mode2_latched.is_empty(), str(snap.get("spawn_gate")))
 	# restore CLOSED snapshot into fresh arena
 	var arena2 := CombatArena.new()
 	get_root().add_child(arena2)
@@ -98,7 +98,7 @@ func _init() -> void:
 	# heal after restore: latched a3 still visible
 	enemy_by_actor(arena3, 4).stats.hp = 16001
 	arena3.tick(Vector2.ZERO)
-	check("s4 restore v3 mode3 a3 stays latched after heal", enemy_by_actor(arena3, 3).visible)
+	check("s4 restore v4 mode3 a3 stays latched after heal", enemy_by_actor(arena3, 3).visible)
 	arena.queue_free(); arena2.queue_free(); arena3.queue_free()
 
 	# ---- scene 14: CF trigger shows mode1 a8 and a9 same tick
@@ -120,7 +120,7 @@ func _init() -> void:
 	check("s14 mode3 a5 still hidden", not a14_5.visible)
 	arena14.queue_free()
 
-	# ---- scene 9: mode2 a3 boundary show, leave hides, re-enter shows; mode3 death unlock
+	# ---- scene 9: mode2 a3 boundary show, one-shot latch (leave does not hide); mode3 death unlock
 	var arena9 := CombatArena.new()
 	get_root().add_child(arena9)
 	arena9.load_room(lib, 9, state)
@@ -139,16 +139,93 @@ func _init() -> void:
 	arena9.hero.position = Vector2(650, 400)
 	arena9.camera_center = Vector2(650, 400)
 	arena9.tick(Vector2.ZERO)
-	check("s9 mode2 a3 hidden after leaving box to (650,400)", not a9_3.visible and a9_3.waiting_for_activation)
+	check("s9 mode2 a3 stays visible after leaving box to (650,400) (Round 10 latch)", a9_3.visible and not a9_3.waiting_for_activation)
 	arena9.hero.position = Vector2(682, 500)
 	arena9.camera_center = Vector2(682, 500)
 	arena9.tick(Vector2.ZERO)
 	check("s9 overlapping mode2 a3/a4 both shown at (682,500)", a9_3.visible and a9_4.visible)
+	arena9.hero.position = Vector2(715, 759)
+	arena9.camera_center = Vector2(715, 759)
+	arena9.tick(Vector2.ZERO)
+	check("s9 mode2 a3/a4 remain visible outside all boxes after latch", a9_3.visible and a9_4.visible and not a9_3.waiting_for_activation and not a9_4.waiting_for_activation)
 	a9_3.dead = true
 	a9_3.stats.hp = 0
 	arena9.tick(Vector2.ZERO)
 	check("s9 mode3 a5 shown when target a3 dies", a9_5.visible and not a9_5.waiting_for_activation)
 	arena9.queue_free()
+
+	# ---- scene 20 龙宫前殿3: owner CF29 (rec15=1 camera), non-owner CF8/22 (rec15=0 hero point)
+	var arena20 := CombatArena.new()
+	get_root().add_child(arena20)
+	arena20.load_room(lib, 20, state)
+	var a20_5 := enemy_by_actor(arena20, 5)
+	var a20_23 := enemy_by_actor(arena20, 23)
+	var a20_27 := enemy_by_actor(arena20, 27)
+	var a20_28 := enemy_by_actor(arena20, 28)
+	arena20.hero.position = Vector2(5000, 5000)
+	arena20.camera_center = Vector2(5000, 5000)
+	arena20.tick(Vector2.ZERO)
+	check("s20 initial far: no CF triggered, non-owner a5/a23 hidden", not arena20.spawn_gate.is_triggered(29) and not arena20.spawn_gate.is_triggered(8) and not arena20.spawn_gate.is_triggered(22) and not a20_5.visible and not a20_23.visible)
+	# hero inside non-owner CF8 box center (784,385), camera far: still no trigger
+	arena20.hero.position = Vector2(784, 385)
+	arena20.camera_center = Vector2(5000, 5000)
+	arena20.tick(Vector2.ZERO)
+	check("s20 owner gate: hero inside non-owner CF8 box does not trigger CF8/a5", not arena20.spawn_gate.is_triggered(8) and not a20_5.visible and not a20_23.visible)
+	# hero far, camera in owner CF29 box: only CF29 triggers; a27/a28 visible; non-owner children stay hidden
+	arena20.hero.position = Vector2(5000, 5000)
+	arena20.camera_center = Vector2(500, 300)
+	arena20.tick(Vector2.ZERO)
+	check("s20 owner gate: CF29 camera trigger fires", arena20.spawn_gate.is_triggered(29) and not arena20.spawn_gate.is_triggered(8) and not arena20.spawn_gate.is_triggered(22))
+	check("s20 owner gate: a27/a28 visible; a5/a23 still hidden", a20_27.visible and a20_28.visible and not a20_27.waiting_for_activation and not a20_5.visible and not a20_23.visible)
+	arena20.queue_free()
+
+	# ---- Round 10 P5: camera_world_rect derives from actual view size and zoom
+	var probe := CombatArena.new()
+	probe.camera_center = Vector2.ZERO
+	check("P5 default camera rect equals legacy 1280x720", probe.camera_world_rect() == Rect2(-640, -360, 1280, 720), str(probe.camera_world_rect()))
+	probe.set_camera_view(Vector2(1560, 720), Vector2.ONE)
+	check("P5 19.5:9 view 1560x720 -> half 780x360", probe.camera_world_rect() == Rect2(-780, -360, 1560, 720), str(probe.camera_world_rect()))
+	probe.set_camera_view(Vector2(1600, 720), Vector2.ONE)
+	check("P5 20:9 view 1600x720 -> half 800x360", probe.camera_world_rect() == Rect2(-800, -360, 1600, 720), str(probe.camera_world_rect()))
+	probe.set_camera_view(Vector2(1280, 960), Vector2(1.176, 1.176))
+	var r43 := probe.camera_world_rect()
+	check("P5 4:3 view 1280x960 zoom 1.176 -> half 544.2x408.2", absf(r43.position.x + 544.217687) < 0.01 and absf(r43.position.y + 408.163265) < 0.01 and absf(r43.size.x - 1088.435374) < 0.01 and absf(r43.size.y - 816.326531) < 0.01, str(r43))
+	probe.camera_view_size = Vector2.ZERO
+	probe.camera_zoom = Vector2.ZERO
+	check("P5 invalid view/zoom falls back to 1280x720", probe.camera_world_rect() == Rect2(-640, -360, 1280, 720), str(probe.camera_world_rect()))
+	probe.set_camera_view(Vector2(NAN, 720), Vector2(NAN, 1))
+	check("P5 NaN view/zoom falls back to 1280x720", probe.camera_world_rect() == Rect2(-640, -360, 1280, 720), str(probe.camera_world_rect()))
+	probe.queue_free()
+	# wide viewport (1560) reaches CF29 where legacy 1280 rect misses (camera x=-600: right edge 40 vs 180, CF29 x1=111)
+	var arena20w := CombatArena.new()
+	get_root().add_child(arena20w)
+	arena20w.load_room(lib, 20, state)
+	arena20w.hero.position = Vector2(5000, 5000)
+	arena20w.camera_center = Vector2(-600, 400)
+	arena20w.tick(Vector2.ZERO)
+	check("P5 wide-screen: legacy 1280 rect misses CF29 at camera x=-600", not arena20w.spawn_gate.is_triggered(29))
+	arena20w.set_camera_view(Vector2(1560, 720), Vector2.ONE)
+	arena20w.tick(Vector2.ZERO)
+	check("P5 wide-screen: actual 1560 rect reaches CF29 at camera x=-600", arena20w.spawn_gate.is_triggered(29))
+	arena20w.queue_free()
+	# 4:3 zoom 1.176 narrows world half-width to 544.2; camera x=-500 right edge 44.2 misses CF29 (x1=111) where 1280 rect hits (140)
+	var arena20m := CombatArena.new()
+	get_root().add_child(arena20m)
+	arena20m.load_room(lib, 20, state)
+	arena20m.hero.position = Vector2(5000, 5000)
+	arena20m.camera_center = Vector2(-500, 400)
+	arena20m.tick(Vector2.ZERO)
+	check("P5 16:9 legacy 1280 rect hits CF29 at camera x=-500", arena20m.spawn_gate.is_triggered(29))
+	arena20m.queue_free()
+	var arena20m2 := CombatArena.new()
+	get_root().add_child(arena20m2)
+	arena20m2.load_room(lib, 20, state)
+	arena20m2.hero.position = Vector2(5000, 5000)
+	arena20m2.set_camera_view(Vector2(1280, 960), Vector2(1.176, 1.176))
+	arena20m2.camera_center = Vector2(-500, 400)
+	arena20m2.tick(Vector2.ZERO)
+	check("P5 4:3 zoom 1.176 real rect does not reach CF29 at camera x=-500", not arena20m2.spawn_gate.is_triggered(29))
+	arena20m2.queue_free()
 
 	# ---- scene 90: remaining excludes hidden orphan a5 (formerly counted)
 	var lib2 := LegacyLibrary.new()
@@ -209,12 +286,16 @@ func _init() -> void:
 	s4["scene_id"] = 4
 	s4["map_id"] = 4
 	var no_gate_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0"}, 4, s4)
-	check("validator requires spawn_gate on gate scene", no_gate_msg == "出怪门控检查点缺失。", no_gate_msg)
-	var bad_gate := {"version": 4, "triggered": [], "closed": [], "mode3_latched": []}
+	check("validator accepts old save missing spawn_gate via default snapshot", no_gate_msg == "", no_gate_msg)
+	var bad_gate := {"version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}
 	var bad_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": bad_gate}, 4, s4)
-	check("validator rejects bad spawn_gate snapshot", bad_msg != "" and bad_msg != "出怪门控检查点缺失。", bad_msg)
+	check("validator rejects bad spawn_gate snapshot", bad_msg != "", bad_msg)
+	var bad_missing_mode2 := {"version": 4, "triggered": [], "closed": [], "mode3_latched": []}
+	check("validator rejects v4 snapshot missing mode2_latched", sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": bad_missing_mode2}, 4, s4) != "")
 	var ok_msg: String = sv._combat(live_snap, 4, s4)
-	check("validator accepts real live snapshot v3 with spawn_gate", ok_msg == "", ok_msg)
+	check("validator accepts real live snapshot v4 with spawn_gate", ok_msg == "", ok_msg)
+	var v3_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": {"version": 3, "triggered": [1], "closed": [], "mode3_latched": [3]}}, 4, s4)
+	check("validator accepts legacy v3 snapshot", v3_msg == "", v3_msg)
 	var v2_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": {"version": 2, "triggered": [1], "closed": [], "spawned": [3, 4, 8]}}, 4, s4)
 	check("validator accepts legacy v2 snapshot", v2_msg == "", v2_msg)
 	var v1_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": {"version": 1, "triggered": [1], "closed": []}}, 4, s4)
@@ -228,12 +309,23 @@ func _init() -> void:
 	check("validate_snapshot accepts legal s4 gate v1", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [1], "closed": []}) == "")
 	check("validate_snapshot accepts legal s4 gate v2", SpawnGate.validate_snapshot(lib, 4, {"version": 2, "triggered": [1], "closed": [], "spawned": [3, 4, 8]}) == "")
 	check("validate_snapshot accepts legal s4 gate v3", SpawnGate.validate_snapshot(lib, 4, {"version": 3, "triggered": [1], "closed": [], "mode3_latched": [3]}) == "")
-	check("validate_snapshot rejects bad version v4", SpawnGate.validate_snapshot(lib, 4, {"version": 4, "triggered": [], "closed": [], "mode3_latched": []}) != "")
+	check("validate_snapshot accepts legal s4 gate v4", SpawnGate.validate_snapshot(lib, 4, {"version": 4, "triggered": [1], "closed": [], "mode3_latched": [3], "mode2_latched": []}) == "")
+	check("validate_snapshot rejects bad version v5", SpawnGate.validate_snapshot(lib, 4, {"version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}) != "")
 	check("validate_snapshot rejects closed without trigger", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [], "closed": [1]}) != "")
 	check("validate_snapshot rejects unknown key", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [], "closed": [], "x": 1}) != "")
 	check("validate_snapshot rejects duplicate trigger", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [1, 1], "closed": []}) != "")
 	check("validate_snapshot rejects non-array", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": "x", "closed": []}) != "")
 	check("validate_snapshot rejects bool version", SpawnGate.validate_snapshot(lib, 4, {"version": true, "triggered": [], "closed": []}) != "")
+	# restore (load path) with missing spawn_gate key uses default snapshot and does not crash
+	var arena4missing := CombatArena.new()
+	get_root().add_child(arena4missing)
+	arena4missing.load_room(lib, 4, state)
+	arena4missing.hero.position = Vector2(5000, 5000)
+	arena4missing.camera_center = Vector2(5000, 5000)
+	var no_gate_snap: Dictionary = {"scene": 4, "cleared": false, "fighters": [], "rng_state": "0"}
+	arena4missing.restore(no_gate_snap)
+	check("restore old save without spawn_gate resets gate to default", arena4missing.spawn_gate != null and not arena4missing.spawn_gate.is_triggered(1) and arena4missing.spawn_gate.snapshot() == SpawnGate.default_snapshot(), str(arena4missing.spawn_gate.snapshot()))
+	arena4missing.queue_free()
 
 	print("ARENA_INTEGRATION passed=%d failed=%d" % [passed, failed])
 	quit(0 if failed == 0 else 1)

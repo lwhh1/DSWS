@@ -19,6 +19,9 @@ func hp_dead_for(sc: Dictionary) -> Dictionary:
 		dead[int(e["actor_index"])] = false
 	return { "hp": hp, "dead": dead }
 
+func owner_index_for(lib: Variant, sid: int) -> int:
+	return SpawnGate.hero_owner_index_from_room(lib, lib.read_json("scenes/%d.json" % sid))
+
 func _init() -> void:
 	var lib := LegacyLibrary.new()
 	lib.load_tables()
@@ -83,7 +86,7 @@ func _init() -> void:
 
 	# ---- s14: same parent CF, mode1 a8/a9 (dy=105) must show on the SAME frame at CF boundary
 	var g14 := SpawnGate.new()
-	g14.setup(index[14])
+	g14.setup(index[14], owner_index_for(lib, 14))
 	var st14 := hp_dead_for(index[14])
 	var hp14: Dictionary = st14["hp"]
 	var dead14: Dictionary = st14["dead"]
@@ -95,62 +98,90 @@ func _init() -> void:
 	check("s14 mode1 a8/a9 visible same tick without anchor visit", bool(g14._last_visibility.get(8, false)) and bool(g14._last_visibility.get(9, false)), str(g14._last_visibility))
 	check("s14 mode3 a5/a6/a7/a22/a23 stay hidden", not ev.show.has(5) and not ev.show.has(6) and not ev.show.has(7) and not ev.show.has(22) and not ev.show.has(23), str(ev.show))
 
-	# ---- s9: mode2 a3 closed interval boundary, leave box hides, re-enter shows
+	# ---- s9: mode2 a3 closed interval boundary + one-shot latch (Round 10 P3); playable rehide switch
 	var g9 := SpawnGate.new()
-	g9.setup(index[9])
+	g9.setup(index[9], owner_index_for(lib, 9))
 	var st9 := hp_dead_for(index[9])
 	var hp9: Dictionary = st9["hp"]
 	var dead9: Dictionary = st9["dead"]
 	ev = g9.evaluate(Vector2(300, 500), Rect2(0, 0, 1280, 720), hp9, dead9, false)
 	check("s9 CF2 triggered at (300,500); only mode5 20/21 show", g9.is_triggered(2) and ev.show == [20, 21], str(ev.show))
 	ev = g9.evaluate(Vector2(651, 400), Rect2(0, 0, 1280, 720), hp9, dead9, false)
-	check("s9 a3 shows at box corner (651,400) inclusive", ev.show.has(3) and bool(g9._last_visibility.get(3, false)), str(ev.show))
+	check("s9 a3 shows at box corner (651,400) inclusive and latches", ev.show.has(3) and bool(g9._last_visibility.get(3, false)) and g9._mode2_latched.has(3), str(ev.show))
 	ev = g9.evaluate(Vector2(650, 400), Rect2(0, 0, 1280, 720), hp9, dead9, false)
-	check("s9 a3 hides when hero point leaves box to (650,400)", ev.hide.has(3) and not bool(g9._last_visibility.get(3, false)), str(ev.hide))
+	check("s9 a3 stays visible after leaving box to (650,400) (mode2 latch, no hide)", not ev.hide.has(3) and bool(g9._last_visibility.get(3, false)), str(ev.hide))
+	check("s9 a4 still hidden outside its box", not bool(g9._last_visibility.get(4, false)) and not g9._mode2_latched.has(4))
 	ev = g9.evaluate(Vector2(713, 759), Rect2(0, 0, 1280, 720), hp9, dead9, false)
-	check("s9 a3 re-shows at opposite box corner (713,759)", ev.show.has(3) and not ev.hide.has(3), str(ev))
-	ev = g9.evaluate(Vector2(713.01, 759), Rect2(0, 0, 1280, 720), hp9, dead9, false)
-	check("s9 a3 hides just outside right edge (713.01,759)", ev.hide.has(3), str(ev.hide))
-	ev = g9.evaluate(Vector2(650, 400), Rect2(0, 0, 1280, 720), hp9, dead9, false)
-	check("s9 outside all mode2 boxes: a3/a4 both hidden", not bool(g9._last_visibility.get(3, false)) and not bool(g9._last_visibility.get(4, false)), str(ev.hide))
-	ev = g9.evaluate(Vector2(682, 500), Rect2(0, 0, 1280, 720), hp9, dead9, false)
-	check("s9 overlapping mode2 boxes a3/a4 both visible at overlap point (682,500)", bool(g9._last_visibility.get(3, false)) and bool(g9._last_visibility.get(4, false)), str(ev.show))
+	check("s9 a4 shows in overlapping box at (713,759) and latches while a3 stays", bool(g9._last_visibility.get(3, false)) and ev.show.has(4) and g9._mode2_latched.has(4), str(ev.show))
+	ev = g9.evaluate(Vector2(715, 759), Rect2(0, 0, 1280, 720), hp9, dead9, false)
+	check("s9 a3/a4 both stay visible outside all boxes after latching", ev.hide.is_empty() and bool(g9._last_visibility.get(3, false)) and bool(g9._last_visibility.get(4, false)), str(ev.hide))
+	# playable baseline: mode2_rehide_on_leave=true re-evaluates every tick like 708d772
+	var g9r := SpawnGate.new()
+	g9r.setup(index[9], owner_index_for(lib, 9))
+	g9r.set_mode2_rehide_on_leave(true)
+	g9r.evaluate(Vector2(300, 500), Rect2(0, 0, 1280, 720), hp9, dead9, false)
+	ev = g9r.evaluate(Vector2(651, 400), Rect2(0, 0, 1280, 720), hp9, dead9, false)
+	check("s9 rehide switch: a3 shows at (651,400)", ev.show.has(3))
+	ev = g9r.evaluate(Vector2(650, 400), Rect2(0, 0, 1280, 720), hp9, dead9, false)
+	check("s9 rehide switch: a3 hides at (650,400)", ev.hide.has(3) and not bool(g9r._last_visibility.get(3, false)))
+	ev = g9r.evaluate(Vector2(715, 759), Rect2(0, 0, 1280, 720), hp9, dead9, false)
+	check("s9 rehide switch: outside boxes a3/a4 hidden", not bool(g9r._last_visibility.get(3, false)) and not bool(g9r._last_visibility.get(4, false)))
 	# mode3 target death independent (kill a3 -> a5 shows)
 	dead9[3] = true
 	ev = g9.evaluate(Vector2(682, 500), Rect2(0, 0, 1280, 720), hp9, dead9, false)
 	check("s9 mode3 a5 shows when target a3 dies", ev.show.has(5), str(ev.show))
 
-	# ---- s17: mode2 a18/a19 same-line pair can trigger together at common box column; anchor x does not
+	# ---- s17: mode2 a18/a19 same-line pair: first hit latches; rehide switch still hides at anchor x
 	var g17 := SpawnGate.new()
-	g17.setup(index[17])
+	g17.setup(index[17], owner_index_for(lib, 17))
 	var st17 := hp_dead_for(index[17])
 	var hp17: Dictionary = st17["hp"]
 	var dead17: Dictionary = st17["dead"]
 	ev = g17.evaluate(Vector2(1050, 500), Rect2(0, 0, 1280, 720), hp17, dead17, false)
 	check("s17 mode2 a18/a19 show together at common column (1050,500)", ev.show.has(18) and ev.show.has(19), str(ev.show))
 	ev = g17.evaluate(Vector2(1776, 500), Rect2(0, 0, 1280, 720), hp17, dead17, false)
-	check("s17 mode2 a18/a19 hide at their anchor x (1776 not in boxes)", ev.hide.has(18) and ev.hide.has(19), str(ev.hide))
+	check("s17 a18/a19 stay visible at anchor x (1776) after latch", ev.hide.is_empty() and bool(g17._last_visibility.get(18, false)) and bool(g17._last_visibility.get(19, false)), str(ev.hide))
+	var g17r := SpawnGate.new()
+	g17r.setup(index[17], owner_index_for(lib, 17))
+	g17r.set_mode2_rehide_on_leave(true)
+	g17r.evaluate(Vector2(1050, 500), Rect2(0, 0, 1280, 720), hp17, dead17, false)
+	ev = g17r.evaluate(Vector2(1776, 500), Rect2(0, 0, 1280, 720), hp17, dead17, false)
+	check("s17 rehide switch: a18/a19 hide at anchor x (1776)", ev.hide.has(18) and ev.hide.has(19), str(ev.hide))
 
-	# ---- s50: only mode2 counter-example pair a3/a4 with 13px x gap: never both at same point
+	# ---- s50: mode2 a3/a4 with 13px x gap: latch once each, gap midpoint still hides before either latch
 	var g50 := SpawnGate.new()
-	g50.setup(index[50])
+	g50.setup(index[50], owner_index_for(lib, 50))
 	var st50 := hp_dead_for(index[50])
 	var hp50: Dictionary = st50["hp"]
 	var dead50: Dictionary = st50["dead"]
 	ev = g50.evaluate(Vector2(263, 51), Rect2(0, 0, 1280, 720), hp50, dead50, false)
 	check("s50 CF1 triggered", g50.is_triggered(1))
+	ev = g50.evaluate(Vector2(961, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
+	check("s50 gap midpoint shows neither a3 nor a4 before latch", not ev.show.has(3) and not ev.show.has(4) and not bool(g50._last_visibility.get(3, false)) and not bool(g50._last_visibility.get(4, false)), str(ev.show))
+	ev = g50.evaluate(Vector2(937, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
+	check("s50 a3 shows at box corner (937,400) and latches", ev.show.has(3) and g50._mode2_latched.has(3) and not g50._mode2_latched.has(4), str(ev.show))
+	ev = g50.evaluate(Vector2(961, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
+	check("s50 a3 remains visible at gap midpoint after latch; a4 still hidden", bool(g50._last_visibility.get(3, false)) and not bool(g50._last_visibility.get(4, false)))
+	ev = g50.evaluate(Vector2(968, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
+	check("s50 a4 shows at box corner (968,400) and latches while a3 stays", ev.show.has(4) and g50._mode2_latched.has(4) and bool(g50._last_visibility.get(3, false)), str(ev.show))
+	ev = g50.evaluate(Vector2(1000, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
+	check("s50 a3/a4 both remain visible outside boxes after latching", ev.hide.is_empty() and bool(g50._last_visibility.get(3, false)) and bool(g50._last_visibility.get(4, false)), str(ev.hide))
+	var g50r := SpawnGate.new()
+	g50r.setup(index[50], owner_index_for(lib, 50))
+	g50r.set_mode2_rehide_on_leave(true)
+	g50r.evaluate(Vector2(263, 51), Rect2(0, 0, 1280, 720), hp50, dead50, false)
 	var both_seen := false
 	for x in range(930, 1001):
-		var e2: Dictionary = g50.evaluate(Vector2(x, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
+		var e2: Dictionary = g50r.evaluate(Vector2(x, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
 		if e2.show.has(3) and e2.show.has(4):
 			both_seen = true
-	check("s50 mode2 a3/a4 never show on same tick across sweep", not both_seen)
-	ev = g50.evaluate(Vector2(961, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
-	check("s50 gap midpoint shows neither a3 nor a4", not ev.show.has(3) and not ev.show.has(4), str(ev.show))
+	check("s50 rehide switch: a3/a4 never show on same tick across sweep", not both_seen)
+	ev = g50r.evaluate(Vector2(961, 400), Rect2(0, 0, 1280, 720), hp50, dead50, false)
+	check("s50 rehide switch: gap midpoint shows neither a3 nor a4", not ev.show.has(3) and not ev.show.has(4), str(ev.show))
 
 	# ---- s32: boss a5 HP15000 -> 7000/4000 thresholds inclusive + latch on heal
 	var g32 := SpawnGate.new()
-	g32.setup(index[32])
+	g32.setup(index[32], owner_index_for(lib, 32))
 	var st32 := hp_dead_for(index[32])
 	var hp32: Dictionary = st32["hp"]
 	var dead32: Dictionary = st32["dead"]
@@ -174,7 +205,7 @@ func _init() -> void:
 
 	# ---- s55: 30000/20000/10000 tiers
 	var g55 := SpawnGate.new()
-	g55.setup(index[55])
+	g55.setup(index[55], owner_index_for(lib, 55))
 	var st55 := hp_dead_for(index[55])
 	var hp55: Dictionary = st55["hp"]
 	var dead55: Dictionary = st55["dead"]
@@ -195,7 +226,7 @@ func _init() -> void:
 
 	# ---- s38: 8000/6000/5000 tiers
 	var g38 := SpawnGate.new()
-	g38.setup(index[38])
+	g38.setup(index[38], owner_index_for(lib, 38))
 	var st38 := hp_dead_for(index[38])
 	var hp38: Dictionary = st38["hp"]
 	var dead38: Dictionary = st38["dead"]
@@ -212,7 +243,7 @@ func _init() -> void:
 
 	# ---- s188: 15000/10000 on a10; secondary 40 threshold targets a6/a7 -> a8/a9
 	var g188 := SpawnGate.new()
-	g188.setup(index[188])
+	g188.setup(index[188], owner_index_for(lib, 188))
 	var st188 := hp_dead_for(index[188])
 	var hp188: Dictionary = st188["hp"]
 	var dead188: Dictionary = st188["dead"]
@@ -267,7 +298,7 @@ func _init() -> void:
 	check("hidden override count == 18", hidden_count == 18, str(hidden_count))
 	# s90/a5: hidden orphan even when all actors dead except it and hero inside all boxes
 	var g90 := SpawnGate.new()
-	g90.setup(index[90])
+	g90.setup(index[90], owner_index_for(lib, 90))
 	var hp90 := {}; var dead90 := {}
 	for e in index[90]["enemies"]:
 		hp90[int(e["actor_index"])] = 0 if int(e["actor_index"]) != 5 else int(e["hp"])
@@ -277,7 +308,7 @@ func _init() -> void:
 	check("s90/a5 hidden_orphan never shows", not ev90.show.has(5) and not ev90.hide.has(5) and g90.is_default_hidden(5), str(ev90.show))
 	# ---- dual_gated s296/a9,a10
 	var g296 := SpawnGate.new()
-	g296.setup(index[296])
+	g296.setup(index[296], owner_index_for(lib, 296))
 	var hp296 := {}; var dead296 := {}
 	for e in index[296]["enemies"]:
 		hp296[int(e["actor_index"])] = int(e["hp"])
@@ -295,7 +326,75 @@ func _init() -> void:
 	ev296 = g296.evaluate(hero_in, Rect2(-5000, -5000, 1280, 720), hp296, dead296, false)
 	check("s296 dual_gated kids appear when dual parent a4 dead and target a6 dead", ev296.show.has(9) and ev296.show.has(10), str(ev296.show))
 
-	# ---- snapshot v3 / legacy v1+v2 compatibility / validator
+	# ---- Round 10 P1/P2 owner gate: s20 龙宫前殿3 (a0.raw19=29; owner CF29 rec15=1; non-owner CF8/22 rec15=0)
+	var g20 := SpawnGate.new()
+	g20.setup(index[20], owner_index_for(lib, 20))
+	check("s20 owner index == 29", g20.hero_owner_index == 29, str(g20.hero_owner_index))
+	var st20 := hp_dead_for(index[20])
+	var hp20: Dictionary = st20["hp"]
+	var dead20: Dictionary = st20["dead"]
+	var cf8_box: Array = []
+	var cf29_box: Array = []
+	for c in index[20]["cfs"]:
+		if int(c["actor_index"]) == 8: cf8_box = c["box"]
+		if int(c["actor_index"]) == 29: cf29_box = c["box"]
+	var cf8_center := Vector2((float(cf8_box[0]) + float(cf8_box[2])) * 0.5, (float(cf8_box[1]) + float(cf8_box[3])) * 0.5)
+	ev = g20.evaluate(cf8_center, Rect2(-5000, -5000, 1280, 720), hp20, dead20, false)
+	check("s20 owner gate: non-owner CF8/CF22 never trigger by hero point", not g20.is_triggered(8) and not g20.is_triggered(22), str(ev))
+	check("s20 owner gate: non-owner mode1 children stay hidden", not ev.show.has(5) and not ev.show.has(6) and not ev.show.has(7) and not ev.show.has(9) and not ev.show.has(23) and not ev.show.has(24) and ev.show.is_empty(), str(ev.show))
+	ev = g20.evaluate(Vector2(5000, 5000), Rect2(100, 40, 1280, 720), hp20, dead20, false)
+	check("s20 owner gate: owner CF29 triggers by camera rect", g20.is_triggered(29))
+	check("s20 owner gate: owner CF29 shows mode1 a27/a28 same frame", ev.show.has(27) and ev.show.has(28), str(ev.show))
+	check("s20 owner gate: non-owner CF8/CF22 still untriggered after CF29 trigger", not g20.is_triggered(8) and not g20.is_triggered(22))
+	check("s20 owner gate: non-owner mode1 children still hidden", not bool(g20._last_visibility.get(5, false)) and not bool(g20._last_visibility.get(23, false)))
+	var g20b := SpawnGate.new()
+	g20b.setup(index[20], owner_index_for(lib, 20))
+	g20b.set_cf_hero_owner_gate(false)
+	ev = g20b.evaluate(cf8_center, Rect2(-5000, -5000, 1280, 720), hp20, dead20, false)
+	check("s20 baseline gate=false: non-owner CF8 triggers by hero point", g20b.is_triggered(8))
+	check("s20 baseline gate=false: CF8 mode1 children show", ev.show.has(5) and ev.show.has(6) and ev.show.has(7) and ev.show.has(9), str(ev.show))
+
+	# ---- s210 owner CF1 (mode2 a4/a5 + mode1 a6/a7) vs non-owner CF15 (mode1 a11-13 + mode3 a14)
+	var g210 := SpawnGate.new()
+	g210.setup(index[210], owner_index_for(lib, 210))
+	var st210 := hp_dead_for(index[210])
+	var hp210: Dictionary = st210["hp"]
+	var dead210: Dictionary = st210["dead"]
+	ev = g210.evaluate(Vector2(419, 500), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
+	check("s210 owner CF1 triggers and mode2 a4/a5 show + latch", g210.is_triggered(1) and ev.show.has(4) and ev.show.has(5) and g210._mode2_latched.has(4) and g210._mode2_latched.has(5), str(ev.show))
+	check("s210 owner CF1 mode1 a6/a7 show same frame", ev.show.has(6) and ev.show.has(7), str(ev.show))
+	check("s210 non-owner CF15 not triggered and its children hidden", not g210.is_triggered(15) and not ev.show.has(11) and not ev.show.has(12) and not ev.show.has(13) and not ev.show.has(14), str(ev.show))
+	ev = g210.evaluate(Vector2(1000, 500), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
+	check("s210 mode2 a4/a5 stay visible after leaving their boxes", ev.hide.is_empty() and bool(g210._last_visibility.get(4, false)) and bool(g210._last_visibility.get(5, false)), str(ev.hide))
+	var g210b := SpawnGate.new()
+	g210b.setup(index[210], owner_index_for(lib, 210))
+	g210b.set_cf_hero_owner_gate(false)
+	ev = g210b.evaluate(Vector2(500, -30), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
+	check("s210 baseline gate=false: only non-owner CF15 in its box triggers a11-13", g210b.is_triggered(15) and not g210b.is_triggered(1) and ev.show.has(11) and ev.show.has(12) and ev.show.has(13), str(ev.show))
+
+	# ---- s342 owner CF20 mode2 a24; non-owner empty CF26 (slot->a21 kind44) must not arm
+	var g342 := SpawnGate.new()
+	g342.setup(index[342], owner_index_for(lib, 342))
+	var st342 := hp_dead_for(index[342])
+	var hp342: Dictionary = st342["hp"]
+	var dead342: Dictionary = st342["dead"]
+	ev = g342.evaluate(Vector2(200, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
+	check("s342 owner CF20 triggers and mode2 a24 shows + latches", g342.is_triggered(20) and ev.show.has(24) and g342._mode2_latched.has(24), str(ev.show))
+	check("s342 non-owner CF26 stays untriggered and a21 exit not released", not g342.is_triggered(26) and not g342.is_released(21))
+	ev = g342.evaluate(Vector2(1000, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
+	check("s342 mode2 a24 stays visible after leaving its box", ev.hide.is_empty() and bool(g342._last_visibility.get(24, false)), str(ev.hide))
+
+	# ---- hidden orphan priority: s90/a5 never latches/show even under parent CF; mode2 latch isolation
+	var g90c := SpawnGate.new()
+	g90c.setup(index[90], owner_index_for(lib, 90))
+	var hp90c := {}; var dead90c := {}
+	for e in index[90]["enemies"]:
+		hp90c[int(e["actor_index"])] = int(e.get("hp", 0))
+		dead90c[int(e["actor_index"])] = false
+	ev = g90c.evaluate(Vector2(500, 300), Rect2(-5000, -5000, 1280, 720), hp90c, dead90c, false)
+	check("s90 hidden_orphan a5 never latches into mode2/mode3", not g90c._mode3_latched.has(5) and not g90c._mode2_latched.has(5) and not bool(g90c._last_visibility.get(5, false)), str(ev.show))
+
+	# ---- Round 10 P6 snapshot v4 / legacy v1+v2+v3 compatibility / validator
 	var gate3 := SpawnGate.create(lib, 4, room4, state, {})
 	var st3 := hp_dead_for(index[4])
 	var hp3: Dictionary = st3["hp"]
@@ -306,18 +405,31 @@ func _init() -> void:
 	hp3[4] = 16001
 	gate3.evaluate(Vector2(965, 429), Rect2(0, 0, 1280, 720), hp3, dead3, false)
 	var snap: Dictionary = gate3.snapshot()
-	check("snapshot v3 has triggered [1], closed [], mode3_latched [3]", int(snap.version) == 3 and snap.triggered == [1] and snap.closed.is_empty() and snap.mode3_latched == [3], str(snap))
-	check("validate v3 ok", SpawnGate.validate_snapshot(lib, 4, snap) == "", SpawnGate.validate_snapshot(lib, 4, snap))
+	check("snapshot v4 has triggered [1], closed [], mode3_latched [3], mode2_latched []", int(snap.version) == 4 and snap.triggered == [1] and snap.closed.is_empty() and snap.mode3_latched == [3] and snap.mode2_latched.is_empty(), str(snap))
+	check("validate v4 ok", SpawnGate.validate_snapshot(lib, 4, snap) == "", SpawnGate.validate_snapshot(lib, 4, snap))
 	check("validate legacy v1 ok", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [1], "closed": [] }) == "")
 	check("validate legacy v2 ok (spawned all shown)", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [], "spawned": [3, 4, 8] }) == "", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [], "spawned": [3, 4, 8] }))
-	check("validate v4 rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4, "triggered": [1], "closed": [], "mode3_latched": [] }) != "")
+	check("validate legacy v3 ok (mode3_latched only)", SpawnGate.validate_snapshot(lib, 4, { "version": 3, "triggered": [1], "closed": [], "mode3_latched": [3] }) == "")
+	check("validate v5 rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 5, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [] }) != "")
+	check("validate v4 missing mode2_latched rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4, "triggered": [1], "closed": [], "mode3_latched": [] }) != "")
+	check("validate v4 missing mode3_latched rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4, "triggered": [1], "closed": [], "mode2_latched": [] }) != "")
+	check("validate v4 bad mode2 id rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [99] }) != "")
+	check("validate v4 non-mode2 id (a3 mode3) in mode2_latched rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [3] }) != "")
+	check("validate v4 duplicate mode2 id rejected", SpawnGate.validate_snapshot(lib, 9, { "version": 4, "triggered": [2], "closed": [], "mode3_latched": [], "mode2_latched": [3, 3] }) != "")
+	check("validate v4 extra spawned key rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [], "spawned": [] }) != "")
+	check("validate v4 string version rejected", SpawnGate.validate_snapshot(lib, 4, { "version": "4", "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [] }) != "")
+	check("validate v4 float version 4.5 rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4.5, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [] }) != "")
+	check("validate v4 bool version rejected", SpawnGate.validate_snapshot(lib, 4, { "version": true, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [] }) != "")
+	check("validate v4 non-array mode2_latched rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 4, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": 3 }) != "")
 	check("validate v3 missing mode3_latched rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 3, "triggered": [1], "closed": [] }) != "")
 	check("validate v3 bad latched id rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 3, "triggered": [1], "closed": [], "mode3_latched": [99] }) != "")
 	check("validate v3 non-mode3 latched id (a4 mode1) rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 3, "triggered": [1], "closed": [], "mode3_latched": [4] }) != "")
 	check("validate v3 duplicate latched rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 3, "triggered": [1], "closed": [], "mode3_latched": [3, 3] }) != "")
+	check("validate v3 with mode2_latched key rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 3, "triggered": [1], "closed": [], "mode3_latched": [], "mode2_latched": [] }) != "")
 	check("validate v2 missing spawned rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [] }) != "")
 	check("validate v2 bad spawned id rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [], "spawned": [99] }) != "")
 	check("validate v2 with mode3_latched key rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [], "spawned": [], "mode3_latched": [] }) != "")
+	check("validate v2 with mode2_latched key rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 2, "triggered": [1], "closed": [], "spawned": [], "mode2_latched": [] }) != "")
 	check("validate v1 extra spawned rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [1], "closed": [], "spawned": [] }) != "")
 	check("validate bad cf id rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [99], "closed": [] }) != "")
 	check("validate closed not subset rejected", SpawnGate.validate_snapshot(lib, 4, { "version": 1, "triggered": [], "closed": [1] }) != "")
@@ -333,28 +445,53 @@ func _init() -> void:
 			other_scene = int(sid); break
 	check("validate wrong scene rejects foreign CF id", other_scene > 0 and SpawnGate.validate_snapshot(lib, other_scene, snap) != "", "scene=%d msg=%s" % [other_scene, SpawnGate.validate_snapshot(lib, other_scene, snap) if other_scene > 0 else ""])
 	var gate4 := SpawnGate.create(lib, 4, room4, state, {})
-	check("restore v3 ok", gate4.restore_state(snap))
-	check("restore v3 re-triggers", gate4.is_triggered(1))
+	check("restore v4 ok", gate4.restore_state(snap))
+	check("restore v4 re-triggers", gate4.is_triggered(1))
 	ev = gate4.evaluate(Vector2(10, 700), Rect2(2000, 2000, 1280, 720), hp3, dead3, false)
-	check("restore v3: mode3 a3 stays latched, mode1 a4 and mode5 a8 show", ev.show.has(3) and ev.show.has(4) and ev.show.has(8) and not ev.show.has(5) and not ev.show.has(7), str(ev.show))
-	# legacy v2 restore migrates only mode3 latch; mode1 rebuilt from triggered; mode2 re-eval box
+	check("restore v4: mode3 a3 stays latched, mode1 a4 and mode5 a8 show", ev.show.has(3) and ev.show.has(4) and ev.show.has(8) and not ev.show.has(5) and not ev.show.has(7), str(ev.show))
+	# legacy v3 restore keeps mode3 latch only; mode2 starts empty
+	var gate4v3 := SpawnGate.create(lib, 4, room4, state, {})
+	check("restore legacy v3 ok", gate4v3.restore_state({ "version": 3, "triggered": [1], "closed": [], "mode3_latched": [3] }))
+	check("legacy v3 keeps mode3 a3 and empty mode2 latch", gate4v3._mode3_latched.has(3) and gate4v3._mode2_latched.is_empty())
+	# legacy v2 restore migrates mode3 latch; mode1 rebuilt from triggered; mode2 migrated when present
 	var gate5 := SpawnGate.create(lib, 4, room4, state, {})
 	check("restore legacy v2 ok", gate5.restore_state({ "version": 2, "triggered": [1], "closed": [], "spawned": [3, 4, 8] }))
-	check("legacy v2 restore migrates only mode3 a3 latch", gate5._mode3_latched.has(3) and not gate5._mode3_latched.has(4) and not gate5._mode3_latched.has(8), str(gate5._mode3_latched))
+	check("legacy v2 restore migrates only mode3 a3 latch", gate5._mode3_latched.has(3) and not gate5._mode2_latched.has(4) and not gate5._mode2_latched.has(8), str(gate5._mode3_latched))
 	ev = gate5.evaluate(Vector2(10, 700), Rect2(2000, 2000, 1280, 720), hp3, dead3, false)
 	check("legacy v2 restore: a3 latched, a4 via parent CF, a8 mode5", ev.show.has(3) and ev.show.has(4) and ev.show.has(8), str(ev.show))
-	# legacy v2 with mode2 a3 id on s9 must NOT lock a3 permanently when outside its box
+	# legacy v2 with mode2 a3 id on s9 migrates into mode2 latch (P6 #4)
 	var g9b := SpawnGate.new()
-	g9b.setup(index[9])
+	g9b.setup(index[9], owner_index_for(lib, 9))
 	var st9b := hp_dead_for(index[9])
 	var hp9b: Dictionary = st9b["hp"]
 	var dead9b: Dictionary = st9b["dead"]
 	check("restore legacy v2 s9 ok", g9b.restore_state({ "version": 2, "triggered": [2], "closed": [], "spawned": [3, 20, 21] }))
+	check("legacy v2 mode2 a3 migrates into mode2 latch", g9b._mode2_latched.has(3) and not g9b._mode3_latched.has(3), str(g9b._mode2_latched))
 	ev = g9b.evaluate(Vector2(300, 500), Rect2(2000, 2000, 1280, 720), hp9b, dead9b, false)
-	check("legacy v2 mode2 a3 not latched: hidden outside its box", not ev.show.has(3) and not bool(g9b._last_visibility.get(3, false)) and not g9b._mode3_latched.has(3), str(ev.show))
+	check("legacy v2 mode2 a3 stays visible outside its box after restore", ev.show.has(3) and bool(g9b._last_visibility.get(3, false)), str(ev.show))
+	# legacy v3 on s9 has no mode2 latch: first tick re-evaluates, then latches on box hit
+	var g9c := SpawnGate.new()
+	g9c.setup(index[9], owner_index_for(lib, 9))
+	check("restore legacy v3 s9 ok", g9c.restore_state({ "version": 3, "triggered": [2], "closed": [], "mode3_latched": [] }))
+	ev = g9c.evaluate(Vector2(300, 500), Rect2(2000, 2000, 1280, 720), hp9b, dead9b, false)
+	check("legacy v3 mode2 a3 hidden outside box (no mode2 latch recorded)", not ev.show.has(3) and not bool(g9c._last_visibility.get(3, false)) and g9c._mode2_latched.is_empty(), str(ev.show))
+	ev = g9c.evaluate(Vector2(651, 400), Rect2(2000, 2000, 1280, 720), hp9b, dead9b, false)
+	check("legacy v3 mode2 a3 latches on first box hit", ev.show.has(3) and g9c._mode2_latched.has(3), str(ev.show))
+	# v4 s9 roundtrip preserves mode2 latch
+	var st9c := hp_dead_for(index[9])
+	var g9d := SpawnGate.new()
+	g9d.setup(index[9], owner_index_for(lib, 9))
+	g9d.evaluate(Vector2(651, 400), Rect2(0, 0, 1280, 720), st9c["hp"], st9c["dead"], false)
+	var snap9: Dictionary = g9d.snapshot()
+	check("s9 v4 snapshot records mode2_latched [3]", int(snap9.version) == 4 and snap9.mode2_latched == [3] and SpawnGate.validate_snapshot(lib, 9, snap9) == "", str(snap9))
+	var g9e := SpawnGate.new()
+	g9e.setup(index[9], owner_index_for(lib, 9))
+	check("restore v4 s9 roundtrip ok", g9e.restore_state(snap9))
+	ev = g9e.evaluate(Vector2(300, 500), Rect2(0, 0, 1280, 720), st9c["hp"], st9c["dead"], false)
+	check("restore v4 s9 keeps mode2 a3 visible outside its box", bool(g9e._last_visibility.get(3, false)) and g9e._mode2_latched.has(3), str(ev))
 	# legacy v2 with hidden orphan in spawned must stay hidden
 	var g90b := SpawnGate.new()
-	g90b.setup(index[90])
+	g90b.setup(index[90], owner_index_for(lib, 90))
 	var hp90b := {}; var dead90b := {}
 	for e in index[90]["enemies"]:
 		hp90b[int(e["actor_index"])] = int(e.get("hp", 0))
@@ -362,6 +499,15 @@ func _init() -> void:
 	g90b.restore_state({ "version": 2, "triggered": [], "closed": [], "spawned": [5] })
 	ev = g90b.evaluate(Vector2(500, 300), Rect2(-5000, -5000, 1280, 720), hp90b, dead90b, false)
 	check("legacy v2 hidden_orphan id in spawned stays hidden", not ev.show.has(5) and not bool(g90b._last_visibility.get(5, false)))
+	# restore width: missing spawn_gate (empty dict) resets to default and succeeds; bad types fail cleanly
+	var g9empty := SpawnGate.new()
+	g9empty.setup(index[9], owner_index_for(lib, 9))
+	check("restore empty dict (old save without spawn_gate) succeeds as default", g9empty.restore_state({}) and g9empty.snapshot() == SpawnGate.default_snapshot(), str(g9empty.snapshot()))
+	check("restore string version rejected", not g9empty.restore_state({ "version": "4", "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [] }))
+	check("restore float 4.5 version rejected", not g9empty.restore_state({ "version": 4.5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [] }))
+	check("restore bool version rejected", not g9empty.restore_state({ "version": true, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [] }))
+	check("restore non-array triggered rejected", not g9empty.restore_state({ "version": 4, "triggered": 2, "closed": [], "mode3_latched": [], "mode2_latched": [] }))
+	check("restore v4 missing latch keys defaults to []", g9empty.restore_state({ "version": 4, "triggered": [2], "closed": [] }) and g9empty._mode2_latched.is_empty() and g9empty._mode3_latched.is_empty())
 
 	print("GATE_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(0 if failed == 0 else 1)

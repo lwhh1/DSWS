@@ -173,6 +173,7 @@ func _ready ( ) -> void :
  active_stage = saves . state . get ( "active_stage" , { } )
  pending_xp = int ( saves . state . get ( "pending_xp" , 0 ) )
  hero = world . hero
+ world . set_camera_view ( GameDisplay . view_rect ( get_viewport ( ) ) . size , Vector2 . ONE * _screen_zoom ( ) )
  var restore_started = Time . get_ticks_usec ( )
  if dense_restore :
   _place_room_camera ( )
@@ -406,6 +407,7 @@ func _physics_process ( delta : float ) -> void :
   if world . ticks - world . room_start_tick < 40 and not active_stage . is_empty ( ) and OS . has_feature ( "android" ) :
    opening_profile = { "start_usec" : world_started }
   world . camera_center = camera . position
+  world . set_camera_view ( GameDisplay . view_rect ( get_viewport ( ) ) . size , camera . zoom )
   world . ui_busy = menu_open or ( overlay != null and is_instance_valid ( overlay ) )
   world . tick ( direction , opening_profile , trace_dense )
   world_usec = Time . get_ticks_usec ( ) - world_started
@@ -970,6 +972,7 @@ func _apply_profile ( store : SaveStore , keep_page : bool ) -> void :
  pending_xp = int ( saves . state . get ( "pending_xp" , 0 ) )
  script_service . bind_scene ( current_scene )
  world . load_room ( content , current_scene , saves . state , Vector2 ( saves . state . position [ 0 ] , saves . state . position [ 1 ] ) )
+ world . set_camera_view ( GameDisplay . view_rect ( get_viewport ( ) ) . size , Vector2 . ONE * _screen_zoom ( ) )
  world . restore ( saves . state . get ( "combat" , { } ) )
  world . batched_control_art = OS . has_feature ( "android" )
  hero = world . hero
@@ -1556,6 +1559,7 @@ func _open_room ( id : int , entry : Vector2 = Vector2 ( -1 , -1 ) , prepared : 
  next . combat = world . snapshot ( )
  if not saves . commit ( next ) :
   world . load_room ( content , previous_scene , saves . state )
+  world . set_camera_view ( GameDisplay . view_rect ( get_viewport ( ) ) . size , Vector2 . ONE * _screen_zoom ( ) )
   world . restore ( previous_combat )
   world . batched_control_art = OS . has_feature ( "android" )
   hero = world . hero

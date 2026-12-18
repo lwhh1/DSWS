@@ -88,6 +88,8 @@ var _spawn_amount : int
 var _spawn_speed : int
 var spawn_gate : SpawnGate
 var camera_center : Vector2 = Vector2 . ZERO
+var camera_view_size : Vector2 = SpawnGate . VIEW_SIZE
+var camera_zoom : Vector2 = Vector2 . ONE
 var ui_busy : bool = false
 var _enemy_stat_percent : int
 var _group_index : Dictionary = { }
@@ -621,6 +623,24 @@ func _refresh_exits ( ) -> void :
 func _exit_released ( portal : Dictionary ) -> bool :
  if spawn_gate == null : return true
  return spawn_gate . is_exit_released ( int ( portal . get ( "actor" , -1 ) ) )
+func set_camera_view ( view_size : Vector2 , zoom : Vector2 ) -> void :
+ if view_size . x > 0.0 and view_size . y > 0.0 and is_finite ( view_size . x ) and is_finite ( view_size . y ) :
+  camera_view_size = view_size
+ else :
+  camera_view_size = SpawnGate . VIEW_SIZE
+ if zoom . x > 1e-6 and zoom . y > 1e-6 and is_finite ( zoom . x ) and is_finite ( zoom . y ) :
+  camera_zoom = zoom
+ else :
+  camera_zoom = Vector2 . ONE
+func camera_world_rect ( ) -> Rect2 :
+ var view_size = camera_view_size
+ if view_size . x <= 0.0 or view_size . y <= 0.0 or not is_finite ( view_size . x ) or not is_finite ( view_size . y ) :
+  view_size = SpawnGate . VIEW_SIZE
+ var zoom = camera_zoom
+ if zoom . x <= 1e-6 or zoom . y <= 1e-6 or not is_finite ( zoom . x ) or not is_finite ( zoom . y ) :
+  zoom = Vector2 . ONE
+ var half = view_size / ( zoom * 2.0 )
+ return Rect2 ( camera_center - half , view_size / zoom )
 func _step_spawn_gate ( ) -> void :
  if spawn_gate == null : return
  var by_actor : Dictionary = { }
@@ -631,7 +651,7 @@ func _step_spawn_gate ( ) -> void :
   by_actor [ fighter . editor_id ] = fighter
   hp [ fighter . editor_id ] = int ( fighter . stats . hp )
   dead [ fighter . editor_id ] = fighter . dead
- var camera_rect = Rect2 ( camera_center - Vector2 ( 640 , 360 ) , Vector2 ( 1280 , 720 ) )
+ var camera_rect = camera_world_rect ( )
  var events : Dictionary = spawn_gate . evaluate ( hero . position , camera_rect , hp , dead , ui_busy )
  for id in events . show :
   var shown = by_actor . get ( id , null )
@@ -1941,7 +1961,7 @@ func restore ( saved : Dictionary , tree : SceneTree = null ) -> void :
   victory_ticks = clampi ( int ( saved . get ( "victory_ticks" , 0 ) ) , 0 , SettlementRules . VICTORY_TICKS )
   _defeat_regulars_after_boss ( )
  if spawn_gate != null :
-  spawn_gate . restore_state ( saved . get ( "spawn_gate" , { } ) )
+  spawn_gate . restore_state ( saved . get ( "spawn_gate" , SpawnGate . default_snapshot ( ) ) )
   _step_spawn_gate ( )
  _refresh_exits ( )
  _restore_skill_links ( saved . get ( "skill_links" , [ ] ) )

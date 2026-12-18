@@ -86,3 +86,21 @@
 - **文档**：`04_按怪独立判定修复_20261217.md` 已标注被第 8 轮推翻；新增 `05_第8轮位置判定与血量阈值修复_20261217.md`（含四路子线程核对纪要、改动、验收覆盖、测试数字与限制）；本节为最终口径。
 - 未启动游戏界面；验收清单 #13 的 boss/精英金边肉眼核对留待用户实机确认。
 
+## 8. 2026-12-18 第 10 轮修复（最终口径，替代 §7 中 mode2 每帧重隐与无归属门口径）
+
+依据 `/home/user/XYDS_work/round10_pkg/extracted/10_出怪系统/`（`第10轮_未定项讨论结果_20261217.md`、`裁决/_总裁定_轮10.md`、`裁决/_勘误补丁_轮10.md`、`裁决/验收清单_轮10.md`、`debate/P1…P6/r3_*.md`），先并行只读子线程核对 P1/P2、P3/P4、P5、P6，并由主线程完成全库静态复核与“龙宫前殿3”场景核对，再统一落地：
+
+- **P1/P2 归属门与无接力**：`hero_owner_index = a0.raw[19]`（`SpawnGate.hero_owner_index_from_room` 读 cat3 英雄演员 values[19]）；`cf_hero_owner_gate` 默认 **true**；`evaluate()` 在几何判定前比较 `hero_owner_index == CF.actor_index`，非 owner CF 不触发、不接力，其 mode1/2/3 子怪恒隐。`cf_hero_owner_gate=false` 仅作可玩化/回归基线；数据缺口（owner_index<0）时 `create()` fail-open 到基线，全库 226/226 场均有 a0.raw19。关门只释放自身 ok 槽 kind44 门，不建 CF→CF 边。
+- **P3/P4 mode2 一次性闩**：mode2 首次进入自身框显示后写入 `_mode2_latched`，之后离框不重隐；默认 `mode2_rehide_on_leave=false`，置 true 才恢复第 8 轮每帧重判/离框隐藏基线。`hidden_orphan`/`dead_hidden` 先于锁存拦截且永不锁存。P4 死亡→CF 关门现有主链符合原版，无需改逻辑。
+- **P5 相机视口**：`CombatArena` 新增 `camera_view_size`/`camera_zoom`、`set_camera_view()`、`camera_world_rect()`：`half=view/(2*zoom)`、`Rect2(camera_center-half, view/zoom)`；`main.gd` 在启动/读档/回滚 `restore` 前及每帧 tick 前同步 `GameDisplay.view_rect(get_viewport()).size` 与 `camera.zoom`；异常回退 1280×720/zoom1。`rec15=0` 仍用 `hero.position`；`_hero_camera_target()` 的 `-200` 未改。
+- **P6 存档兼容**：快照升 **v4**（`version/triggered/closed/mode3_latched/mode2_latched`）；`restore_state()` 兼容 v1/v2/v3/v4 与空字典旧档默认；`validate_snapshot()` 按版本严格白名单/类型/id/mode/override 校验；`SaveValidator._combat()` 门控场景缺 `spawn_gate` 改为 `default_snapshot()` 后走完整校验（不跳过校验），非门控场景带 `spawn_gate` 仍拒绝。
+- **数据**：第 10 轮包未携带新 `spawn_runtime.json`，r8-1 JSON/SHA256 与 bin/SHA256 均保持不变（临时重编 `cmp` 字节一致）；r8-1 中旧 `defaults.cf_hero_owner_gate=false` 等字段不被 GDScript 消费，代码默认按第 10 轮为 true。
+- **测试（Godot 4.7.2 headless，`build/dsxy`）**：
+  - `test_gate_unit.gd`：**149 passed / 0 failed**（owner 门 s20/s210/s342、mode2 latch 与 rehide 开关、s90 hidden_orphan、v4 快照/校验/恢复、v1/v2/v3 兼容、空档默认、严格版本/类型）。
+  - `test_arena_integration.gd`：**79 passed / 0 failed**（s4/s9/s14/s20/s90/s296、P5 默认/1560×720/1600×720/1280×960 zoom1.176/非法回退与 s20 CF29 宽屏/4:3 边界、SaveValidator 缺 spawn_gate 与 v1–v4 兼容）。
+  - `test_bulk_scenes.gd`：**21 passed / 0 failed**。
+  - `test_all_scenes_runtime.gd`：**8/8 类通过 / 0 failed**（226 场景、439 CF owner 226/nonowner 213、2290 敌、mode2 187 owner 174/nonowner 13、mode3 693 nonowner 73；同时验证 gate=false + mode2 rehide=true 基线 439 CF；8 类失败计数全 0）。
+  - `compile_spawn_runtime.gd` 重编到临时文件与仓库 `spawn_runtime.bin` `cmp` 完全一致（SHA256 `6870437a75a5c1ed021797678447a196742ff72b5a5840b1e12500961b97b287`）；`main.gd`/`game_display.gd` `load()` 解析 2/2 OK。
+- **文档**：新增 `06_第10轮归属门_mode2锁存_相机视口_20261218.md`（含 P1/P2、P3/P4、P5、P6 子线程纪要、全库复核、龙宫前殿3=s20 分析、改动/测试/风险）；`05` 顶部加注历史口径说明；本节为当前最终口径。
+- 未启动游戏界面；真机画面/build 验收留待用户。
+

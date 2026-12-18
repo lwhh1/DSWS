@@ -1,5 +1,5 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-ALL_SCENES_RUNTIME checked_scenes=226 cf=439 enemies=2290 mode2=187 mode3=693
-ALL_SCENES_RUNTIME failures setup=0 initial=0 trigger=0 far=0 mode2=0 mode3=0 snapshot=0
-ALL_SCENES_RUNTIME passed=7 failed=0
+ALL_SCENES_RUNTIME checked_scenes=226 cf=439 owner_cf=226 nonowner_cf=213 enemies=2290 mode2=187 mode2_owner=174 mode2_nonowner=13 mode3=693 mode3_nonowner=73 baseline_cf=439
+ALL_SCENES_RUNTIME failures setup=0 initial=0 trigger=0 far=0 mode2=0 mode3=0 snapshot=0 baseline=0
+ALL_SCENES_RUNTIME passed=8 failed=0

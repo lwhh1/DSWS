@@ -1,46 +1,54 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 PASS read_json spawn_runtime r8-1 scenes=226 schema=r8-1
-PASS applies s4 true 
-PASS applies spawn_options false 
-PASS applies money false 
-PASS applies god_fight false 
-PASS applies boss_rush false 
-PASS applies trial false 
-PASS applies training 220 false 
-PASS applies ending 318 false 
-PASS applies town flags false 
+PASS applies s4 true
+PASS applies spawn_options false
+PASS applies money false
+PASS applies god_fight false
+PASS applies boss_rush false
+PASS applies trial false
+PASS applies training 220 false
+PASS applies ending 318 false
+PASS applies town flags false
 PASS gate s4 created cf=1 en=5
 PASS s4 before trigger only mode5 a8 visible { "show": [8], "hide": [], "released": [], "closed": [], "changed": false }
-PASS s4 boundary point triggers CF1 (inclusive) 
+PASS s4 boundary point triggers CF1 (inclusive)
 PASS s4 CF trigger shows mode1 a4 same frame (pure parent gate) [4]
 PASS s4 CF trigger alone still hides mode3 a3/a5/a7 [4]
 PASS s4 mode1 a4/mode5 a8 visible after trigger { 3: false, 4: true, 5: false, 7: false, 8: true }
 PASS s4 mode1 a4 stays visible away from anchor { "show": [], "hide": [], "released": [], "closed": [], "changed": false }
-PASS s4 exit not released while children alive 
+PASS s4 exit not released while children alive
 PASS s4 a3 appears at hp<=16000 (inclusive) [3]
 PASS s4 mode3 latch records a3 only { 3: true }
 PASS s4 a3 stays shown after target heals above threshold (mode3 latch) []
-PASS s4 ui_busy blocks close 
+PASS s4 ui_busy blocks close
 PASS s4 closes when all children dead and releases exit a2 { "show": [], "hide": [], "released": [2], "closed": [1], "changed": true }
 PASS s14 initial only mode5 a16 visible [16]
-PASS s14 CF4 boundary triggers 
+PASS s14 CF4 boundary triggers
 PASS s14 CF4 trigger shows mode1 a8/a9/a21 same frame [8, 9, 21]
 PASS s14 mode1 a8/a9 visible same tick without anchor visit { 5: false, 6: false, 7: false, 8: true, 9: true, 16: true, 21: true, 22: false, 23: false }
 PASS s14 mode3 a5/a6/a7/a22/a23 stay hidden [8, 9, 21]
 PASS s9 CF2 triggered at (300,500); only mode5 20/21 show [20, 21]
-PASS s9 a3 shows at box corner (651,400) inclusive [3]
-PASS s9 a3 hides when hero point leaves box to (650,400) [3]
-PASS s9 a3 re-shows at opposite box corner (713,759) { "show": [3, 4], "hide": [], "released": [], "closed": [], "changed": false }
-PASS s9 a3 hides just outside right edge (713.01,759) [3]
-PASS s9 outside all mode2 boxes: a3/a4 both hidden [4]
-PASS s9 overlapping mode2 boxes a3/a4 both visible at overlap point (682,500) [3, 4]
+PASS s9 a3 shows at box corner (651,400) inclusive and latches [3]
+PASS s9 a3 stays visible after leaving box to (650,400) (mode2 latch, no hide) []
+PASS s9 a4 still hidden outside its box
+PASS s9 a4 shows in overlapping box at (713,759) and latches while a3 stays [4]
+PASS s9 a3/a4 both stay visible outside all boxes after latching []
+PASS s9 rehide switch: a3 shows at (651,400)
+PASS s9 rehide switch: a3 hides at (650,400)
+PASS s9 rehide switch: outside boxes a3/a4 hidden
 PASS s9 mode3 a5 shows when target a3 dies [5]
 PASS s17 mode2 a18/a19 show together at common column (1050,500) [18, 19, 23]
-PASS s17 mode2 a18/a19 hide at their anchor x (1776 not in boxes) [18, 19]
-PASS s50 CF1 triggered 
-PASS s50 mode2 a3/a4 never show on same tick across sweep 
-PASS s50 gap midpoint shows neither a3 nor a4 []
+PASS s17 a18/a19 stay visible at anchor x (1776) after latch []
+PASS s17 rehide switch: a18/a19 hide at anchor x (1776) [18, 19]
+PASS s50 CF1 triggered
+PASS s50 gap midpoint shows neither a3 nor a4 before latch []
+PASS s50 a3 shows at box corner (937,400) and latches [3]
+PASS s50 a3 remains visible at gap midpoint after latch; a4 still hidden
+PASS s50 a4 shows at box corner (968,400) and latches while a3 stays [4]
+PASS s50 a3/a4 both remain visible outside boxes after latching []
+PASS s50 rehide switch: a3/a4 never show on same tick across sweep
+PASS s50 rehide switch: gap midpoint shows neither a3 nor a4 []
 PASS s32 CF4 trigger shows mode1 a5 and mode5 a23 [5, 23]
 PASS s32 th7000 not shown at HP7001 []
 PASS s32 th7000 shown at HP7000 inclusive [19, 22]
@@ -57,42 +65,88 @@ PASS s38 HP6000 shows a11/a12 [11, 12]
 PASS s38 HP5000 shows a6/a7 [6, 7]
 PASS s188 HP15000 shows a11/a12 [11, 12]
 PASS s188 HP10000 shows a6/a7 [6, 7]
-PASS s188 a8 hidden at target a6 HP41 
+PASS s188 a8 hidden at target a6 HP41
 PASS s188 a8 shown at target a6 HP40 [8]
-PASS s188 a8 latch stays after a6 heals 
+PASS s188 a8 latch stays after a6 heals
 PASS s188 a9 shown at target a7 HP40 [9]
-PASS rec15=1 not triggered far away 
-PASS rec15=1 triggered at touching edge 
+PASS rec15=1 not triggered far away
+PASS rec15=1 triggered at touching edge
 PASS hidden override count == 18 18
 PASS s90/a5 hidden_orphan never shows []
 PASS s296 dual_gated kids hidden while dual parent alive [4, 5, 6]
 PASS s296 dual_gated kids still hidden after only dual parent dead (target a6 alive) []
 PASS s296 dual_gated kids appear when dual parent a4 dead and target a6 dead [3, 9, 10]
-PASS snapshot v3 has triggered [1], closed [], mode3_latched [3] { "version": 3, "triggered": [1], "closed": [], "mode3_latched": [3] }
-PASS validate v3 ok 
-PASS validate legacy v1 ok 
-PASS validate legacy v2 ok (spawned all shown) 
-PASS validate v4 rejected 
-PASS validate v3 missing mode3_latched rejected 
-PASS validate v3 bad latched id rejected 
-PASS validate v3 non-mode3 latched id (a4 mode1) rejected 
-PASS validate v3 duplicate latched rejected 
-PASS validate v2 missing spawned rejected 
-PASS validate v2 bad spawned id rejected 
-PASS validate v2 with mode3_latched key rejected 
-PASS validate v1 extra spawned rejected 
-PASS validate bad cf id rejected 
-PASS validate closed not subset rejected 
-PASS validate extra key rejected 
-PASS validate non dict rejected 
+PASS s20 owner index == 29 29
+PASS s20 owner gate: non-owner CF8/CF22 never trigger by hero point { "show": [], "hide": [], "released": [], "closed": [], "changed": false }
+PASS s20 owner gate: non-owner mode1 children stay hidden []
+PASS s20 owner gate: owner CF29 triggers by camera rect
+PASS s20 owner gate: owner CF29 shows mode1 a27/a28 same frame [27, 28]
+PASS s20 owner gate: non-owner CF8/CF22 still untriggered after CF29 trigger
+PASS s20 owner gate: non-owner mode1 children still hidden
+PASS s20 baseline gate=false: non-owner CF8 triggers by hero point
+PASS s20 baseline gate=false: CF8 mode1 children show [5, 6, 7, 9, 23, 24]
+PASS s210 owner CF1 triggers and mode2 a4/a5 show + latch [4, 5, 6, 7]
+PASS s210 owner CF1 mode1 a6/a7 show same frame [4, 5, 6, 7]
+PASS s210 non-owner CF15 not triggered and its children hidden [4, 5, 6, 7]
+PASS s210 mode2 a4/a5 stay visible after leaving their boxes []
+PASS s210 baseline gate=false: only non-owner CF15 in its box triggers a11-13 [11, 12, 13]
+PASS s342 owner CF20 triggers and mode2 a24 shows + latches [24, 25]
+PASS s342 non-owner CF26 stays untriggered and a21 exit not released
+PASS s342 mode2 a24 stays visible after leaving its box []
+PASS s90 hidden_orphan a5 never latches into mode2/mode3 [6, 7, 8, 9]
+PASS snapshot v4 has triggered [1], closed [], mode3_latched [3], mode2_latched [] { "version": 4, "triggered": [1], "closed": [], "mode3_latched": [3], "mode2_latched": [] }
+PASS validate v4 ok
+PASS validate legacy v1 ok
+PASS validate legacy v2 ok (spawned all shown)
+PASS validate legacy v3 ok (mode3_latched only)
+PASS validate v5 rejected
+PASS validate v4 missing mode2_latched rejected
+PASS validate v4 missing mode3_latched rejected
+PASS validate v4 bad mode2 id rejected
+PASS validate v4 non-mode2 id (a3 mode3) in mode2_latched rejected
+PASS validate v4 duplicate mode2 id rejected
+PASS validate v4 extra spawned key rejected
+PASS validate v4 string version rejected
+PASS validate v4 float version 4.5 rejected
+PASS validate v4 bool version rejected
+PASS validate v4 non-array mode2_latched rejected
+PASS validate v3 missing mode3_latched rejected
+PASS validate v3 bad latched id rejected
+PASS validate v3 non-mode3 latched id (a4 mode1) rejected
+PASS validate v3 duplicate latched rejected
+PASS validate v3 with mode2_latched key rejected
+PASS validate v2 missing spawned rejected
+PASS validate v2 bad spawned id rejected
+PASS validate v2 with mode3_latched key rejected
+PASS validate v2 with mode2_latched key rejected
+PASS validate v1 extra spawned rejected
+PASS validate bad cf id rejected
+PASS validate closed not subset rejected
+PASS validate extra key rejected
+PASS validate non dict rejected
 PASS validate wrong scene rejects foreign CF id scene=9 msg=出怪门控触发状态无效。
-PASS restore v3 ok 
-PASS restore v3 re-triggers 
-PASS restore v3: mode3 a3 stays latched, mode1 a4 and mode5 a8 show [3, 4, 8]
-PASS restore legacy v2 ok 
+PASS restore v4 ok
+PASS restore v4 re-triggers
+PASS restore v4: mode3 a3 stays latched, mode1 a4 and mode5 a8 show [3, 4, 8]
+PASS restore legacy v3 ok
+PASS legacy v3 keeps mode3 a3 and empty mode2 latch
+PASS restore legacy v2 ok
 PASS legacy v2 restore migrates only mode3 a3 latch { 3: true }
 PASS legacy v2 restore: a3 latched, a4 via parent CF, a8 mode5 [3, 4, 8]
-PASS restore legacy v2 s9 ok 
-PASS legacy v2 mode2 a3 not latched: hidden outside its box [20, 21]
-PASS legacy v2 hidden_orphan id in spawned stays hidden 
-GATE_UNIT passed=95 failed=0
+PASS restore legacy v2 s9 ok
+PASS legacy v2 mode2 a3 migrates into mode2 latch { 3: true }
+PASS legacy v2 mode2 a3 stays visible outside its box after restore [3, 20, 21]
+PASS restore legacy v3 s9 ok
+PASS legacy v3 mode2 a3 hidden outside box (no mode2 latch recorded) [20, 21]
+PASS legacy v3 mode2 a3 latches on first box hit [3]
+PASS s9 v4 snapshot records mode2_latched [3] { "version": 4, "triggered": [2], "closed": [], "mode3_latched": [], "mode2_latched": [3] }
+PASS restore v4 s9 roundtrip ok
+PASS restore v4 s9 keeps mode2 a3 visible outside its box { "show": [3, 20, 21], "hide": [], "released": [], "closed": [], "changed": false }
+PASS legacy v2 hidden_orphan id in spawned stays hidden
+PASS restore empty dict (old save without spawn_gate) succeeds as default { "version": 4, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [] }
+PASS restore string version rejected
+PASS restore float 4.5 version rejected
+PASS restore bool version rejected
+PASS restore non-array triggered rejected
+PASS restore v4 missing latch keys defaults to []
+GATE_UNIT passed=149 failed=0
