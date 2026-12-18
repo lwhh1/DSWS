@@ -88,7 +88,7 @@
 
 ## 8. 2026-12-18 第 10 轮修复（最终口径，替代 §7 中 mode2 每帧重隐与无归属门口径）
 
-依据 `/home/user/XYDS_work/round10_pkg/extracted/10_出怪系统/`（`第10轮_未定项讨论结果_20261217.md`、`裁决/_总裁定_轮10.md`、`裁决/_勘误补丁_轮10.md`、`裁决/验收清单_轮10.md`、`debate/P1…P6/r3_*.md`），先并行只读子线程核对 P1/P2、P3/P4、P5、P6，并由主线程完成全库静态复核与“龙宫前殿3”场景核对，再统一落地：
+依据 `/home/user/XYDS_work/round10_pkg/extracted/10_出怪系统/`（`第10轮_未定项讨论结果_20261217.md`、`裁决/_总裁定_轮10.md`、`裁决/_勘误补丁_轮10.md`、`裁决/验收清单_轮10.md`、`debate/P1…P6/r3_*.md`），先并行 5 路只读子线程核对 P1/P2、P3/P4、P5、P6、全库与“龙宫前殿3”，确认结论后再统一落地：
 
 - **P1/P2 归属门与无接力**：`hero_owner_index = a0.raw[19]`（`SpawnGate.hero_owner_index_from_room` 读 cat3 英雄演员 values[19]）；`cf_hero_owner_gate` 默认 **true**；`evaluate()` 在几何判定前比较 `hero_owner_index == CF.actor_index`，非 owner CF 不触发、不接力，其 mode1/2/3 子怪恒隐。`cf_hero_owner_gate=false` 仅作可玩化/回归基线；数据缺口（owner_index<0）时 `create()` fail-open 到基线，全库 226/226 场均有 a0.raw19。关门只释放自身 ok 槽 kind44 门，不建 CF→CF 边。
 - **P3/P4 mode2 一次性闩**：mode2 首次进入自身框显示后写入 `_mode2_latched`，之后离框不重隐；默认 `mode2_rehide_on_leave=false`，置 true 才恢复第 8 轮每帧重判/离框隐藏基线。`hidden_orphan`/`dead_hidden` 先于锁存拦截且永不锁存。P4 死亡→CF 关门现有主链符合原版，无需改逻辑。
