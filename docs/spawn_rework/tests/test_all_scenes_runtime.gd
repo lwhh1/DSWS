@@ -173,16 +173,25 @@ func _init() -> void:
 			if not parent_on4 and vis4:
 				mode2_bad += 1
 				_fail(failures, "non-owner mode2 visible at far s%d/a%d" % [sid, ai4])
-		# 5) snapshot v4 validate + restore roundtrip (after CF trigger / mode2 latch)
+		# 5) snapshot v5 validate + restore roundtrip (after CF trigger / mode2 latch)
 		var snap: Dictionary = gate.snapshot()
-		if int(snap.get("version", 0)) != 4 or SpawnGate.validate_snapshot(lib, sid, snap) != "":
+		if int(snap.get("version", 0)) != 5 or not snap.has("entry_armed") or SpawnGate.validate_snapshot(lib, sid, snap) != "":
 			snap_bad += 1
-			_fail(failures, "snapshot v4 validate s%d %s" % [sid, SpawnGate.validate_snapshot(lib, sid, snap)])
+			_fail(failures, "snapshot v5 validate s%d %s" % [sid, SpawnGate.validate_snapshot(lib, sid, snap)])
 		var restored := SpawnGate.new()
 		restored.setup(sc, owner_index)
 		if not restored.restore_state(snap) or restored.snapshot() != snap:
 			snap_bad += 1
-			_fail(failures, "snapshot v4 restore s%d" % sid)
+			_fail(failures, "snapshot v5 restore s%d" % sid)
+		# 5b) legacy snapshots stay readable: v4 = v5 minus entry_armed, v1 = 3 keys
+		var v4snap: Dictionary = snap.duplicate()
+		v4snap["version"] = 4
+		v4snap.erase("entry_armed")
+		var legacy4 := SpawnGate.new()
+		legacy4.setup(sc, owner_index)
+		if not legacy4.restore_state(v4snap) or not legacy4.is_entry_armed() or SpawnGate.validate_snapshot(lib, sid, v4snap) != "":
+			snap_bad += 1
+			_fail(failures, "snapshot v4 legacy restore s%d" % sid)
 		# 6) every mode3 actor: target dead (+ dual parent dead if needed) -> visible iff owning CF triggered.
 		for e in sc["enemies"]:
 			if int(e.get("mode", 0)) != 3:
@@ -282,13 +291,135 @@ func _init() -> void:
 			if bool(gate_off._last_visibility.get(ai8, false)):
 				off_bad += 1
 				_fail(failures, "baseline mode2 rehidden expected at far s%d/a%d" % [sid, ai8])
+	# 8) Round 11: real entry_world first frame (table generated from combat_plan.json).
+	#    faithful D=0 -> 32 rooms / 61 mode1 + 3 mode2 ; playable default D=96 -> 0 visible on frame 0,
+	#    then the same 61+3 once the hero has moved 96 px from the entry anchor.
+	var entry_bad := 0
+	var grace_bad := 0
+	var entry_rooms_checked := 0
+	var entry_table_path := "res://docs/spawn_rework/tests/entry_world_first_frame.json"
+	if not FileAccess.file_exists(entry_table_path):
+		entry_bad += 1
+		_fail(failures, "missing %s" % entry_table_path)
+	else:
+		var table: Variant = JSON.parse_string(FileAccess.get_file_as_string(entry_table_path))
+		if not table is Array:
+			entry_bad += 1
+			_fail(failures, "bad entry_world_first_frame.json")
+		else:
+			for row in table:
+				var esid := int(row["scene"])
+				var esc: Dictionary = {}
+				for sc2 in scenes:
+					if int(sc2["scene_id"]) == esid:
+						esc = sc2
+						break
+				if esc.is_empty():
+					entry_bad += 1
+					_fail(failures, "entry table scene missing %d" % esid)
+					continue
+				var eroom: Variant = lib.read_json("scenes/%d.json" % esid)
+				var eowner := SpawnGate.hero_owner_index_from_room(lib, eroom)
+				var ehp := {}
+				var edead := {}
+				for e2 in esc["enemies"]:
+					ehp[int(e2["actor_index"])] = int(e2.get("hp", 0))
+					edead[int(e2["actor_index"])] = false
+				var ew := Vector2(float(row["entry"][0]), float(row["entry"][1]))
+				var cam := Rect2(ew - Vector2(640.0, 360.0), Vector2(1280.0, 720.0))
+				var want0: Array = []
+				for wv in row["first_frame"]:
+					want0.append(int(wv))
+				want0.sort()
+				var want_m5: Array = []
+				for wm in row["mode5"]:
+					want_m5.append(int(wm))
+				# 8a) original faithful: D=0, first tick triggers
+				var g0 := SpawnGate.new()
+				g0.setup(esc, eowner)
+				g0.set_entry_grace_distance(0.0)
+				g0.begin_entry(ew)
+				var ev0: Dictionary = g0.evaluate(ew, cam, ehp, edead, false)
+				var got0: Array = []
+				for shown0a in ev0["show"]:
+					if not want_m5.has(int(shown0a)):
+						got0.append(int(shown0a))
+				got0.sort()
+				if got0 != want0:
+					entry_bad += 1
+					_fail(failures, "entry first frame mismatch s%d got=%s want=%s" % [esid, str(got0), str(want0)])
+				# 8b) playable default D=96: frame 0 shows no first-frame actor (mode5 may still show),
+				#     and nothing triggers while paused at the entry.
+				var g1 := SpawnGate.new()
+				g1.setup(esc, eowner)
+				g1.begin_entry(ew)
+				var ev1: Dictionary = g1.evaluate(ew, cam, ehp, edead, false)
+				for shown0 in ev1["show"]:
+					if want0.has(int(shown0)):
+						grace_bad += 1
+						_fail(failures, "entry grace frame0 showed first-frame actor s%d/a%d" % [esid, int(shown0)])
+				# 8c) moving 95 px stays suspended; 96 px arms and all expected mode1 actors show
+				#     (mode2 keeps its original own-box rule: it shows once the hero is inside its box).
+				var p95 := ew + Vector2(95.0, 0.0)
+				var ev95: Dictionary = g1.evaluate(p95, Rect2(p95 - Vector2(640.0, 360.0), Vector2(1280.0, 720.0)), ehp, edead, false)
+				var early95 := false
+				for shown95 in ev95["show"]:
+					if want0.has(int(shown95)):
+						early95 = true
+				if early95 or g1.is_entry_armed():
+					grace_bad += 1
+					_fail(failures, "entry grace 95px armed s%d" % esid)
+				var p96 := ew + Vector2(96.0, 0.0)
+				var ev96: Dictionary = g1.evaluate(p96, Rect2(p96 - Vector2(640.0, 360.0), Vector2(1280.0, 720.0)), ehp, edead, false)
+				if not g1.is_entry_armed():
+					grace_bad += 1
+					_fail(failures, "entry grace 96px not armed s%d" % esid)
+				for m1a in row["mode1"]:
+					if not ev96["show"].has(int(m1a)):
+						grace_bad += 1
+						_fail(failures, "entry grace 96px missing mode1 s%d/a%d show=%s" % [esid, int(m1a), str(ev96["show"])])
+				for shown96 in ev96["show"]:
+					if not want0.has(int(shown96)):
+						grace_bad += 1
+						_fail(failures, "entry grace 96px unexpected show s%d/a%d" % [esid, int(shown96)])
+				# 8d) Round 11 mode2 original own-box rule after arming: at +96px the 3 table mode2
+				#     actors (s210 a4/a5, s342 a24) are outside their own boxes and must stay hidden;
+				#     entering each own box shows it (one-shot latch).
+				for m2a in row["mode2"]:
+					var m2id := int(m2a)
+					if ev96["show"].has(m2id):
+						grace_bad += 1
+						_fail(failures, "entry grace 96px showed mode2 outside own box s%d/a%d" % [esid, m2id])
+					var e3: Dictionary = {}
+					for en2 in esc["enemies"]:
+						if int(en2["actor_index"]) == m2id:
+							e3 = en2
+							break
+					if e3.is_empty():
+						grace_bad += 1
+						_fail(failures, "entry grace mode2 actor missing in runtime s%d/a%d" % [esid, m2id])
+						continue
+					var bb: Array = e3["box"]
+					var bc := Vector2((float(bb[0]) + float(bb[2])) * 0.5, (float(bb[1]) + float(bb[3])) * 0.5)
+					# use a fresh gate per mode2 actor so overlapping own boxes (s210 a4/a5) cannot
+					# latch one actor before its own box is entered
+					var g2 := SpawnGate.new()
+					g2.setup(esc, eowner)
+					g2.begin_entry(ew)
+					g2.evaluate(p96, Rect2(p96 - Vector2(640.0, 360.0), Vector2(1280.0, 720.0)), ehp, edead, false)
+					var ev_in: Dictionary = g2.evaluate(bc, Rect2(bc - Vector2(640.0, 360.0), Vector2(1280.0, 720.0)), ehp, edead, false)
+					if not ev_in["show"].has(m2id):
+						grace_bad += 1
+						_fail(failures, "entry grace mode2 not shown inside own box s%d/a%d" % [esid, m2id])
+				entry_rooms_checked += 1
+	print("ENTRY_FIRST_FRAME rooms=%d bad=%d grace_bad=%d" % [entry_rooms_checked, entry_bad, grace_bad])
 	print("ALL_SCENES_RUNTIME checked_scenes=%d cf=%d owner_cf=%d nonowner_cf=%d enemies=%d mode2=%d mode2_owner=%d mode2_nonowner=%d mode3=%d mode3_nonowner=%d baseline_cf=%d" % [scenes.size(), cf_checked, owner_cf_checked, nonowner_cf_checked, enemies_checked, mode2_checked, mode2_owner_checked, mode2_nonowner_checked, mode3_checked, mode3_nonowner_checked, baseline_cf_checked])
-	print("ALL_SCENES_RUNTIME failures setup=%d initial=%d trigger=%d far=%d mode2=%d mode3=%d snapshot=%d baseline=%d" % [setup_bad, initial_bad, trigger_bad, far_bad, mode2_bad, mode3_bad, snap_bad, off_bad])
+	print("ALL_SCENES_RUNTIME failures setup=%d initial=%d trigger=%d far=%d mode2=%d mode3=%d snapshot=%d baseline=%d entry=%d grace=%d" % [setup_bad, initial_bad, trigger_bad, far_bad, mode2_bad, mode3_bad, snap_bad, off_bad, entry_bad, grace_bad])
 	for msg in failures.slice(0, 40):
 		print("FAIL ", msg)
 	var failed_categories := 0
-	for count_bad in [setup_bad, initial_bad, trigger_bad, far_bad, mode2_bad, mode3_bad, snap_bad, off_bad]:
+	for count_bad in [setup_bad, initial_bad, trigger_bad, far_bad, mode2_bad, mode3_bad, snap_bad, off_bad, entry_bad, grace_bad]:
 		if count_bad > 0:
 			failed_categories += 1
-	print("ALL_SCENES_RUNTIME passed=%d failed=%d" % [8 - failed_categories, failed_categories])
+	print("ALL_SCENES_RUNTIME passed=%d failed=%d" % [10 - failed_categories, failed_categories])
 	quit(0 if failures.is_empty() else 1)

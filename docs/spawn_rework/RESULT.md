@@ -104,3 +104,20 @@
 - **文档**：新增 `06_第10轮归属门_mode2锁存_相机视口_20261218.md`（含 P1/P2、P3/P4、P5、P6 子线程纪要、全库复核、龙宫前殿3=s20 分析、改动/测试/风险）；`05` 顶部加注历史口径说明；本节为当前最终口径。
 - 未启动游戏界面；真机画面/build 验收留待用户。
 
+## 9. 2026-12-18 第 11 轮 进场起步门（当前可玩默认，补充 §8，不回退第 10 轮）
+
+依据 `/home/user/XYDS_work/round11_pkg/extracted/`（`第11轮_进场即刷问题与起步门方案_20261218.md`、`第11轮补测_全量226场景通过_20261218.md`、`裁决/_总裁定_轮11.md`、`裁决/验收清单_轮11.md`、`裁决/_勘误补丁_轮11.md`、`debate/_r11_r3收敛稿.md`、`第11轮补丁/patched/`），先并行 4 路只读子线程（规则验收、补丁对照、存档测试、独立复算）核对后再统一落地：
+
+- **起步门口径**：进房后 CF 触发先挂起，英雄相对本房 entry 锚点移动 `>= entry_grace_distance` 才放行；默认 **96.0 px**，`0.0` 为**原版忠实档**（原版逻辑层仍是进场即触发，起步门是可玩默认而非原版还原）。放行后永久 armed，走回 entry 不重新挂起；B 段 mode5/override 不受起步门影响；第 10 轮 owner gate=true、mode2 latch、camera world rect 保持。
+- **规则/数据复算**：独立解析 `entry_world_first_frame.json` 得 **32 房 / 61 mode1 + 3 mode2（s210 a4/a5、s342 a24）/ 16 mode5**；32 房 = 29 点门 + 3 相机门（s20 CF29、s47 CF24、s110 CF2）；s318 属 ENDING（数据级行，运行时 `applies=false` 不建 gate，真机 31 房）。D=0 首帧非 mode5 == 表；D=96 进场首帧非 mode5 == 0；95px 仍挂起；96px armed 后 owner CF mode1 全显且无表外 mode1。全量计数 CF=439（owner 226/nonowner 213）、enemies=2290、mode2=187、mode3=693、baseline=439。
+- **代码**：`domain/spawn_gate.gd` 新增 `ENTRY_GRACE_DISTANCE_DEFAULT=96.0`、`entry_grace_distance`、`_entry_anchor/_entry_anchor_bound/_entry_armed` 与 `begin_entry/set_entry_anchor/entry_anchor_reset/is_entry_armed/set_entry_grace_distance`；`evaluate()` 开头按距离放行，A 段整体 `if _entry_armed:`；快照升 **v5**（新增 `entry_armed`），`restore_state` 接受 v1–v5（v5 读 `entry_armed` 缺省 true，v1–v4 一律 armed=true），`validate_snapshot` v4 白名单不含 `entry_armed`、v5 含且存在时必须 bool、未知版本拒（包内实现接受 v5 缺 `entry_armed`，按 restore 缺省 true 自洽）。`presentation/combat_arena.gd`：`load_room` constrain 后 `begin_entry(hero.position)`；`restore` 在 `restore_state` 后 `set_entry_anchor(hero.position)` 再 `_step_spawn_gate`。`services/save_validator.gd` 已委托 `SpawnGate.validate_snapshot`，无需改。
+- **数据**：r8-1 `spawn_runtime.json`（SHA256 `cf90a19b…ea58`）与 `spawn_runtime.bin`（SHA256 `6870437a…97b287`）均未改；新增 `docs/spawn_rework/tests/entry_world_first_frame.json`（32 行）。
+- **测试（Godot 4.7.2 headless，`build/dsxy`）**：
+  - `test_gate_unit.gd`：**180 passed / 0 failed**（第 10 轮回归 + 第 11 轮默认 96/未绑定 armed、begin_entry 挂起、s20 帧0/95/96/走回不收回、D=0 忠实、set_entry_anchor 只重绑、setup 重置、v5 entry_armed 往返/已触发保持/校验各分支、legacy v4 armed=true、gate=false 基线、s14 mode5）。
+  - `test_arena_integration.gd`：**101 passed / 0 failed**（第 10 轮回归以 D=0 基线运行 + 新增 s20 真实 entry 帧0/95px/96px、重进房重置、D=0 忠实、s14 mode5、v5 unarmed 存档恢复、v4 旧档恢复、SaveValidator v5/v4/v5 缺 entry_armed 接受/v4 带 entry_armed 拒绝/v6 拒绝）。
+  - `test_bulk_scenes.gd`：**21 passed / 0 failed**。
+  - `test_all_scenes_runtime.gd`：**10/10 类通过 / 0 failed**；`ENTRY_FIRST_FRAME rooms=32 bad=0 grace_bad=0`；226 场 / 439 CF / 2290 敌；`failures setup=0 initial=0 trigger=0 far=0 mode2=0 mode3=0 snapshot=0 baseline=0 entry=0 grace=0`；8d 覆盖 mode2 96px 框外缺席、进自身框显形（每 mode2 独立 gate，避免 s210 a4/a5 重叠框互提前锁存）。
+  - 日志已刷新 `docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out}.txt`。
+- **文档**：新增 `07_第11轮进场起步门_20261218.md`（4 路只读子线程纪要、口径、改动、测试、验收、风险）；本节为当前可玩默认口径。
+- **风险/限制**：原版逻辑层并无起步门；96px=0.25–0.6s 步速未坐实；`entry_world_first_frame.json` 含 s318 数据行（运行期 31 房）；v5 缺 `entry_armed` 按 restore 缺省 true（待确认是否收紧必带）；静态复算不覆盖真实相机 zoom/黑边、碰撞/走位方向、帧序与 `ui_busy`；未启动游戏界面，真机验收留待用户；未触发 GitHub Actions/iOS 构建。
+

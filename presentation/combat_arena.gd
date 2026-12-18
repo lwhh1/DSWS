@@ -425,7 +425,9 @@ func load_room ( library : LegacyLibrary , id : int , state : Dictionary , entry
  hero . position = constrain_position ( hero . position )
  hero . origin = hero . position
  hero . reset_physics_interpolation ( )
- if spawn_gate != null : camera_center = hero . position
+ if spawn_gate != null :
+  camera_center = hero . position
+  spawn_gate . begin_entry ( hero . position )
  if money_ticks >= 0 and exits . is_empty ( ) :
   var point = constrain_position ( room_spawn + Vector2 ( 440 , 0 ) )
   var portal = _add_decoration ( 39 , 0 , point )
@@ -1962,6 +1964,7 @@ func restore ( saved : Dictionary , tree : SceneTree = null ) -> void :
   _defeat_regulars_after_boss ( )
  if spawn_gate != null :
   spawn_gate . restore_state ( saved . get ( "spawn_gate" , SpawnGate . default_snapshot ( ) ) )
+  spawn_gate . set_entry_anchor ( hero . position )
   _step_spawn_gate ( )
  _refresh_exits ( )
  _restore_skill_links ( saved . get ( "skill_links" , [ ] ) )

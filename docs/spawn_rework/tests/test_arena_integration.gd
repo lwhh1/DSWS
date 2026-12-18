@@ -17,6 +17,13 @@ func enemy_by_actor(arena: CombatArena, actor_id: int) -> CombatFighter:
 			return f
 	return null
 
+## Round 11: old Round 10 integration cases exercise the faithful baseline (D=0); new Round 11
+## cases below exercise the playable default D=96 through the real load_room/restore paths.
+func use_faithful_entry(arena: CombatArena) -> void:
+	if arena.spawn_gate != null:
+		arena.spawn_gate.set_entry_grace_distance(0.0)
+		arena.spawn_gate.begin_entry(arena.hero.position)
+
 func _init() -> void:
 	var lib := LegacyLibrary.new()
 	lib.load_tables()
@@ -27,6 +34,7 @@ func _init() -> void:
 	var arena := CombatArena.new()
 	get_root().add_child(arena)
 	arena.load_room(lib, 4, state)
+	use_faithful_entry(arena)
 	check("s4 spawn_gate created", arena.spawn_gate != null and arena.spawn_gate.cf_count() == 1)
 	var a4 := enemy_by_actor(arena, 4)
 	var a8 := enemy_by_actor(arena, 8)
@@ -62,10 +70,10 @@ func _init() -> void:
 	check("s4 mode3 a3 stays visible after target heals to 16001", a3.visible and not a3.waiting_for_activation)
 	a4.stats.hp = 16000
 	arena.tick(Vector2.ZERO)
-	# live snapshot BEFORE killing: v4 stores triggered + mode3 latch and empty mode2 latch
+	# live snapshot BEFORE killing: v5 stores triggered + mode3 latch, empty mode2 latch, entry_armed true (D=0 baseline)
 	var live_snap := arena.snapshot()
 	var live_gate = live_snap["spawn_gate"]
-	check("s4 live snapshot spawn_gate v4: triggered [1], mode3_latched [3], mode2_latched []", int(live_gate.version) == 4 and live_gate.triggered.has(1) and live_gate.closed.is_empty() and live_gate.mode3_latched == [3] and live_gate.mode2_latched.is_empty(), str(live_gate))
+	check("s4 live snapshot spawn_gate v5: triggered [1], mode3_latched [3], mode2_latched [], entry_armed true", int(live_gate.version) == 5 and live_gate.get("entry_armed", null) == true and live_gate.triggered.has(1) and live_gate.closed.is_empty() and live_gate.mode3_latched == [3] and live_gate.mode2_latched.is_empty(), str(live_gate))
 	# kill all gate children -> CF closes, exit released (needs cleared/remaining too for actual availability but gate-level released)
 	for id in [3,4,5,7]:
 		var f := enemy_by_actor(arena, id)
@@ -75,9 +83,9 @@ func _init() -> void:
 	arena.tick(Vector2.ZERO)
 	check("s4 CF closed when children dead", arena.spawn_gate.is_closed(1))
 	check("s4 exit released after CF closed", arena._exit_released(arena.exits[0]) and arena.spawn_gate.is_released(2))
-	# snapshot contains spawn_gate v4
+	# snapshot contains spawn_gate v5
 	var snap := arena.snapshot()
-	check("s4 snapshot has spawn_gate v4 closed [1], mode3_latched [3]", snap.has("spawn_gate") and int(snap["spawn_gate"].version) == 4 and snap["spawn_gate"].triggered.has(1) and snap["spawn_gate"].closed.has(1) and snap["spawn_gate"].mode3_latched.has(3) and not snap["spawn_gate"].mode3_latched.has(4) and snap["spawn_gate"].mode2_latched.is_empty(), str(snap.get("spawn_gate")))
+	check("s4 snapshot has spawn_gate v5 closed [1], mode3_latched [3], entry_armed true", snap.has("spawn_gate") and int(snap["spawn_gate"].version) == 5 and snap["spawn_gate"].get("entry_armed", null) == true and snap["spawn_gate"].triggered.has(1) and snap["spawn_gate"].closed.has(1) and snap["spawn_gate"].mode3_latched.has(3) and not snap["spawn_gate"].mode3_latched.has(4) and snap["spawn_gate"].mode2_latched.is_empty(), str(snap.get("spawn_gate")))
 	# restore CLOSED snapshot into fresh arena
 	var arena2 := CombatArena.new()
 	get_root().add_child(arena2)
@@ -98,13 +106,14 @@ func _init() -> void:
 	# heal after restore: latched a3 still visible
 	enemy_by_actor(arena3, 4).stats.hp = 16001
 	arena3.tick(Vector2.ZERO)
-	check("s4 restore v4 mode3 a3 stays latched after heal", enemy_by_actor(arena3, 3).visible)
+	check("s4 restore v5 mode3 a3 stays latched after heal", enemy_by_actor(arena3, 3).visible)
 	arena.queue_free(); arena2.queue_free(); arena3.queue_free()
 
 	# ---- scene 14: CF trigger shows mode1 a8 and a9 same tick
 	var arena14 := CombatArena.new()
 	get_root().add_child(arena14)
 	arena14.load_room(lib, 14, state)
+	use_faithful_entry(arena14)
 	var a14_8 := enemy_by_actor(arena14, 8)
 	var a14_9 := enemy_by_actor(arena14, 9)
 	var a14_5 := enemy_by_actor(arena14, 5)
@@ -124,6 +133,7 @@ func _init() -> void:
 	var arena9 := CombatArena.new()
 	get_root().add_child(arena9)
 	arena9.load_room(lib, 9, state)
+	use_faithful_entry(arena9)
 	var a9_3 := enemy_by_actor(arena9, 3)
 	var a9_4 := enemy_by_actor(arena9, 4)
 	var a9_5 := enemy_by_actor(arena9, 5)
@@ -158,6 +168,7 @@ func _init() -> void:
 	var arena20 := CombatArena.new()
 	get_root().add_child(arena20)
 	arena20.load_room(lib, 20, state)
+	use_faithful_entry(arena20)
 	var a20_5 := enemy_by_actor(arena20, 5)
 	var a20_23 := enemy_by_actor(arena20, 23)
 	var a20_27 := enemy_by_actor(arena20, 27)
@@ -200,6 +211,7 @@ func _init() -> void:
 	var arena20w := CombatArena.new()
 	get_root().add_child(arena20w)
 	arena20w.load_room(lib, 20, state)
+	use_faithful_entry(arena20w)
 	arena20w.hero.position = Vector2(5000, 5000)
 	arena20w.camera_center = Vector2(-600, 400)
 	arena20w.tick(Vector2.ZERO)
@@ -212,6 +224,7 @@ func _init() -> void:
 	var arena20m := CombatArena.new()
 	get_root().add_child(arena20m)
 	arena20m.load_room(lib, 20, state)
+	use_faithful_entry(arena20m)
 	arena20m.hero.position = Vector2(5000, 5000)
 	arena20m.camera_center = Vector2(-500, 400)
 	arena20m.tick(Vector2.ZERO)
@@ -220,6 +233,7 @@ func _init() -> void:
 	var arena20m2 := CombatArena.new()
 	get_root().add_child(arena20m2)
 	arena20m2.load_room(lib, 20, state)
+	use_faithful_entry(arena20m2)
 	arena20m2.hero.position = Vector2(5000, 5000)
 	arena20m2.set_camera_view(Vector2(1280, 960), Vector2(1.176, 1.176))
 	arena20m2.camera_center = Vector2(-500, 400)
@@ -257,6 +271,7 @@ func _init() -> void:
 	var arena296 := CombatArena.new()
 	get_root().add_child(arena296)
 	arena296.load_room(lib, 296, state)
+	use_faithful_entry(arena296)
 	arena296.camera_center = Vector2(0, 0)
 	arena296.tick(Vector2.ZERO)
 	arena296.hero.position = Vector2(700, 400)
@@ -275,6 +290,92 @@ func _init() -> void:
 	check("s296 dual kids visible once a4 and a6 dead", a9.visible and a10.visible)
 	arena296.queue_free()
 
+	# ---- Round 11 entry grace via real CombatArena load_room/restore paths (playable default D=96)
+	var ew20_r11 := Vector2(160, 576)
+	var arenaR11 := CombatArena.new()
+	get_root().add_child(arenaR11)
+	arenaR11.load_room(lib, 20, state, ew20_r11)
+	check("R11 s20 loaded at real entry is suspended and CF29 untriggered", arenaR11.spawn_gate != null and not arenaR11.spawn_gate.is_entry_armed() and not arenaR11.spawn_gate.is_triggered(29), "hero=%s armed=%s" % [str(arenaR11.hero.position), str(arenaR11.spawn_gate.is_entry_armed() if arenaR11.spawn_gate != null else false)])
+	arenaR11.camera_center = arenaR11.hero.position
+	arenaR11.tick(Vector2.ZERO)
+	var r11_27 := enemy_by_actor(arenaR11, 27)
+	var r11_28 := enemy_by_actor(arenaR11, 28)
+	var r11_5 := enemy_by_actor(arenaR11, 5)
+	check("R11 s20 frame0: CF29 untriggered, a27/a28 hidden, non-owner a5 hidden", not arenaR11.spawn_gate.is_triggered(29) and r11_27 != null and not r11_27.visible and r11_28 != null and not r11_28.visible and r11_5 != null and not r11_5.visible)
+	arenaR11.hero.position = ew20_r11 + Vector2(95, 0)
+	arenaR11.camera_center = arenaR11.hero.position
+	arenaR11.tick(Vector2.ZERO)
+	check("R11 s20 95px: still suspended, CF29 untriggered, a27 hidden", not arenaR11.spawn_gate.is_entry_armed() and not arenaR11.spawn_gate.is_triggered(29) and not r11_27.visible)
+	arenaR11.hero.position = ew20_r11 + Vector2(96, 0)
+	arenaR11.camera_center = arenaR11.hero.position
+	arenaR11.tick(Vector2.ZERO)
+	check("R11 s20 96px: armed, CF29 triggers, a27/a28 visible, non-owner a5 hidden", arenaR11.spawn_gate.is_entry_armed() and arenaR11.spawn_gate.is_triggered(29) and r11_27.visible and r11_28.visible and not r11_27.waiting_for_activation and not r11_28.waiting_for_activation and not r11_5.visible)
+	# re-enter same room: new gate resets entry anchor and suspension
+	arenaR11.load_room(lib, 20, state, ew20_r11)
+	check("R11 reload/re-enter resets entry gate to suspended", arenaR11.spawn_gate != null and not arenaR11.spawn_gate.is_entry_armed() and not arenaR11.spawn_gate.is_triggered(29))
+	arenaR11.camera_center = arenaR11.hero.position
+	arenaR11.tick(Vector2.ZERO)
+	var r11b_27 := enemy_by_actor(arenaR11, 27)
+	check("R11 re-entered s20 frame0 hidden", not arenaR11.spawn_gate.is_triggered(29) and r11b_27 != null and not r11b_27.visible)
+	arenaR11.queue_free()
+	# D=0 original faithful through CombatArena
+	var arenaR11f := CombatArena.new()
+	get_root().add_child(arenaR11f)
+	arenaR11f.load_room(lib, 20, state, ew20_r11)
+	use_faithful_entry(arenaR11f)
+	arenaR11f.camera_center = arenaR11f.hero.position
+	arenaR11f.tick(Vector2.ZERO)
+	var r11f_27 := enemy_by_actor(arenaR11f, 27)
+	var r11f_28 := enemy_by_actor(arenaR11f, 28)
+	check("R11 D=0 faithful: s20 immediate CF29 trigger with a27/a28 on frame0", arenaR11f.spawn_gate.is_entry_armed() and arenaR11f.spawn_gate.is_triggered(29) and r11f_27 != null and r11f_27.visible and r11f_28 != null and r11f_28.visible)
+	arenaR11f.queue_free()
+	# mode5 stays visible while suspended (s14 entry 256,544; mode5 a16)
+	var arenaR11m := CombatArena.new()
+	get_root().add_child(arenaR11m)
+	arenaR11m.load_room(lib, 14, state, Vector2(256, 544))
+	arenaR11m.camera_center = arenaR11m.hero.position
+	arenaR11m.tick(Vector2.ZERO)
+	var r11m_16 := enemy_by_actor(arenaR11m, 16)
+	var r11m_8 := enemy_by_actor(arenaR11m, 8)
+	var r11m_9 := enemy_by_actor(arenaR11m, 9)
+	check("R11 s14 entry: mode5 a16 visible while CF4/a8/a9 suspended", not arenaR11m.spawn_gate.is_entry_armed() and not arenaR11m.spawn_gate.is_triggered(4) and r11m_16 != null and r11m_16.visible and r11m_8 != null and not r11m_8.visible and r11m_9 != null and not r11m_9.visible)
+	arenaR11m.queue_free()
+	# v5 snapshot saved before moving (entry_armed=false): restore keeps suspension, then 96px arms
+	var arenaR11s := CombatArena.new()
+	get_root().add_child(arenaR11s)
+	arenaR11s.load_room(lib, 20, state, ew20_r11)
+	var snap_unarmed: Dictionary = arenaR11s.snapshot()
+	check("R11 arena snapshot spawn_gate v5 entry_armed false", snap_unarmed.has("spawn_gate") and int(snap_unarmed["spawn_gate"].get("version", 0)) == 5 and snap_unarmed["spawn_gate"].get("entry_armed", null) == false, str(snap_unarmed.get("spawn_gate")))
+	var arenaR11r := CombatArena.new()
+	get_root().add_child(arenaR11r)
+	arenaR11r.load_room(lib, 20, state, ew20_r11)
+	arenaR11r.restore(snap_unarmed)
+	check("R11 arena restore v5 unarmed stays suspended at reload point", arenaR11r.spawn_gate != null and not arenaR11r.spawn_gate.is_entry_armed() and not arenaR11r.spawn_gate.is_triggered(29) and enemy_by_actor(arenaR11r, 27) != null and not enemy_by_actor(arenaR11r, 27).visible)
+	arenaR11r.camera_center = arenaR11r.hero.position
+	arenaR11r.tick(Vector2.ZERO)
+	check("R11 restored v5 unarmed still suspended after tick", not arenaR11r.spawn_gate.is_entry_armed() and not arenaR11r.spawn_gate.is_triggered(29) and not enemy_by_actor(arenaR11r, 27).visible)
+	arenaR11r.hero.position = ew20_r11 + Vector2(95, 0)
+	arenaR11r.camera_center = arenaR11r.hero.position
+	arenaR11r.tick(Vector2.ZERO)
+	check("R11 restored v5 unarmed 95px still suspended", not arenaR11r.spawn_gate.is_entry_armed() and not arenaR11r.spawn_gate.is_triggered(29) and not enemy_by_actor(arenaR11r, 27).visible)
+	arenaR11r.hero.position = ew20_r11 + Vector2(96, 0)
+	arenaR11r.camera_center = arenaR11r.hero.position
+	arenaR11r.tick(Vector2.ZERO)
+	check("R11 restored v5 unarmed 96px arms and shows a27/a28", arenaR11r.spawn_gate.is_entry_armed() and arenaR11r.spawn_gate.is_triggered(29) and enemy_by_actor(arenaR11r, 27).visible and enemy_by_actor(arenaR11r, 28).visible)
+	arenaR11s.queue_free(); arenaR11r.queue_free()
+	# legacy v4 restore (no entry_armed key) is armed immediately; old saves never re-suspend
+	var snap_v4: Dictionary = snap_unarmed.duplicate(true)
+	snap_v4["spawn_gate"]["version"] = 4
+	snap_v4["spawn_gate"].erase("entry_armed")
+	var arenaR11v4 := CombatArena.new()
+	get_root().add_child(arenaR11v4)
+	arenaR11v4.load_room(lib, 20, state, ew20_r11)
+	arenaR11v4.restore(snap_v4)
+	arenaR11v4.camera_center = arenaR11v4.hero.position
+	arenaR11v4.tick(Vector2.ZERO)
+	check("R11 legacy v4 restore armed=true and s20 triggers on first frame", arenaR11v4.spawn_gate != null and arenaR11v4.spawn_gate.is_entry_armed() and arenaR11v4.spawn_gate.is_triggered(29) and enemy_by_actor(arenaR11v4, 27) != null and enemy_by_actor(arenaR11v4, 27).visible)
+	arenaR11v4.queue_free()
+
 	# ---- gate skip decisions (special stages covered via SpawnGate.applies in unit tests)
 	check("s239 kind boss_rush skips gate", not SpawnGate.applies(lib, 239, {"flags": 4}, {"hero": 2, "active_stage": {"id": 13, "kind": "boss_rush"}}, {}))
 	check("s220 training skips gate", not SpawnGate.applies(lib, 220, {"flags": 4}, state, {}))
@@ -287,13 +388,21 @@ func _init() -> void:
 	s4["map_id"] = 4
 	var no_gate_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0"}, 4, s4)
 	check("validator accepts old save missing spawn_gate via default snapshot", no_gate_msg == "", no_gate_msg)
-	var bad_gate := {"version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}
+	var bad_gate := {"version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [], "entry_armed": 1}
 	var bad_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": bad_gate}, 4, s4)
-	check("validator rejects bad spawn_gate snapshot", bad_msg != "", bad_msg)
+	check("validator rejects v5 spawn_gate snapshot with non-bool entry_armed", bad_msg == "出怪门控起步门状态无效。", bad_msg)
+	var bad_v5_version := {"version": 6, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}
+	check("validator rejects spawn_gate snapshot unknown version v6", sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": bad_v5_version}, 4, s4) != "")
+	var v5_missing_armed := {"version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}
+	check("validator accepts v5 snapshot missing entry_armed (restore defaults true)", sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": v5_missing_armed}, 4, s4) == "")
+	var v4_with_armed := {"version": 4, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [], "entry_armed": true}
+	check("validator rejects v4 snapshot carrying entry_armed key", sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": v4_with_armed}, 4, s4) != "")
+	var v4_ok := {"version": 4, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}
+	check("validator accepts legacy v4 snapshot", sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": v4_ok}, 4, s4) == "")
 	var bad_missing_mode2 := {"version": 4, "triggered": [], "closed": [], "mode3_latched": []}
 	check("validator rejects v4 snapshot missing mode2_latched", sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": bad_missing_mode2}, 4, s4) != "")
 	var ok_msg: String = sv._combat(live_snap, 4, s4)
-	check("validator accepts real live snapshot v4 with spawn_gate", ok_msg == "", ok_msg)
+	check("validator accepts real live snapshot v5 with spawn_gate", ok_msg == "", ok_msg)
 	var v3_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": {"version": 3, "triggered": [1], "closed": [], "mode3_latched": [3]}}, 4, s4)
 	check("validator accepts legacy v3 snapshot", v3_msg == "", v3_msg)
 	var v2_msg: String = sv._combat({"scene": 4, "cleared": false, "fighters": [], "rng_state": "0", "spawn_gate": {"version": 2, "triggered": [1], "closed": [], "spawned": [3, 4, 8]}}, 4, s4)
@@ -310,7 +419,11 @@ func _init() -> void:
 	check("validate_snapshot accepts legal s4 gate v2", SpawnGate.validate_snapshot(lib, 4, {"version": 2, "triggered": [1], "closed": [], "spawned": [3, 4, 8]}) == "")
 	check("validate_snapshot accepts legal s4 gate v3", SpawnGate.validate_snapshot(lib, 4, {"version": 3, "triggered": [1], "closed": [], "mode3_latched": [3]}) == "")
 	check("validate_snapshot accepts legal s4 gate v4", SpawnGate.validate_snapshot(lib, 4, {"version": 4, "triggered": [1], "closed": [], "mode3_latched": [3], "mode2_latched": []}) == "")
-	check("validate_snapshot rejects bad version v5", SpawnGate.validate_snapshot(lib, 4, {"version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}) != "")
+	check("validate_snapshot accepts legal s4 gate v5", SpawnGate.validate_snapshot(lib, 4, {"version": 5, "triggered": [1], "closed": [], "mode3_latched": [3], "mode2_latched": [], "entry_armed": true}) == "")
+	check("validate_snapshot accepts v5 missing entry_armed", SpawnGate.validate_snapshot(lib, 4, {"version": 5, "triggered": [1], "closed": [], "mode3_latched": [3], "mode2_latched": []}) == "")
+	check("validate_snapshot rejects v5 non-bool entry_armed", SpawnGate.validate_snapshot(lib, 4, {"version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [], "entry_armed": 1}) != "")
+	check("validate_snapshot rejects v4 carrying entry_armed", SpawnGate.validate_snapshot(lib, 4, {"version": 4, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [], "entry_armed": true}) != "")
+	check("validate_snapshot rejects unknown version v6", SpawnGate.validate_snapshot(lib, 4, {"version": 6, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": []}) != "")
 	check("validate_snapshot rejects closed without trigger", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [], "closed": [1]}) != "")
 	check("validate_snapshot rejects unknown key", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [], "closed": [], "x": 1}) != "")
 	check("validate_snapshot rejects duplicate trigger", SpawnGate.validate_snapshot(lib, 4, {"version": 1, "triggered": [1, 1], "closed": []}) != "")

@@ -24,10 +24,15 @@ extends RefCounted
 ##     closing releases its "ok" slots (kind44 exit doors).
 ##  D. alive count is the number of non-dead linked children (equivalent to the engine's
 ##     alive_count counter, recomputed instead of incremented so snapshots restore cleanly).
+##  E. PLAYABLE-ONLY entry grace (Round 11; NOT original faithful): after a room loads, CF
+##     triggering (rec15=0 hero-point AND rec15=1 camera-rect) is suspended until the hero's
+##     distance from the entry anchor reaches entry_grace_distance. 0.0 = original faithful
+##     (trigger on the very first tick). Snapshot v5 adds entry_armed; v1-v4 read as armed.
 
 const RUNTIME_KEY := "spawn_runtime.json"
 const VIEW_SIZE := Vector2(1280, 720)
-const SNAPSHOT_VERSION := 4
+const SNAPSHOT_VERSION := 5
+const LEGACY_V4_SNAPSHOT_VERSION := 4
 const LEGACY_V3_SNAPSHOT_VERSION := 3
 const LEGACY_V2_SNAPSHOT_VERSION := 2
 const LEGACY_SNAPSHOT_VERSION := 1
@@ -35,6 +40,10 @@ const LEGACY_SNAPSHOT_VERSION := 1
 ## (a0.raw[19]). Set false only for the playable / legacy regression baseline.
 const CF_HERO_OWNER_GATE_DEFAULT := true
 const MODE2_REHIDE_ON_LEAVE_DEFAULT := false
+## Round 11 playable entry grace (NOT original): while the hero is closer than this many px
+## to the room entry anchor, CF triggering (rec15=0 point and rec15=1 camera alike) is suspended.
+## 0.0 disables the grace and restores the original faithful "trigger on the first tick".
+const ENTRY_GRACE_DISTANCE_DEFAULT := 96.0
 ## Only used as a fallback for a malformed mode 2 box; mode 1 is zero-geometry (parent gate).
 const ENEMY_TRIGGER_HALF := 48.0
 const SPECIAL_KINDS := ["money", "god_fight", "boss_rush"]
@@ -43,6 +52,11 @@ var scene_id: int = -1
 var cf_hero_owner_gate: bool = CF_HERO_OWNER_GATE_DEFAULT
 var hero_owner_index: int = -1
 var mode2_rehide_on_leave: bool = MODE2_REHIDE_ON_LEAVE_DEFAULT
+## Round 11 entry grace (playable default; set 0.0 for original faithful behaviour).
+var entry_grace_distance: float = ENTRY_GRACE_DISTANCE_DEFAULT
+var _entry_anchor: Vector2 = Vector2.ZERO
+var _entry_anchor_bound: bool = false
+var _entry_armed: bool = true
 var _cf_ids: Array[int] = []
 var _cfs: Dictionary = {}
 var _enemies: Dictionary = {}
@@ -142,6 +156,7 @@ static func create(library: Variant, id: int, room: Dictionary, state: Dictionar
 func setup(runtime_scene: Dictionary, owner_index: int = -1) -> void:
 	scene_id = int(runtime_scene.get("scene_id", -1))
 	hero_owner_index = owner_index
+	entry_anchor_reset()
 	_cf_ids.clear()
 	_cfs.clear()
 	_enemies.clear()
@@ -196,6 +211,7 @@ static func default_snapshot() -> Dictionary:
 		"closed": [],
 		"mode3_latched": [],
 		"mode2_latched": [],
+		"entry_armed": true,
 	}
 
 
@@ -211,6 +227,35 @@ func set_mode2_rehide_on_leave(enabled: bool) -> void:
 	mode2_rehide_on_leave = enabled
 	if enabled:
 		_mode2_latched.clear()
+
+
+## Round 11: reset the entry-grace state; unbound gates stay armed (unit-test friendly).
+func entry_anchor_reset() -> void:
+	_entry_anchor_bound = false
+	_entry_anchor = Vector2.ZERO
+	_entry_armed = true
+
+
+## Round 11: call once per room load AFTER hero.position is clamped (combat_arena.gd).
+## Arms immediately when entry_grace_distance <= 0.0 (original faithful).
+func begin_entry(hero_point: Vector2) -> void:
+	_entry_anchor = hero_point
+	_entry_anchor_bound = true
+	_entry_armed = entry_grace_distance <= 0.0
+
+
+## Round 11: restore path only rebinds the anchor; it never re-arms or re-suspends.
+func set_entry_anchor(hero_point: Vector2) -> void:
+	_entry_anchor = hero_point
+	_entry_anchor_bound = true
+
+
+func set_entry_grace_distance(distance: float) -> void:
+	entry_grace_distance = maxf(0.0, distance)
+
+
+func is_entry_armed() -> bool:
+	return _entry_armed
 
 
 ## Per-enemy activation box for mode 2 only. Mode 1 is a pure parent-CF gate with zero
@@ -310,21 +355,27 @@ func evaluate(hero_point: Vector2, camera_rect: Rect2, hp_by_actor: Dictionary, 
 	var hide: Array[int] = []
 	var newly_released: Array[int] = []
 	var newly_closed: Array[int] = []
+	# Round 11 playable entry grace: suspend ALL CF triggering (rec15=0 point and rec15=1
+	# camera alike) until the hero has moved entry_grace_distance px from the entry anchor.
+	if _entry_anchor_bound and not _entry_armed:
+		if hero_point.distance_to(_entry_anchor) >= entry_grace_distance:
+			_entry_armed = true
 	# A. real CF one-time trigger (owner gate checked before any geometry / relay)
-	for cf_id in _cf_ids:
-		if _triggered.has(cf_id):
-			continue
-		var cf: Dictionary = _cfs[cf_id]
-		if cf_hero_owner_gate and int(cf.get("owner_index", -1)) != hero_owner_index:
-			continue
-		var rec15 := int(cf["rec15"])
-		var hit := false
-		if rec15 == 0:
-			hit = box_contains(cf["box"], hero_point)
-		elif rec15 == 1:
-			hit = box_intersects(cf["box"], camera_rect)
-		if hit:
-			_triggered[cf_id] = true
+	if _entry_armed:
+		for cf_id in _cf_ids:
+			if _triggered.has(cf_id):
+				continue
+			var cf: Dictionary = _cfs[cf_id]
+			if cf_hero_owner_gate and int(cf.get("owner_index", -1)) != hero_owner_index:
+				continue
+			var rec15 := int(cf["rec15"])
+			var hit := false
+			if rec15 == 0:
+				hit = box_contains(cf["box"], hero_point)
+			elif rec15 == 1:
+				hit = box_intersects(cf["box"], camera_rect)
+			if hit:
+				_triggered[cf_id] = true
 	# B. per-enemy visibility rule:
 	#    mode 1/5 are re-evaluated every tick;
 	#    mode 2 and mode 3 are per-enemy one-shot latches (shown once, never revert);
@@ -446,6 +497,7 @@ func snapshot() -> Dictionary:
 		"closed": closed,
 		"mode3_latched": latched3,
 		"mode2_latched": latched2,
+		"entry_armed": _entry_armed,
 	}
 
 
@@ -458,12 +510,17 @@ func restore_state(saved: Variant) -> bool:
 	if not _is_whole_number(saved.get("version", null)):
 		return false
 	var version := int(saved.get("version", 0))
-	if version != SNAPSHOT_VERSION and version != LEGACY_V3_SNAPSHOT_VERSION and version != LEGACY_V2_SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
+	if version != SNAPSHOT_VERSION and version != LEGACY_V4_SNAPSHOT_VERSION and version != LEGACY_V3_SNAPSHOT_VERSION and version != LEGACY_V2_SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
 		return false
 	for key in ["triggered", "closed", "mode3_latched", "mode2_latched", "spawned"]:
 		if saved.has(key) and not saved[key] is Array:
 			return false
+	if saved.has("entry_armed") and not saved["entry_armed"] is bool:
+		return false
 	_reset_runtime_state()
+	# v5 carries entry_armed; v1-v4 legacy saves were made before the entry grace existed and
+	# stay armed (never re-suspend a room that is already in progress).
+	_entry_armed = bool(saved.get("entry_armed", true)) if version == SNAPSHOT_VERSION else true
 	for raw in saved.get("triggered", []):
 		if not _is_whole_number(raw):
 			continue
@@ -480,7 +537,7 @@ func restore_state(saved: Variant) -> bool:
 	for cf_id in _closed:
 		for target: int in _cfs[cf_id]["slots"]:
 			_released[target] = true
-	if version == SNAPSHOT_VERSION:
+	if version == SNAPSHOT_VERSION or version == LEGACY_V4_SNAPSHOT_VERSION:
 		for raw in saved.get("mode3_latched", []):
 			if _is_whole_number(raw) and _is_latchable_mode3(int(raw)):
 				_mode3_latched[int(raw)] = true
@@ -535,19 +592,25 @@ static func validate_snapshot(library: Variant, id: int, saved: Variant) -> Stri
 	if not _is_whole_number(saved.get("version", null)):
 		return "出怪门控版本无效。"
 	var version := int(saved.get("version", 0))
-	if version != SNAPSHOT_VERSION and version != LEGACY_V3_SNAPSHOT_VERSION and version != LEGACY_V2_SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
+	if version != SNAPSHOT_VERSION and version != LEGACY_V4_SNAPSHOT_VERSION and version != LEGACY_V3_SNAPSHOT_VERSION and version != LEGACY_V2_SNAPSHOT_VERSION and version != LEGACY_SNAPSHOT_VERSION:
 		return "出怪门控版本无效。"
 	var allowed: Dictionary = { "version": true, "triggered": true, "closed": true }
 	if version == LEGACY_V2_SNAPSHOT_VERSION:
 		allowed["spawned"] = true
 	elif version == LEGACY_V3_SNAPSHOT_VERSION:
 		allowed["mode3_latched"] = true
+	elif version == LEGACY_V4_SNAPSHOT_VERSION:
+		allowed["mode3_latched"] = true
+		allowed["mode2_latched"] = true
 	elif version == SNAPSHOT_VERSION:
 		allowed["mode3_latched"] = true
 		allowed["mode2_latched"] = true
+		allowed["entry_armed"] = true
 	for key in saved:
 		if not allowed.has(key):
 			return "出怪门控检查点字段无效。"
+	if saved.has("entry_armed") and not saved["entry_armed"] is bool:
+		return "出怪门控起步门状态无效。"
 	var runtime_scene := find_scene(library, id)
 	if runtime_scene.is_empty():
 		return "出怪门控场景无效。"
@@ -595,7 +658,7 @@ static func validate_snapshot(library: Variant, id: int, saved: Variant) -> Stri
 		var v3_mode3_error := _validate_latch_array(saved, "mode3_latched", 3, enemy_ids, runtime_scene)
 		if not v3_mode3_error.is_empty():
 			return v3_mode3_error
-	elif version == SNAPSHOT_VERSION:
+	elif version == SNAPSHOT_VERSION or version == LEGACY_V4_SNAPSHOT_VERSION:
 		var v4_mode3_error := _validate_latch_array(saved, "mode3_latched", 3, enemy_ids, runtime_scene)
 		if not v4_mode3_error.is_empty():
 			return v4_mode3_error
