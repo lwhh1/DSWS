@@ -71,7 +71,7 @@ def main():
     check("workflow IPA file name marks easy", str(env.get("IPA_NAME", "")) == "DSWS-easy-unsigned.ipa")
     check("publish tag/asset use easy prefixes", 'TAG="${RELEASE_TAG_PREFIX}-$GITHUB_RUN_NUMBER-$SHORT_SHA"' in workflow_text and 'ASSET="${ASSET_PREFIX}-$SHORT_SHA-r$GITHUB_RUN_NUMBER.ipa"' in workflow_text)
     check("release title marks easy label", '--title "${BUILD_LABEL} · iOS build #$GITHUB_RUN_NUMBER ($SHORT_SHA)"' in workflow_text)
-    check("release notes include coexistence identity", "Bundle ID: com.lwhh1.dsws.easy" in workflow_text and "显示名: 斗神西游-低难度" in workflow_text and "不覆盖正常版" in workflow_text)
+    check("release notes include coexistence identity and unlimited yuanbao", "Bundle ID: com.lwhh1.dsws.easy" in workflow_text and "显示名: 斗神西游-低难度" in workflow_text and "不覆盖正常版" in workflow_text and "不限次数免费领取" in workflow_text and "每次+100" in workflow_text, "missing notes fragment" if not ("不限次数免费领取" in workflow_text and "每次+100" in workflow_text) else "")
     check("failure artifact name marks easy", "name: ios-easy-logs-${{ github.run_id }}" in workflow_text)
     check("same workflow keeps Godot export and scheme DSWS", '--export-release "iOS"' in workflow_text and "-scheme DSWS" in workflow_text)
 

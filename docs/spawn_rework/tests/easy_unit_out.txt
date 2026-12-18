@@ -3,7 +3,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 == RewardBoostRules constants ==
 PASS kill exp multiplier default is 20 20
 PASS welfare yuanbao amount is 100 100
-PASS welfare daily limit is 1 1
+PASS welfare daily limit is 0 (unlimited) 0
 == kill exp x20 and boundaries ==
 PASS scale 100 x20 = 2000 
 PASS scale 100 x1 = 100 (restore original) 
@@ -23,21 +23,22 @@ PASS kill_experience +4 level x20 = 20
 PASS kill_experience bonus included before x20 = 3000 
 PASS threshold sanity normal_xp < threshold <= boosted_xp threshold=195 normal=10 boosted=200
 PASS x20 kill xp reaches level-up where x1 does not normal_level=1 boosted_level=2
-== yuanbao claim rules ==
-PASS fresh status can claim 
-PASS first claim succeeds +100 { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 100, "used": 1, "remaining": 0 }
-PASS claim writes optional day/used keys 
-PASS second same-day claim rejected { "ok": false, "reason": "claimed", "message": "今日已领取福利元宝。" }
-PASS rejected claim leaves state unchanged 
-PASS next-day claim succeeds +100 { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 200, "used": 1, "remaining": 0 }
-PASS invalid day rejected without mutation 
+== yuanbao unlimited claim rules ==
+PASS fresh status can claim unlimited { "amount": 100, "balance": 0, "unlimited": true, "cap_reached": false, "can_claim": true }
+PASS first claim succeeds +100 { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 100, "unlimited": true }
+PASS claim does not write legacy day/used keys ["schema", "hero", "level", "xp", "coins", "ingots", "inventory", "equipment", "equipped", "skills", "skill_points", "souls", "completed_stages", "quests", "purchases", "receipts", "unlocked_heroes", "map_id", "position", "next_item_id", "settings", &"hero_name", &"scene_id", &"intro_received"]
+PASS repeated same-instant claims each credit +100 (5 clicks = 500) ingots=500
+PASS 20 consecutive clicks all credit (2000 ingots) ingots=2000
+PASS unlimited status remains claimable after many claims 
+PASS old save with legacy day/used keys validates 
+PASS legacy fields do not block claim 
+PASS legacy save claim succeeds +100 and ignores old counters { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 100, "unlimited": true }
+PASS legacy save repeated claim also succeeds 
+PASS validator tolerates any legacy field content 
 PASS negative balance rejected 
-PASS overflow clamped to safe cap { "ok": true, "reason": "", "message": "", "amount": 50, "balance": 9007199254740990, "used": 1, "remaining": 0 }
-PASS claim at cap rejected 
+PASS overflow clamped to safe cap { "ok": true, "reason": "", "message": "", "amount": 50, "balance": 9007199254740990, "unlimited": true }
+PASS claim at cap rejected and balance safe 
 PASS old save without welfare keys stays valid 
 PASS claimed save JSON roundtrip valid 
-PASS validator rejects day without used 
-PASS validator rejects negative used 
-PASS validator rejects invalid saved day 
-PASS SaveStore commit/open roundtrip keeps ingots and welfare keys 
-EASY_BOOST_UNIT passed=37 failed=0
+PASS SaveStore commit/open roundtrip keeps unlimited ingots 
+EASY_BOOST_UNIT passed=38 failed=0

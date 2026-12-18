@@ -16,7 +16,7 @@ PASS workflow asset prefix isolated from normal DSWS-
 PASS workflow IPA file name marks easy
 PASS publish tag/asset use easy prefixes
 PASS release title marks easy label
-PASS release notes include coexistence identity
+PASS release notes include coexistence identity and unlimited yuanbao
 PASS failure artifact name marks easy
 PASS same workflow keeps Godot export and scheme DSWS
 EASY_IOS_CONFIG passed=21 failed=0

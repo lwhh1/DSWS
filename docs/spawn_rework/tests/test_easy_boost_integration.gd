@@ -75,16 +75,21 @@ func _init() -> void:
 	store.claim_yuanbao_requested.connect(func():
 		signal_count[0] += 1
 		var next = current_state[0].duplicate(true)
-		var result = RewardBoostRules.claim_welfare_yuanbao(next, SigninRules.local_day())
+		var result = RewardBoostRules.claim_welfare_yuanbao(next)
 		if bool(result.ok):
 			current_state[0] = next
 		store.refresh_profile(current_state[0])
 	)
+	var deltas := []
+	for i in 5:
+		var before := int(current_state[0].ingots)
+		btn.pressed.emit()
+		deltas.append(int(current_state[0].ingots) - before)
+	check("5 rapid consecutive presses each credit +100 (no busy/cooldown)", signal_count[0] == 5 and deltas == [100, 100, 100, 100, 100] and int(current_state[0].ingots) == 500, "signals=%d deltas=%s ingots=%d" % [signal_count[0], str(deltas), int(current_state[0].ingots)])
+	check("UI after 5 rapid clicks: wallet 500, button remains clickable +100", store._wallet.text.contains("元宝 500") and not btn.disabled and btn.text == "领取元宝 +100", "%s / disabled=%s / %s" % [store._wallet.text, str(btn.disabled), btn.text])
+	check("rapid clicks do not write legacy day/used keys", not current_state[0].has("welfare_yuanbao_day") and not current_state[0].has("welfare_yuanbao_used"))
 	btn.pressed.emit()
-	check("first claim button press credits 100 yuanbao", signal_count[0] == 1 and int(current_state[0].ingots) == 100 and int(current_state[0].get(RewardBoostRules.WELFARE_USED_KEY, 0)) == 1, "ingots=%d" % int(current_state[0].ingots))
-	check("UI refresh after claim: wallet and disabled button", store._wallet.text.contains("元宝 100") and btn.disabled and btn.text == "今日已领取", "%s / %s" % [store._wallet.text, btn.text])
-	btn.pressed.emit()
-	check("second press rejected by rules: no double credit, UI stays claimed", signal_count[0] == 2 and int(current_state[0].ingots) == 100 and btn.disabled and btn.text == "今日已领取", "ingots=%d" % int(current_state[0].ingots))
+	check("6th immediate click also credits +100", signal_count[0] == 6 and int(current_state[0].ingots) == 600 and store._wallet.text.contains("元宝 600") and not btn.disabled and btn.text == "领取元宝 +100", "ingots=%d" % int(current_state[0].ingots))
 	store.queue_free()
 	var remove_dir := DirAccess.open(tmp_dir)
 	if remove_dir != null:

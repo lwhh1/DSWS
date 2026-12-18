@@ -104,16 +104,9 @@ func refresh_profile ( profile : Dictionary ) -> void :
  _update_wallet ( )
 func _refresh_claim_yuanbao_button ( ) -> void :
  if not is_instance_valid ( claim_yuanbao_button ) : return
- var status = RewardBoostRules . welfare_yuanbao_status ( _profile , SigninRules . local_day ( ) )
- if bool ( status . can_claim ) :
-  claim_yuanbao_button . disabled = false
-  claim_yuanbao_button . text = "领取元宝 +%d" % int ( status . amount )
- elif bool ( status . claimed_today ) :
-  claim_yuanbao_button . disabled = true
-  claim_yuanbao_button . text = "今日已领取"
- else :
-  claim_yuanbao_button . disabled = true
-  claim_yuanbao_button . text = "元宝已达上限" if bool ( status . cap_reached ) else "领取元宝"
+ var amount = int ( RewardBoostRules . WELFARE_YUANBAO_AMOUNT )
+ claim_yuanbao_button . disabled = amount <= 0
+ claim_yuanbao_button . text = ("领取元宝 +%d" % amount) if amount > 0 else "福利已关闭"
 func _add_product ( offer : Dictionary , offset : Vector2 ) -> void :
  var row_id = int ( offer . row )
  var values : Array = library . row ( PurchaseService . SHOP_TABLE , row_id ) . values

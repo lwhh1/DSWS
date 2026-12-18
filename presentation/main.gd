@@ -57,7 +57,6 @@ var attack_button : Button
 var notice_time : float = 0.0
 var _quest_notice_before : Dictionary = { }
 var busy_action : bool = false
-var _welfare_claim_busy : bool = false
 var session_transaction : int = 0
 var ground : Vector2
 var font : Font
@@ -612,29 +611,23 @@ func _show_shop ( ) -> LegacyStore :
 func _claim_welfare_yuanbao ( store : LegacyStore ) -> void :
  if saves is TrialSaveStore : return
  if not is_instance_valid ( store ) or store . get_parent ( ) != overlay : return
- if _welfare_claim_busy : return
- _welfare_claim_busy = true
- var day = SigninRules . local_day ( )
  var next = saves . state . duplicate ( true )
- var result = RewardBoostRules . claim_welfare_yuanbao ( next , day )
+ var result = RewardBoostRules . claim_welfare_yuanbao ( next )
  if not bool ( result . get ( "ok" , false ) ) :
-  _welfare_claim_busy = false
   store . refresh_profile ( saves . state )
-  if str ( result . get ( "reason" , "" ) ) in [ "claimed" , "bad_day" , "bad_balance" , "cap" , "disabled" ] :
+  if str ( result . get ( "reason" , "" ) ) in [ "bad_balance" , "cap" , "disabled" ] :
    _notice ( str ( result . get ( "message" , "领取失败。" ) ) )
   return
  if not saves . commit ( _position_checkpoint ( next ) ) :
-  _welfare_claim_busy = false
   _show_popup ( saves . last_error )
   return
- _welfare_claim_busy = false
  world . profile = saves . state
  _update_balance ( )
  store . refresh_profile ( saves . state )
  _play_combat_sound ( LegacyFeedback . CURRENCY )
  _notice ( "福利元宝到账：+%d元宝" % int ( result . amount ) )
- print ( "DSXY_WELFARE_YUANBAO_CLAIM " + JSON . stringify ( { "day" : day , "amount" : int ( result . amount ) ,
-  "balance" : int ( result . balance ) , "used" : int ( result . used ) , "revision" : saves . revision } ) )
+ print ( "DSXY_WELFARE_YUANBAO_CLAIM " + JSON . stringify ( { "amount" : int ( result . amount ) ,
+  "balance" : int ( result . balance ) , "unlimited" : bool ( result . get ( "unlimited" , true ) ) , "revision" : saves . revision } ) )
 func _buy_from_store ( offer : String , preview_seed : int , quantity : int , store : LegacyStore ) -> void :
  if not is_instance_valid ( overlay ) or store . get_parent ( ) != overlay or is_instance_valid ( store . receipt ) or is_instance_valid ( purchase_popup ) : return
  var result = _commit_purchase ( offer , preview_seed , quantity )
