@@ -73,6 +73,9 @@ func validate ( value : Variant ) -> String :
   if not signin is Dictionary or not integer ( signin . get ( "claimed" ) , 1 , library . tables [ SigninRules . TABLE ] . rows . size ( ) ) or not integer ( signin . get ( "last_day" ) , 19700101 , 99991231 ) :
    return "签到记录无效。"
  if state . has ( "daily_tasks" ) and not DailyQuestRules . valid ( state . daily_tasks ) : return "日常任务记录无效。"
+ if state . has ( RewardBoostRules . WELFARE_DAY_KEY ) or state . has ( RewardBoostRules . WELFARE_USED_KEY ) :
+  if not state . has ( RewardBoostRules . WELFARE_DAY_KEY ) or not state . has ( RewardBoostRules . WELFARE_USED_KEY ) : return "福利元宝领取记录无效。"
+  if not integer ( state [ RewardBoostRules . WELFARE_DAY_KEY ] , 19700101 , 99991231 ) or not integer ( state [ RewardBoostRules . WELFARE_USED_KEY ] , 0 , 1000000 ) : return "福利元宝领取记录无效。"
  if not state . unlocked_heroes is Array or state . unlocked_heroes . is_empty ( ) : return "角色解锁记录无效。"
  for id in state . unlocked_heroes :
   if not row_id ( 3 , id ) : return "角色解锁记录无效。"

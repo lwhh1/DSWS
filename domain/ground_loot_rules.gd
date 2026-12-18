@@ -13,6 +13,9 @@ static func experience ( enemy : Array , hero_level : int , bonus : int = 0 ) ->
   2 : return int ( PackedFloat32Array ( [ base * 0.4 ] ) [ 0 ] )
   3 : return int ( PackedFloat32Array ( [ base * 0.2 ] ) [ 0 ] )
  return base if hero_level <= int ( enemy [ 2 ] ) else 1
+## 仅击杀敌怪信号调用；原版 experience() 公式保持不变，倍率集中由 RewardBoostRules 管理。
+static func kill_experience ( enemy : Array , hero_level : int , bonus : int = 0 ) -> int :
+ return RewardBoostRules . scale_kill_experience ( experience ( enemy , hero_level , bonus ) )
 static func coin_drop ( enemy : Array , boss : bool , random : RandomNumberGenerator , chance_bonus : int = 0 ) -> Vector2i :
  if roll ( random , 101 ) >= int ( enemy [ 20 ] ) + chance_bonus :
   return Vector2i . ZERO

@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== RewardBoostRules constants ==
+PASS kill exp multiplier default is 20 20
+PASS welfare yuanbao amount is 100 100
+PASS welfare daily limit is 1 1
+== kill exp x20 and boundaries ==
+PASS scale 100 x20 = 2000 
+PASS scale 100 x1 = 100 (restore original) 
+PASS scale 0 = 0 
+PASS scale negative = 0 
+PASS scale non-positive multiplier falls back to x1 
+PASS scale clamps to safe cap 
+PASS scale avoids int64 overflow 
+PASS original GroundLootRules.experience unchanged: equal level 100 
+PASS original GroundLootRules.experience unchanged: +1 level 60 
+PASS original GroundLootRules.experience unchanged: +2 level 40 
+PASS original GroundLootRules.experience unchanged: +3 level 20 
+PASS original GroundLootRules.experience unchanged: +4 level 1 
+PASS kill_experience equal level x20 = 2000 
+PASS kill_experience +1 level x20 = 1200 
+PASS kill_experience +4 level x20 = 20 
+PASS kill_experience bonus included before x20 = 3000 
+PASS threshold sanity normal_xp < threshold <= boosted_xp threshold=195 normal=10 boosted=200
+PASS x20 kill xp reaches level-up where x1 does not normal_level=1 boosted_level=2
+== yuanbao claim rules ==
+PASS fresh status can claim 
+PASS first claim succeeds +100 { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 100, "used": 1, "remaining": 0 }
+PASS claim writes optional day/used keys 
+PASS second same-day claim rejected { "ok": false, "reason": "claimed", "message": "今日已领取福利元宝。" }
+PASS rejected claim leaves state unchanged 
+PASS next-day claim succeeds +100 { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 200, "used": 1, "remaining": 0 }
+PASS invalid day rejected without mutation 
+PASS negative balance rejected 
+PASS overflow clamped to safe cap { "ok": true, "reason": "", "message": "", "amount": 50, "balance": 9007199254740990, "used": 1, "remaining": 0 }
+PASS claim at cap rejected 
+PASS old save without welfare keys stays valid 
+PASS claimed save JSON roundtrip valid 
+PASS validator rejects day without used 
+PASS validator rejects negative used 
+PASS validator rejects invalid saved day 
+PASS SaveStore commit/open roundtrip keeps ingots and welfare keys 
+EASY_BOOST_UNIT passed=37 failed=0

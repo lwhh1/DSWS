@@ -1447,7 +1447,7 @@ func fighter_died ( fighter : CombatFighter , attacker : CombatFighter , height 
  var effects : Dictionary = attacker . stats . get ( "damage_effects" , { } )
  if BossRushRules . active ( profile ) : enemy = BossRushRules . loot_enemy ( content , profile . active_stage , enemy )
  if attacker . hero_controlled :
-  experience_earned . emit ( GroundLootRules . experience ( enemy , int ( attacker . stats . level ) , CombatRules . proc_value ( effects , 17 , random ) ) )
+  experience_earned . emit ( GroundLootRules . kill_experience ( enemy , int ( attacker . stats . level ) , CombatRules . proc_value ( effects , 17 , random ) ) )
   var healing = CombatRules . proc_value ( effects , 18 , random )
   if healing > 0 : _restore_hp ( attacker , healing , true )
  var coins = GroundLootRules . coin_drop ( enemy , fighter . loot_type == 2 , random , CombatRules . proc_value ( effects , 19 , random ) )

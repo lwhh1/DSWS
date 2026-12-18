@@ -25,8 +25,10 @@ env:
   GODOT_REL: 4.7.2-stable
   GODOT_VER: 4.7.2
   TEMPLATE_VER: 4.7.2.stable
-  RELEASE_TAG: ios-build
-  IPA_NAME: DSWS-unsigned.ipa
+  RELEASE_TAG_PREFIX: ios-easy
+  BUILD_LABEL: "低难度版本（元宝入口+经验20倍）"
+  ASSET_PREFIX: DSWS-easy
+  IPA_NAME: DSWS-easy-unsigned.ipa
 
 jobs:
   build:
@@ -183,14 +185,18 @@ jobs:
           set -euxo pipefail
           GAME="$RUNNER_TEMP/game"
           SHORT_SHA=$(printf '%s' "$GITHUB_SHA" | cut -c1-8)
-          TAG="ios-$GITHUB_RUN_NUMBER-$SHORT_SHA"
-          ASSET="DSWS-$SHORT_SHA-r$GITHUB_RUN_NUMBER.ipa"
+          TAG="${RELEASE_TAG_PREFIX}-$GITHUB_RUN_NUMBER-$SHORT_SHA"
+          ASSET="${ASSET_PREFIX}-$SHORT_SHA-r$GITHUB_RUN_NUMBER.ipa"
           cp "$IPA" "$GAME/build/$ASSET"
           SUM=$(shasum -a 256 "$GAME/build/$ASSET" | awk '{print $1}')
           COMMIT_MSG=$(git log -1 --pretty=%s)
           cat > "$GAME/build/notes.md" <<EOF
-          Godot 4.7.2 · 未签名 .ipa（每次构建独立发布，不覆盖旧包）
+          ${BUILD_LABEL} · Godot 4.7.2 · 未签名 .ipa（低难度分支独立发布，不覆盖正常版）
 
+          - 版本类型: ${BUILD_LABEL}
+          - 功能: 元宝获得入口（每日免费领取）+ 击败敌怪经验×20
+          - Bundle ID: com.lwhh1.dsws.easy（与正常版 com.lwhh1.dsws 共存，独立存档容器）
+          - 显示名: 斗神西游-低难度
           - 构建: #$GITHUB_RUN_NUMBER
           - 提交: $SHORT_SHA — $COMMIT_MSG
           - 触发: $GITHUB_EVENT_NAME by $GITHUB_ACTOR
@@ -203,7 +209,7 @@ jobs:
             gh release upload "$TAG" "$GAME/build/$ASSET" --repo "$GITHUB_REPOSITORY" --clobber
           else
             gh release create "$TAG" "$GAME/build/$ASSET" --repo "$GITHUB_REPOSITORY" \
-              --title "iOS build #$GITHUB_RUN_NUMBER ($SHORT_SHA)" --notes-file "$GAME/build/notes.md"
+              --title "${BUILD_LABEL} · iOS build #$GITHUB_RUN_NUMBER ($SHORT_SHA)" --notes-file "$GAME/build/notes.md"
           fi
           URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
           echo "### Download: $URL" >> "$GITHUB_STEP_SUMMARY"
@@ -213,6 +219,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: ios-logs-${{ github.run_id }}
+          name: ios-easy-logs-${{ github.run_id }}
           path: ci-logs/
           if-no-files-found: ignore

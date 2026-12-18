@@ -1,0 +1,1276 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== real arena kill exp x20 ==
+ERROR: Resource file not found: res://assets/map_art/rooms/room-4.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] map_art_texture (res://content/legacy_library.gd:212)
+       [1] configure (res://presentation/legacy_map.gd:39)
+       [2] load_room (res://presentation/combat_arena.gd:335)
+       [3] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
+          at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
+          GDScript backtrace (most recent call first):
+              [0] configure (res://presentation/legacy_map.gd:41)
+              [1] load_room (res://presentation/combat_arena.gd:335)
+              [2] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/102.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] load_room (res://presentation/combat_arena.gd:353)
+       [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] configure (res://presentation/combat_fighter.gd:125)
+              [9] setup (res://presentation/combat_fighter.gd:135)
+              [10] load_room (res://presentation/combat_arena.gd:353)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] load_room (res://presentation/combat_arena.gd:353)
+              [9] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/231.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] ground_shadow (res://presentation/legacy_actor.gd:65)
+       [8] setup (res://presentation/combat_fighter.gd:145)
+       [9] load_room (res://presentation/combat_arena.gd:353)
+       [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/210.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] _add_decoration (res://presentation/combat_arena.gd:598)
+       [9] load_room (res://presentation/combat_arena.gd:410)
+       [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/211.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] _add_decoration (res://presentation/combat_arena.gd:598)
+       [9] load_room (res://presentation/combat_arena.gd:410)
+       [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/181.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:542)
+       [11] load_room (res://presentation/combat_arena.gd:399)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] configure (res://presentation/combat_fighter.gd:125)
+              [9] setup (res://presentation/combat_fighter.gd:135)
+              [10] _add_enemy (res://presentation/combat_arena.gd:542)
+              [11] load_room (res://presentation/combat_arena.gd:399)
+              [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:542)
+              [9] load_room (res://presentation/combat_arena.gd:399)
+              [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/30.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] add_boss_circle (res://presentation/combat_fighter.gd:583)
+       [9] _add_enemy (res://presentation/combat_arena.gd:544)
+       [10] load_room (res://presentation/combat_arena.gd:399)
+       [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/177.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:542)
+       [11] load_room (res://presentation/combat_arena.gd:399)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/177.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:542)
+       [11] load_room (res://presentation/combat_arena.gd:399)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] configure (res://presentation/combat_fighter.gd:125)
+              [9] setup (res://presentation/combat_fighter.gd:135)
+              [10] _add_enemy (res://presentation/combat_arena.gd:542)
+              [11] load_room (res://presentation/combat_arena.gd:399)
+              [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:542)
+              [9] load_room (res://presentation/combat_arena.gd:399)
+              [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/195.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:542)
+       [11] load_room (res://presentation/combat_arena.gd:399)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] configure (res://presentation/combat_fighter.gd:125)
+              [9] setup (res://presentation/combat_fighter.gd:135)
+              [10] _add_enemy (res://presentation/combat_arena.gd:542)
+              [11] load_room (res://presentation/combat_arena.gd:399)
+              [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:542)
+              [9] load_room (res://presentation/combat_arena.gd:399)
+              [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] configure (res://presentation/combat_fighter.gd:125)
+              [7] setup (res://presentation/combat_fighter.gd:135)
+              [8] _add_enemy (res://presentation/combat_arena.gd:542)
+              [9] load_room (res://presentation/combat_arena.gd:399)
+              [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/213.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] configure (res://presentation/combat_fighter.gd:125)
+       [9] setup (res://presentation/combat_fighter.gd:135)
+       [10] _add_enemy (res://presentation/combat_arena.gd:542)
+       [11] load_room (res://presentation/combat_arena.gd:399)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:29)
+DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":28,"content_usec":173487,"texture_usec":64860,"textures":11},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":187.316,"hero_ms":75.651,"map_ms":19.019,"prepare_cache_ms":7.511,"release_actors_ms":0.018,"scene_content_ms":0.006},"total_ms":289.532}
+DSXY_ROOM scene=4 map=4 enemies=4 actors=6
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371960484886998.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:755)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:35)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] play_ai (res://presentation/combat_fighter.gd:451)
+              [8] ai_action (res://presentation/combat_fighter.gd:519)
+              [9] state_0 (gdscript://-9223371959344036251.gd:7)
+              [10] tick (res://domain/legacy_ai.gd:62)
+              [11] tick (res://presentation/combat_fighter.gd:201)
+              [12] tick (res://presentation/combat_arena.gd:755)
+              [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:35)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371959344036251.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:755)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:35)
+PASS s4 target enemy a4 exists and is active 
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_13 (gdscript://-9223371959344036251.gd:327)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] receive_damage (res://presentation/combat_fighter.gd:665)
+              [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:44)
+ERROR: Resource file not found: res://assets/legacy/graphics/ani/256.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] setup (res://presentation/legacy_ground_drop.gd:56)
+       [9] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
+       [10] fighter_died (res://presentation/combat_arena.gd:1457)
+       [11] receive_damage (res://presentation/combat_fighter.gd:668)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:44)
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/158.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] module (res://content/legacy_library.gd:376)
+       [2] frame_commands (res://content/legacy_library.gd:468)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] configure (res://presentation/legacy_actor.gd:81)
+       [8] setup (res://presentation/legacy_ground_drop.gd:56)
+       [9] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
+       [10] _drop_goods (res://presentation/combat_arena.gd:1499)
+       [11] fighter_died (res://presentation/combat_arena.gd:1463)
+       [12] receive_damage (res://presentation/combat_fighter.gd:668)
+       [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:44)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] configure (res://presentation/legacy_actor.gd:81)
+              [8] setup (res://presentation/legacy_ground_drop.gd:56)
+              [9] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
+              [10] _drop_goods (res://presentation/combat_arena.gd:1499)
+              [11] fighter_died (res://presentation/combat_arena.gd:1463)
+              [12] receive_damage (res://presentation/combat_fighter.gd:668)
+              [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:44)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] configure (res://presentation/legacy_actor.gd:81)
+              [6] setup (res://presentation/legacy_ground_drop.gd:56)
+              [7] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
+              [8] _drop_goods (res://presentation/combat_arena.gd:1499)
+              [9] fighter_died (res://presentation/combat_arena.gd:1463)
+              [10] receive_damage (res://presentation/combat_fighter.gd:668)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:44)
+ERROR: Resource file not found: res://assets/legacy/particles/goodBlueEffect.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] particle_texture (res://content/legacy_library.gd:200)
+       [2] configure (res://presentation/legacy_refine_particle.gd:17)
+       [3] prepare_art (res://presentation/legacy_ground_drop.gd:79)
+       [4] setup (res://presentation/legacy_ground_drop.gd:61)
+       [5] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
+       [6] _drop_goods (res://presentation/combat_arena.gd:1499)
+       [7] fighter_died (res://presentation/combat_arena.gd:1463)
+       [8] receive_damage (res://presentation/combat_fighter.gd:668)
+       [9] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:44)
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"item":82,"kind":"good","seed":1558017324,"table":2},"pool":105,"position":[1356.0,515.0],"scene":4}
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371959830575523.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:755)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:45)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] play_ai (res://presentation/combat_fighter.gd:451)
+              [8] ai_action (res://presentation/combat_fighter.gd:519)
+              [9] state_0 (gdscript://-9223371959042046355.gd:7)
+              [10] tick (res://domain/legacy_ai.gd:62)
+              [11] tick (res://presentation/combat_fighter.gd:201)
+              [12] tick (res://presentation/combat_arena.gd:755)
+              [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:45)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_0 (gdscript://-9223371959042046355.gd:7)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:755)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:45)
+PASS hero kill base exp is positive base=680
+PASS hero kill emits one experience_earned base=680 expected=13600 earned=[13600]
+PASS kill exp is exactly x20 of base x20=13600
+PASS kill experience formula matches GroundLootRules.kill_experience 
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_16 (gdscript://-9223371959042046355.gd:389)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] receive_damage (res://presentation/combat_fighter.gd:665)
+              [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:53)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] play_ai (res://presentation/combat_fighter.gd:451)
+              [8] ai_action (res://presentation/combat_fighter.gd:519)
+              [9] state_11 (gdscript://-9223371959830575523.gd:253)
+              [10] tick (res://domain/legacy_ai.gd:62)
+              [11] tick (res://presentation/combat_fighter.gd:201)
+              [12] tick (res://presentation/combat_arena.gd:755)
+              [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:54)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_11 (gdscript://-9223371959830575523.gd:253)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:755)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:54)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] advance (res://presentation/legacy_actor.gd:257)
+              [5] _advance_death_art (res://presentation/combat_fighter.gd:251)
+              [6] tick (res://presentation/combat_fighter.gd:179)
+              [7] tick (res://presentation/combat_arena.gd:755)
+              [8] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:54)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: restored_module (res://content/legacy_sprite_art.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] restored_module (res://content/legacy_sprite_art.gd:39)
+              [1] module (res://content/legacy_library.gd:387)
+              [2] frame_commands (res://content/legacy_library.gd:468)
+              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [6] play (res://presentation/legacy_actor.gd:93)
+              [7] play_ai (res://presentation/combat_fighter.gd:451)
+              [8] ai_action (res://presentation/combat_fighter.gd:519)
+              [9] state_12 (gdscript://-9223371959042046355.gd:288)
+              [10] tick (res://domain/legacy_ai.gd:62)
+              [11] tick (res://presentation/combat_fighter.gd:201)
+              [12] tick (res://presentation/combat_arena.gd:755)
+              [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:54)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
+          GDScript backtrace (most recent call first):
+              [0] frame_commands (res://content/legacy_library.gd:469)
+              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
+              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
+              [4] play (res://presentation/legacy_actor.gd:93)
+              [5] play_ai (res://presentation/combat_fighter.gd:451)
+              [6] ai_action (res://presentation/combat_fighter.gd:519)
+              [7] state_12 (gdscript://-9223371959042046355.gd:288)
+              [8] tick (res://domain/legacy_ai.gd:62)
+              [9] tick (res://presentation/combat_fighter.gd:201)
+              [10] tick (res://presentation/combat_arena.gd:755)
+              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:54)
+PASS non-hero-attributed death does not emit kill exp [13600]
+== real LegacyStore yuanbao claim UI ==
+ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] open (res://presentation/legacy_store.gd:34)
+       [2] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/jade-normal.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] theme (res://presentation/profile_page_skin.gd:29)
+       [2] label (res://presentation/profile_page_skin.gd:104)
+       [3] heading (res://presentation/profile_page_skin.gd:116)
+       [4] open (res://presentation/legacy_store.gd:35)
+       [5] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/jade-hover.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] theme (res://presentation/profile_page_skin.gd:29)
+       [2] label (res://presentation/profile_page_skin.gd:104)
+       [3] heading (res://presentation/profile_page_skin.gd:116)
+       [4] open (res://presentation/legacy_store.gd:35)
+       [5] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/jade-pressed.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] theme (res://presentation/profile_page_skin.gd:29)
+       [2] label (res://presentation/profile_page_skin.gd:104)
+       [3] heading (res://presentation/profile_page_skin.gd:116)
+       [4] open (res://presentation/legacy_store.gd:35)
+       [5] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/jade-disabled.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] theme (res://presentation/profile_page_skin.gd:29)
+       [2] label (res://presentation/profile_page_skin.gd:104)
+       [3] heading (res://presentation/profile_page_skin.gd:116)
+       [4] open (res://presentation/legacy_store.gd:35)
+       [5] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/jade-hover.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] theme (res://presentation/profile_page_skin.gd:31)
+       [2] label (res://presentation/profile_page_skin.gd:104)
+       [3] heading (res://presentation/profile_page_skin.gd:116)
+       [4] open (res://presentation/legacy_store.gd:35)
+       [5] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/gilt-normal.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] _primary_style (res://presentation/profile_page_skin.gd:48)
+       [2] skin_button (res://presentation/profile_page_skin.gd:66)
+       [3] open (res://presentation/legacy_store.gd:41)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/gilt-hover.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] _primary_style (res://presentation/profile_page_skin.gd:48)
+       [2] skin_button (res://presentation/profile_page_skin.gd:66)
+       [3] open (res://presentation/legacy_store.gd:41)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/controls/gilt-pressed.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] control_style (res://presentation/profile_page_skin.gd:41)
+       [1] _primary_style (res://presentation/profile_page_skin.gd:48)
+       [2] skin_button (res://presentation/profile_page_skin.gd:66)
+       [3] open (res://presentation/legacy_store.gd:41)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-12.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] button (res://presentation/legacy_form.gd:98)
+       [11] open (res://presentation/legacy_store.gd:44)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-1.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] button (res://presentation/legacy_form.gd:98)
+       [11] open (res://presentation/legacy_store.gd:46)
+       [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-15.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] _add_product (res://presentation/legacy_store.gd:125)
+       [11] _select_tab (res://presentation/legacy_store.gd:86)
+       [12] open (res://presentation/legacy_store.gd:60)
+       [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+ERROR: Resource file not found: res://assets/ui_art/product-card.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] artwork (res://presentation/profile_page_skin.gd:14)
+       [1] _add_product (res://presentation/legacy_store.gd:123)
+       [2] _select_tab (res://presentation/legacy_store.gd:86)
+       [3] open (res://presentation/legacy_store.gd:60)
+       [4] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:65)
+DSXY_STORE_TAB {"cards":18,"gift_tab":[386.0,124.0,136.0,42.0],"goods_tab":[238.0,124.0,136.0,42.0],"primary_cards":[[389.0,337.0,92.0,39.0],[669.0,337.0,92.0,39.0],[949.0,337.0,92.0,39.0]],"tab":1}
+PASS store claim button exists 
+PASS store claim button initial label + enabled 领取元宝 +100
+PASS store wallet shows 0 ingots initially 铜钱 0    元宝 0
+PASS store claim button does not overlap heading or wallet [P: (184.0, 62.0), S: (220.0, 44.0)]
+PASS first claim button press credits 100 yuanbao ingots=100
+PASS UI refresh after claim: wallet and disabled button 铜钱 0    元宝 100 / 今日已领取
+PASS second press rejected by rules: no double credit, UI stays claimed ingots=100
+EASY_BOOST_INTEGRATION passed=13 failed=0
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
