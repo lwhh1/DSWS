@@ -207,3 +207,23 @@
   - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out,level_unit_out,level_int_out}.txt`。
 - **文档**：`docs/spawn_rework/09_低难度分支说明_20261218.md` 增加 1.8 等级上限依赖审计、2.8 取消 88 级上限实现、测试表 53/0 与 25/0、调整项与验收/风险说明；`RESULT.md` 追加本节 §13。
 - **风险/限制**：角色 `MAX_LEVEL=1,000,000` 为防溢出安全上限（正常游玩不可达）；89+ 每级固定 1,030,875 经验、每级 +1 技能点、属性继续按原线性公式增长，高等级数值会很大但 `threshold(MAX_LEVEL)=1,030,815,854,820` 与 `xp<=9,007,199,254,740,990` 均在安全范围内；若 89+ 存档回退到未解上限的旧版本会被旧校验器拒绝；未启动游戏界面，HUD 显示与实机升级体验需用户实机验证；未触发 GitHub Actions/iOS 构建。
+
+
+## 14. 2026-12-19 第 16 轮 斗魂碎片（表 14）掉落数量 ×5（补充 §13，不回退既有等级上限/福利/出怪逻辑）
+
+用户追加需求：Boss 击杀掉落的斗魂碎片当前每片 1 或 2 片，低难度分支 `feature/easy-yuanbao-exp20` 数量 ×5（1→5、2→10），正常分支 `feature/original-spawn-system` ×2（1→2、2→4）；只放大斗魂碎片数量，不改掉率/其他道具/Boss 其它数值。基线为 `feature/easy-yuanbao-exp20` 上一提交 `d87d758`；本轮先并行只读审计全部碎片入账链路（普通 Boss 地面掉落、BossRush 地面/结算宝箱、首杀/任务、脚本、签到、礼包/抽奖）后落地，未启动游戏、未触发 GitHub Actions/iOS 构建。
+
+- **集中配置与唯一乘算点**：
+  - `domain/ground_loot_rules.gd`：新增 `SOUL_FRAGMENT_TABLE = 14`、`SOUL_FRAGMENT_DROP_MULTIPLIER = 5`（低难度）/ `2`（正常分支独立配置）、`SOUL_FRAGMENT_SAFE_CAP = 9007199254740990`；新增 `is_soul_fragment_table(table)`、`scale_soul_fragment_quantity(base_quantity, multiplier=SOUL_FRAGMENT_DROP_MULTIPLIER)`（<=0→0、基数夹安全上限、倍率至少 1、防溢出）、`scale_soul_fragment_drop(table, base_quantity, multiplier=...)`（仅表 14 放大，非表 14 原样）。
+  - `domain/quest_rules.gd`：`reward()` 统一对 `table==14` 调用 `GroundLootRules.scale_soul_fragment_drop(table, maxi(1, quantity))`；不新建 class_name、不改选池/概率/件数；`PurchaseService.grant` 不重复乘。
+  - `domain/signin_rules.gd`：仅当 `table != 14` 才用行配置覆盖 `reward.quantity`，使签到碎片预览=入账=倍率后数值。
+- **覆盖路径核查**：普通 Boss 地面击杀（`combat_arena.gd fighter_died → _drop_goods` → `main.gd _claim_ground_drops` → `QuestRules.reward` 默认 1 片）；BossRush 地面池（`boss_rush_rules.FRAGMENTS`）与结算宝箱（`settlement_rules.plan` → reward→grant）；首杀/挑战任务（quest 98 基础 5、99 基础 2 等，均经 `QuestRules.rewards`）；脚本 opcode39（scene3 script28 block0 基础 10）；签到表 52 行 4（两碎片各基础 5）；`RewardRules` 规则奖励。`try_drop_souls`/`try_drop_blood` 为变身充能魂豆/血瓶，不是碎片，未改；抽奖池仅表 1/2 不出碎片；礼包/商店无 14 链接，未改。
+- **数值与非碎片**：低难度 1→5、2→10、3→15、5→25、脚本 10→50、首杀 5→25/2→10、签到每片 5→25；同池装备仍 1 件、铜钱/元宝/经验数量不变，`draw_count`（池 133 为 2~3 件、池 142 为 1~2 件）不变；安全上限内防溢出；`try_drop_souls` 未误改。
+- **背包/存档/显示**：现有 `InventoryService.can_pick_up`、堆叠 9999/350 格/暂存 `pouch_inventory` 原样兼容，入账 `inventory["14:id"]` 为放大后数值；`item_entries` 聚合数量为 5/10/15；schema=1 无新字段，`SaveValidator`/JSON/`SaveStore` 提交重开均通过；`QuestRules.reward.quantity` 即为拾取/结算提示与背包显示使用的数量。
+- **新增测试（Godot 4.7.2 headless，`/home/user/XYDS_work/build/dsxy`）**：
+  - 新增 `test_soul_fragment_drop_unit.gd`：**46 passed / 0 failed**（常量/倍率 5、基数 1/2/3/5→5/10/15/25、0/负数→0、倍率 2/1/非正、溢出封顶、非表 14 原样；`QuestRules.reward` 表 14 默认/1/2/5 与表 1/2 特殊货币装备不变；quest 98/99、签到行 4、RewardRules row7；`draw_count`/`select_good` 不改；入包/聚合/JSON/validator）。
+  - 新增 `test_soul_fragment_drop_integration.gd`：**27 passed / 0 failed**（普通 Boss 池 133 拾取 1→5、两次 1+1→10、聚合 10、同池装备 1、货币不变；BossRush 地面池与结算宝箱真实 `SettlementRules.plan` 碎片 1→5、装备 1；脚本 scene3 script28 基础 10→50 入包；首杀支线 98 领取 25+25；签到行 4 领取 25/25 铜钱 8000；`SaveStore` 提交重开保持 10 且 validator 通过）。
+  - 全量回归保持：`test_gate_unit.gd` **188/0**、`test_arena_integration.gd` **116/0**、`test_bulk_scenes.gd` **21/0**、`test_all_scenes_runtime.gd` **11/11 类 / 0 failed**、`test_easy_boost_unit.gd` **91/0**、`test_easy_boost_integration.gd` **83/0**、`test_level_uncap_unit.gd` **53/0**、`test_level_uncap_integration.gd` **25/0**、`check_easy_ios_config.py` **24/0**。
+  - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out}.txt`。
+- **文档**：`09_低难度分支说明_20261218.md` 增加 §2.9 碎片 ×5 实现/自动调整项/测试表/验收/风险；本文件追加 §14。
+- **风险/限制**：只放大碎片数量，不改掉率、掉落件数、提示合并策略与其他道具/Boss 数值；低难度 ×5 与正常分支 ×2 分别由各自 `domain/ground_loot_rules.gd` 常量配置，合并分支时仅需注意该常量差异；未启动游戏，实机拾取提示/背包显示需用户验证；未触发 GitHub Actions/iOS 构建。

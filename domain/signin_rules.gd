@@ -16,7 +16,8 @@ static func rewards ( library : LegacyLibrary , row_id : int , hero : int ) -> A
   if table == 2 and int ( library . row ( 2 , item ) . values [ 8 ] ) != hero : continue
   var quantity = maxi ( 1 , int ( link [ 2 ] ) ) if int ( link [ 3 ] ) == 0 else int ( link [ 2 ] ) * int ( link [ 3 ] )
   var reward = QuestRules . reward ( library , table , item , quantity )
-  reward . quantity = quantity
+  if table != GroundLootRules . SOUL_FRAGMENT_TABLE :
+   reward . quantity = quantity
   granted . append ( reward )
  return granted
 static func plan_claim ( library : LegacyLibrary , profile : Dictionary , row_id : int , day : int , random_seed : int ) -> Dictionary :

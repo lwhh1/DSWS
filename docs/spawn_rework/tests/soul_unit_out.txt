@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== soul fragment multiplier config ==
+PASS soul fragment table is 14 
+PASS easy branch soul fragment multiplier is 5 5
+PASS soul fragment safe cap matches save integer cap 
+PASS is_soul_fragment_table only matches 14 
+== quantity scaling helper ==
+PASS scale 1 piece -> 5 5
+PASS scale 2 pieces -> 10 10
+PASS scale 3 pieces -> 15 
+PASS scale 5 pieces -> 25 
+PASS scale 0 pieces -> 0 
+PASS scale nonpositive pieces -> 0 
+PASS scale explicit multiplier 2 
+PASS scale explicit multiplier 1 restores original 
+PASS scale nonpositive multiplier falls back to 1x 
+PASS scale overflow clamps to safe cap without overflow 
+PASS scale large safe base multiplies normally 
+PASS drop helper scales table 14 1 -> 5 
+PASS drop helper scales table 14 2 -> 10 
+PASS drop helper leaves table 1 unchanged 
+PASS drop helper leaves table 2 unchanged 
+PASS drop helper leaves other tables unchanged 
+== centralized QuestRules.reward ==
+PASS reward table 14 base 1 -> 5 { "kind": "item", "table": 14, "item": 0, "quantity": 5, "name": "东海龙王碎片_地仙" }
+PASS reward table 14 default quantity 1 -> 5 
+PASS reward table 14 base 2 -> 10 
+PASS reward table 14 base 5 -> 25 
+PASS reward normal table 1 quantity unchanged 
+PASS reward normal table 1 base 7 unchanged 
+PASS reward equipment table 2 quantity unchanged 
+PASS reward table 1 special currency quantity keeps table value qty=5 value=5
+== other boss/rule paths through central reward ==
+PASS first-kill quest 98 fragment base 5 -> 25 { "kind": "item", "table": 14, "item": 0, "quantity": 25, "name": "东海龙王碎片_地仙" }
+PASS first-kill quest 98 fragment base 5 -> 25 { "kind": "item", "table": 14, "item": 8, "quantity": 25, "name": "东海龙王碎片_天仙" }
+PASS first-kill quest 98 has fragment reward and non-fragment unchanged frag=2 coin=3600 equip=1
+PASS first-kill quest 99 fragment base 2 -> 10 { "kind": "item", "table": 14, "item": 1, "quantity": 10, "name": "白无常碎片_地仙" }
+PASS first-kill quest 99 fragment reward found 
+PASS signin row 4 fragment base 5 -> 25 { "kind": "item", "table": 14, "item": 0, "quantity": 25, "name": "东海龙王碎片_地仙" }
+PASS signin row 4 fragment base 5 -> 25 { "kind": "item", "table": 14, "item": 1, "quantity": 25, "name": "白无常碎片_地仙" }
+PASS signin row 4 fragment links scaled and coin unchanged frag=2 coin=8000
+PASS reward rule row 7 fragment base 20 -> 100 { "kind": "item", "table": 14, "item": 2, "quantity": 100, "name": "黑无常碎片_地仙" }
+PASS reward rule row 7 fragment found 
+== drop probability/count untouched ==
+PASS boss draw_count ranges unchanged (1..2 and 2..3, never x5) 
+PASS select_good returns drop descriptor without multiplied quantity { "kind": "good", "table": 2, "item": 408, "seed": 2752332218 }
+== inventory/save entry behavior ==
+PASS bag can pick up scaled fragment stack 
+PASS grant adds 5 fragment pieces to inventory { "14:1": 5 }
+PASS inventory entry displays aggregate quantity 5 [{ "table": 14, "item": 1, "quantity": 5, "aggregate_quantity": 5, "container": "bag" }]
+PASS two-piece scaled drop adds 10 more pieces (5 + 10 = 15) 15
+PASS state with scaled fragment inventory passes SaveValidator 
+PASS scaled fragment inventory survives JSON roundtrip 
+SOUL_FRAGMENT_UNIT passed=46 failed=0
