@@ -227,3 +227,23 @@
   - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out}.txt`。
 - **文档**：`09_低难度分支说明_20261218.md` 增加 §2.9 碎片 ×5 实现/自动调整项/测试表/验收/风险；本文件追加 §14。
 - **风险/限制**：只放大碎片数量，不改掉率、掉落件数、提示合并策略与其他道具/Boss 数值；低难度 ×5 与正常分支 ×2 分别由各自 `domain/ground_loot_rules.gd` 常量配置，合并分支时仅需注意该常量差异；未启动游戏，实机拾取提示/背包显示需用户验证；未触发 GitHub Actions/iOS 构建。
+
+
+## 15. 2026-12-19 第 17 轮 低难度分支：斗魂升级按钮长按连续升级（50ms/级，20 级/秒，补充 §14）
+
+用户追加：斗魂升级按钮兼容长按，以 50ms/级（20 级/秒）连续升级，两个分支都加。本轮在低难度分支 `feature/easy-yuanbao-exp20` 落地，未启动游戏、未触发 GitHub Actions/iOS 构建；`main` 未动，既有等级无上限/碎片×5/福利/斗魂×10/出怪修复不回退。
+
+- **实现点（`presentation/legacy_souls.gd`，与正常分支同实现）**：
+  - 常量 `UPGRADE_HOLD_INTERVAL_SECONDS=0.05`、`UPGRADE_HOLD_INTERVAL_MS=50`、`UPGRADE_HOLD_LEVELS_PER_SECOND=20`、`UPGRADE_HOLD_EPSILON=0.000001`、`UPGRADE_HOLD_MAX_CATCHUP_TICKS=40`；静态 `upgrade_hold_due_ticks(elapsed, completed)` 处理 50ms tick/浮点抖动/非有限值/已完成次数不回退。
+  - 升级按钮 `cultivation.button(14, _on_upgrade_click)` 连接 `button_down → _begin_upgrade_hold`、`button_up → _end_upgrade_hold`，保留短按 `pressed` 升 1 级；长按结束消费一次释放 `pressed` 不额外升级。
+  - `_process(delta)` 累计按住时长，50ms 首次升级、之后每 50ms 一次（1s=20 级、2s=40 级、单帧最多补 40 tick）；每 tick 重新 `SoulService.quote("upgrade")` + `apply`，校验 revision/铜钱/最大等级；铜钱不足/满级自动停止，首个 tick 不足只提示 1 次，不扣负/不超上限/不刷屏。
+  - 停止条件：松开（button_up/`_input` 触摸或鼠标抬起）、移出按钮矩形（ScreenDrag/MouseMotion）、触摸取消、确认弹窗/进化/技能 wiki 出现、`close_cultivation`/`open_evolution`/`_exit_tree`/应用失焦/暂停/面板隐藏；重复按下不叠状态机；停止后不补升。
+  - 阈值说明：<50ms 松开走原单击升 1 级；50~99ms 首 tick 升 1 级且释放点击被抑制，总结果仍 1 级；≥100ms 连续多级；1.0s=20 级。
+  - 性能/UI/音效：长按期间 `_refresh_cultivation_live()` 只更新等级/`SoulStat0..8`/消耗铜钱文本与颜色，不每 50ms `_fill_cultivation()` 全量重建；每级 `SoulService.apply` 正常落盘并 `profile_changed.emit()`；停止时一次完整刷新 + 一次 `_play_upgrade_effect`（先清旧粒子/增益节点）+ 一次 `LEVEL_UP` 音效；长按期间无逐 tick 动画/音效。
+- **新增测试（Godot 4.7.2 headless，`/home/user/XYDS_work/build/dsxy`）**：
+  - `test_soul_upgrade_hold_unit.gd`：**18 passed / 0 failed**（50ms/20 级/秒常量、最大补帧 40、0/负/0.049→0、0.05→1、0.099→1、0.10→2、0.50→10、1.0→20、1.05→21、2.0→40、已完成次数不回退、INF/NAN、20×0.05 浮点）。
+  - `test_soul_upgrade_hold_integration.gd`：**70 passed / 0 failed**（短按升 1 级；50ms×20 tick→20 级、无逐 tick 音效/动画、节点不重建、profile 变化 20 次、松开 `pressed` 不额外升级、存档重开等级/铜钱一致/validator；单帧 2s→40 级；49/50ms 边界；重复按下 0.5s→10 级；松开/移出/触摸取消/弹窗/关闭停止；铜钱仅够 3 级自动停余 100、不足首 tick 只提示 1 次、无负余额；满级前 2 级停满级、起始满级只提示 1 次且状态/铜钱不变）。
+  - 全量回归保持：`test_gate_unit.gd` **188/0**、`test_arena_integration.gd` **116/0**、`test_bulk_scenes.gd` **21/0**、`test_all_scenes_runtime.gd` **11/11 类 / 0 failed**、`test_easy_boost_unit.gd` **91/0**、`test_easy_boost_integration.gd` **83/0**、`test_level_uncap_unit.gd` **53/0**、`test_level_uncap_integration.gd` **25/0**、`test_soul_fragment_drop_unit.gd` **46/0**、`test_soul_fragment_drop_integration.gd` **27/0**、`check_easy_ios_config.py` **24/0**。
+  - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out,soul_hold_unit_out,soul_hold_int_out}.txt`。
+- **文档**：`09_低难度分支说明_20261218.md` 增加 §2.10 实现/阈值/调整项/测试表/验收/风险；本文件追加 §15。
+- **风险/限制**：未启动实机，按钮长按手感、释放音效叠加观感、布局需用户实机验证；长按期间每级仍写一次存档（未批量合并写盘）；长按结束只播放一次升级特效/音效（非逐级动画）；本次只改斗魂升级按钮，不改 `SoulService.apply` 数值/费用/最大等级，不改既有福利/斗魂持续时间/碎片/等级曲线逻辑。

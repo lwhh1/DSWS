@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== soul upgrade hold cadence constants ==
+PASS hold interval is 50ms (0.05s) 
+PASS hold cadence is 20 levels per second 
+PASS max catch-up per frame is bounded to 40 ticks 
+== due tick calculation at 50ms boundaries ==
+PASS elapsed 0 -> 0 due ticks 
+PASS elapsed -0.1 -> no negative ticks 
+PASS elapsed 0.001 -> still 0 ticks 
+PASS just under threshold 0.049 -> 0 ticks 
+PASS threshold 0.050 -> 1 tick 
+PASS 0.099 -> 1 tick 
+PASS 0.10 -> 2 ticks 
+PASS 0.50 -> 10 ticks 
+PASS 1.00 -> 20 ticks (=20 levels/s) 
+PASS 1.025 -> 20 ticks 
+PASS 1.05 -> 21 ticks 
+PASS 2.00 -> 40 ticks 
+PASS completed ticks never decrease 
+PASS non-finite elapsed keeps completed ticks 
+PASS floating frame jitter 20x0.05 hits 20 ticks 
+SOUL_UPGRADE_HOLD_UNIT passed=18 failed=0
