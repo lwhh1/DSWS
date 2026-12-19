@@ -77,23 +77,27 @@ PASS s296 dual_gated kids hidden while dual parent alive [4, 5, 6]
 PASS s296 dual_gated kids still hidden after only dual parent dead (target a6 alive) []
 PASS s296 dual_gated kids appear when dual parent a4 dead and target a6 dead [3, 9, 10]
 PASS s20 owner index == 29 29
-PASS s20 owner gate: non-owner CF8/CF22 never trigger by hero point { "show": [], "hide": [], "released": [], "closed": [], "changed": false }
-PASS s20 owner gate: non-owner mode1 children stay hidden []
-PASS s20 owner gate: owner CF29 triggers by camera rect 
-PASS s20 owner gate: owner CF29 shows mode1 a27/a28 same frame [27, 28]
-PASS s20 owner gate: non-owner CF8/CF22 still untriggered after CF29 trigger 
-PASS s20 owner gate: non-owner mode1 children still hidden 
+PASS R13 s20 default gate=false: CF8/CF22 trigger by hero point { "show": [5, 6, 7, 9, 23, 24], "hide": [], "released": [], "closed": [], "changed": false }
+PASS R13 s20 default gate=false: CF8/CF22 mode1 children show as wave 2 [5, 6, 7, 9, 23, 24]
+PASS R13 s20 default gate=false: CF29 also triggers by camera rect 
+PASS R13 s20 default gate=false: CF29 mode1 a27/a28 show same frame [27, 28]
+PASS R13 s20 default gate=false: every CF group remains triggered 
+PASS R13 s20 default gate=false: CF8/22 mode1 children stay visible 
+PASS R10 explicit owner gate ON: non-owner CF8/CF22 never trigger { "show": [], "hide": [], "released": [], "closed": [], "changed": false }
+PASS R10 explicit owner gate ON: non-owner mode1 children stay hidden []
+PASS R10 explicit owner gate ON: owner CF29 triggers by camera rect and shows a27/a28 [27, 28]
+PASS R10 explicit owner gate ON: non-owner CF8/22 still untriggered and hidden 
 PASS s20 baseline gate=false: non-owner CF8 triggers by hero point 
 PASS s20 baseline gate=false: CF8 mode1 children show [5, 6, 7, 9, 23, 24]
-PASS s210 owner CF1 triggers and mode2 a4/a5 show + latch [4, 5, 6, 7]
-PASS s210 owner CF1 mode1 a6/a7 show same frame [4, 5, 6, 7]
-PASS s210 non-owner CF15 not triggered and its children hidden [4, 5, 6, 7]
+PASS R13 s210 default gate=false: CF1 triggers and mode2 a4/a5 show + latch [4, 5, 6, 7, 11, 12, 13]
+PASS R13 s210 default gate=false: CF1 mode1 a6/a7 show same frame [4, 5, 6, 7, 11, 12, 13]
+PASS R13 s210 default gate=false: CF15 also triggers and shows a11-13 as later wave [4, 5, 6, 7, 11, 12, 13]
 PASS s210 mode2 a4/a5 stay visible after leaving their boxes []
 PASS s210 baseline gate=false: only non-owner CF15 in its box triggers a11-13 [11, 12, 13]
-PASS s342 owner CF20 triggers and mode2 a24 shows + latches [24, 25]
-PASS s342 non-owner CF26 stays untriggered and a21 exit not released 
+PASS R13 s342 default gate=false: CF20 triggers and mode2 a24 shows + latches [24, 25]
+PASS R13 s342 default gate=false: empty CF26 triggers, closes immediately and releases exit a21 { "show": [24, 25], "hide": [], "released": [21], "closed": [26], "changed": true }
 PASS s342 mode2 a24 stays visible after leaving its box []
-PASS s90 hidden_orphan a5 never latches into mode2/mode3 [6, 7, 8, 9]
+PASS s90 hidden_orphan a5 never latches into mode2/mode3 [2, 3, 4, 6, 7, 8, 9]
 PASS snapshot v5 has triggered [1], closed [], mode3_latched [3], mode2_latched [], entry_armed true { "version": 5, "triggered": [1], "closed": [], "mode3_latched": [3], "mode2_latched": [], "entry_armed": true }
 PASS validate v5 ok 
 PASS validate legacy v1 ok 
@@ -162,30 +166,30 @@ PASS R11 defaults: entry grace 96 and unbound gate is armed
 PASS R11 begin_entry binds anchor and suspends at D=96 
 PASS R11 s20 entry frame0 suspended: CF29 not triggered, a27/a28 hidden []
 PASS R11 s20 95px still suspended and CF29 not triggered []
-PASS R11 s20 96px arms once and CF29 triggers with a27/a28 [27, 28]
+PASS R11 s20 96px arms once and CF29 triggers with a27/a28 [5, 6, 7, 9, 23, 24, 27, 28]
 PASS R11 armed never retracts when walking back to entry { "show": [], "hide": [], "released": [], "closed": [], "changed": false }
-PASS R11 D=0 faithful: s20 entry frame0 triggers CF29 and shows a27/a28 [27, 28]
+PASS R11 D=0 faithful: s20 entry frame0 triggers CF29 and shows a27/a28 [5, 6, 7, 9, 23, 24, 27, 28]
 PASS R11 set_entry_anchor only rebinds, keeps suspended 
-PASS R11 after rebind anchor, distance>=96 from new anchor arms [27, 28]
+PASS R11 after rebind anchor, distance>=96 from new anchor arms [5, 6, 7, 9, 23, 24, 27, 28]
 PASS R11 setup resets entry anchor/armed 
 PASS R11 v5 snapshot records entry_armed false { "version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [], "entry_armed": false }
 PASS R11 restore v5 unarmed ok 
 PASS R11 restored v5 unarmed stays suspended at reload point []
 PASS R11 restored v5 unarmed 95px still suspended []
-PASS R11 restored v5 unarmed 96px arms and shows a27/a28 [27, 28]
+PASS R11 restored v5 unarmed 96px arms and shows a27/a28 [5, 6, 7, 9, 23, 24, 27, 28]
 PASS R11 restore v5 unarmed with triggered [29] ok 
 PASS R11 v5 unarmed keeps triggered CF29 triggered and shows its mode1 [27, 28]
 PASS R11 restore legacy v4 ok and armed=true 
-PASS R11 legacy v4 restored room triggers CF29 on first eval [27, 28]
+PASS R11 legacy v4 restored room triggers CF29 on first eval [5, 6, 7, 9, 23, 24, 27, 28]
 PASS R11 gate=false entry frame0 suspended (no CF8/22/29) []
 PASS R11 gate=false after 96px non-owner CF8/22 trigger by point [5, 6, 7, 9, 23, 24, 27, 28]
 PASS R11 mode5 a16 visible at entry while CF4 suspended [16]
-PASS R12 s20 non-owner CF8/22 blocked, owner CF29 not 
-PASS R12 s20 14 non-owner children owner-blocked & clear-excluded (not static default-hidden) 
-PASS R12 s20 owner chain children not excluded 
-PASS R12 s20 exit17 owned only by blocked CF8 is derived-released without trigger/close 
-PASS R12 s20 derived exit release leaves snapshot v5 untouched { "version": 5, "triggered": [], "closed": [], "mode3_latched": [], "mode2_latched": [], "entry_armed": true }
-PASS R12 s342 empty blocked CF26 releases exit21 
-PASS R12 s75 shared exit14 stays gated by owner CF1 
-PASS R12 gate=false baseline disables owner-blocked exclusions 
-GATE_UNIT passed=188 failed=0
+PASS R13 s20 default gate=false: CF_HERO_OWNER_GATE_DEFAULT false and no CF owner-blocked 
+PASS R13 s20 14 non-owner children are NOT clear-excluded (all count for clear) 
+PASS R13 s20 owner chain children not excluded 
+PASS R13 s20 exit17 stays gated until CF8 actually closes 
+PASS R13 s342 empty CF26 triggers via geometry, closes and releases exit21 { "show": [24, 25], "hide": [], "released": [21], "closed": [26], "changed": true }
+PASS R13 s75 shared exit14 is gated (not derived released) and CF16 children are countable 
+PASS R13 explicit owner gate ON keeps predicates but never excludes clear or derives exit release 
+PASS R13 explicit owner gate ON: s342 exit21 not auto-released without trigger/close 
+GATE_UNIT passed=192 failed=0

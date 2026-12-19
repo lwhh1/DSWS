@@ -1,13 +1,13 @@
 extends SceneTree
-## Round 10 runtime sweep: every one of the 226 runtime scenes is set up with the real
+## Round 13 runtime sweep: every one of the 226 runtime scenes is set up with the real
 ## compiled spawn_runtime table + a0 owner_index and exercised through SpawnGate:
-##   faithful default  = owner gate ON (only CF whose actor_index == a0.raw19 triggers),
-##                        mode2 one-shot latch (leave does not hide), snapshot v4;
-##   baseline mode     = owner gate OFF + mode2 rehide ON (legacy 708d772 parity).
-##   Round 12 sweep    = owner-blocked CF children excluded from clear; exits owned only
-##                        by blocked CFs auto-released; shared exits stay gated.
-## Covers CF trigger rules, mode1/mode2/mode3 visibility, non-owner suppression,
-## snapshot validate/restore and static counts.
+##   playable default  = owner gate OFF (r8-1 baseline: every CF triggers by rec15 geometry),
+##                        mode2 one-shot latch (leave does not hide), snapshot v5;
+##   baseline mode     = owner gate OFF + mode2 rehide ON (legacy 708d772 parity);
+##   explicit ON mode  = owner gate ON kept only as a diagnostic/comparison switch.
+## Round 13 rollback sweep: only hidden_orphan/dead_hidden are clear-excluded; owner-blocked
+## children stay countable and no exit is auto-released without a real CF close.
+## Covers CF trigger rules, mode1/mode2/mode3 visibility, snapshot validate/restore and counts.
 
 func _fail(failures: Array[String], msg: String) -> void:
 	failures.append(msg)
@@ -88,7 +88,10 @@ func _init() -> void:
 			elif m0 in [1, 2, 3] and vis0:
 				initial_bad += 1
 				_fail(failures, "initial mode%d visible before CF trigger s%d/a%d" % [m0, sid, ai2])
-		# 2) trigger every CF once by its rec15 rule: only owner CF may trigger; non-owner must stay untriggered
+		# 2) Round 13 default gate=false: trigger EVERY CF by its rec15 geometry rule
+		if gate.cf_hero_owner_gate or SpawnGate.CF_HERO_OWNER_GATE_DEFAULT:
+			trigger_bad += 1
+			_fail(failures, "owner gate default not OFF s%d" % sid)
 		for cf in sc["cfs"]:
 			cf_checked += 1
 			var cf_id := int(cf["actor_index"])
@@ -108,13 +111,9 @@ func _init() -> void:
 			else:
 				_fail(failures, "unexpected rec15 s%d/a%d=%d" % [sid, cf_id, rec15])
 				trigger_bad += 1
-			var trig := gate.is_triggered(cf_id)
-			if expect_owner and not trig:
+			if not gate.is_triggered(cf_id):
 				trigger_bad += 1
-				_fail(failures, "owner cf not triggered s%d/a%d rec15=%d" % [sid, cf_id, rec15])
-			if not expect_owner and trig:
-				trigger_bad += 1
-				_fail(failures, "non-owner cf triggered s%d/a%d" % [sid, cf_id])
+				_fail(failures, "cf not triggered (default gate off) s%d/a%d rec15=%d owner=%s" % [sid, cf_id, rec15, str(expect_owner)])
 		# 3) far evaluation after owner CF triggered (mode2 checked separately below):
 		#    mode1 under triggered owner CF visible, under non-owner CF hidden; mode3 hidden before damage;
 		#    hidden overrides never visible; mode5 visible.
@@ -298,33 +297,31 @@ func _init() -> void:
 			if bool(gate_off._last_visibility.get(ai8, false)):
 				off_bad += 1
 				_fail(failures, "baseline mode2 rehidden expected at far s%d/a%d" % [sid, ai8])
-		# 9) Round 12 owner-blocked exclusion / exit auto-release: fresh gate at initial state.
+		# 9) Round 13 rollback: default gate=false; only hidden overrides are clear-excluded;
+		#    no exit is auto-released without a real CF close. Explicit ON remains diagnostic only.
 		var gate_x := SpawnGate.new()
 		gate_x.setup(sc, owner_index)
 		var scene_has_excluded := false
 		for cf3 in sc["cfs"]:
 			var cf3_id := int(cf3["actor_index"])
-			var expect_blocked := not owner_cf_ids.has(cf3_id)
-			if gate_x.is_cf_owner_blocked(cf3_id) != expect_blocked:
+			if gate_x.is_cf_owner_blocked(cf3_id):
 				owner_exclude_bad += 1
-				_fail(failures, "owner-blocked cf predicate mismatch s%d/a%d" % [sid, cf3_id])
+				_fail(failures, "default gate off but cf owner-blocked s%d/a%d" % [sid, cf3_id])
 		for e9 in sc["enemies"]:
 			var ai9 := int(e9["actor_index"])
-			var pc9 := "" if e9.get("parent_class") == null else str(e9["parent_class"])
-			var pa9 = e9.get("parent_actor")
-			var expect_excluded := pc9 == "real_cf" and pa9 != null and not owner_cf_ids.has(int(pa9))
-			if gate_x.is_owner_blocked_enemy(ai9) != expect_excluded:
+			if gate_x.is_owner_blocked_enemy(ai9):
 				owner_exclude_bad += 1
-				_fail(failures, "owner-blocked enemy predicate mismatch s%d/a%d" % [sid, ai9])
-			if expect_excluded:
+				_fail(failures, "default gate off but enemy owner-blocked s%d/a%d" % [sid, ai9])
+			var expect_hidden := str(e9.get("runtime_override", "none")) in ["hidden_orphan", "dead_hidden"]
+			if expect_hidden:
 				excluded_enemies_checked += 1
 				scene_has_excluded = true
-				if not gate_x.is_clear_excluded(ai9) or gate_x.is_default_hidden(ai9):
+				if not gate_x.is_clear_excluded(ai9) or not gate_x.is_default_hidden(ai9):
 					owner_exclude_bad += 1
-					_fail(failures, "owner-blocked child not clear-excluded s%d/a%d" % [sid, ai9])
-			elif gate_x.is_clear_excluded(ai9) and str(e9.get("runtime_override", "none")) == "none":
+					_fail(failures, "hidden override not clear-excluded s%d/a%d" % [sid, ai9])
+			elif gate_x.is_clear_excluded(ai9):
 				owner_exclude_bad += 1
-				_fail(failures, "unexpected clear-excluded enemy s%d/a%d" % [sid, ai9])
+				_fail(failures, "non-hidden enemy clear-excluded s%d/a%d" % [sid, ai9])
 		if scene_has_excluded:
 			excluded_rooms_checked += 1
 		var exit_owners := {}
@@ -337,23 +334,33 @@ func _init() -> void:
 					exit_owners[ex_id].append(int(cf4["actor_index"]))
 		for ex_key in exit_owners:
 			var owners: Array = exit_owners[ex_key]
-			var all_blocked := true
-			var any_blocked := false
-			for cid9 in owners:
-				if owner_cf_ids.has(int(cid9)):
-					all_blocked = false
-				else:
-					any_blocked = true
-			if all_blocked:
+			if owners.size() == 1:
 				auto_exits_checked += 1
-				if not gate_x.is_exit_released(int(ex_key)):
-					owner_exclude_bad += 1
-					_fail(failures, "blocked-only exit not auto-released s%d/exit%d" % [sid, int(ex_key)])
-			elif any_blocked:
+			else:
 				shared_exits_checked += 1
-				if gate_x.is_exit_released(int(ex_key)):
-					owner_exclude_bad += 1
-					_fail(failures, "shared exit prematurely released s%d/exit%d" % [sid, int(ex_key)])
+			if gate_x.is_exit_released(int(ex_key)):
+				owner_exclude_bad += 1
+				_fail(failures, "exit released before owning CF close s%d/exit%d" % [sid, int(ex_key)])
+		# explicit ON diagnostics: owner predicate matches raw19, but clear/exit never excluded/derived
+		var gate_on := SpawnGate.new()
+		gate_on.setup(sc, owner_index)
+		gate_on.set_cf_hero_owner_gate(true)
+		for cf5 in sc["cfs"]:
+			var cf5_id := int(cf5["actor_index"])
+			var expect_blocked5 := not owner_cf_ids.has(cf5_id)
+			if gate_on.is_cf_owner_blocked(cf5_id) != expect_blocked5:
+				owner_exclude_bad += 1
+				_fail(failures, "explicit ON owner-blocked cf predicate mismatch s%d/a%d" % [sid, cf5_id])
+		for e10 in sc["enemies"]:
+			var ai10 := int(e10["actor_index"])
+			var ov10 := str(e10.get("runtime_override", "none"))
+			if gate_on.is_clear_excluded(ai10) != (ov10 in ["hidden_orphan", "dead_hidden"]):
+				owner_exclude_bad += 1
+				_fail(failures, "explicit ON clear exclusion changed s%d/a%d" % [sid, ai10])
+		for ex_key2 in exit_owners:
+			if gate_on.is_exit_released(int(ex_key2)):
+				owner_exclude_bad += 1
+				_fail(failures, "explicit ON derived exit release s%d/exit%d" % [sid, int(ex_key2)])
 	# 8) Round 11: real entry_world first frame (table generated from combat_plan.json).
 	#    faithful D=0 -> 32 rooms / 61 mode1 + 3 mode2 ; playable default D=96 -> 0 visible on frame 0,
 	#    then the same 61+3 once the hero has moved 96 px from the entry anchor.
@@ -476,7 +483,7 @@ func _init() -> void:
 						_fail(failures, "entry grace mode2 not shown inside own box s%d/a%d" % [esid, m2id])
 				entry_rooms_checked += 1
 	print("ENTRY_FIRST_FRAME rooms=%d bad=%d grace_bad=%d" % [entry_rooms_checked, entry_bad, grace_bad])
-	print("OWNER_EXCLUSIONS rooms=%d enemies=%d auto_exits=%d shared_exits=%d bad=%d" % [excluded_rooms_checked, excluded_enemies_checked, auto_exits_checked, shared_exits_checked, owner_exclude_bad])
+	print("R13_EXCLUSIONS hidden_rooms=%d hidden_enemies=%d single_owner_exits=%d shared_exits=%d bad=%d" % [excluded_rooms_checked, excluded_enemies_checked, auto_exits_checked, shared_exits_checked, owner_exclude_bad])
 	print("ALL_SCENES_RUNTIME checked_scenes=%d cf=%d owner_cf=%d nonowner_cf=%d enemies=%d mode2=%d mode2_owner=%d mode2_nonowner=%d mode3=%d mode3_nonowner=%d baseline_cf=%d" % [scenes.size(), cf_checked, owner_cf_checked, nonowner_cf_checked, enemies_checked, mode2_checked, mode2_owner_checked, mode2_nonowner_checked, mode3_checked, mode3_nonowner_checked, baseline_cf_checked])
 	print("ALL_SCENES_RUNTIME failures setup=%d initial=%d trigger=%d far=%d mode2=%d mode3=%d snapshot=%d baseline=%d owner_exclude=%d entry=%d grace=%d" % [setup_bad, initial_bad, trigger_bad, far_bad, mode2_bad, mode3_bad, snap_bad, off_bad, owner_exclude_bad, entry_bad, grace_bad])
 	for msg in failures.slice(0, 40):

@@ -340,13 +340,23 @@ func _init() -> void:
 		if int(c["actor_index"]) == 29: cf29_box = c["box"]
 	var cf8_center := Vector2((float(cf8_box[0]) + float(cf8_box[2])) * 0.5, (float(cf8_box[1]) + float(cf8_box[3])) * 0.5)
 	ev = g20.evaluate(cf8_center, Rect2(-5000, -5000, 1280, 720), hp20a, dead20a, false)
-	check("s20 owner gate: non-owner CF8/CF22 never trigger by hero point", not g20.is_triggered(8) and not g20.is_triggered(22), str(ev))
-	check("s20 owner gate: non-owner mode1 children stay hidden", not ev.show.has(5) and not ev.show.has(6) and not ev.show.has(7) and not ev.show.has(9) and not ev.show.has(23) and not ev.show.has(24) and ev.show.is_empty(), str(ev.show))
+	check("R13 s20 default gate=false: CF8/CF22 trigger by hero point", g20.is_triggered(8) and g20.is_triggered(22), str(ev))
+	check("R13 s20 default gate=false: CF8/CF22 mode1 children show as wave 2", ev.show.has(5) and ev.show.has(6) and ev.show.has(7) and ev.show.has(9) and ev.show.has(23) and ev.show.has(24), str(ev.show))
 	ev = g20.evaluate(Vector2(5000, 5000), Rect2(100, 40, 1280, 720), hp20a, dead20a, false)
-	check("s20 owner gate: owner CF29 triggers by camera rect", g20.is_triggered(29))
-	check("s20 owner gate: owner CF29 shows mode1 a27/a28 same frame", ev.show.has(27) and ev.show.has(28), str(ev.show))
-	check("s20 owner gate: non-owner CF8/CF22 still untriggered after CF29 trigger", not g20.is_triggered(8) and not g20.is_triggered(22))
-	check("s20 owner gate: non-owner mode1 children still hidden", not bool(g20._last_visibility.get(5, false)) and not bool(g20._last_visibility.get(23, false)))
+	check("R13 s20 default gate=false: CF29 also triggers by camera rect", g20.is_triggered(29))
+	check("R13 s20 default gate=false: CF29 mode1 a27/a28 show same frame", ev.show.has(27) and ev.show.has(28), str(ev.show))
+	check("R13 s20 default gate=false: every CF group remains triggered", g20.is_triggered(8) and g20.is_triggered(22) and g20.is_triggered(29))
+	check("R13 s20 default gate=false: CF8/22 mode1 children stay visible", bool(g20._last_visibility.get(5, false)) and bool(g20._last_visibility.get(23, false)))
+	# explicit opt-in owner gate (comparison/debug only): non-owner CFs still never trigger
+	var g20_on := SpawnGate.new()
+	g20_on.setup(index[20], owner_index_for(lib, 20))
+	g20_on.set_cf_hero_owner_gate(true)
+	ev = g20_on.evaluate(cf8_center, Rect2(-5000, -5000, 1280, 720), hp20a, dead20a, false)
+	check("R10 explicit owner gate ON: non-owner CF8/CF22 never trigger", not g20_on.is_triggered(8) and not g20_on.is_triggered(22), str(ev))
+	check("R10 explicit owner gate ON: non-owner mode1 children stay hidden", ev.show.is_empty(), str(ev.show))
+	ev = g20_on.evaluate(Vector2(5000, 5000), Rect2(100, 40, 1280, 720), hp20a, dead20a, false)
+	check("R10 explicit owner gate ON: owner CF29 triggers by camera rect and shows a27/a28", g20_on.is_triggered(29) and ev.show.has(27) and ev.show.has(28), str(ev.show))
+	check("R10 explicit owner gate ON: non-owner CF8/22 still untriggered and hidden", not g20_on.is_triggered(8) and not g20_on.is_triggered(22) and not bool(g20_on._last_visibility.get(5, false)) and not bool(g20_on._last_visibility.get(23, false)))
 	var g20b := SpawnGate.new()
 	g20b.setup(index[20], owner_index_for(lib, 20))
 	g20b.set_cf_hero_owner_gate(false)
@@ -361,9 +371,9 @@ func _init() -> void:
 	var hp210: Dictionary = st210["hp"]
 	var dead210: Dictionary = st210["dead"]
 	ev = g210.evaluate(Vector2(419, 500), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
-	check("s210 owner CF1 triggers and mode2 a4/a5 show + latch", g210.is_triggered(1) and ev.show.has(4) and ev.show.has(5) and g210._mode2_latched.has(4) and g210._mode2_latched.has(5), str(ev.show))
-	check("s210 owner CF1 mode1 a6/a7 show same frame", ev.show.has(6) and ev.show.has(7), str(ev.show))
-	check("s210 non-owner CF15 not triggered and its children hidden", not g210.is_triggered(15) and not ev.show.has(11) and not ev.show.has(12) and not ev.show.has(13) and not ev.show.has(14), str(ev.show))
+	check("R13 s210 default gate=false: CF1 triggers and mode2 a4/a5 show + latch", g210.is_triggered(1) and ev.show.has(4) and ev.show.has(5) and g210._mode2_latched.has(4) and g210._mode2_latched.has(5), str(ev.show))
+	check("R13 s210 default gate=false: CF1 mode1 a6/a7 show same frame", ev.show.has(6) and ev.show.has(7), str(ev.show))
+	check("R13 s210 default gate=false: CF15 also triggers and shows a11-13 as later wave", g210.is_triggered(15) and ev.show.has(11) and ev.show.has(12) and ev.show.has(13), str(ev.show))
 	ev = g210.evaluate(Vector2(1000, 500), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
 	check("s210 mode2 a4/a5 stay visible after leaving their boxes", ev.hide.is_empty() and bool(g210._last_visibility.get(4, false)) and bool(g210._last_visibility.get(5, false)), str(ev.hide))
 	var g210b := SpawnGate.new()
@@ -379,8 +389,8 @@ func _init() -> void:
 	var hp342: Dictionary = st342["hp"]
 	var dead342: Dictionary = st342["dead"]
 	ev = g342.evaluate(Vector2(200, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
-	check("s342 owner CF20 triggers and mode2 a24 shows + latches", g342.is_triggered(20) and ev.show.has(24) and g342._mode2_latched.has(24), str(ev.show))
-	check("s342 non-owner CF26 stays untriggered and a21 exit not released", not g342.is_triggered(26) and not g342.is_released(21))
+	check("R13 s342 default gate=false: CF20 triggers and mode2 a24 shows + latches", g342.is_triggered(20) and ev.show.has(24) and g342._mode2_latched.has(24), str(ev.show))
+	check("R13 s342 default gate=false: empty CF26 triggers, closes immediately and releases exit a21", g342.is_triggered(26) and g342.is_closed(26) and g342.is_exit_released(21), str(ev))
 	ev = g342.evaluate(Vector2(1000, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
 	check("s342 mode2 a24 stays visible after leaving its box", ev.hide.is_empty() and bool(g342._last_visibility.get(24, false)), str(ev.hide))
 
@@ -610,31 +620,36 @@ func _init() -> void:
 	ev = g14e.evaluate(ew14, Rect2(ew14 - Vector2(640, 360), Vector2(1280, 720)), st14r11["hp"], st14r11["dead"], false)
 	check("R11 mode5 a16 visible at entry while CF4 suspended", not g14e.is_entry_armed() and not g14e.is_triggered(4) and bool(g14e._last_visibility.get(16, false)) and ev.show.has(16) and not ev.show.has(8) and not ev.show.has(9), str(ev.show))
 
-	# ---- Round 12: owner-blocked CF children / exit auto-release (no soft-lock)
+	# ---- Round 13: owner gate defaults OFF; R12 owner-blocked exclusions rolled back
 	var g20x := SpawnGate.new()
 	g20x.setup(index[20], owner_index_for(lib, 20))
-	check("R12 s20 non-owner CF8/22 blocked, owner CF29 not", g20x.is_cf_owner_blocked(8) and g20x.is_cf_owner_blocked(22) and not g20x.is_cf_owner_blocked(29))
-	var r12_all_blocked_children := true
+	check("R13 s20 default gate=false: CF_HERO_OWNER_GATE_DEFAULT false and no CF owner-blocked", SpawnGate.CF_HERO_OWNER_GATE_DEFAULT == false and not g20x.cf_hero_owner_gate and not g20x.is_cf_owner_blocked(8) and not g20x.is_cf_owner_blocked(22) and not g20x.is_cf_owner_blocked(29))
+	var r13_all_countable := true
 	for aid21 in [3, 4, 5, 6, 7, 9, 18, 19, 23, 24, 25, 26, 34, 35]:
-		if not g20x.is_owner_blocked_enemy(aid21) or not g20x.is_clear_excluded(aid21) or g20x.is_default_hidden(aid21):
-			r12_all_blocked_children = false
-	check("R12 s20 14 non-owner children owner-blocked & clear-excluded (not static default-hidden)", r12_all_blocked_children)
-	check("R12 s20 owner chain children not excluded", not g20x.is_owner_blocked_enemy(27) and not g20x.is_clear_excluded(27) and not g20x.is_owner_blocked_enemy(33) and not g20x.is_clear_excluded(33))
-	check("R12 s20 exit17 owned only by blocked CF8 is derived-released without trigger/close", g20x.is_exit_released(17) and not g20x.is_triggered(8) and not g20x.is_closed(8))
-	check("R12 s20 derived exit release leaves snapshot v5 untouched", g20x.snapshot() == SpawnGate.default_snapshot(), str(g20x.snapshot()))
-	# s342 empty children non-owner CF26 -> exit21 derived-released
+		if g20x.is_owner_blocked_enemy(aid21) or g20x.is_clear_excluded(aid21) or g20x.is_default_hidden(aid21):
+			r13_all_countable = false
+	check("R13 s20 14 non-owner children are NOT clear-excluded (all count for clear)", r13_all_countable)
+	check("R13 s20 owner chain children not excluded", not g20x.is_clear_excluded(27) and not g20x.is_clear_excluded(33))
+	check("R13 s20 exit17 stays gated until CF8 actually closes", not g20x.is_exit_released(17) and not g20x.is_triggered(8) and not g20x.is_closed(8))
+	# s342 empty children CF26: under gate=false it triggers and closes normally, releasing exit21
 	var g342x := SpawnGate.new()
 	g342x.setup(index[342], owner_index_for(lib, 342))
-	check("R12 s342 empty blocked CF26 releases exit21", g342x.is_cf_owner_blocked(26) and g342x.is_exit_released(21) and not g342x.is_triggered(26) and not g342x.is_closed(26))
-	# s75 exit14 is shared by owner CF1 and non-owner CF16: must stay gated by owner CF1
+	var st342x := hp_dead_for(index[342])
+	var ev342x := g342x.evaluate(Vector2(200, 450), Rect2(-5000, -5000, 1280, 720), st342x["hp"], st342x["dead"], false)
+	check("R13 s342 empty CF26 triggers via geometry, closes and releases exit21", g342x.is_triggered(26) and g342x.is_closed(26) and g342x.is_exit_released(21), str(ev342x))
+	# s75 exit14 is shared by CF1 and CF16: stays gated until one of them actually closes
 	var g75x := SpawnGate.new()
 	g75x.setup(index[75], owner_index_for(lib, 75))
-	check("R12 s75 shared exit14 stays gated by owner CF1", g75x.is_cf_owner_blocked(16) and not g75x.is_cf_owner_blocked(1) and g75x.is_clear_excluded(4) and not g75x.is_exit_released(14))
-	# gate=false baseline keeps all CF children countable and exits gated
-	var g20offx := SpawnGate.new()
-	g20offx.setup(index[20], owner_index_for(lib, 20))
-	g20offx.set_cf_hero_owner_gate(false)
-	check("R12 gate=false baseline disables owner-blocked exclusions", not g20offx.is_cf_owner_blocked(8) and not g20offx.is_owner_blocked_enemy(3) and not g20offx.is_clear_excluded(3) and not g20offx.is_exit_released(17))
+	check("R13 s75 shared exit14 is gated (not derived released) and CF16 children are countable", not g75x.is_cf_owner_blocked(16) and not g75x.is_clear_excluded(4) and not g75x.is_exit_released(14))
+	# explicit owner gate ON remains diagnostic only: no clear/exit exclusion or derived release
+	var g20onx := SpawnGate.new()
+	g20onx.setup(index[20], owner_index_for(lib, 20))
+	g20onx.set_cf_hero_owner_gate(true)
+	check("R13 explicit owner gate ON keeps predicates but never excludes clear or derives exit release", g20onx.is_cf_owner_blocked(8) and g20onx.is_owner_blocked_enemy(3) and not g20onx.is_clear_excluded(3) and not g20onx.is_exit_released(17))
+	var g342onx := SpawnGate.new()
+	g342onx.setup(index[342], owner_index_for(lib, 342))
+	g342onx.set_cf_hero_owner_gate(true)
+	check("R13 explicit owner gate ON: s342 exit21 not auto-released without trigger/close", g342onx.is_cf_owner_blocked(26) and not g342onx.is_exit_released(21) and not g342onx.is_triggered(26) and not g342onx.is_closed(26))
 
 	print("GATE_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(0 if failed == 0 else 1)

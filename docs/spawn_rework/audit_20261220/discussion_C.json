@@ -1,0 +1,435 @@
+{
+ "groups": {
+  "N_ref": {
+   "scenes": 30,
+   "enemies": 256,
+   "on_reach": 227,
+   "on_block": 29,
+   "off_reach": 245,
+   "off_block": 0,
+   "off_pending": 9,
+   "off_hidden": 2,
+   "off_lost": 0,
+   "excluded": 20,
+   "hidden": 2,
+   "cf": 33,
+   "blocked_cf": 3,
+   "owner_block": 18
+  },
+  "L_late": {
+   "scenes": 154,
+   "enemies": 1421,
+   "on_reach": 830,
+   "on_block": 591,
+   "off_reach": 1348,
+   "off_block": 0,
+   "off_pending": 58,
+   "off_hidden": 15,
+   "off_lost": 0,
+   "excluded": 533,
+   "hidden": 15,
+   "cf": 303,
+   "blocked_cf": 150,
+   "owner_block": 518
+  },
+  "E_chal": {
+   "scenes": 15,
+   "enemies": 108,
+   "on_reach": 101,
+   "on_block": 7,
+   "off_reach": 101,
+   "off_block": 0,
+   "off_pending": 7,
+   "off_hidden": 0,
+   "off_lost": 0,
+   "excluded": 0,
+   "hidden": 0,
+   "cf": 15,
+   "blocked_cf": 0,
+   "owner_block": 0
+  },
+  "T_tower": {
+   "scenes": 27,
+   "enemies": 496,
+   "on_reach": 128,
+   "on_block": 368,
+   "off_reach": 494,
+   "off_block": 0,
+   "off_pending": 1,
+   "off_hidden": 1,
+   "off_lost": 0,
+   "excluded": 368,
+   "hidden": 1,
+   "cf": 86,
+   "blocked_cf": 59,
+   "owner_block": 367
+  }
+ },
+ "owner_block": {
+  "L_late": 518,
+  "N_ref": 18,
+  "T_tower": 367
+ },
+ "owner_examples": {
+  "L_late": [
+   [
+    247,
+    2,
+    4.0,
+    1
+   ],
+   [
+    247,
+    7,
+    5.0,
+    1
+   ],
+   [
+    247,
+    8,
+    4.0,
+    1
+   ],
+   [
+    247,
+    9,
+    4.0,
+    1
+   ],
+   [
+    247,
+    10,
+    5.0,
+    1
+   ],
+   [
+    247,
+    11,
+    5.0,
+    1
+   ]
+  ],
+  "N_ref": [
+   [
+    41,
+    14,
+    6.0,
+    1
+   ],
+   [
+    41,
+    15,
+    6.0,
+    1
+   ],
+   [
+    41,
+    16,
+    6.0,
+    1
+   ],
+   [
+    41,
+    17,
+    6.0,
+    1
+   ],
+   [
+    47,
+    5,
+    1.0,
+    3
+   ],
+   [
+    47,
+    6,
+    1.0,
+    3
+   ]
+  ],
+  "T_tower": [
+   [
+    217,
+    5,
+    2.0,
+    1
+   ],
+   [
+    217,
+    6,
+    2.0,
+    1
+   ],
+   [
+    217,
+    7,
+    8.0,
+    2
+   ],
+   [
+    217,
+    10,
+    8.0,
+    1
+   ],
+   [
+    217,
+    11,
+    8.0,
+    1
+   ],
+   [
+    217,
+    12,
+    2.0,
+    1
+   ]
+  ]
+ },
+ "off_totals": {
+  "cf_geom_bad": 0,
+  "cf_total": 437,
+  "default_hidden": 18,
+  "off_condition_unconfirmed": 75,
+  "off_hard_blocked": 75,
+  "off_new_unreachable": 0,
+  "off_reachable": 2188,
+  "on_hard_blocked": 995,
+  "on_reachable": 1286,
+  "scenes": 226
+ },
+ "special_arena": [
+  {
+   "cleared": false,
+   "enemy_ids": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "exits": 1,
+   "exits_available": false,
+   "fighters": 20,
+   "gate_present": false,
+   "god_ticks": -1,
+   "kind": "money",
+   "money_ticks": 1600,
+   "ok": true,
+   "refills": 0,
+   "remaining": 19,
+   "scene": 289,
+   "stage": {
+    "entry_scene": 289,
+    "id": 2,
+    "kind": "money",
+    "name": "招财",
+    "return_scene": 3
+   }
+  },
+  {
+   "cleared": false,
+   "enemy_ids": [
+    3
+   ],
+   "exits": 1,
+   "exits_available": false,
+   "fighters": 2,
+   "gate_present": false,
+   "god_ticks": -1,
+   "kind": "god_fight_m0",
+   "money_ticks": -1,
+   "ok": true,
+   "refills": 0,
+   "remaining": 1,
+   "scene": 227,
+   "stage": {
+    "entry_scene": 227,
+    "id": 1,
+    "kind": "god_fight",
+    "map_row": 1,
+    "name": "仙魔战",
+    "return_scene": 3
+   }
+  },
+  {
+   "cleared": false,
+   "enemy_ids": [
+    3
+   ],
+   "exits": 1,
+   "exits_available": false,
+   "fighters": 2,
+   "gate_present": false,
+   "god_ticks": 4267,
+   "kind": "god_fight_m1",
+   "money_ticks": -1,
+   "ok": true,
+   "refills": 0,
+   "remaining": 1,
+   "scene": 233,
+   "stage": {
+    "entry_scene": 233,
+    "id": 3,
+    "kind": "god_fight",
+    "map_row": 3,
+    "name": "避敌锋芒",
+    "return_scene": 3
+   }
+  },
+  {
+   "cleared": false,
+   "enemy_ids": [
+    100
+   ],
+   "exits": 1,
+   "exits_available": false,
+   "fighters": 2,
+   "gate_present": false,
+   "god_ticks": -1,
+   "kind": "boss_rush_m0",
+   "money_ticks": -1,
+   "ok": true,
+   "refills": 0,
+   "remaining": 1,
+   "scene": 239,
+   "stage": {
+    "attributes": {
+     "active_soul": -1,
+     "equipment": [],
+     "equipped": {},
+     "hero": 2,
+     "level": 30,
+     "souls": {}
+    },
+    "entry_scene": 239,
+    "id": 5,
+    "kind": "boss_rush",
+    "map_row": 9,
+    "mode": 0,
+    "name": "斗神连战",
+    "return_scene": 3,
+    "round": 0,
+    "rounds": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ],
+     [
+      7
+     ],
+     [
+      8
+     ],
+     [
+      9
+     ],
+     [
+      10
+     ],
+     [
+      11
+     ],
+     [
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "cleared": false,
+   "enemy_ids": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
+   ],
+   "exits": 1,
+   "exits_available": false,
+   "fighters": 14,
+   "gate_present": false,
+   "god_ticks": -1,
+   "kind": "boss_rush_m5",
+   "money_ticks": -1,
+   "ok": true,
+   "refills": 0,
+   "remaining": 13,
+   "scene": 239,
+   "stage": {
+    "attributes": {
+     "active_soul": -1,
+     "equipment": [],
+     "equipped": {},
+     "hero": 2,
+     "level": 30,
+     "souls": {}
+    },
+    "entry_scene": 239,
+    "id": 5,
+    "kind": "boss_rush",
+    "map_row": 9,
+    "mode": 5,
+    "name": "大满贯",
+    "return_scene": 3,
+    "round": 0,
+    "rounds": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    ]
+   }
+  }
+ ]
+}
