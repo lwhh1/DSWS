@@ -165,3 +165,24 @@
   - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out}.txt`。
 - **文档**：本文件追加 §11；`01_改动说明.md`、`02_测试报告.md` 追加本轮条目；未新增/带入低难度 09 文档。
 - **风险/限制**：正常分支角色安全硬上限 1,000,000（非 88 截断）；89+ 存档回退旧版会被旧 validator 拒绝；碎片 ×2 只改数量不改掉率/件数/其他道具/提示合并；两分支仅 `domain/ground_loot_rules.gd` 的 `SOUL_FRAGMENT_DROP_MULTIPLIER` 不同（正常 2 / 低难度 5），合并时注意；未启动游戏实机，HUD/拾取提示/背包显示需用户验证；未触发 GitHub Actions/iOS 构建，`main` 未动。
+
+
+## 12. 2026-12-19 第 14 轮 斗魂升级按钮长按连续升级（50ms/级，20 级/秒，补充 §11）
+
+用户追加：斗魂升级一次一次点太麻烦，升级按钮兼容长按，以 50ms/级（20 级/秒）的节奏连续升级，两个分支都加。本轮在正常分支 `feature/original-spawn-system` 落地，未启动游戏、未触发 GitHub Actions/iOS 构建；`main` 未动，既有等级上限/碎片×2/第 12 轮出怪修复不回退。
+
+- **实现点（`presentation/legacy_souls.gd`）**：
+  - 常量：`UPGRADE_HOLD_INTERVAL_SECONDS=0.05`、`UPGRADE_HOLD_INTERVAL_MS=50`、`UPGRADE_HOLD_LEVELS_PER_SECOND=20`、`UPGRADE_HOLD_EPSILON=0.000001`、`UPGRADE_HOLD_MAX_CATCHUP_TICKS=40`；静态 `upgrade_hold_due_ticks(elapsed, completed)` 按 50ms 取应触发次数（浮点抖动用 1µs 容差、已完成次数不回退、非有限值安全返回）。
+  - 升级按钮仍为 `cultivation.button(14, _on_upgrade_click)`；连接 `button_down → _begin_upgrade_hold`、`button_up → _end_upgrade_hold`，保留原 `pressed` 单击路径；`_on_upgrade_click` 在长按结束后消费一次释放信号，不额外升级。
+  - 长按状态机：按下只记录起点不立刻扣费；`_process(delta)` 累计按住时长，达到 50ms 触发首次升级，之后每 50ms 一次（按住 1s 稳定 20 级、2s 40 级；单帧最多补 40 tick 防卡死）；`_upgrade_hold_apply_tick` 每次重新 `SoulService.quote("upgrade")` 并 `apply`，校验 revision/铜钱/等级上限，资源不足或满级立即停止；失败只提示一次，不扣错误资源、不出现负余额/超上限。
+  - 停止条件：松开（`button_up`/`_input` 触摸或鼠标抬起）、手指/鼠标移出按钮矩形（`InputEventScreenDrag`/`InputEventMouseMotion`）、触摸取消、弹窗（`_confirmation`/`evolution`/技能 wiki）出现、`close_cultivation`/打开进化/`_exit_tree`/应用失焦/暂停/面板隐藏，均清空按住状态并立即停止，后续 delta 不再补升；重复按下/重复 `button_down` 不叠加状态机；每次新按下重置抑制标记，长按释放后的 `pressed` 被消费，不额外触发单击。
+  - 短按阈值说明：以首个 50ms tick 为长按起始边界；按下后 <50ms 松开仍走原 `pressed` 升 1 级；按住 50~99ms 首个 tick 升 1 级且释放点击被抑制，总结果仍为 1 级；≥100ms 进入连续多级（50ms/级）；按住 1.0s 触发 20 次升级。
+  - 性能/刷新/音效：长按期间走轻量 `_refresh_cultivation_live()`，只更新等级 label、`SoulStat0..8` 属性与升级消耗/持有铜钱颜色，不再每 50ms 调 `_fill_cultivation()` 全量重建卡片/技能/词条；停止时做一次完整 `_fill_cultivation()` + 一次 `_play_upgrade_effect(起始等级)` + 一次 `LEVEL_UP` 音效；`_play_upgrade_effect` 开始前清理旧 `SoulUpgradeParticles*/SoulUpgradeGain*`，避免重复叠加；每级仍通过 `SoulService.apply` 正常落盘并 `profile_changed.emit()` 刷新 HUD 余额/属性。
+  - 存档一致性：每级 `SoulService.apply` 提交 SaveStore 并递增 revision；测试核对 SaveStore 重开等级/铜钱与 `SaveValidator` 通过，界面等级/属性/消耗文本与存档同步。
+- **新增测试（Godot 4.7.2 headless，`/home/user/XYDS_work/build/dsxy`）**：
+  - 新增 `test_soul_upgrade_hold_unit.gd`：**18 passed / 0 failed**（50ms/20 级/秒常量、最大补帧 40；0/负/0.001/0.049→0、0.05→1、0.099→1、0.10→2、0.50→10、1.0→20、1.05→21、2.0→40、已完成次数不回退、INF/NAN 安全、20×0.05 浮点累积命中 20）。
+  - 新增 `test_soul_upgrade_hold_integration.gd`：**70 passed / 0 failed**（真实 `LegacySouls` + `SoulService` + `SaveStore`：短按升 1 级/扣 1 次费/1 音效/UI 一致；按 50ms 连续 20 tick 每 tick +1→1s 升 20 级且每 tick 状态、无每 tick 音效/动画、卡片/等级/属性节点保持同一对象防全量重建、profile 变化 20 次、松开释放 `pressed` 不额外升级、最终刷新/音效 1 次/特效 ≤9 个、存档重开等级铜钱一致且 validator 通过；单帧 delta=2s 升 40 级并持久化；49ms 不升/50ms 首次升的阈值边界；重复按下不叠定时器 0.5s 只升 10 级；松开立即停止、移出按钮停止、触摸取消停止、确认弹窗出现停止、`close_cultivation` 停止且不崩溃；铜钱恰好够 3 级时自动停在第 3 级余 100 不扣负、0.05s 首 tick 铜钱不足只提示 1 次并停、后续 delta/click 不刷屏不升级；满级前 2 级长按停在满级且只扣 2 次费、起始满级长按只提示 1 次等级/铜钱不变）。
+  - 既有全量回归保持：`test_gate_unit.gd` **188/0**、`test_arena_integration.gd` **116/0**、`test_bulk_scenes.gd` **21/0**、`test_all_scenes_runtime.gd` **11/11 类 / 0 failed**、`test_level_uncap_unit.gd` **53/0**、`test_level_uncap_integration.gd` **25/0**、`test_soul_fragment_drop_unit.gd` **46/0**、`test_soul_fragment_drop_integration.gd` **27/0**。
+  - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out,soul_hold_unit_out,soul_hold_int_out}.txt`。
+- **文档**：本文件追加 §12；`01_改动说明.md`、`02_测试报告.md` 追加本轮条目。
+- **风险/限制**：沿用现有按钮触摸/鼠标输入；未启动实机，手指触摸手感、长按释放音效叠加观感、布局需用户实机验证；长按期间每级仍写一次存档（保持逐级一致，未做批量合并写盘）；长按结束只播放一次升级特效/音效（非逐级动画）；正常分支仍无低难度专属功能。

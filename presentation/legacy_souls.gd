@@ -10,6 +10,11 @@ const EVOLUTION_STARS = [ 3 , 5 , 4 , 6 , 7 ]
 const SKILL_SLOTS = [ 24 , 26 , 25 , 27 ]
 const TEXT_COLOR = Color ( "e4b474" )
 const QUALITY_NAMES = [ "GT_EARTHSOUL" , "GT_WATERSOUL" , "GT_WOODSOUL" , "GT_FIRESOUL" , "GT_METALSOUL" ]
+const UPGRADE_HOLD_INTERVAL_SECONDS = 0.05
+const UPGRADE_HOLD_INTERVAL_MS = 50
+const UPGRADE_HOLD_LEVELS_PER_SECOND = 20
+const UPGRADE_HOLD_EPSILON = 0.000001
+const UPGRADE_HOLD_MAX_CATCHUP_TICKS = 40
 var service : SoulService
 var selected : int = -1
 var cards : Dictionary = { }
@@ -25,6 +30,43 @@ var _order : Array [ int ] = [ ]
 var _page : int = 0
 var _drag_index : int = -1
 var _drag_start : Vector2
+var _upgrade_button : LegacyUIButton
+var _upgrade_hold_active : bool = false
+var _upgrade_hold_elapsed : float = 0.0
+var _upgrade_hold_ticks : int = 0
+var _upgrade_hold_successes : int = 0
+var _upgrade_hold_fragment : int = -1
+var _upgrade_hold_start_level : int = 0
+var _upgrade_pointer_index : int = -1
+var _upgrade_suppress_click : bool = false
+var _cultivation_card : LegacyForm
+var _cultivation_card_level : Label
+var _cultivation_cost_label : Label
+var _cultivation_stat_labels : Array = [ ]
+static func upgrade_hold_due_ticks ( elapsed_seconds : float , completed_ticks : int ) -> int :
+ if not is_finite ( elapsed_seconds ) or elapsed_seconds <= 0.0 : return completed_ticks
+ var due = int ( floor ( ( elapsed_seconds + UPGRADE_HOLD_EPSILON ) / UPGRADE_HOLD_INTERVAL_SECONDS ) )
+ return maxi ( completed_ticks , due )
+func _process ( delta : float ) -> void :
+ if not _upgrade_hold_active : return
+ if not _upgrade_hold_ready ( ) :
+  _stop_upgrade_hold ( true )
+  return
+ if not is_finite ( delta ) or delta <= 0.0 : return
+ _upgrade_hold_elapsed += delta
+ var due = mini ( upgrade_hold_due_ticks ( _upgrade_hold_elapsed , _upgrade_hold_ticks ) , _upgrade_hold_ticks + UPGRADE_HOLD_MAX_CATCHUP_TICKS )
+ while _upgrade_hold_active and _upgrade_hold_ticks < due :
+  _upgrade_hold_ticks += 1
+  if not _upgrade_hold_apply_tick ( ) :
+   _stop_upgrade_hold ( true )
+   break
+func _notification ( what : int ) -> void :
+ if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED :
+  _stop_upgrade_hold ( false )
+ elif what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree ( ) :
+  _stop_upgrade_hold ( false )
+func _exit_tree ( ) -> void :
+ _stop_upgrade_hold ( false )
 func open ( content : LegacyLibrary , transactions : SoulService ) -> void :
  configure ( content , 11 )
  service = transactions
@@ -173,6 +215,7 @@ func _refresh_selection ( ) -> void :
  nodes [ 1 ] . visible = list_open
  nodes [ 6 ] . visible = list_open
 func _input ( event : InputEvent ) -> void :
+ _handle_upgrade_hold_input ( event )
  if lesson or not _viewport . visible or is_instance_valid ( _confirmation ) or not event is InputEventScreenTouch : return
  if event . pressed :
   if _drag_index < 0 and _viewport . get_global_rect ( ) . has_point ( event . position ) :
@@ -192,16 +235,16 @@ func _confirm_unlock ( ) -> void :
  _confirmation . open_soul_unlock ( library , int ( quote . cost ) )
  _confirmation . confirmed . connect ( _commit . bind ( quote ) )
  add_child ( _confirmation )
-func _perform ( action : String ) -> void :
- _commit ( service . quote ( action , selected ) )
-func _commit ( quote : Dictionary ) -> void :
+func _perform ( action : String ) -> bool :
+ return _commit ( service . quote ( action , selected ) )
+func _commit ( quote : Dictionary , lightweight : bool = false ) -> bool :
  var previous_level = SoulService . level ( service . saves . state , selected )
  var result = service . apply ( quote , func ( next : Dictionary ) :
   if checkpoint . is_valid ( ) : checkpoint . call ( next )
   if lesson_checkpoint . is_valid ( ) : lesson_checkpoint . call ( next ) )
  if not result . ok :
   message_requested . emit ( str ( result . message ) )
-  return
+  return false
  match str ( result . action ) :
   "combine" , "unlock" , "deploy" , "withdraw" :
    _refresh_order ( )
@@ -209,23 +252,113 @@ func _commit ( quote : Dictionary ) -> void :
    _page = _order . find ( selected ) / CARD_SLOTS . size ( )
    _rebuild_cards ( )
   "upgrade" :
-   _fill_cultivation ( )
-   _play_upgrade_effect ( previous_level )
-   sound_requested . emit ( LegacyFeedback . LEVEL_UP )
+   if lightweight :
+    _refresh_cultivation_live ( )
+   else :
+    _fill_cultivation ( )
+    _play_upgrade_effect ( previous_level )
+    sound_requested . emit ( LegacyFeedback . LEVEL_UP )
   "evolve" : _play_evolution_effect ( )
  profile_changed . emit ( )
  if str ( result . action ) in [ "unlock" , "combine" ] :
   sound_requested . emit ( LegacyFeedback . SOUL_UNLOCK )
+ return true
+func _on_upgrade_click ( ) -> void :
+ if _upgrade_suppress_click :
+  _upgrade_suppress_click = false
+  return
+ _perform ( "upgrade" )
+func _begin_upgrade_hold ( ) -> void :
+ if _upgrade_hold_active : return
+ if not is_instance_valid ( cultivation ) or not cultivation . visible : return
+ if not is_instance_valid ( _upgrade_button ) or _upgrade_button . disabled : return
+ if is_instance_valid ( _confirmation ) or is_instance_valid ( evolution ) : return
+ var start_level = SoulService . level ( service . saves . state , selected )
+ if start_level < 0 : return
+ _upgrade_hold_active = true
+ _upgrade_hold_elapsed = 0.0
+ _upgrade_hold_ticks = 0
+ _upgrade_hold_successes = 0
+ _upgrade_hold_fragment = selected
+ _upgrade_hold_start_level = start_level
+ _upgrade_suppress_click = false
+func _end_upgrade_hold ( ) -> void :
+ _stop_upgrade_hold ( true )
+func _upgrade_hold_ready ( ) -> bool :
+ if not is_instance_valid ( cultivation ) or not cultivation . visible : return false
+ if not is_instance_valid ( _upgrade_button ) or not _upgrade_button . visible or _upgrade_button . disabled : return false
+ if selected != _upgrade_hold_fragment : return false
+ if is_instance_valid ( _confirmation ) or is_instance_valid ( evolution ) : return false
+ if is_instance_valid ( skill_wiki ) and skill_wiki . visible : return false
+ return true
+func _upgrade_hold_apply_tick ( ) -> bool :
+ if not _upgrade_hold_ready ( ) : return false
+ var quote = service . quote ( "upgrade" , selected )
+ if not bool ( quote . get ( "ok" , false ) ) :
+  message_requested . emit ( str ( quote . get ( "message" , "" ) ) )
+  return false
+ if not _commit ( quote , true ) : return false
+ _upgrade_hold_successes += 1
+ var row = SoulService . linked_row ( library , selected )
+ if SoulService . level ( service . saves . state , selected ) >= SoulService . max_level ( row ) : return false
+ var next_quote = service . quote ( "upgrade" , selected )
+ if not bool ( next_quote . get ( "ok" , false ) ) : return false
+ return true
+func _stop_upgrade_hold ( finalize_ui : bool ) -> void :
+ if not _upgrade_hold_active : return
+ var had_success = _upgrade_hold_successes > 0
+ var start_level = _upgrade_hold_start_level
+ var fragment = _upgrade_hold_fragment
+ var attempted = _upgrade_hold_ticks > 0
+ _upgrade_hold_active = false
+ _upgrade_hold_elapsed = 0.0
+ _upgrade_hold_ticks = 0
+ _upgrade_hold_successes = 0
+ _upgrade_hold_fragment = -1
+ _upgrade_hold_start_level = 0
+ _upgrade_pointer_index = -1
+ _upgrade_suppress_click = attempted
+ if finalize_ui and is_instance_valid ( cultivation ) and selected == fragment :
+  if had_success :
+   _fill_cultivation ( )
+   _play_upgrade_effect ( start_level )
+   sound_requested . emit ( LegacyFeedback . LEVEL_UP )
+  else :
+   _refresh_cultivation_live ( )
+func _handle_upgrade_hold_input ( event : InputEvent ) -> void :
+ if not _upgrade_hold_active :
+  if event is InputEventScreenTouch and event . pressed and is_instance_valid ( _upgrade_button ) and _upgrade_button . is_visible_in_tree ( ) and _upgrade_button . get_global_rect ( ) . has_point ( event . position ) :
+   _upgrade_pointer_index = event . index
+  return
+ if event is InputEventScreenTouch :
+  if event . pressed : return
+  if _upgrade_pointer_index < 0 or event . index == _upgrade_pointer_index :
+   _stop_upgrade_hold ( true )
+ elif event is InputEventScreenDrag :
+  if ( _upgrade_pointer_index < 0 or event . index == _upgrade_pointer_index ) and is_instance_valid ( _upgrade_button ) and not _upgrade_button . get_global_rect ( ) . has_point ( event . position ) :
+   _stop_upgrade_hold ( true )
+ elif event is InputEventMouseButton :
+  if event . button_index == MOUSE_BUTTON_LEFT and not event . pressed :
+   _stop_upgrade_hold ( true )
+ elif event is InputEventMouseMotion :
+  if is_instance_valid ( _upgrade_button ) and not _upgrade_button . get_global_rect ( ) . has_point ( event . position ) :
+   _stop_upgrade_hold ( true )
 func open_cultivation ( ) -> void :
  if is_instance_valid ( cultivation ) or SoulService . level ( service . saves . state , selected ) < 0 : return
+ _upgrade_suppress_click = false
+ _upgrade_pointer_index = -1
  cultivation = LegacyForm . new ( )
  cultivation . configure ( library , 29 )
  cultivation . mouse_filter = Control . MOUSE_FILTER_STOP
  cultivation . z_index = 45
  cultivation . image ( 1 )
  cultivation . button ( 2 , close_cultivation )
- cultivation . button ( 14 , _perform . bind ( "upgrade" ) )
+ var upgrade_button = cultivation . button ( 14 , _on_upgrade_click )
+ upgrade_button . button_down . connect ( _begin_upgrade_hold )
+ upgrade_button . button_up . connect ( _end_upgrade_hold )
+ _upgrade_button = upgrade_button
  cultivation . button ( 29 , open_evolution )
+ cultivation . tree_exiting . connect ( func ( ) : _stop_upgrade_hold ( false ) )
  add_child ( cultivation )
  _refresh_selection ( )
  _fill_cultivation ( )
@@ -236,6 +369,10 @@ func _clear_contents ( form : LegacyForm , keep : Array ) -> void :
   child . queue_free ( )
 func _fill_cultivation ( ) -> void :
  if not is_instance_valid ( cultivation ) : return
+ _cultivation_card = null
+ _cultivation_card_level = null
+ _cultivation_cost_label = null
+ _cultivation_stat_labels . clear ( )
  var form = cultivation
  if is_instance_valid ( skill_wiki ) : skill_wiki . hide ( )
  skill_wiki = null
@@ -246,6 +383,8 @@ func _fill_cultivation ( ) -> void :
  var stats = SoulService . properties ( row , level )
  var card = _card ( selected , form . block ( 5 ) . position , false )
  form . add_child ( card )
+ _cultivation_card = card
+ _cultivation_card_level = card . nodes . get ( 26 )
  var strings : Dictionary = library . read_json ( "ui/strings.json" )
  var names = [ strings . GT_MAXHP , strings . GT_CONSTITUTION , strings . GT_ATTACK , strings . GT_MORALE ,
   strings . GT_DEFENCE , strings . GT_HIT , strings . GT_DODGE , strings . GT_CRIT , strings . GT_SOULHP ]
@@ -261,10 +400,12 @@ func _fill_cultivation ( ) -> void :
   var amount = form . label ( 19 + index % 3 , str ( values [ index ] ) , 20 )
   amount . name = "SoulStat%d" % index
   amount . position += shift
+  _cultivation_stat_labels . append ( amount )
  var quote = service . quote ( "upgrade" , selected )
  var cost_text = "升级消耗：%d 铜钱　持有：%d" % [ int ( quote . cost ) , int ( state . coins ) ] if int ( quote . cost ) > 0 else str ( quote . message )
  var cost = ProfilePageSkin . label ( form , cost_text , Rect2 ( 526 , 570 , 510 , 29 ) , 20 , Color ( "f8d58a" ) if quote . ok else Color ( "ff8a8a" ) )
  cost . name = "SoulUpgradeCost"
+ _cultivation_cost_label = cost
  cost . z_index = 30
  cost . horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
  for index in SKILL_SLOTS . size ( ) :
@@ -289,7 +430,32 @@ func _fill_cultivation ( ) -> void :
  form . label ( 35 , strings . GT_EVOLUTINOEFFECT , 22 ) . add_theme_color_override ( "font_color" , TEXT_COLOR )
  _effect_wiki ( form , 31 , row , stars )
  _effect_wiki ( form , 33 , row , stars + 1 )
+func _refresh_cultivation_live ( ) -> void :
+ if not is_instance_valid ( cultivation ) : return
+ var row = SoulService . linked_row ( library , selected )
+ if row . is_empty ( ) : return
+ var state = service . saves . state
+ var level = SoulService . level ( state , selected )
+ if level < 0 : return
+ var stats = SoulService . properties ( row , level )
+ var bone = int ( CombatRules . hero_stats ( library , state ) . defense_percent )
+ var hp = SoulService . battle_health ( row , level , bone )
+ var values = [ stats [ 13 ] , stats [ 14 ] , stats [ 16 ] , stats [ 18 ] , stats [ 17 ] , stats [ 19 ] , stats [ 20 ] , stats [ 21 ] , hp ]
+ for index in values . size ( ) :
+  if index < _cultivation_stat_labels . size ( ) and is_instance_valid ( _cultivation_stat_labels [ index ] ) :
+   _cultivation_stat_labels [ index ] . text = str ( values [ index ] )
+ if is_instance_valid ( _cultivation_card_level ) :
+  _cultivation_card_level . text = str ( level )
+ if is_instance_valid ( _cultivation_cost_label ) :
+  var quote = service . quote ( "upgrade" , selected )
+  var cost_text = "升级消耗：%d 铜钱　持有：%d" % [ int ( quote . cost ) , int ( state . coins ) ] if int ( quote . cost ) > 0 else str ( quote . message )
+  _cultivation_cost_label . text = cost_text
+  _cultivation_cost_label . add_theme_color_override ( "font_color" , Color ( "f8d58a" ) if quote . ok else Color ( "ff8a8a" ) )
 func _play_upgrade_effect ( previous_level : int ) -> void :
+ if not is_instance_valid ( cultivation ) : return
+ for child in cultivation . get_children ( ) :
+  if str ( child . name ) . begins_with ( "SoulUpgradeParticles" ) or str ( child . name ) . begins_with ( "SoulUpgradeGain" ) :
+   child . queue_free ( )
  var row = SoulService . linked_row ( library , selected )
  var current_level = SoulService . level ( service . saves . state , selected )
  var before = SoulService . properties ( row , previous_level )
@@ -423,13 +589,16 @@ func _effect_wiki ( form : LegacyForm , widget : int , row : Array , stars : int
   text . text = line
   line_box . add_child ( text )
 func close_cultivation ( ) -> void :
+ _stop_upgrade_hold ( false )
  if not is_instance_valid ( cultivation ) : return
  close_evolution ( )
  cultivation . hide ( )
  cultivation . queue_free ( )
  cultivation = null
+ _upgrade_button = null
  _refresh_selection ( )
 func open_evolution ( ) -> void :
+ _stop_upgrade_hold ( false )
  if not is_instance_valid ( cultivation ) or is_instance_valid ( evolution ) : return
  if is_instance_valid ( skill_wiki ) :
   skill_wiki . hide ( )
