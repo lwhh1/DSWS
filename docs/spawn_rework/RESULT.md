@@ -186,3 +186,20 @@
   - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out,soul_hold_unit_out,soul_hold_int_out}.txt`。
 - **文档**：本文件追加 §12；`01_改动说明.md`、`02_测试报告.md` 追加本轮条目。
 - **风险/限制**：沿用现有按钮触摸/鼠标输入；未启动实机，手指触摸手感、长按释放音效叠加观感、布局需用户实机验证；长按期间每级仍写一次存档（保持逐级一致，未做批量合并写盘）；长按结束只播放一次升级特效/音效（非逐级动画）；正常分支仍无低难度专属功能。
+
+
+## 13. 2026-12-20 第 13 轮（Round 13）出怪漏刷根因修复：撤回 Round 10 默认 owner gate 与 Round 12 owner-blocked 清房/出口派生排除（补充 §8–§10，保留 §11–§12 功能）
+
+用户反馈第 3 章以后普通/计时章节、前两章计时章节、倒计时章节及镇妖塔“后续怪不刷但提前过关/下一层”。本轮按“先 4 路并行审计 → 交叉质证 → 签署共识 → 再改代码”流程完成，未启动游戏、未触发 GitHub Actions/iOS 构建，`main` 未动，正常分支专属功能（等级无上限、碎片 ×2、斗魂长按 50ms/级）全部保留。
+
+- **审计与共识（证据目录 `docs/spawn_rework/audit_20261220/`）**：A 数据审计（226 场/439 CF/2290 怪；前两章普通 30 场/256 怪）、B 门控代码审计（Round 10 gate 默认 ON 与 Round 12 排除链路）、C headless 双轨反事实（ON 可达 1286 → OFF 可达 2188，恢复 902，off-lost=0；437 CF 0 空框）、D 镇妖塔专项（27 层全多 CF、86 CF、496 怪、owner 门锁 367 只、27 出口均在非 owner CF 槽、无专用波次生成器）；四路 discussion + signoff + `consensus.md` 一致通过 V1。
+- **根因**：Round 10 `CF_HERO_OWNER_GATE_DEFAULT=true` 使多 CF 房中未命中 `hero.raw[19]` 的 CF 在 `spawn_gate.gd:413-414` 永久早退，其第 2/3/4 波（mode2/mode3 链）永不显示；Round 12 又把这些 owner-blocked 子怪排除出 `remaining`/首领/出口派生释放，owner 组清完即 `remaining=0` 提前 `cleared`。前两章普通单 CF 房唯一 CF 必命中 raw19，故正常。
+- **代码（`domain/spawn_gate.gd`）**：`CF_HERO_OWNER_GATE_DEFAULT := false`，保留 `set_cf_hero_owner_gate()` 与 `is_cf_owner_blocked/is_owner_blocked_enemy` 供显式 ON 对照；`is_clear_excluded(actor_index)` 只返回 `is_default_hidden(actor_index)`（仅 hidden override；dual 不属 hidden override）；`is_exit_released(exit_actor)` 删除“全部 owning CF 被挡则派生放行”，仅无 CF 槽或 `_released` 为 true；保留 mode2 一次性闩、相机世界矩形、entry grace 96、snapshot v5 与 v1–v4 迁移、fail-open。`combat_arena.gd`/`save_validator.gd` 复用 `is_clear_excluded` 自动生效，本轮无 diff。塔 s150 a7（bHeiwuchang）、s219 a22（bLongwangHard）按既有“非 boss 且机器名非 e 开头不计数”规则不计数，不属恢复项；s164 a11 orphan 保持恒隐。
+- **倒计时/特殊模式**：`money`(s287–291)、`god_fight`(22 场)、`boss_rush`(s239) 被 `SpawnGate.applies()` 的 `SPECIAL_KINDS` 排除、不建门控，R10/R12 对其不生效；四路一致本轮不改、代码冻结，列入后续专项 P-S1~P-S4 与实机验证，不宣称已修。
+- **测试（Godot 4.7.2 headless，独立正常分支工程 `/home/user/XYDS_work/build/dsxy_normal`）**：
+  - `test_gate_unit.gd` **192/0**；`test_arena_integration.gd` **119/0**；`test_bulk_scenes.gd` **21/0**；`test_all_scenes_runtime.gd` **11/0**（`R13_EXCLUSIONS hidden_rooms=16 hidden_enemies=18 single_owner_exits=224 shared_exits=2 bad=0`）。
+  - 新增 `test_spawn_wave_chain_integration.gd` **25/0**：s111 后段多 CF 第 1→2/3 波链、先关单 CF 不 cleared、全杀 8 只才 cleared；s148 塔 4 CF/22 怪全触发、部分 CF 清完不 cleared、全杀才 cleared；s157 塔 mode1→杀 a4→a3→杀 a3→a28–a31 三/四波链、先关 CF1 remaining=15 不 cleared、全杀 25 只才 cleared；s150 a7 保持既有不计数。
+  - 既有回归保持：`test_level_uncap_unit.gd` **53/0**、`test_level_uncap_integration.gd` **25/0**、`test_soul_fragment_drop_unit.gd` **46/0**、`test_soul_fragment_drop_integration.gd` **27/0**、`test_soul_upgrade_hold_unit.gd` **18/0**、`test_soul_upgrade_hold_integration.gd` **70/0**。
+  - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out,soul_hold_unit_out,soul_hold_int_out,spawn_wave_chain_out}.txt`。
+- **文档**：新增 `docs/spawn_rework/10_第13轮出怪漏刷根因审计与修复_20261220.md` 与 `docs/spawn_rework/audit_20261220/`（A–D 报告、discussion、signoff、consensus、master_table.csv、tower_floor_table.json、discussion_C.json）；更新本文件、`01_改动说明.md`、`02_测试报告.md`。
+- **风险/限制**：未启动游戏，实机由用户验证；H1（owner gate 是否忠实原版）未闭环，默认 false 基于 r8-1 数据契约与反事实可达证据；75 只 mode3/部分 mode2/宽屏相机/塔多层接力/旧快照恢复待实机；倒计时三模式未改、未复现漏刷，仍需专项与实机，不应当作已修复。未触发 GitHub Actions / iOS 构建。

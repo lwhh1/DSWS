@@ -2,11 +2,12 @@ class_name SpawnGate
 extends RefCounted
 ## Original spawn-gate runtime (spawn_runtime r8-1, 226 scenes).
 ## Pure logic: CombatArena owns the fighters and applies the events returned by evaluate().
-## Rules implemented (Round 8 + Round 10 rulings):
-##  A. each real CF: owner gate (Round 10 P1/P2) requires hero owner_index == CF owner
-##     (a0.raw[19] == CF actor_index by default; cf_hero_owner_gate=false is the playable
-##     regression baseline). One-time trigger when hero point is inside its box (rec15=0)
+## Rules implemented (Round 8 + Round 10 rulings; Round 13 owner-gate rollback):
+##  A. each real CF: one-time trigger when hero point is inside its box (rec15=0)
 ##     or the real camera viewport rect intersects its box (rec15=1); both edges inclusive.
+##     Round 10's owner gate (hero a0.raw[19] == CF actor_index) is kept behind an explicit
+##     switch but defaults OFF (r8-1 data-contract baseline): multi-CF rooms rely on every CF
+##     group's geometry/chain to spawn waves 2/3/4. Set true only for explicit comparison.
 ##  B. each dt4 enemy is gated independently (per-enemy granularity):
 ##     mode 5 = visible while alive;
 ##     mode 1 = parent CF triggered ONLY (original zero-geometry parent gate: once the
@@ -36,9 +37,10 @@ const LEGACY_V4_SNAPSHOT_VERSION := 4
 const LEGACY_V3_SNAPSHOT_VERSION := 3
 const LEGACY_V2_SNAPSHOT_VERSION := 2
 const LEGACY_SNAPSHOT_VERSION := 1
-## Original faithful default: the owner CF is the one whose actor_index equals hero.attr19
-## (a0.raw[19]). Set false only for the playable / legacy regression baseline.
-const CF_HERO_OWNER_GATE_DEFAULT := true
+## Round 13 consensus: default OFF (r8-1 data contract / playable baseline). Round 10 had
+## defaulted this ON, which permanently suppressed non-owner CF groups in multi-CF rooms
+## (later chapters, tower) so only wave 1 spawned. Explicit true remains for A/B comparison.
+const CF_HERO_OWNER_GATE_DEFAULT := false
 const MODE2_REHIDE_ON_LEAVE_DEFAULT := false
 ## Round 11 playable entry grace (NOT original): while the hero is closer than this many px
 ## to the room entry anchor, CF triggering (rec15=0 point and rec15=1 camera alike) is suspended.
@@ -325,9 +327,9 @@ func is_default_hidden(actor_index: int) -> bool:
 	return override == "hidden_orphan" or override == "dead_hidden"
 
 
-## Round 12: a CF whose owner does not match hero.owner_index can never trigger under the
-## faithful owner gate (Round 10 P1/P2). Its children never show and its ok-slot exits can
-## never release; callers use these predicates to avoid soft-locking clear/exit progress.
+## Diagnostic predicates for the explicit owner-gate comparison switch (default OFF).
+## Round 13: owner-blocked children must NOT be excluded from clear, boss registration or
+## exit release; these predicates never alter clear/exit progression.
 func is_cf_owner_blocked(cf_id: int) -> bool:
 	if not cf_hero_owner_gate or hero_owner_index < 0:
 		return false
@@ -347,28 +349,23 @@ func is_owner_blocked_enemy(actor_index: int) -> bool:
 	return is_cf_owner_blocked(int(enemy.get("parent_actor")))
 
 
-## Enemies that can never become active/countable under the current gate configuration:
-## static hidden overrides plus real-CF children of owner-blocked CFs. This is intentionally
-## broader than is_default_hidden(); it does not include dual_gated children.
+## Round 13: only static hidden overrides (hidden_orphan / dead_hidden) are excluded from
+## clear/boss accounting. Owner-blocked children and dual_gated children are never excluded
+## here; every non-hidden enemy must actually spawn and be killed before the room clears.
 func is_clear_excluded(actor_index: int) -> bool:
-	return is_default_hidden(actor_index) or is_owner_blocked_enemy(actor_index)
+	return is_default_hidden(actor_index)
 
 
-## Exits not targeted by any CF ok slot stay released (legacy). An exit whose every owning
-## ok-slot CF is owner-blocked can never be released by a close event, so treat it as
-## already released; an exit also owned by a triggerable CF remains gated until that CF closes.
+## Exits not targeted by any CF ok slot stay released (legacy). Otherwise the exit stays
+## gated until one of its owning CFs actually closes and releases its ok slot. Round 13
+## removed Round 12's "all owning CFs owner-blocked => derived release" shortcut.
 func is_exit_released(exit_actor: int) -> bool:
 	if not _exit_cfs.has(exit_actor):
 		return true
 	if _released.has(exit_actor):
 		return true
 	var owners: Array = _exit_cfs[exit_actor]
-	if owners.is_empty():
-		return true
-	for cf_id in owners:
-		if not is_cf_owner_blocked(int(cf_id)):
-			return false
-	return true
+	return owners.is_empty()
 
 
 func cf_count() -> int:
