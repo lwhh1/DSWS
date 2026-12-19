@@ -138,3 +138,30 @@
 - **文档**：新增 `08_第12轮非owner子怪清房出口卡死修复_20261218.md`（4 路只读子线程纪要、根因、原版证据缺口与取舍、改动、修复前后测试、验收覆盖、风险）。
 - **风险/限制**：清房排除与独占出口派生释放为防卡死工程取舍（非原版明文）；共享出口 s75 不提前放行；`OWNER_EXCLUSIONS auto_exits=114` 含 s318 数据行（运行期 applies 113 出口）；全量 226 场为 gate 级 sweep，完整 CombatArena 流程以 s20 集成 + s75/s342 unit 为主；未启动游戏界面，真机验收留待用户；未触发 GitHub Actions/iOS 构建。
 
+
+## 11. 2026-12-19 第 13 轮 正常分支：取消角色 88 级上限（89+ 每级固定 1,030,875 经验）+ Boss 斗魂碎片掉落数量 ×2（基线 `36db3d3`，保留第 12 轮出怪修复）
+
+用户在图低难度分支之后追加：① 将“取消 88 级等级上限”仅移植到正常分支 `feature/original-spawn-system`，不把低难度专属功能（经验×20、元宝/铜钱入口、斗魂×10 等）带入；② 所有 Boss 击杀掉落斗魂碎片（表 14）数量在正常分支放大 ×2（1→2、2→4），只改碎片数量、不改掉率/其他道具/Boss 数值；集中配置倍率。本轮未启动游戏、未触发 GitHub Actions/iOS 构建；`main` 未改；正常分支保留第 12 轮非 owner 子怪清房/出口修复。
+
+- **等级无上限（`domain/progression.gd`，与低难度分支 `d87d758` 同实现整文件移植）**：
+  - 常量 `ORIGINAL_MAX_LEVEL=88`、`FLAT_STEP_SOURCE_LEVEL=87`、`MAX_LEVEL=1000000`、`SAFE_XP_CAP=9007199254740990`；`flat_step=1,030,875`（原 87→88 单级经验）。
+  - 1~87 原多项式曲线与 87→88 边界不变；88 级起每级固定 +1,030,875；`settle()` 87 后按 `(xp-threshold(87))/flat_step+1` 一次算多级，每级 +1 技能点、累计 xp 不清零；`bar()` 移除满级强制满格；新增 `add_xp(state, amount)` 非负封顶安全上限。
+  - `presentation/legacy_hud.gd:468`：删除“经验值 已满级”特判，88/89+ 统一显示 `经验值   x/y`。
+  - `presentation/main.gd:1624、1781`：清房与离场结算两处 `next.xp += pending_xp` 改为 `Progression.add_xp(next, pending_xp)`；其余 `Progression.settle` 调用自动沿用。
+  - `services/save_validator.gd`/`domain/boss_rush_rules.gd`/`services/script_service.gd` 均引用 `Progression.MAX_LEVEL`，自动放宽到 1,000,000；旧 88 档 schema=1 兼容，89+ 存档/校验/HUD/属性线性成长正常；未改独立等级上限（灵石/魂/技能/装备强化）。
+- **斗魂碎片（表 14）掉落 ×2（正常分支独立配置）**：
+  - `domain/ground_loot_rules.gd`：新增 `SOUL_FRAGMENT_TABLE=14`、`SOUL_FRAGMENT_DROP_MULTIPLIER=2`、`SOUL_FRAGMENT_SAFE_CAP=9007199254740990` 与 `is_soul_fragment_table()`、`scale_soul_fragment_quantity()`（基数≤0→0、夹安全上限、倍率至少 1、防溢出）、`scale_soul_fragment_drop()`（仅表 14 放大，其他表原样）。
+  - `domain/quest_rules.gd`：`reward()` 是唯一乘算入口，对 `table==14` 统一调用 `GroundLootRules.scale_soul_fragment_drop(table, maxi(1, quantity))`；`PurchaseService.grant` 不再乘、选池/概率/件数不改，避免重复放大。
+  - `domain/signin_rules.gd`：仅当 `table != 14` 才用行配置覆盖 `reward.quantity`，使签到碎片预览=入账=×2 数值。
+  - 覆盖路径：普通 Boss 地面击杀掉落（`combat_arena.gd fighter_died → _drop_goods` → `main.gd _claim_ground_drops`）；BossRush 地面池（`BossRushRules.FRAGMENTS`）与结算宝箱（`SettlementRules.plan`）；首杀/挑战任务（quest 98 基础 5→10、99 基础 2→4）；脚本 scene3 script28 opcode39 基础 10→20；签到行 4 两碎片 5→10；`RewardRules` 规则奖励。`try_drop_souls`/`try_drop_blood` 是变身魂豆/血瓶，非碎片 14，未改；抽奖池/礼包无碎片链接，未改。
+  - 非碎片（表 1 特币、表 2 装备、其它表）与 `draw_count`（池 133 为 2~3 件、池 142 为 1~2 件）不变；入包 `inventory["14:id"]`、`InventoryService.item_entries` 聚合数量、`SaveValidator`/JSON/`SaveStore` 往返均验证（schema=1 无新字段）。
+- **分支纯净度**：相对 `36db3d3` 仅改 6 个代码文件（`domain/progression.gd`、`presentation/legacy_hud.gd`、`presentation/main.gd`、`domain/ground_loot_rules.gd`、`domain/quest_rules.gd`、`domain/signin_rules.gd`）；未带入 `domain/reward_boost_rules.gd`、经验×20、元宝/铜钱入口、斗魂×10、iOS 低难度配置/工作流或 09 文档；低难度专属 `PurchaseService.COIN_GIFT` 等未出现在正常分支测试/代码；第 12 轮出怪修复文件未回退。
+- **测试（Godot 4.7.2 headless，`/home/user/XYDS_work/build/dsxy` 已同步为正常分支源码与 normal 测试）**：
+  - 新增 `test_level_uncap_unit.gd`：**53 passed / 0 failed**（原 88 边界/安全上限/step=1,030,875、三英雄 1~87 原曲线不变、88~120 每级增量固定、87→88 差 1 不升/恰达升 88、88→89/89→90/连续多级、旧 88 档 validator/JSON/SaveStore 往返、89 级属性成长、安全上限、`add_xp` 溢出/负数/正常累加）。
+  - 新增 `test_level_uncap_integration.gd`：**25 passed / 0 failed**（HUD 88/89 级无“已满级”、88 级 0/1030875 与部分进度/经验条、89 级属性/战力成长、旧 88 档 `Progression.add_xp(34000)+settle` 升 89（等级+1/技能点+1/累计经验保留/validator/提交）、落盘重开保持 89、旧 88 存档带经验重开与 HUD）。
+  - 新增 `test_soul_fragment_drop_unit.gd`：**46 passed / 0 failed**（常量 14/倍率 2/安全上限、1/2/3/5→2/4/6/10、0/负→0、显式倍率 2/1/非正、基数 1000→2000、溢出封顶、非表 14 原样；`QuestRules.reward` 表 14 默认/1/2/5 与表 1/特殊货币/表 2 装备不变；quest 98 5→10、99 2→4、签到行 4 5→10、RewardRules row7 20→40；`draw_count` 池 142/133 仍 1~2/2~3、`select_good` 无 quantity；入包 2/追加 4→6、聚合 2、JSON/validator）。
+  - 新增 `test_soul_fragment_drop_integration.gd`：**27 passed / 0 failed**（普通 Boss 池 133 拾取 1→2、两次 1+1→4、聚合 4、同池装备仍 1 件、特币不变；BossRush 地面池与结算宝箱真实 `SettlementRules.plan` 碎片 1→2、装备 1；脚本 scene3 script28 基础 10→20、背包 `14:0=20`；首杀支线 98 领取 10+10；签到行 4 领取 10/10 铜钱 8000；`SaveStore` 提交/重开保持 4 且 validator 通过）。
+  - 既有全量回归保持：`test_gate_unit.gd` **188/0**、`test_arena_integration.gd` **116/0**、`test_bulk_scenes.gd` **21/0**、`test_all_scenes_runtime.gd` **11/11 类 / 0 failed**（226 场景/439 CF/2290 敌，owner exclusion/entry first frame 全部 0 failed；第 12 轮修复未回退）。
+  - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out}.txt`。
+- **文档**：本文件追加 §11；`01_改动说明.md`、`02_测试报告.md` 追加本轮条目；未新增/带入低难度 09 文档。
+- **风险/限制**：正常分支角色安全硬上限 1,000,000（非 88 截断）；89+ 存档回退旧版会被旧 validator 拒绝；碎片 ×2 只改数量不改掉率/件数/其他道具/提示合并；两分支仅 `domain/ground_loot_rules.gd` 的 `SOUL_FRAGMENT_DROP_MULTIPLIER` 不同（正常 2 / 低难度 5），合并时注意；未启动游戏实机，HUD/拾取提示/背包显示需用户验证；未触发 GitHub Actions/iOS 构建，`main` 未动。

@@ -1,0 +1,321 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS integration uses fixed step 1030875 step=1030875 t88=31571820
+== HUD level/xp display beyond 88 ==
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-33.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] _build_town (res://presentation/legacy_hud.gd:219)
+       [11] rebuild (res://presentation/legacy_hud.gd:178)
+       [12] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-15.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] _build_town (res://presentation/legacy_hud.gd:219)
+       [11] rebuild (res://presentation/legacy_hud.gd:178)
+       [12] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-1.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] _build_town (res://presentation/legacy_hud.gd:219)
+       [11] rebuild (res://presentation/legacy_hud.gd:178)
+       [12] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+ERROR: Resource file not found: res://assets/ui_art/hud/heroXP.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _bar (res://presentation/legacy_hud.gd:116)
+       [1] _build_town (res://presentation/legacy_hud.gd:232)
+       [2] rebuild (res://presentation/legacy_hud.gd:178)
+       [3] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-7.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] play (res://presentation/legacy_actor.gd:93)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:75)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] _build_town (res://presentation/legacy_hud.gd:241)
+       [11] rebuild (res://presentation/legacy_hud.gd:178)
+       [12] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-6.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] button (res://presentation/legacy_form.gd:98)
+       [11] _action (res://presentation/legacy_hud.gd:122)
+       [12] _build_town (res://presentation/legacy_hud.gd:246)
+       [13] rebuild (res://presentation/legacy_hud.gd:178)
+       [14] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-14.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] button (res://presentation/legacy_form.gd:98)
+       [11] _action (res://presentation/legacy_hud.gd:122)
+       [12] _build_town (res://presentation/legacy_hud.gd:246)
+       [13] rebuild (res://presentation/legacy_hud.gd:178)
+       [14] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+ERROR: Resource file not found: res://assets/ui_art/atlas/ui-18.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _atlas_texture (res://content/legacy_library.gd:406)
+       [1] _interface_module (res://content/legacy_library.gd:431)
+       [2] frame_commands (res://content/legacy_library.gd:466)
+       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
+       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
+       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
+       [6] show_sequence (res://presentation/legacy_actor.gd:221)
+       [7] _refresh_art (res://presentation/legacy_ui_button.gd:78)
+       [8] configure (res://presentation/legacy_ui_button.gd:54)
+       [9] image (res://presentation/legacy_form.gd:90)
+       [10] button (res://presentation/legacy_form.gd:98)
+       [11] _action (res://presentation/legacy_hud.gd:122)
+       [12] _build_town (res://presentation/legacy_hud.gd:246)
+       [13] rebuild (res://presentation/legacy_hud.gd:178)
+       [14] _init (res://docs/spawn_rework/tests/test_level_uncap_integration.gd:48)
+PASS HUD old level 88 shows level 88 88
+PASS HUD old level 88 no longer shows 已满级 
+PASS HUD old level 88 xp label shows 0/1030875 经验值   0/1030875
+PASS HUD old level 88 xp bar is 0 percent 0.0
+PASS HUD level 88 partial progress label uses real progress 经验值   500000/1030875
+PASS HUD level 88 xp bar reflects partial progress bar=49.0 expected=48.5024857523948
+PASS HUD level 89 shows level 89 89
+PASS HUD level 89 xp label shows 0/1030875 经验值   0/1030875
+PASS HUD level 89 xp bar is 0 percent 0.0
+PASS HUD level 89 has no 已满级 label 
+== level 89 combat stats continue growing ==
+PASS level 89 stats max_hp matches linear growth formula hp88=49467 hp89=50314 expected=50314
+PASS level 89 stats defense_percent grows by table per-level 
+PASS level 89 stats max_resource grows by table per-level 
+PASS level 89 combat stats report level 89 
+== 88 save -> banked xp settle -> 89 save roundtrip ==
+PASS level 88 initial save commits through validator 
+PASS banked 34000 xp settles 88 -> 89 level=89 levels=1
+PASS post level-up cumulative xp preserved exactly xp=31595820 expected=31595820
+PASS level 89 state passes validator 
+PASS level 89 state commits to save 
+PASS HUD after settlement shows level 89 89
+PASS HUD after settlement shows xp progress 24000/1030875 经验值   24000/1030875
+PASS level 89 save reloads from disk and validates 
+== old level 88 save reload + HUD ==
+PASS old level 88 save with banked xp reloads 
+PASS reloaded old level 88 HUD shows progress 12345/1030875 经验值   12345/1030875
+LEVEL_UNCAPPED_INTEGRATION passed=25 failed=0
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)

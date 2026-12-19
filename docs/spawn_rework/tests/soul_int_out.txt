@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== ordinary boss ground drop path ==
+PASS pool 133 can deterministically select a soul fragment drop seed=2
+PASS picked ground drop is soul fragment table 14 without quantity field { "kind": "good", "table": 14, "item": 1, "seed": 0 }
+PASS ordinary boss fragment drop 1 -> 2 { "kind": "item", "table": 14, "item": 1, "quantity": 2, "name": "白无常碎片_地仙" }
+PASS scaled fragment passes bag capacity check 
+PASS ordinary boss pickup adds 2 to inventory 
+PASS two ordinary boss fragment drops 1 + 1 -> 4 total pieces 4
+PASS base 2 fragment stack -> 4 pieces 
+PASS bag entry aggregate quantity shows 4 [{ "table": 14, "item": 1, "quantity": 4, "aggregate_quantity": 4, "container": "bag" }]
+PASS ground_drop count logic still draws 2..3 items for pool 133 
+PASS non-fragment equipment reward stays quantity 1 { "kind": "equipment", "table": 2, "item": 966, "quantity": 1, "name": "百仙登云腰带" }
+PASS non-fragment equipment grant adds exactly one item 
+PASS non-fragment special currency reward unchanged { "kind": "ingots", "table": 1, "item": 78, "quantity": 5, "name": "元宝*5" }
+== boss rush ground pool and settlement chest paths ==
+PASS boss rush ground pool contains boss fragment links [0, 8]
+PASS boss rush ground fragment 1 -> 2 { "kind": "item", "table": 14, "item": 0, "quantity": 2, "name": "东海龙王碎片_地仙" }
+PASS boss rush ground fragment pickup adds 2 
+PASS boss rush settlement chest can deterministically open a fragment seed=1
+PASS boss rush chest fragment reward 1 -> 2 { "kind": "item", "table": 14, "item": 6, "quantity": 2, "name": "护法金刚碎片_天仙" }
+PASS boss rush chest grant adds scaled quantity to inventory { "14:6": 2 }
+PASS boss rush settlement chest can open non-fragment equipment seed=3
+PASS boss rush chest non-fragment reward stays quantity 1 [{ "slot": 4, "reward": { "kind": "equipment", "table": 2, "item": 776, "quantity": 1, "name": "瑶光" } }]
+== script path ==
+PASS script opcode 39 table 14 base 10 -> 20 { "kind": "item", "table": 14, "item": 0, "quantity": 20, "name": "东海龙王碎片_地仙" }
+PASS script grant adds 20 fragments to inventory { "14:0": 20 }
+== first-kill quest and signin paths ==
+PASS first-kill side quest 98 claims scaled fragments { "14:0": 10, "14:8": 10 }
+PASS signin row 4 scales fragment rewards to 10 each and leaves coins unchanged [{ "kind": "item", "table": 14, "item": 0, "quantity": 10, "name": "东海龙王碎片_地仙" }, { "kind": "item", "table": 14, "item": 1, "quantity": 10, "name": "白无常碎片_地仙" }, { "kind": "coins", "table": 1, "item": 39, "quantity": 8000, "name": "铜钱" }]
+== save/load roundtrip with scaled fragments ==
+PASS scaled fragment inventory save commits through validator 
+PASS scaled fragment inventory reloads with quantity 4 
+PASS reloaded bag entry still shows aggregate quantity 4 [{ "table": 14, "item": 1, "quantity": 4, "aggregate_quantity": 4, "container": "bag" }]
+SOUL_FRAGMENT_INTEGRATION passed=27 failed=0

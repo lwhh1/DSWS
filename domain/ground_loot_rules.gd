@@ -4,6 +4,23 @@ const GOOD = "good"
 const COINS = "coins"
 const HEAL = "heal"
 const MAX_CHECKPOINT_DROPS = 1024
+const SOUL_FRAGMENT_TABLE = 14
+## 斗魂碎片掉落物数量倍率：仅作用于斗魂碎片（表 14），不改掉率、不改其它道具。
+## 正常分支 = 2；改 1 恢复原版。
+const SOUL_FRAGMENT_DROP_MULTIPLIER = 2
+const SOUL_FRAGMENT_SAFE_CAP = 9007199254740990
+static func is_soul_fragment_table ( table : int ) -> bool :
+ return table == SOUL_FRAGMENT_TABLE
+static func scale_soul_fragment_quantity ( base_quantity : int , multiplier : int = SOUL_FRAGMENT_DROP_MULTIPLIER ) -> int :
+ if base_quantity <= 0 : return 0
+ var safe_base = mini ( base_quantity , SOUL_FRAGMENT_SAFE_CAP )
+ var safe_multiplier = maxi ( 1 , multiplier )
+ if safe_base > SOUL_FRAGMENT_SAFE_CAP / safe_multiplier : return SOUL_FRAGMENT_SAFE_CAP
+ return safe_base * safe_multiplier
+## 仅对斗魂碎片（表 14）放大量；其它表/道具原样返回。
+static func scale_soul_fragment_drop ( table : int , base_quantity : int , multiplier : int = SOUL_FRAGMENT_DROP_MULTIPLIER ) -> int :
+ if not is_soul_fragment_table ( table ) : return base_quantity
+ return scale_soul_fragment_quantity ( base_quantity , multiplier )
 static func roll ( random : RandomNumberGenerator , width : int , lower : int = 0 ) -> int :
  return EquipmentRules . scaled_roll ( lower , lower + width - 1 , int ( random . randi ( ) >> 1 ) )
 static func experience ( enemy : Array , hero_level : int , bonus : int = 0 ) -> int :

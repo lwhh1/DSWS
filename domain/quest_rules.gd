@@ -46,7 +46,8 @@ static func matches ( state : Dictionary , conditions : Array ) -> bool :
  return true
 static func reward ( library : LegacyLibrary , table : int , item : int , quantity : int = 1 ) -> Dictionary :
  var values : Array = library . row ( table , item ) . values
- var result = { "kind" : "equipment" if table == 2 else "item" , "table" : table , "item" : item , "quantity" : maxi ( 1 , quantity ) , "name" : str ( values [ 0 ] ) }
+ var final_quantity = GroundLootRules . scale_soul_fragment_drop ( table , maxi ( 1 , quantity ) )
+ var result = { "kind" : "equipment" if table == 2 else "item" , "table" : table , "item" : item , "quantity" : final_quantity , "name" : str ( values [ 0 ] ) }
  if table == 1 and int ( values [ 6 ] ) in [ 7 , 8 , 10 ] :
   result . kind = { 7 : "coins" , 8 : "ingots" , 10 : "xp" } [ int ( values [ 6 ] ) ]
   result . quantity = int ( values [ 30 ] )

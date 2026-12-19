@@ -1621,7 +1621,7 @@ func _on_room_cleared ( ) -> void :
   return
  var next = saves . state . duplicate ( true )
  _checkpoint_daily ( next )
- next . xp = int ( next . xp ) + pending_xp
+ Progression . add_xp ( next , pending_xp )
  var levels = Progression . settle ( content , next )
  next . scene_id = current_scene
  next . map_id = current_map
@@ -1778,7 +1778,7 @@ func _commit_script_result ( result : Dictionary ) -> bool :
 func _prepare_exit_settlement ( next : Dictionary ) -> void :
  _checkpoint_daily ( next )
  if not next . get ( "settlement" , { } ) . is_empty ( ) or not world . exits_available ( ) or world . victory_ticks != 0 or not SettlementRules . available ( content , active_stage ) : return
- next . xp = int ( next . xp ) + pending_xp
+ Progression . add_xp ( next , pending_xp )
  Progression . settle ( content , next )
  next . pending_xp = 0
  next . settlement = SettlementRules . begin ( int ( active_stage . id ) , current_scene , int ( hero . stats . hp ) , int ( hero . stats . max_hp ) ,

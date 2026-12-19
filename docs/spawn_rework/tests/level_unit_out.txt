@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== uncapped level constants and curve ==
+PASS original max level boundary remains 88 
+PASS safe max level is large and not capped at 88 1000000
+PASS safe xp cap matches save validator safe max 
+PASS flat step equals original 87->88 per-level xp 1030875 1030875
+PASS original threshold 87 is 30540945 
+PASS original threshold 88 formula (31595550) is no longer used for 88->89 threshold88=31571820
+PASS 1..87 threshold curve unchanged for all heroes (86 upgrades incl 87->88 target) 
+PASS all heroes flat step fixed at 87->88 value 
+PASS 88..120 every next-level threshold increments by fixed step 
+== 87->88 boundary unchanged ==
+PASS level 87 with threshold-1 xp stays 87 
+PASS level 87 bar just below full is capacity-1/1030875 (1030874, 1030875)
+PASS level 87 with exact threshold xp levels to 88 
+PASS 87->88 settle keeps cumulative xp 
+PASS newly reached 88 bar starts 0/1030875 (0, 1030875)
+== 88->89 boundary and fixed tail ==
+PASS level 88 with threshold(88)-1 xp stays 88 
+PASS level 88 bar just below full is capacity-1/1030875 (1030874, 1030875)
+PASS level 88 with exact threshold(88) xp levels to 89 
+PASS 88->89 settle keeps cumulative xp 
+PASS newly reached 89 bar starts 0/1030875 (0, 1030875)
+PASS level 89 with threshold(89)-1 xp stays 89 
+PASS level 89 bar near full uses 1,030,875 capacity (1030874, 1030875)
+PASS level 89 with exact threshold(89) xp levels to 90 
+PASS newly reached 90 bar starts 0/1030875 (0, 1030875)
+== multi-level tail settlement ==
+PASS level 88 + 5 fixed steps jumps to level 93 in one settle level=93 skill=7
+PASS multi-level settle preserves cumulative xp 
+PASS level 93 bar starts 0/1030875 (0, 1030875)
+PASS level 93 with two more fixed steps jumps to 95 
+PASS level 95 bar starts 0/1030875 (0, 1030875)
+PASS level 95 near next fixed boundary stays 95 at capacity-1 (1030874, 1030875)
+== old level 88 save compatibility and roundtrip ==
+PASS old level 88 save passes SaveValidator 
+PASS old level 88 settle does not drop level/xp or lose progress 
+PASS old level 88 bar displays 0/1030875 instead of forced full (0, 1030875)
+PASS old level 88 save with banked xp validates 
+PASS old level 88 banked xp shows real progress (500000, 1030875)
+PASS old level 88 save JSON roundtrip validates and keeps level/xp 
+PASS old level 88 save SaveStore roundtrip keeps level/xp 
+== level 89 save, attribute growth and validator bounds ==
+PASS level 89 save passes SaveValidator 
+PASS level 89 max_hp matches linear table growth formula hp88=49467 hp89=50314 expected=50314
+PASS level 89 defense_percent grows by table per-level defpct88=2640 defpct89=2670
+PASS level 89 max_resource grows by table per-level 
+PASS level 89 hero power exceeds level 88 
+PASS level 89 xp bar starts 0/1030875 
+== huge xp / max level boundary and xp overflow guard ==
+PASS safe-cap xp settles directly to safe max level without truncating at 88 level=1000000 gained=999912
+PASS max-level settle preserves xp and awards skill points 
+PASS max-level save still validates at safe boundary 
+PASS max-level bar capacity stays fixed 1030875 and fits safely (1030875, 1030875)
+PASS settle at safe max level is stable 
+PASS save validator rejects level above safe max 
+PASS threshold clamps at safe max and stays positive/int64-safe top=1030815854820
+PASS add_xp caps at safe cap without overflow 
+PASS add_xp at safe cap stays stable 
+PASS add_xp ignores negative amount 
+PASS add_xp normal addition unchanged 
+LEVEL_UNCAPPED_UNIT passed=53 failed=0
