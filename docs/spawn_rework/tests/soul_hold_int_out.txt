@@ -467,7 +467,7 @@ PASS short press deducts exactly one upgrade cost coins=996200
 PASS short press emits one level-up sound [5008]
 PASS short press UI shows level 2 2
 PASS short press cost label shows deducted coins 升级消耗：3800 铜钱　持有：996200
-== hold 1 second: 20 ticks at 50ms cadence ==
+== hold 1 second: 100 ticks at 10ms cadence ==
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -676,42 +676,122 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [7] open_cultivation (res://presentation/legacy_souls.gd:354)
               [8] _setup (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:45)
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:81)
-PASS hold tick 1 at 50ms increments level by 1 level=2
-PASS hold tick 2 at 50ms increments level by 1 level=3
-PASS hold tick 3 at 50ms increments level by 1 level=4
-PASS hold tick 4 at 50ms increments level by 1 level=5
-PASS hold tick 5 at 50ms increments level by 1 level=6
-PASS hold tick 6 at 50ms increments level by 1 level=7
-PASS hold tick 7 at 50ms increments level by 1 level=8
-PASS hold tick 8 at 50ms increments level by 1 level=9
-PASS hold tick 9 at 50ms increments level by 1 level=10
-PASS hold tick 10 at 50ms increments level by 1 level=11
-PASS hold tick 11 at 50ms increments level by 1 level=12
-PASS hold tick 12 at 50ms increments level by 1 level=13
-PASS hold tick 13 at 50ms increments level by 1 level=14
-PASS hold tick 14 at 50ms increments level by 1 level=15
-PASS hold tick 15 at 50ms increments level by 1 level=16
-PASS hold tick 16 at 50ms increments level by 1 level=17
-PASS hold tick 17 at 50ms increments level by 1 level=18
-PASS hold tick 18 at 50ms increments level by 1 level=19
-PASS hold tick 19 at 50ms increments level by 1 level=20
-PASS hold tick 20 at 50ms increments level by 1 level=21
-PASS 1 second hold upgrades exactly 20 levels level=21
-PASS 20 ticks deduct 20 * cost coins=924000
+PASS hold tick 1 at 10ms increments level by 1 level=2
+PASS hold tick 2 at 10ms increments level by 1 level=3
+PASS hold tick 3 at 10ms increments level by 1 level=4
+PASS hold tick 4 at 10ms increments level by 1 level=5
+PASS hold tick 5 at 10ms increments level by 1 level=6
+PASS hold tick 6 at 10ms increments level by 1 level=7
+PASS hold tick 7 at 10ms increments level by 1 level=8
+PASS hold tick 8 at 10ms increments level by 1 level=9
+PASS hold tick 9 at 10ms increments level by 1 level=10
+PASS hold tick 10 at 10ms increments level by 1 level=11
+PASS hold tick 11 at 10ms increments level by 1 level=12
+PASS hold tick 12 at 10ms increments level by 1 level=13
+PASS hold tick 13 at 10ms increments level by 1 level=14
+PASS hold tick 14 at 10ms increments level by 1 level=15
+PASS hold tick 15 at 10ms increments level by 1 level=16
+PASS hold tick 16 at 10ms increments level by 1 level=17
+PASS hold tick 17 at 10ms increments level by 1 level=18
+PASS hold tick 18 at 10ms increments level by 1 level=19
+PASS hold tick 19 at 10ms increments level by 1 level=20
+PASS hold tick 20 at 10ms increments level by 1 level=21
+PASS hold tick 21 at 10ms increments level by 1 level=22
+PASS hold tick 22 at 10ms increments level by 1 level=23
+PASS hold tick 23 at 10ms increments level by 1 level=24
+PASS hold tick 24 at 10ms increments level by 1 level=25
+PASS hold tick 25 at 10ms increments level by 1 level=26
+PASS hold tick 26 at 10ms increments level by 1 level=27
+PASS hold tick 27 at 10ms increments level by 1 level=28
+PASS hold tick 28 at 10ms increments level by 1 level=29
+PASS hold tick 29 at 10ms increments level by 1 level=30
+PASS hold tick 30 at 10ms increments level by 1 level=31
+PASS hold tick 31 at 10ms increments level by 1 level=32
+PASS hold tick 32 at 10ms increments level by 1 level=33
+PASS hold tick 33 at 10ms increments level by 1 level=34
+PASS hold tick 34 at 10ms increments level by 1 level=35
+PASS hold tick 35 at 10ms increments level by 1 level=36
+PASS hold tick 36 at 10ms increments level by 1 level=37
+PASS hold tick 37 at 10ms increments level by 1 level=38
+PASS hold tick 38 at 10ms increments level by 1 level=39
+PASS hold tick 39 at 10ms increments level by 1 level=40
+PASS hold tick 40 at 10ms increments level by 1 level=41
+PASS hold tick 41 at 10ms increments level by 1 level=42
+PASS hold tick 42 at 10ms increments level by 1 level=43
+PASS hold tick 43 at 10ms increments level by 1 level=44
+PASS hold tick 44 at 10ms increments level by 1 level=45
+PASS hold tick 45 at 10ms increments level by 1 level=46
+PASS hold tick 46 at 10ms increments level by 1 level=47
+PASS hold tick 47 at 10ms increments level by 1 level=48
+PASS hold tick 48 at 10ms increments level by 1 level=49
+PASS hold tick 49 at 10ms increments level by 1 level=50
+PASS hold tick 50 at 10ms increments level by 1 level=51
+PASS hold tick 51 at 10ms increments level by 1 level=52
+PASS hold tick 52 at 10ms increments level by 1 level=53
+PASS hold tick 53 at 10ms increments level by 1 level=54
+PASS hold tick 54 at 10ms increments level by 1 level=55
+PASS hold tick 55 at 10ms increments level by 1 level=56
+PASS hold tick 56 at 10ms increments level by 1 level=57
+PASS hold tick 57 at 10ms increments level by 1 level=58
+PASS hold tick 58 at 10ms increments level by 1 level=59
+PASS hold tick 59 at 10ms increments level by 1 level=60
+PASS hold tick 60 at 10ms increments level by 1 level=61
+PASS hold tick 61 at 10ms increments level by 1 level=62
+PASS hold tick 62 at 10ms increments level by 1 level=63
+PASS hold tick 63 at 10ms increments level by 1 level=64
+PASS hold tick 64 at 10ms increments level by 1 level=65
+PASS hold tick 65 at 10ms increments level by 1 level=66
+PASS hold tick 66 at 10ms increments level by 1 level=67
+PASS hold tick 67 at 10ms increments level by 1 level=68
+PASS hold tick 68 at 10ms increments level by 1 level=69
+PASS hold tick 69 at 10ms increments level by 1 level=70
+PASS hold tick 70 at 10ms increments level by 1 level=71
+PASS hold tick 71 at 10ms increments level by 1 level=72
+PASS hold tick 72 at 10ms increments level by 1 level=73
+PASS hold tick 73 at 10ms increments level by 1 level=74
+PASS hold tick 74 at 10ms increments level by 1 level=75
+PASS hold tick 75 at 10ms increments level by 1 level=76
+PASS hold tick 76 at 10ms increments level by 1 level=77
+PASS hold tick 77 at 10ms increments level by 1 level=78
+PASS hold tick 78 at 10ms increments level by 1 level=79
+PASS hold tick 79 at 10ms increments level by 1 level=80
+PASS hold tick 80 at 10ms increments level by 1 level=81
+PASS hold tick 81 at 10ms increments level by 1 level=82
+PASS hold tick 82 at 10ms increments level by 1 level=83
+PASS hold tick 83 at 10ms increments level by 1 level=84
+PASS hold tick 84 at 10ms increments level by 1 level=85
+PASS hold tick 85 at 10ms increments level by 1 level=86
+PASS hold tick 86 at 10ms increments level by 1 level=87
+PASS hold tick 87 at 10ms increments level by 1 level=88
+PASS hold tick 88 at 10ms increments level by 1 level=89
+PASS hold tick 89 at 10ms increments level by 1 level=90
+PASS hold tick 90 at 10ms increments level by 1 level=91
+PASS hold tick 91 at 10ms increments level by 1 level=92
+PASS hold tick 92 at 10ms increments level by 1 level=93
+PASS hold tick 93 at 10ms increments level by 1 level=94
+PASS hold tick 94 at 10ms increments level by 1 level=95
+PASS hold tick 95 at 10ms increments level by 1 level=96
+PASS hold tick 96 at 10ms increments level by 1 level=97
+PASS hold tick 97 at 10ms increments level by 1 level=98
+PASS hold tick 98 at 10ms increments level by 1 level=99
+PASS hold tick 99 at 10ms increments level by 1 level=100
+PASS hold tick 100 at 10ms increments level by 1 level=101
+PASS 1 second hold upgrades exactly 100 levels level=101
+PASS 100 ticks deduct 100 * cost coins=620000
 PASS no click sound stacks during hold ticks []
 PASS no per-tick gain/particle animation spawns 
-PASS lightweight refresh keeps same card/level/stat nodes (no full rebuild per 50ms) 
-PASS live card level label shows 21 21
-PASS live stat label matches level 21 properties 3480
-PASS live cost label shows remaining coins 升级消耗：3800 铜钱　持有：924000
-PASS profile changed fired on every upgraded level 20
-PASS release after long hold does not add an extra click level level=21
+PASS lightweight refresh keeps same card/level/stat nodes (no full rebuild per 10ms) 
+PASS live card level label shows 101 101
+PASS live stat label matches level 101 properties 15080
+PASS live cost label shows remaining coins 升级消耗：3800 铜钱　持有：620000
+PASS profile changed fired on every upgraded level 100
+PASS release after long hold does not add an extra click level level=101
 PASS release emits only one final level-up sound [5008]
-PASS final full refresh shows level 21 and valid cost label 
+PASS final full refresh shows level 101 and valid cost label 
 PASS final refresh keeps effects bounded (<=9 stat gains) 9
-PASS save reload keeps level 21 and coins after 1s hold level=21 coins=924000
+PASS save reload keeps level 101 and coins after 1s hold level=101 coins=620000
 PASS reloaded save passes SaveValidator 
-== single large frame delta catches up 2 seconds = 40 levels ==
+== single large frame delta catches up 2 seconds = 200 levels ==
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -920,11 +1000,11 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [7] open_cultivation (res://presentation/legacy_souls.gd:354)
               [8] _setup (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:45)
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:119)
-PASS hold 2 seconds upgrades exactly 40 levels level=41
-PASS hold 2 seconds deducts 40 * cost coins=848000
+PASS hold 2 seconds upgrades exactly 200 levels level=201
+PASS hold 2 seconds deducts 200 * cost coins=240000
 PASS 2s hold release adds no extra level 
-PASS 2s hold save reload keeps 41 level 
-== press threshold boundaries: 49ms no tick / 50ms first tick ==
+PASS 2s hold save reload keeps 201 level 
+== press threshold boundaries: 9ms no tick / 10ms first tick ==
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -1133,8 +1213,8 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [7] open_cultivation (res://presentation/legacy_souls.gd:354)
               [8] _setup (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:45)
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:134)
-PASS 49ms held is below 50ms threshold, no upgrade yet level=1 active=true
-PASS reaching 50ms triggers first upgrade exactly once level=2
+PASS 9ms held is below 10ms threshold, no upgrade yet level=1 active=true
+PASS reaching 10ms triggers first upgrade exactly once level=2
 PASS releasing at first hold tick does not add click upgrade 
 == release/repeat/move-out/cancel/popup stop conditions ==
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
@@ -1345,7 +1425,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [7] open_cultivation (res://presentation/legacy_souls.gd:354)
               [8] _setup (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:45)
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:148)
-PASS duplicate press does not stack timers (0.5s -> 10 levels, not 20) level=11
+PASS duplicate press does not stack timers (0.5s -> 50 levels, not 100) level=51
 PASS after release immediate stop - further delta adds no levels 
 PASS after long hold release click signal is consumed without extra level 
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
@@ -1556,7 +1636,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [7] open_cultivation (res://presentation/legacy_souls.gd:354)
               [8] _setup (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:45)
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:163)
-PASS moving pointer outside button immediately stops hold level=3 active=false
+PASS moving pointer outside button immediately stops hold level=11 active=false
 PASS no catch-up upgrades after move-out stop 
 PASS pointer move-out long hold does not add release click 
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
@@ -1977,7 +2057,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [7] open_cultivation (res://presentation/legacy_souls.gd:354)
               [8] _setup (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:45)
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:194)
-PASS confirmation popup appearing immediately stops hold level=3 active=false
+PASS confirmation popup appearing immediately stops hold level=11 active=false
 PASS after popup stop no further upgrades 
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
@@ -2187,7 +2267,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [7] open_cultivation (res://presentation/legacy_souls.gd:354)
               [8] _setup (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:45)
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:209)
-PASS closing cultivation immediately stops active hold level=3 active=false
+PASS closing cultivation immediately stops active hold level=11 active=false
 PASS after cultivation closed no further upgrades or crash 
 == resource exhaustion auto-stop ==
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
@@ -3032,10 +3112,10 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [9] _init (res://docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd:263)
 PASS holding at max level stops safely with one max-level message msgs=["斗魂已达到最大等级!"] level=3000 coins=1000000
 PASS max level hold leaves state/save/coins untouched 
-SOUL_UPGRADE_HOLD_INTEGRATION passed=70 failed=0
-WARNING: 2587 RIDs of type "CanvasItem" were leaked.
+SOUL_UPGRADE_HOLD_INTEGRATION passed=150 failed=0
+WARNING: 2607 RIDs of type "CanvasItem" were leaked.
    at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
-WARNING: 5326 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 5366 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 15 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
@@ -3044,6 +3124,6 @@ ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmal
 ERROR: 151 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
 ERROR: 2 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
 ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
-ERROR: 3284 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 3300 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
 ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
 ERROR: 96 RID allocations of type 'PN13RichTextLabel4ItemE' were leaked at exit.

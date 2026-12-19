@@ -43,7 +43,7 @@ PASS old level 88 save JSON roundtrip validates and keeps level/xp
 PASS old level 88 save SaveStore roundtrip keeps level/xp 
 == level 89 save, attribute growth and validator bounds ==
 PASS level 89 save passes SaveValidator 
-PASS level 89 max_hp matches linear table growth formula hp88=49467 hp89=50314 expected=50314
+PASS level 89 max_hp matches reduced HP growth formula (per-level /10) hp88=5501 hp89=5589 expected=5589
 PASS level 89 defense_percent grows by table per-level defpct88=2640 defpct89=2670
 PASS level 89 max_resource grows by table per-level 
 PASS level 89 hero power exceeds level 88 

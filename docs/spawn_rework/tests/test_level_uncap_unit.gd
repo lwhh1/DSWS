@@ -154,8 +154,8 @@ func _init() -> void:
 	var stats88 = CombatRules.hero_stats(lib, old88)
 	var stats89 = CombatRules.hero_stats(lib, state89)
 	var v: Array = lib.row(3, hero).values
-	var expected_hp89 := CombatRules.health_limit(int(v[2]) + int(v[3]) * 89, int(v[4]) + int(v[5]) * 89)
-	check("level 89 max_hp matches linear table growth formula", int(stats89.max_hp) == expected_hp89 and int(stats89.max_hp) > int(stats88.max_hp), "hp88=%d hp89=%d expected=%d" % [int(stats88.max_hp), int(stats89.max_hp), expected_hp89])
+	var expected_hp89 := CombatRules.health_limit(CombatRules.hero_base_max_hp(v, 89), int(v[4]) + int(v[5]) * 89)
+	check("level 89 max_hp matches reduced HP growth formula (per-level /10)", int(stats89.max_hp) == expected_hp89 and int(stats89.max_hp) > int(stats88.max_hp), "hp88=%d hp89=%d expected=%d" % [int(stats88.max_hp), int(stats89.max_hp), expected_hp89])
 	check("level 89 defense_percent grows by table per-level", int(stats89.defense_percent) - int(stats88.defense_percent) == int(v[5]), "defpct88=%d defpct89=%d" % [int(stats88.defense_percent), int(stats89.defense_percent)])
 	check("level 89 max_resource grows by table per-level", int(stats89.max_resource) - int(stats88.max_resource) == int(v[7]))
 	check("level 89 hero power exceeds level 88", LegacyHeroPower.value(lib, state89) > LegacyHeroPower.value(lib, old88))

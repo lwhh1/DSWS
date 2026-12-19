@@ -298,7 +298,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/213.png (expect
        [10] _add_enemy (res://presentation/combat_arena.gd:542)
        [11] load_room (res://presentation/combat_arena.gd:399)
        [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:61)
-DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":28,"content_usec":146101,"texture_usec":235498,"textures":11},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":378.1,"hero_ms":92.049,"map_ms":21.879,"prepare_cache_ms":2.685,"release_actors_ms":0.026,"scene_content_ms":0.007},"total_ms":494.765}
+DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":28,"content_usec":102031,"texture_usec":19706,"textures":11},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":136.514,"hero_ms":43.714,"map_ms":5.575,"prepare_cache_ms":3.11,"release_actors_ms":0.024,"scene_content_ms":0.008},"total_ms":188.967}
 DSXY_ROOM scene=4 map=4 enemies=4 actors=6
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
@@ -310,7 +310,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371959444699604.gd:7)
+              [7] state_0 (gdscript://-9223371959344036308.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -327,7 +327,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [6] play (res://presentation/legacy_actor.gd:93)
               [7] play_ai (res://presentation/combat_fighter.gd:451)
               [8] ai_action (res://presentation/combat_fighter.gd:519)
-              [9] state_0 (gdscript://-9223371958303848859.gd:7)
+              [9] state_0 (gdscript://-9223371958203185563.gd:7)
               [10] tick (res://domain/legacy_ai.gd:62)
               [11] tick (res://presentation/combat_fighter.gd:201)
               [12] tick (res://presentation/combat_arena.gd:755)
@@ -342,7 +342,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958303848859.gd:7)
+              [7] state_0 (gdscript://-9223371958203185563.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -358,7 +358,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_13 (gdscript://-9223371958303848859.gd:327)
+              [7] state_13 (gdscript://-9223371958203185563.gd:327)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] receive_damage (res://presentation/combat_fighter.gd:665)
               [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:76)
@@ -378,21 +378,22 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/256.png (expect
        [10] fighter_died (res://presentation/combat_arena.gd:1457)
        [11] receive_damage (res://presentation/combat_fighter.gd:668)
        [12] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:76)
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":7,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
-ERROR: Resource file not found: res://assets/sprite_hd/atlas/158.png (expected type: unknown)
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"amount":6,"kind":"coins"},"pool":-1,"position":[1356.0,515.0],"scene":4}
+ERROR: Resource file not found: res://assets/sprite_hd/atlas/159.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
        [0] _atlas_texture (res://content/legacy_library.gd:406)
@@ -454,57 +455,7 @@ ERROR: Resource file not found: res://assets/legacy/particles/goodBlueEffect.png
        [7] fighter_died (res://presentation/combat_arena.gd:1463)
        [8] receive_damage (res://presentation/combat_fighter.gd:668)
        [9] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:76)
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"item":342,"kind":"good","seed":2555727734,"table":2},"pool":105,"position":[1356.0,515.0],"scene":4}
-ERROR: Resource file not found: res://assets/sprite_hd/atlas/159.png (expected type: unknown)
-   at: _load (core/io/resource_loader.cpp:325)
-   GDScript backtrace (most recent call first):
-       [0] _atlas_texture (res://content/legacy_library.gd:406)
-       [1] module (res://content/legacy_library.gd:376)
-       [2] frame_commands (res://content/legacy_library.gd:468)
-       [3] _frame_commands (res://presentation/legacy_actor.gd:205)
-       [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
-       [5] _enter_frame (res://presentation/legacy_actor.gd:110)
-       [6] play (res://presentation/legacy_actor.gd:93)
-       [7] configure (res://presentation/legacy_actor.gd:81)
-       [8] setup (res://presentation/legacy_ground_drop.gd:56)
-       [9] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
-       [10] _drop_goods (res://presentation/combat_arena.gd:1499)
-       [11] fighter_died (res://presentation/combat_arena.gd:1463)
-       [12] receive_damage (res://presentation/combat_fighter.gd:668)
-       [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:76)
-SCRIPT ERROR: Cannot call method 'get_size' on a null value.
-          at: restored_module (res://content/legacy_sprite_art.gd:39)
-          GDScript backtrace (most recent call first):
-              [0] restored_module (res://content/legacy_sprite_art.gd:39)
-              [1] module (res://content/legacy_library.gd:387)
-              [2] frame_commands (res://content/legacy_library.gd:468)
-              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
-              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
-              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
-              [6] play (res://presentation/legacy_actor.gd:93)
-              [7] configure (res://presentation/legacy_actor.gd:81)
-              [8] setup (res://presentation/legacy_ground_drop.gd:56)
-              [9] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
-              [10] _drop_goods (res://presentation/combat_arena.gd:1499)
-              [11] fighter_died (res://presentation/combat_arena.gd:1463)
-              [12] receive_damage (res://presentation/combat_fighter.gd:668)
-              [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:76)
-SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
-          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
-          GDScript backtrace (most recent call first):
-              [0] frame_commands (res://content/legacy_library.gd:469)
-              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
-              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
-              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
-              [4] play (res://presentation/legacy_actor.gd:93)
-              [5] configure (res://presentation/legacy_actor.gd:81)
-              [6] setup (res://presentation/legacy_ground_drop.gd:56)
-              [7] _spawn_ground_drop (res://presentation/combat_arena.gd:1533)
-              [8] _drop_goods (res://presentation/combat_arena.gd:1499)
-              [9] fighter_died (res://presentation/combat_arena.gd:1463)
-              [10] receive_damage (res://presentation/combat_fighter.gd:668)
-              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:76)
-DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"item":1225,"kind":"good","seed":465032299,"table":2},"pool":105,"position":[1356.0,515.0],"scene":4}
+DSXY_GROUND_DROP {"actor":4,"enemy":105,"item":{"item":1225,"kind":"good","seed":3288756598,"table":2},"pool":105,"position":[1356.0,515.0],"scene":4}
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -515,7 +466,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958790388145.gd:7)
+              [7] state_0 (gdscript://-9223371958689724849.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -532,7 +483,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [6] play (res://presentation/legacy_actor.gd:93)
               [7] play_ai (res://presentation/combat_fighter.gd:451)
               [8] ai_action (res://presentation/combat_fighter.gd:519)
-              [9] state_0 (gdscript://-9223371958001858963.gd:7)
+              [9] state_0 (gdscript://-9223371957901195667.gd:7)
               [10] tick (res://domain/legacy_ai.gd:62)
               [11] tick (res://presentation/combat_fighter.gd:201)
               [12] tick (res://presentation/combat_arena.gd:755)
@@ -547,7 +498,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371958001858963.gd:7)
+              [7] state_0 (gdscript://-9223371957901195667.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -566,11 +517,11 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_16 (gdscript://-9223371958001858963.gd:389)
+              [7] state_16 (gdscript://-9223371957901195667.gd:389)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] receive_damage (res://presentation/combat_fighter.gd:665)
               [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:85)
-DSXY_GROUND_DROP {"actor":5,"enemy":19,"item":{"item":3,"kind":"good","seed":0,"table":1},"pool":19,"position":[1679.0,547.0],"scene":4}
+DSXY_GROUND_DROP {"actor":5,"enemy":19,"item":{"amount":102,"kind":"coins"},"pool":-1,"position":[1679.0,547.0],"scene":4}
 SCRIPT ERROR: Cannot call method 'get_size' on a null value.
           at: restored_module (res://content/legacy_sprite_art.gd:39)
           GDScript backtrace (most recent call first):
@@ -583,7 +534,7 @@ SCRIPT ERROR: Cannot call method 'get_size' on a null value.
               [6] play (res://presentation/legacy_actor.gd:93)
               [7] play_ai (res://presentation/combat_fighter.gd:451)
               [8] ai_action (res://presentation/combat_fighter.gd:519)
-              [9] state_12 (gdscript://-9223371958790388145.gd:282)
+              [9] state_11 (gdscript://-9223371958689724849.gd:253)
               [10] tick (res://domain/legacy_ai.gd:62)
               [11] tick (res://presentation/combat_fighter.gd:201)
               [12] tick (res://presentation/combat_arena.gd:755)
@@ -598,7 +549,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_12 (gdscript://-9223371958790388145.gd:282)
+              [7] state_11 (gdscript://-9223371958689724849.gd:253)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -615,38 +566,6 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [6] tick (res://presentation/combat_fighter.gd:179)
               [7] tick (res://presentation/combat_arena.gd:755)
               [8] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:86)
-SCRIPT ERROR: Cannot call method 'get_size' on a null value.
-          at: restored_module (res://content/legacy_sprite_art.gd:39)
-          GDScript backtrace (most recent call first):
-              [0] restored_module (res://content/legacy_sprite_art.gd:39)
-              [1] module (res://content/legacy_library.gd:387)
-              [2] frame_commands (res://content/legacy_library.gd:468)
-              [3] _frame_commands (res://presentation/legacy_actor.gd:205)
-              [4] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
-              [5] _enter_frame (res://presentation/legacy_actor.gd:110)
-              [6] play (res://presentation/legacy_actor.gd:93)
-              [7] play_ai (res://presentation/combat_fighter.gd:451)
-              [8] ai_action (res://presentation/combat_fighter.gd:519)
-              [9] state_12 (gdscript://-9223371958001858963.gd:288)
-              [10] tick (res://domain/legacy_ai.gd:62)
-              [11] tick (res://presentation/combat_fighter.gd:201)
-              [12] tick (res://presentation/combat_arena.gd:755)
-              [13] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:86)
-SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
-          at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
-          GDScript backtrace (most recent call first):
-              [0] frame_commands (res://content/legacy_library.gd:469)
-              [1] _frame_commands (res://presentation/legacy_actor.gd:205)
-              [2] _prepare_frame_art (res://presentation/legacy_actor.gd:191)
-              [3] _enter_frame (res://presentation/legacy_actor.gd:110)
-              [4] play (res://presentation/legacy_actor.gd:93)
-              [5] play_ai (res://presentation/combat_fighter.gd:451)
-              [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_12 (gdscript://-9223371958001858963.gd:288)
-              [8] tick (res://domain/legacy_ai.gd:62)
-              [9] tick (res://presentation/combat_fighter.gd:201)
-              [10] tick (res://presentation/combat_arena.gd:755)
-              [11] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:86)
 PASS non-hero-attributed death does not emit kill exp [13600]
 == real Arena douhun duration x10 ==
 ERROR: Resource file not found: res://assets/map_art/rooms/room-21.png (expected type: unknown)
@@ -895,7 +814,7 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/252.png (expect
        [8] bind (res://presentation/combat_soul.gd:44)
        [9] load_room (res://presentation/combat_arena.gd:440)
        [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:97)
-DSXY_ROOM_LOAD {"cache":{},"decorations":3,"fighters":10,"loads":{"content_files":15,"content_usec":99557,"texture_usec":67906,"textures":6},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":15,"sections":{"actors_ms":273.096,"hero_ms":0.689,"map_ms":26.373,"prepare_cache_ms":1.859,"release_actors_ms":0.018,"scene_content_ms":0.008},"total_ms":302.069}
+DSXY_ROOM_LOAD {"cache":{},"decorations":3,"fighters":10,"loads":{"content_files":15,"content_usec":48236,"texture_usec":11758,"textures":6},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":15,"sections":{"actors_ms":80.922,"hero_ms":1.582,"map_ms":7.924,"prepare_cache_ms":1.734,"release_actors_ms":0.021,"scene_content_ms":0.009},"total_ms":92.214}
 DSXY_ROOM scene=15 map=15 enemies=8 actors=10
 PASS real scene 15 creates CombatSoul for active_soul 
 PASS base duration from table is 1400 ticks = 35s base=1400 sec=35.0
@@ -912,7 +831,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_27 (gdscript://-9223371959444699604.gd:1016)
+              [7] state_27 (gdscript://-9223371959344036308.gd:1016)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -5286,7 +5205,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [8] _add_enemy (res://presentation/combat_arena.gd:542)
               [9] load_room (res://presentation/combat_arena.gd:399)
               [10] _init (res://docs/spawn_rework/tests/test_easy_boost_integration.gd:136)
-DSXY_ROOM_LOAD {"cache":{},"decorations":3,"fighters":10,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":15,"sections":{"actors_ms":10.255,"hero_ms":2.959,"map_ms":1.794,"prepare_cache_ms":0.023,"release_actors_ms":0.018,"scene_content_ms":0.006},"total_ms":15.074}
+DSXY_ROOM_LOAD {"cache":{},"decorations":3,"fighters":10,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":15,"sections":{"actors_ms":2.252,"hero_ms":0.576,"map_ms":0.381,"prepare_cache_ms":0.029,"release_actors_ms":0.022,"scene_content_ms":0.006},"total_ms":3.282}
 DSXY_ROOM scene=15 map=15 enemies=8 actors=10
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
@@ -5356,7 +5275,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_28 (gdscript://-9223371959444699604.gd:1030)
+              [7] state_28 (gdscript://-9223371959344036308.gd:1030)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -5559,7 +5478,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_0 (gdscript://-9223371959444699604.gd:7)
+              [7] state_0 (gdscript://-9223371959344036308.gd:7)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -5607,7 +5526,7 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] play (res://presentation/legacy_actor.gd:93)
               [5] play_ai (res://presentation/combat_fighter.gd:451)
               [6] ai_action (res://presentation/combat_fighter.gd:519)
-              [7] state_27 (gdscript://-9223371959444699604.gd:1016)
+              [7] state_27 (gdscript://-9223371959344036308.gd:1016)
               [8] tick (res://domain/legacy_ai.gd:62)
               [9] tick (res://presentation/combat_fighter.gd:201)
               [10] tick (res://presentation/combat_arena.gd:755)
@@ -6322,6 +6241,18 @@ PASS negative balance prompt blocks claim
 PASS legacy save with old welfare fields accepts +99999 and keeps old fields { "ok": true, "reason": "", "message": "", "amount": 99999, "balance": 99999, "unlimited": true }
 PASS legacy save roundtrip validates and keeps ingots opened=true ingots=99999.0 val= err=
 EASY_BOOST_INTEGRATION passed=83 failed=0
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
+ERROR: Required object "rp_texture" is null.
+   at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
+   GDScript backtrace (most recent call first):
+       [0] _draw (res://presentation/legacy_actor.gd:280)
 ERROR: Required object "rp_texture" is null.
    at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
    GDScript backtrace (most recent call first):
