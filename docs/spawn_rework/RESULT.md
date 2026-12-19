@@ -184,3 +184,26 @@
   - `check_easy_ios_config.py`：**24 passed / 0 failed**。
   - 日志已刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out}.txt`；`easy_int_out.txt` 因 headless 测试工程缺美术资源仍有占位资源缺失/绘制噪声，但无本轮新增逻辑报错、测试 PASS 且退出码 0。
 - **风险/限制**：未启动游戏实机，两段小窗在真机上的键盘遮挡、排版与点击手感需用户验证；铜钱礼包沿用 `54:0`（含 34000 经验/份，批量购买同时 ×N 放大经验），未改礼包内容/单价，如需只加铜钱应改 `purchase_service.gd` 的 `COIN_GIFT` 配置/表 54；元宝输入单次上限 10 亿、余额安全上限约 9e15，超过拒绝；无 busy 锁/无冷却/无次数上限为本分支明确“爽玩”要求；未触发 GitHub Actions/iOS 构建，原出怪/存档 schema 未改。
+
+
+## 13. 2026-12-19 第 15 轮 取消角色 88 级等级上限（89+ 每级固定沿用 87→88 经验，补充 §12，不回退既有福利/斗魂/出怪逻辑）
+
+用户追加需求：角色当前 88 级上限，改为无上限；88 级以后每一级升级所需经验固定采用原“87 升 88”的经验值。基线为 `feature/easy-yuanbao-exp20` 上一提交 `2d7d5c777ec7e8ffa86632363fece91e7418c542`（`2d7d5c7`）；本轮并行 2 路只读审计（等级上限 UI/成长/结算链路、存档/校验/数据边界）后落地，未启动游戏、未触发 GitHub Actions/iOS 构建。
+
+- **核心实现（`domain/progression.gd`）**：
+  - 常量：`ORIGINAL_MAX_LEVEL = 88`（保留原曲线边界）、`FLAT_STEP_SOURCE_LEVEL = 87`、`MAX_LEVEL = 1000000`（安全大上限，不是 88 截断；防整数/存档溢出）、`SAFE_XP_CAP = 9007199254740990`（对齐 `SaveValidator`）。
+  - 经验阈值：原 87→88 单级经验 `flat_step = threshold(87)-threshold(86) = 30,540,945 - 29,510,070 = 1,030,875`；`threshold(level)` 对 `<88` 保持原多项式（1~87 级升级目标含 87→88 逐级逐英雄不变），对 `>=88` 返回 `threshold(87) + flat_step * (clamp(level,88,MAX_LEVEL)-87)`（`threshold(88)=31,571,820`，不再使用原多项式 `31,595,550`；89→90 及后续每级增量恒为 1,030,875）。
+  - 升级循环：`settle()` 1~87 级仍按原曲线逐级判定，87→88 边界不变；进入 87 后在满足 `threshold(87)` 时用 `(xp - threshold(87))/flat_step + 1` 一次计算可升到等级并夹 `MAX_LEVEL`，避免超大经验逐级循环卡顿/溢出；每升 1 级仍 +1 技能点；`xp` 全程保留不清零；旧 88 级档带累计经验可在后续结算继续升级。
+  - 经验条：`bar()` 移除满级强制满格；88、89… 级容量恒为 1,030,875，真实进度按 `xp - previous` 夹取；新增 `add_xp(state, amount)` 安全封顶 `SAFE_XP_CAP`（负数忽略），防经验入账溢出。
+- **联动改动**：
+  - `presentation/legacy_hud.gd`：删除 `level >= MAX_LEVEL` 时的“经验值 已满级”文案，统一显示 `经验值   x/y`，88/89+ 经验条正常刷新。
+  - `presentation/main.gd`：清房与离场结算两处 `next.xp += pending_xp` 改用 `Progression.add_xp(next, pending_xp)`；其余 `settle` 入口自动沿用无上限。
+  - `services/save_validator.gd`、`domain/boss_rush_rules.gd`、`services/script_service.gd`：均引用 `Progression.MAX_LEVEL`，自动放宽到 1,000,000；旧 88 级档 schema=1 无迁移直接兼容；89+ 存档/斗神战快照/脚本设等级不再被拒或被压回 88。
+  - 属性成长 `domain/combat_rules.gd` 与战力 `presentation/legacy_hero_power.gd` 原线性公式天然支持 89+，未改公式；宝石/斗魂/技能/装备强化各自独立等级上限未误改；斗神战/招财/抽奖/神器礼包按等级选档对 89+ 无数组越界。
+- **新增测试与全量回归（Godot 4.7.2 headless + Python，`/home/user/XYDS_work/build/dsxy`）**：
+  - 新增 `docs/spawn_rework/tests/test_level_uncap_unit.gd`：**53 passed / 0 failed**（原 88 边界/安全上限/step=1,030,875；三英雄 1~87 原曲线逐级不变；88~120 每级增量固定；87→88 差 1 不升/恰达升 88；88→89、89→90 边界；88 连跳 93/95 多级；旧 88 级档 validator/JSON/SaveStore 往返与经验保留；89 级属性线性成长；`SAFE_XP_CAP` 一次结算直达 1,000,000；存档上限拒绝；`threshold` 大值夹紧；`add_xp` 溢出/负数/正常累加）。
+  - 新增 `docs/spawn_rework/tests/test_level_uncap_integration.gd`：**25 passed / 0 failed**（HUD 88 级不再“已满级”、0/1030875 与部分进度/经验条、89 级 0/1030875 与无满级文案、89 级属性/战力成长、旧 88 档购买铜钱礼包 +34000 经验升 89 且技能点/累计经验/validator/HUD 刷新正确、89 级存档落盘重开、旧 88 存档带经验重开与 HUD 显示）。
+  - 既有全量回归保持：`test_gate_unit.gd` **188/0**、`test_arena_integration.gd` **116/0**、`test_bulk_scenes.gd` **21/0**、`test_all_scenes_runtime.gd` **11/11 类 / 0 failed**（226 场景/439 CF/2290 敌，failures 全 0）、`test_easy_boost_unit.gd` **91/0**、`test_easy_boost_integration.gd` **83/0**、`check_easy_ios_config.py` **24/0**（上一轮低难度测试全部保留通过）。
+  - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out,level_unit_out,level_int_out}.txt`。
+- **文档**：`docs/spawn_rework/09_低难度分支说明_20261218.md` 增加 1.8 等级上限依赖审计、2.8 取消 88 级上限实现、测试表 53/0 与 25/0、调整项与验收/风险说明；`RESULT.md` 追加本节 §13。
+- **风险/限制**：角色 `MAX_LEVEL=1,000,000` 为防溢出安全上限（正常游玩不可达）；89+ 每级固定 1,030,875 经验、每级 +1 技能点、属性继续按原线性公式增长，高等级数值会很大但 `threshold(MAX_LEVEL)=1,030,815,854,820` 与 `xp<=9,007,199,254,740,990` 均在安全范围内；若 89+ 存档回退到未解上限的旧版本会被旧校验器拒绝；未启动游戏界面，HUD 显示与实机升级体验需用户实机验证；未触发 GitHub Actions/iOS 构建。

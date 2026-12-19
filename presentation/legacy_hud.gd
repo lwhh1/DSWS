@@ -466,7 +466,7 @@ func refresh ( profile : Dictionary , stats : Dictionary , is_town : bool ) -> v
  var xp = Progression . bar ( content , profile )
  xp_bar . value = float ( xp . x ) / xp . y * 100.0
  if xp_label != null and xp != _displayed_xp :
-  xp_label . text = "经验值   已满级" if int ( profile . level ) >= Progression . MAX_LEVEL else "经验值   %d/%d" % [ xp . x , xp . y ]
+  xp_label . text = "经验值   %d/%d" % [ xp . x , xp . y ]
   _displayed_xp = xp
  if hp_bar != null : hp_bar . value = float ( stats . hp ) / maxf ( 1 , stats . max_hp ) * 100.0
  if resource_bar != null : resource_bar . value = float ( stats . resource ) / maxf ( 1 , stats . max_resource ) * 100.0
