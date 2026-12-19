@@ -623,5 +623,5 @@ func _refresh_soul ( battle : CombatArena ) -> void :
  soul_health . visible = active
  if _soul_health_frame != null : _soul_health_frame . visible = active
  if active :
-  soul_time . value = float ( soul . remaining ) / float ( soul . duration ) * 100.0
+  soul_time . value = clampf ( float ( soul . remaining ) / maxf ( 1.0 , float ( soul . duration ) ) * 100.0 , 0.0 , 100.0 )
   soul_health . value = float ( soul . health ) / float ( soul . max_health ) * 100.0

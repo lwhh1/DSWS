@@ -2,12 +2,18 @@ class_name RewardBoostRules
 extends RefCounted
 ## 福利分支（feature/easy-yuanbao-exp20）唯一可调配置处。
 ## 所有数值集中在此文件；不使用任何战斗/敌人/掉落/出怪倍率。
-## 恢复原版数值：把 KILL_EXP_MULTIPLIER 改为 1，把 WELFARE_YUANBAO_AMOUNT 改为 0 即可停用对应福利。
+## 恢复原版数值：把 KILL_EXP_MULTIPLIER 改为 1，把 WELFARE_YUANBAO_AMOUNT 改为 0，
+## 把 DOUHUN_DURATION_MULTIPLIER 改为 1.0 即可停用/恢复对应福利。
 
 # 击败敌怪经验倍率：仅作用于 CombatArena.fighter_died 的击杀经验信号。
 # 原版 = 1；本福利分支默认 = 20。
 const KILL_EXP_MULTIPLIER = 20
 const KILL_EXP_SAFE_CAP = 1000000000
+
+# 斗魂变身持续时长倍率：只作用于 CombatSoul 的总变身时长（基础时长 + 星级追加时长），单位 tick（40 tick = 1 秒）。
+# 原版 = 1.0（基础 1400 tick = 35 秒）；本福利分支默认 = 10.0（基础 14000 tick = 350 秒）。
+const DOUHUN_DURATION_MULTIPLIER = 10.0
+const DOUHUN_DURATION_SAFE_CAP = 1000000000
 
 # 元宝获得入口：本地存档免费领取，不限次数，每次入账 WELFARE_YUANBAO_AMOUNT。
 # 金额对齐 DailyQuestRules 单次日常奖励（100 元宝）。
@@ -21,6 +27,26 @@ static func scale_kill_experience ( base : int , multiplier : int = KILL_EXP_MUL
  var safe_multiplier = maxi ( 1 , multiplier )
  if safe_base > KILL_EXP_SAFE_CAP / safe_multiplier : return KILL_EXP_SAFE_CAP
  return safe_base * safe_multiplier
+
+## 把斗魂变身总时长（基础 row[5] + 星级追加 effects.duration，单位为 tick）乘以倍率。
+## base<=0 返回 0；非正/非有限倍率按 1.0 处理；乘法前做安全上限判断，结果始终是整数 tick。
+static func scale_soul_duration ( base_ticks : int , multiplier : float = DOUHUN_DURATION_MULTIPLIER ) -> int :
+ if base_ticks <= 0 : return 0
+ var safe_multiplier = multiplier if is_finite ( multiplier ) and multiplier > 0.0 else 1.0
+ var safe_base = mini ( base_ticks , DOUHUN_DURATION_SAFE_CAP )
+ if safe_multiplier >= float ( DOUHUN_DURATION_SAFE_CAP ) / float ( safe_base ) : return DOUHUN_DURATION_SAFE_CAP
+ return clampi ( roundi ( float ( safe_base ) * safe_multiplier ) , 1 , DOUHUN_DURATION_SAFE_CAP )
+
+## 存档迁移：旧存档没有记录倍率（视为 1.0）时把 remaining 换算到当前倍率；
+## 若存档本身已经记录了当前倍率则保持原值；再切换倍率（如改回 1.0）也能按比例换算。
+static func rescale_soul_remaining ( remaining : int , saved_multiplier : float , current_multiplier : float = DOUHUN_DURATION_MULTIPLIER ) -> int :
+ if remaining <= 0 : return 0
+ var safe_saved = saved_multiplier if is_finite ( saved_multiplier ) and saved_multiplier > 0.0 else 1.0
+ var safe_current = current_multiplier if is_finite ( current_multiplier ) and current_multiplier > 0.0 else 1.0
+ if is_equal_approx ( safe_saved , safe_current ) : return clampi ( remaining , 0 , DOUHUN_DURATION_SAFE_CAP )
+ var scaled = round ( float ( remaining ) * safe_current / safe_saved )
+ if not is_finite ( scaled ) or scaled >= float ( DOUHUN_DURATION_SAFE_CAP ) : return DOUHUN_DURATION_SAFE_CAP
+ return clampi ( int ( scaled ) , 0 , DOUHUN_DURATION_SAFE_CAP )
 
 static func welfare_yuanbao_status ( state : Dictionary ) -> Dictionary :
  var amount = int ( WELFARE_YUANBAO_AMOUNT )

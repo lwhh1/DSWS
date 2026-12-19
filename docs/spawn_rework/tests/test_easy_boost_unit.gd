@@ -55,6 +55,50 @@ func _init() -> void:
 	Progression.settle(lib, boosted_state)
 	check("x20 kill xp reaches level-up where x1 does not", int(normal_state.level) == 1 and int(boosted_state.level) > 1, "normal_level=%d boosted_level=%d" % [int(normal_state.level), int(boosted_state.level)])
 
+	print("== douhun duration x10 ==")
+	check("douhun duration multiplier default is 10", is_equal_approx(RewardBoostRules.DOUHUN_DURATION_MULTIPLIER, 10.0), str(RewardBoostRules.DOUHUN_DURATION_MULTIPLIER))
+	var all_soul_base_1400: bool = lib.tables[11].rows.size() == 11
+	for soul_row in lib.tables[11].rows:
+		if int(soul_row.values[5]) != 1400:
+			all_soul_base_1400 = false
+	check("all 11 soul rows base duration 1400 ticks (35s)", all_soul_base_1400, "rows=%d" % lib.tables[11].rows.size())
+	check("base 1400 ticks x10 = 14000 ticks (350s)", RewardBoostRules.scale_soul_duration(1400) == 14000, str(RewardBoostRules.scale_soul_duration(1400)))
+	check("star bonus total 2600 ticks x10 = 26000", RewardBoostRules.scale_soul_duration(2600) == 26000)
+	check("star bonus total 3200 ticks x10 = 32000", RewardBoostRules.scale_soul_duration(3200) == 32000)
+	check("star bonus total 4400 ticks x10 = 44000", RewardBoostRules.scale_soul_duration(4400) == 44000)
+	check("scale soul duration multiplier 1.0 restores original 1400", RewardBoostRules.scale_soul_duration(1400, 1.0) == 1400)
+	check("scale soul duration zero/negative base = 0", RewardBoostRules.scale_soul_duration(0) == 0 and RewardBoostRules.scale_soul_duration(-5) == 0)
+	check("scale soul duration non-positive/invalid multiplier falls back x1", RewardBoostRules.scale_soul_duration(1400, 0.0) == 1400 and RewardBoostRules.scale_soul_duration(1400, -2.0) == 1400 and RewardBoostRules.scale_soul_duration(1400, INF) == 1400)
+	check("scale soul duration clamps to safe cap", RewardBoostRules.scale_soul_duration(1000000000) == RewardBoostRules.DOUHUN_DURATION_SAFE_CAP and RewardBoostRules.scale_soul_duration(9007199254740990) == RewardBoostRules.DOUHUN_DURATION_SAFE_CAP)
+	var effects0 = SoulService.evolution_effects(lib.row(11, 0).values, 0)
+	check("soul row0 star0 effects duration 0 -> total 1400 x10 = 14000", int(effects0.duration) == 0 and RewardBoostRules.scale_soul_duration(int(lib.row(11, 0).values[5]) + int(effects0.duration)) == 14000)
+	var effects3 = SoulService.evolution_effects(lib.row(11, 4).values, 3)
+	check("soul row4 star3 bonus 1200 -> total 2600 x10 = 26000", int(effects3.duration) == 1200 and RewardBoostRules.scale_soul_duration(int(lib.row(11, 4).values[5]) + int(effects3.duration)) == 26000)
+	check("rescale remaining same saved multiplier keeps value", RewardBoostRules.rescale_soul_remaining(12599, 10.0, 10.0) == 12599)
+	check("rescale old save (missing marker=1) expands remaining x10", RewardBoostRules.rescale_soul_remaining(700, 1.0, 10.0) == 7000 and RewardBoostRules.rescale_soul_remaining(1400, 1.0, 10.0) == 14000)
+	check("rescale back to multiplier 1 divides remaining", RewardBoostRules.rescale_soul_remaining(14000, 10.0, 1.0) == 1400)
+	check("rescale zero stays zero and invalid saved multiplier falls back x1", RewardBoostRules.rescale_soul_remaining(0, 1.0, 10.0) == 0 and RewardBoostRules.rescale_soul_remaining(100, 0.0, 10.0) == 1000)
+	var soul_state = state.duplicate(true)
+	soul_state["active_soul"] = 0
+	soul_state["souls"] = {"0": 1}
+	var soul_checkpoint = {"fragment": 0, "phase": CombatSoul.Phase.ACTIVE, "charge": 100, "remaining": 14000, "duration_multiplier": 10.0, "health": 100, "max_health": 100, "skill": -1, "cooldowns": {}, "spirit": [0, 0, 1, 0, 0, 0, false, false], "follow": [false, 0]}
+	var validator = SaveValidator.new(lib)
+	check("validator accepts new ACTIVE remaining 14000 with multiplier 10", validator._combat_soul(soul_checkpoint, soul_state), str(soul_checkpoint))
+	var too_big = soul_checkpoint.duplicate(true)
+	too_big["remaining"] = 14001
+	check("validator rejects remaining above x10 duration", not validator._combat_soul(too_big, soul_state))
+	var old_checkpoint = soul_checkpoint.duplicate(true)
+	old_checkpoint.erase("duration_multiplier")
+	old_checkpoint["remaining"] = 1400
+	check("validator accepts old checkpoint without marker (remaining 1400)", validator._combat_soul(old_checkpoint, soul_state))
+	var bad_marker = soul_checkpoint.duplicate(true)
+	bad_marker["duration_multiplier"] = 0.0
+	check("validator rejects invalid duration_multiplier", not validator._combat_soul(bad_marker, soul_state))
+	var non_active = soul_checkpoint.duplicate(true)
+	non_active["phase"] = CombatSoul.Phase.CHARGING
+	non_active["health"] = 0
+	check("validator still rejects non-ACTIVE checkpoint with nonzero remaining", not validator._combat_soul(non_active, soul_state))
+
 	print("== yuanbao unlimited claim rules ==")
 	var fresh = state.duplicate(true)
 	fresh["ingots"] = 0

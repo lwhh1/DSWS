@@ -55,6 +55,84 @@ func _init() -> void:
 			check("non-hero-attributed death does not emit kill exp", earned.size() == 1, str(earned))
 	arena.queue_free()
 
+	print("== real Arena douhun duration x10 ==")
+	var soul_state = state.duplicate(true)
+	soul_state["active_soul"] = 0
+	soul_state["souls"] = {"0": 1}
+	soul_state["soul_stars"] = {"0": 0}
+	var soul_arena := CombatArena.new()
+	get_root().add_child(soul_arena)
+	soul_arena.load_room(lib, 15, soul_state)
+	var soul = soul_arena.soul
+	check("real scene 15 creates CombatSoul for active_soul", is_instance_valid(soul) and int(soul.fragment) == 0)
+	if soul != null:
+		var soul_row: Array = lib.row(11, 0).values
+		var base_duration := int(soul_row[5]) + int(soul.effects.duration)
+		check("base duration from table is 1400 ticks = 35s", base_duration == 1400 and is_equal_approx(float(base_duration) / float(CombatArena.TICK_RATE), 35.0), "base=%d sec=%.1f" % [base_duration, float(base_duration) / float(CombatArena.TICK_RATE)])
+		check("scaled duration is 14000 ticks = 350s", int(soul.duration) == 14000 and int(soul.duration) == base_duration * 10 and is_equal_approx(float(soul.duration) / float(CombatArena.TICK_RATE), 350.0), "duration=%d sec=%.1f" % [int(soul.duration), float(soul.duration) / float(CombatArena.TICK_RATE)])
+		check("soul starts CHARGING with zero remaining", soul.phase == CombatSoul.Phase.CHARGING and int(soul.remaining) == 0, "phase=%d remaining=%d" % [int(soul.phase), int(soul.remaining)])
+		soul.phase = CombatSoul.Phase.READY
+		soul.charge = soul.capacity
+		var started := soul.start_transform()
+		check("start_transform enters ENTERING", started and soul.phase == CombatSoul.Phase.ENTERING, "phase=%d" % int(soul.phase))
+		var activation_ticks := 0
+		for i in 100:
+			soul_arena.tick(Vector2.ZERO)
+			activation_ticks += 1
+			if soul.phase == CombatSoul.Phase.ACTIVE:
+				break
+		check("real tick reaches ACTIVE with remaining 14000", soul.phase == CombatSoul.Phase.ACTIVE and int(soul.remaining) == 14000, "phase=%d remaining=%d ticks=%d" % [int(soul.phase), int(soul.remaining), activation_ticks])
+		var active_remaining_before := int(soul.remaining)
+		check("start_transform rejected while ACTIVE", not soul.start_transform() and soul.phase == CombatSoul.Phase.ACTIVE and int(soul.remaining) == active_remaining_before)
+		var profile_before: Dictionary = soul_arena.profile.duplicate(true)
+		var capacity_before := int(soul.capacity)
+		for i in 1401:
+			soul_arena.tick(Vector2.ZERO)
+		check("ACTIVE survives past old 1400-tick duration (now tick 1401)", soul.phase == CombatSoul.Phase.ACTIVE and int(soul.remaining) == 14000 - 1401, "phase=%d remaining=%d" % [int(soul.phase), int(soul.remaining)])
+		check("duration multiplier does not alter charge capacity or other profile fields", int(soul.capacity) == capacity_before and int(soul_arena.profile.ingots) == int(profile_before.ingots) and int(soul_arena.profile.coins) == int(profile_before.coins) and int(soul_arena.profile.xp) == int(profile_before.xp) and int(soul_arena.profile.level) == int(profile_before.level) and soul._cooldowns.is_empty(), "ingots=%d coins=%d xp=%d level=%d" % [int(soul_arena.profile.ingots), int(soul_arena.profile.coins), int(soul_arena.profile.xp), int(soul_arena.profile.level)])
+		var snap := soul_arena.snapshot()
+		var saved_soul: Dictionary = snap.get("soul", {})
+		check("snapshot stores scaled remaining and duration_multiplier 10", is_equal_approx(float(saved_soul.get("duration_multiplier", 0.0)), 10.0) and int(saved_soul.get("remaining", 0)) == int(soul.remaining) and int(soul.remaining) > 1400, "remaining=%d marker=%s" % [int(saved_soul.get("remaining", -1)), str(saved_soul.get("duration_multiplier", null))])
+		var validator := SaveValidator.new(lib)
+		check("SaveValidator accepts scaled ACTIVE snapshot", validator._combat_soul(saved_soul, soul_state), str(saved_soul))
+		var old_soul := saved_soul.duplicate(true)
+		old_soul.erase("duration_multiplier")
+		old_soul["remaining"] = 700
+		check("SaveValidator accepts old snapshot without multiplier marker", validator._combat_soul(old_soul, soul_state))
+		var soul_arena_r := CombatArena.new()
+		get_root().add_child(soul_arena_r)
+		soul_arena_r.load_room(lib, 15, soul_state)
+		soul_arena_r.restore(snap, null)
+		var restored = soul_arena_r.soul
+		check("arena restore keeps ACTIVE and scaled remaining", is_instance_valid(restored) and restored.phase == CombatSoul.Phase.ACTIVE and int(restored.duration) == 14000 and int(restored.remaining) == int(soul.remaining), "phase=%d remaining=%d duration=%d" % [int(restored.phase), int(restored.remaining), int(restored.duration)])
+		if restored != null:
+			restored.restore_checkpoint(old_soul)
+			check("old save remaining 700 is migrated x10 to 7000", restored.phase == CombatSoul.Phase.ACTIVE and int(restored.duration) == 14000 and int(restored.remaining) == 7000, "remaining=%d duration=%d" % [int(restored.remaining), int(restored.duration)])
+			restored.remaining = 2
+			for i in 6:
+				soul_arena_r.tick(Vector2.ZERO)
+				if restored.phase != CombatSoul.Phase.ACTIVE:
+					break
+			check("douhun exits normally when scaled remaining reaches zero", restored.phase == CombatSoul.Phase.RETURNING and int(restored.remaining) == 0 and int(restored.health) == 0 and int(restored.active_skill) == -1 and restored._cooldowns.is_empty(), "phase=%d remaining=%d health=%d skill=%d" % [int(restored.phase), int(restored.remaining), int(restored.health), int(restored.active_skill)])
+			for i in 120:
+				soul_arena_r.tick(Vector2.ZERO)
+				if restored.phase == CombatSoul.Phase.CHARGING:
+					break
+			check("RETURNING finishes back at CHARGING", restored.phase == CombatSoul.Phase.CHARGING, "phase=%d" % int(restored.phase))
+			restored.charge = restored.capacity
+			for i in 160:
+				soul_arena_r.tick(Vector2.ZERO)
+				if restored.phase == CombatSoul.Phase.READY:
+					break
+			var restarted := restored.start_transform()
+			for i in 100:
+				if restored.phase == CombatSoul.Phase.ACTIVE:
+					break
+				soul_arena_r.tick(Vector2.ZERO)
+			check("can transform again after expiry with full scaled duration", restarted and restored.phase == CombatSoul.Phase.ACTIVE and int(restored.remaining) == 14000 and int(restored.duration) == 14000, "phase=%d remaining=%d duration=%d" % [int(restored.phase), int(restored.remaining), int(restored.duration)])
+		soul_arena_r.queue_free()
+	soul_arena.queue_free()
+
 	print("== real LegacyStore yuanbao claim UI ==")
 	var tmp_dir := "user://easy_boost_ui_%d" % Time.get_ticks_usec()
 	var saves := SaveStore.new(tmp_dir)

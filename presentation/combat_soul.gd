@@ -33,7 +33,7 @@ func bind ( battle : CombatArena , fragment_id : int ) -> void :
  _mote_values = battle . content . row ( 7 , int ( row [ 32 ] [ 1 ] ) ) . values
  effects = SoulService . evolution_effects ( row , SoulService . stars ( battle . profile , fragment ) )
  capacity = int ( row [ 4 ] )
- duration = int ( row [ 5 ] ) + int ( effects . duration )
+ duration = RewardBoostRules . scale_soul_duration ( int ( row [ 5 ] ) + int ( effects . duration ) )
  max_health = SoulService . battle_health ( row , SoulService . level ( battle . profile , fragment ) , int ( battle . hero . stats . defense_percent ) )
  var level = SoulService . level ( battle . profile , fragment )
  for index in _skill_rows . size ( ) :
@@ -268,7 +268,7 @@ func checkpoint ( ) -> Dictionary :
  for skill in _cooldowns :
   var updates = cooldown_updates ( int ( skill ) )
   if updates > 0 : cooldowns [ str ( int ( skill ) ) ] = updates
- var saved = { "fragment" : fragment , "phase" : phase , "charge" : charge , "remaining" : remaining , "health" : health , "max_health" : max_health ,
+ var saved = { "fragment" : fragment , "phase" : phase , "charge" : charge , "remaining" : remaining , "duration_multiplier" : RewardBoostRules . DOUHUN_DURATION_MULTIPLIER , "health" : health , "max_health" : max_health ,
   "spirit" : [ position . x , position . y , scale . x , action , cursor , ticks_left , playing , looped ] ,
   "follow" : [ _following , _follow_ticks ] , "skill" : active_skill , "cooldowns" : cooldowns }
  if not motes . is_empty ( ) :
@@ -310,7 +310,7 @@ func restore_checkpoint ( saved : Dictionary ) -> void :
  if saved . is_empty ( ) or int ( saved . get ( "fragment" , -1 ) ) != fragment : return
  phase = int ( saved . phase ) as Phase
  charge = int ( saved . charge )
- remaining = int ( saved . remaining )
+ remaining = mini ( duration , RewardBoostRules . rescale_soul_remaining ( int ( saved . remaining ) , float ( saved . get ( "duration_multiplier" , 1.0 ) ) ) )
  health = int ( saved . health )
  max_health = int ( saved . max_health )
  active_skill = int ( saved . get ( "skill" , -1 ) )

@@ -515,7 +515,12 @@ func _combat_soul ( saved : Variant , state : Dictionary ) -> bool :
  var phase = int ( saved . phase )
  var row = SoulService . linked_row ( library , int ( state . active_soul ) )
  var effects = SoulService . evolution_effects ( row , SoulService . stars ( state , int ( state . active_soul ) ) )
- if not integer ( saved . get ( "charge" ) , 0 , int ( row [ 4 ] ) ) or not integer ( saved . get ( "remaining" ) , 0 , int ( row [ 5 ] ) + int ( effects . duration ) ) :
+ var base_duration = int ( row [ 5 ] ) + int ( effects . duration )
+ if saved . has ( "duration_multiplier" ) and not number ( saved . duration_multiplier , 0.001 , 1000.0 ) : return false
+ var saved_multiplier = float ( saved . get ( "duration_multiplier" , 1.0 ) ) if saved . has ( "duration_multiplier" ) else 1.0
+ var current_multiplier = RewardBoostRules . DOUHUN_DURATION_MULTIPLIER
+ var duration_limit = RewardBoostRules . scale_soul_duration ( base_duration , maxf ( saved_multiplier , current_multiplier ) )
+ if not integer ( saved . get ( "charge" ) , 0 , int ( row [ 4 ] ) ) or not integer ( saved . get ( "remaining" ) , 0 , duration_limit ) :
   return false
  if not integer ( saved . get ( "max_health" ) , 1 ) or not integer ( saved . get ( "health" ) , 0 , int ( saved . max_health ) ) : return false
  if phase != CombatSoul . Phase . ACTIVE and int ( saved . remaining ) != 0 : return false

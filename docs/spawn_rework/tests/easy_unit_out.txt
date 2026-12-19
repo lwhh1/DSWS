@@ -23,6 +23,28 @@ PASS kill_experience +4 level x20 = 20
 PASS kill_experience bonus included before x20 = 3000 
 PASS threshold sanity normal_xp < threshold <= boosted_xp threshold=195 normal=10 boosted=200
 PASS x20 kill xp reaches level-up where x1 does not normal_level=1 boosted_level=2
+== douhun duration x10 ==
+PASS douhun duration multiplier default is 10 10.0
+PASS all 11 soul rows base duration 1400 ticks (35s) rows=11
+PASS base 1400 ticks x10 = 14000 ticks (350s) 14000
+PASS star bonus total 2600 ticks x10 = 26000 
+PASS star bonus total 3200 ticks x10 = 32000 
+PASS star bonus total 4400 ticks x10 = 44000 
+PASS scale soul duration multiplier 1.0 restores original 1400 
+PASS scale soul duration zero/negative base = 0 
+PASS scale soul duration non-positive/invalid multiplier falls back x1 
+PASS scale soul duration clamps to safe cap 
+PASS soul row0 star0 effects duration 0 -> total 1400 x10 = 14000 
+PASS soul row4 star3 bonus 1200 -> total 2600 x10 = 26000 
+PASS rescale remaining same saved multiplier keeps value 
+PASS rescale old save (missing marker=1) expands remaining x10 
+PASS rescale back to multiplier 1 divides remaining 
+PASS rescale zero stays zero and invalid saved multiplier falls back x1 
+PASS validator accepts new ACTIVE remaining 14000 with multiplier 10 { "fragment": 0, "phase": 4, "charge": 100, "remaining": 14000, "duration_multiplier": 10.0, "health": 100, "max_health": 100, "skill": -1, "cooldowns": {  }, "spirit": [0, 0, 1, 0, 0, 0, false, false], "follow": [false, 0] }
+PASS validator rejects remaining above x10 duration 
+PASS validator accepts old checkpoint without marker (remaining 1400) 
+PASS validator rejects invalid duration_multiplier 
+PASS validator still rejects non-ACTIVE checkpoint with nonzero remaining 
 == yuanbao unlimited claim rules ==
 PASS fresh status can claim unlimited { "amount": 100, "balance": 0, "unlimited": true, "cap_reached": false, "can_claim": true }
 PASS first claim succeeds +100 { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 100, "unlimited": true }
@@ -41,4 +63,4 @@ PASS claim at cap rejected and balance safe
 PASS old save without welfare keys stays valid 
 PASS claimed save JSON roundtrip valid 
 PASS SaveStore commit/open roundtrip keeps unlimited ingots 
-EASY_BOOST_UNIT passed=38 failed=0
+EASY_BOOST_UNIT passed=59 failed=0
