@@ -1,8 +1,8 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 == HUD refresh uses new hero_stats for level 2 ==
-PASS level 2 attack is 20 and defense is 10 atk=20 def=10
-PASS level 2 max_hp uses base 300 + reduced growth 54 = 354 raw then health_limit hp=362 expected=362 raw=354
+PASS level 2 attack is 40 and defense is 10 atk=40 def=10
+PASS level 2 max_hp uses base 300 + reduced growth 10 = 310 raw then health_limit hp=317 expected=317 raw=310
 ERROR: Resource file not found: res://assets/ui_art/atlas/ui-33.png (expected type: unknown)
    at: _load (core/io/resource_loader.cpp:325)
    GDScript backtrace (most recent call first):
@@ -129,7 +129,7 @@ ERROR: Resource file not found: res://assets/ui_art/atlas/ui-18.png (expected ty
        [13] rebuild (res://presentation/legacy_hud.gd:178)
        [14] _init (res://docs/spawn_rework/tests/test_hero_level_stats_integration.gd:60)
 PASS HUD refresh accepts new stats and shows level 2 
-PASS HUD town power label matches new LegacyHeroPower value 107
+PASS HUD town power label matches new LegacyHeroPower value 122
 PASS HUD level 2 has no full-level label 
 == property panel (LegacyInventory) shows same hero_stats values ==
 ERROR: Resource file not found: res://assets/ui_art/panel.png (expected type: unknown)
@@ -267,8 +267,8 @@ ERROR: Resource file not found: res://assets/ui_art/controls/gilt-pressed.png (e
        [3] open (res://presentation/legacy_inventory.gd:106)
        [4] _init (res://docs/spawn_rework/tests/test_hero_level_stats_integration.gd:75)
 PASS inventory panel setup succeeds 
-PASS inventory stats label matches hero_stats (level 2: 20 atk / 10 def / reduced HP) 等级 2   生命 362
-攻击 20   防御 10
+PASS inventory stats label matches hero_stats (level 2: 40 atk / 10 def / reduced HP) 等级 2   生命 317
+攻击 40   防御 10
 命中 10320   闪避 2120
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
@@ -354,8 +354,8 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [7] select_category (res://presentation/legacy_inventory.gd:157)
               [8] refresh (res://presentation/legacy_inventory.gd:141)
               [9] _init (res://docs/spawn_rework/tests/test_hero_level_stats_integration.gd:92)
-PASS inventory stats label includes gear/soul bonuses on top of hero_stats once 等级 2   生命 11180
-攻击 195   防御 493
+PASS inventory stats label includes gear/soul bonuses on top of hero_stats once 等级 2   生命 11123
+攻击 215   防御 493
 命中 10470   闪避 2270
 == combat arena loads stats snapshot from hero_stats and restores consistently ==
 ERROR: Resource file not found: res://assets/map_art/rooms/room-4.png (expected type: unknown)
@@ -625,10 +625,10 @@ ERROR: Resource file not found: res://assets/legacy/graphics/ani/213.png (expect
        [10] _add_enemy (res://presentation/combat_arena.gd:542)
        [11] load_room (res://presentation/combat_arena.gd:399)
        [12] _init (res://docs/spawn_rework/tests/test_hero_level_stats_integration.gd:103)
-DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":26,"content_usec":128561,"texture_usec":17511,"textures":10},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":164.24,"hero_ms":39.827,"map_ms":5.76,"prepare_cache_ms":4.712,"release_actors_ms":0.017,"scene_content_ms":0.008},"total_ms":214.587}
+DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":26,"content_usec":119347,"texture_usec":13821,"textures":10},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":148.882,"hero_ms":36.358,"map_ms":5.572,"prepare_cache_ms":4.051,"release_actors_ms":0.013,"scene_content_ms":0.006},"total_ms":194.898}
 DSXY_ROOM scene=4 map=4 enemies=4 actors=6
-PASS arena hero attack/defense/max_hp equal hero_stats(level 3) arena atk=30 def=15 hp=394 expected atk=30 def=15 hp=394
-PASS arena level 3 attack/defense = +30/+15 from level growth 
+PASS arena hero attack/defense/max_hp equal hero_stats(level 3) arena atk=60 def=15 hp=327 expected atk=60 def=15 hp=327
+PASS arena level 3 attack/defense = +60/+15 from level growth 
 SCRIPT ERROR: Attempt to call function 'get_size' in base 'null instance' on a null instance.
           at: LegacyMap.configure (res://presentation/legacy_map.gd:41)
           GDScript backtrace (most recent call first):
@@ -704,24 +704,24 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [8] _add_enemy (res://presentation/combat_arena.gd:542)
               [9] load_room (res://presentation/combat_arena.gd:399)
               [10] _init (res://docs/spawn_rework/tests/test_hero_level_stats_integration.gd:115)
-DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":1.414,"hero_ms":0.528,"map_ms":0.366,"prepare_cache_ms":0.028,"release_actors_ms":0.015,"scene_content_ms":0.005},"total_ms":2.371}
+DSXY_ROOM_LOAD {"cache":{},"decorations":1,"fighters":6,"loads":{"content_files":0,"content_usec":0,"texture_usec":0,"textures":0},"map_commands":0,"map_draw_items":0,"previous_scene":0,"scene":4,"sections":{"actors_ms":1.13,"hero_ms":0.442,"map_ms":0.316,"prepare_cache_ms":0.018,"release_actors_ms":0.011,"scene_content_ms":0.005},"total_ms":1.935}
 DSXY_ROOM scene=4 map=4 enemies=4 actors=6
 PASS restored arena hero keeps same new-formula attack/defense/max_hp 
-PASS restored arena clamps snapshot hp/resource to new reduced max_hp/max_resource hp=394 max=394 res=150 maxres=150
+PASS restored arena clamps snapshot hp/resource to new reduced max_hp/max_resource hp=327 max=327 res=150 maxres=150
 == old 88 save reloads and recomputes new stats without migration ==
 PASS old level 88 state validates under unchanged schema 
 PASS save state stores level/xp only, not cached attack/defense/max_hp 
 PASS old level 88 save commits and reloads 
-PASS reloaded level 88 stats use new +10/+5 growth (attack 880 / defense 440) atk=880 def=440
-PASS reloaded level 88 max_hp uses base 300 + reduced growth 2376 raw then health_limit (unchanged defense_percent) hp=5501 expected=5501 raw=2676 defpct=2640
+PASS reloaded level 88 stats use new +20/+5 growth (attack 1760 / defense 440) atk=1760 def=440
+PASS reloaded level 88 max_hp uses base 300 + reduced growth 475 raw then health_limit (unchanged defense_percent) hp=1593 expected=1593 raw=775 defpct=2640
 PASS reloaded level 88 health limit factor still uses unchanged defense_percent 
 PASS old 88 partial/banked xp reload keeps level 88 and recomputes same new stats 
 == level 89 boundary / high level / power consistency ==
 PASS level 89 state validates with unchanged schema 
-PASS level 89 attack/defense are 890/445 atk=890 def=445
-PASS level 89 max_hp uses reduced growth (300 + 2403 raw) hp=5589 expected=5589 raw=2703
+PASS level 89 attack/defense are 1780/445 atk=1780 def=445
+PASS level 89 max_hp uses reduced growth (300 + 480 raw) hp=1613 expected=1613 raw=780
 PASS level 89 LegacyHeroPower exceeds level 88 
-PASS level 1,000,000 stays linear with +10/+5 and reduced HP growth 
+PASS level 1,000,000 stays linear with +20/+5 and reduced HP growth 
 SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
           at: LegacyLibrary.frame_commands (res://content/legacy_library.gd:469)
           GDScript backtrace (most recent call first):
@@ -732,8 +732,8 @@ SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
               [4] apply_equipment (res://presentation/legacy_actor.gd:123)
               [5] refresh (res://presentation/legacy_inventory.gd:128)
               [6] _init (res://docs/spawn_rework/tests/test_hero_level_stats_integration.gd:174)
-PASS property panel after old 88 save reload matches recomputed hero_stats 等级 88   生命 5501
-攻击 880   防御 440
+PASS property panel after old 88 save reload matches recomputed hero_stats 等级 88   生命 1593
+攻击 1760   防御 440
 命中 15480   闪避 7280
 PASS old 88 save roundtrip level/xp preserved 
 HERO_LEVEL_STATS_INTEGRATION passed=26 failed=0
@@ -1121,4 +1121,4 @@ ERROR: Required object "rp_texture" is null.
    at: draw_texture_rect_region (scene/main/canvas_item.cpp:1009)
    GDScript backtrace (most recent call first):
        [0] _draw (res://presentation/legacy_actor.gd:280)
-DSXY_INVENTORY_LAYOUT {"actions":{"close":[1095.0,91.0],"compose_all":[791.0,662.0],"expand":[353.0,662.0],"next":[1019.0,612.0],"previous":[583.0,612.0],"resolve_all":[791.0,662.0],"sell_all":[1025.0,662.0],"sort":[193.0,662.0],"transfer":[562.0,662.0]},"category":0,"cells":35,"container":"bag","entries":0,"page":1,"page_update_ms":0.177,"pages":10,"revision":3}
+DSXY_INVENTORY_LAYOUT {"actions":{"close":[1095.0,91.0],"compose_all":[791.0,662.0],"expand":[353.0,662.0],"next":[1019.0,612.0],"previous":[583.0,612.0],"resolve_all":[791.0,662.0],"sell_all":[1025.0,662.0],"sort":[193.0,662.0],"transfer":[562.0,662.0]},"category":0,"cells":35,"container":"bag","entries":0,"page":1,"page_update_ms":0.138,"pages":10,"revision":3}

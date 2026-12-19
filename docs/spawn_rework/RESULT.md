@@ -270,3 +270,24 @@
   - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out,soul_hold_unit_out,soul_hold_int_out,hero_stats_unit_out,hero_stats_int_out}.txt`。
 - **文档**：`09_低难度分支说明_20261218.md` 更新 §2.10 为 10ms/100 级/秒，新增 §2.11 人物升级属性公式（含原值→新值、替换原因、HP 取整规则、消费点/旧档兼容）、测试表、调参项、验收/风险；本文件追加 §16。
 - **风险/限制**：未启动实机；100 级/秒时每级仍落盘（约 100 次/秒 commit），真机触摸手感/存储性能/观感需用户验证；长按结束仅一次音效/特效；HP 成长按累计整除，非整除表值有明确取整规则；`defense_percent` 骨防仍放大总 HP；正常分支未改，低难度专属改动不进入正常分支。
+
+
+## 17. 2026-12-19 第 19 轮 仅低难度分支：人物每级攻击提高至 +20、每级 HP 成长再减少 5 倍（总 ÷50）（补充/覆盖 §16 的人物属性数值）
+
+用户继续调整：“攻击力还是加少了，变成20，血量在减少5倍”。仍**只改 `feature/easy-yuanbao-exp20`**；`feature/original-spawn-system` 未改动/未提交/未推送，`main` 未动，未启动游戏、未触发 GitHub Actions/iOS 构建。§16 的斗魂 10ms/级（100 级/秒）保持不变；§16 中人物攻击 +10、HP ÷10 的数值由本节覆盖。
+
+- **最终公式（`domain/combat_rules.gd`）**：
+  - `HERO_LEVEL_ATTACK_GAIN=20`（由 10 改为 20）、`HERO_LEVEL_DEFENSE_GAIN=5`（不变）、`HERO_LEVEL_HP_GROWTH_DIVISOR=50`（由 10 改为 50，在已 ÷10 基础上再减少 5 倍）。
+  - 攻击：`attack = int(v[29]) + 20 * level`（4 英雄 `v[29]` 基础为 0，每级 +20）；防御：`defense = int(v[31]) + 5 * level`（原成长列 `v[30]/v[32]` 均为 0，固定常量替换成长列，不叠加；装备/宝石/套装/斗魂附加攻击防御只在基础值上各叠加一次；`enemy_stats()` 未改）。
+  - HP：`hero_base_max_hp = int(v[2]) + floor(int(v[3]) * level / 50)`（先乘等级再整数除 50 向下取整；基础 HP 不变；装备/斗魂 HP 与 `defense_percent`/`health_limit()` 其他血量来源不变）。
+  - 4 英雄最终每级 HP 数值（1 级增量 = `floor(growth/50)`）：基础 HP 400/350/300/320、原成长 350/300/270/290 → **1 级增量 7/6/5/5**；因 270、290 非整除，累计按 `floor(growth*level/50)`：270 前几级累计 5/10/16/21/27（边际 5/5/6/5/6…），290 前几级累计 5/11/17/23/29（边际 5/6/6/6/6…）；350、300 每级固定 7、6。
+  - 取整边界：成长 355 → 1级7、2级14、10级71；除数边界 49→0、50→1、51→1；负成长/负等级保护为 0。
+  - `presentation/legacy_hero_power.gd::base_value()` 继续复用同一组 `CombatRules.hero_base_attack/hero_base_defense/hero_base_max_hp` helper，战力随新公式同步；HUD、真实背包属性面板、战斗加载/快照恢复、旧 88 档重算均由 `hero_stats()` 一致取值，存档 schema=1 无缓存属性、无需迁移；`MAX_LEVEL=1,000,000` 与 89+ 固定经验不变。
+- **测试（Godot 4.7.2 headless，`/home/user/XYDS_work/build/dsxy`）**：
+  - 更新 `test_hero_level_stats_unit.gd` **217/0**：+20/+5/÷50 常量；4 英雄表核对与 1 级 HP 增量 7/6/5/5；等级 0/1/2/88/89/100/1,000,000 与连续 1..50 级 +20/+5；替换成长列不叠加；HP 1..100 级累计 `floor(growth*level/50)`、355（7/14/71）、49/50/51（0/1/1）、270（5/10/16）边界；`hero_stats` 全属性一致、`LegacyHeroPower` 一致、装备+斗魂不重复且 10→11 仍 +20/+5、`enemy_stats` 独立。
+  - 更新 `test_hero_level_stats_integration.gd` **26/0**：真实 HUD level2/战力标签；真实 `LegacyInventory` level2 攻击40/防御10/HP317（原始 HP 310 经 `health_limit`），装备+斗魂一致；真实 `CombatArena.load_room` level3 攻击60/防御15，快照恢复保持新公式并钳制超限 hp/resource；旧 88 档/带 50 万经验旧档 validator+SaveStore 往返，攻击1760/防御440、原始 HP775→`health_limit` 1593、`defense_percent` 仍 2640，面板重开一致；89 级攻击1780/防御445、原始 HP780→`health_limit` 1613；1,000,000 级攻击20,000,000/防御5,000,000 仍线性；战力 89>88；存档只存 level/xp。
+  - 更新 `test_level_uncap_unit.gd` **53/0**、`test_level_uncap_integration.gd` **25/0**（89 级 HP 期望改用新 ÷50 成长 helper，其余等级上限/经验断言不变）。
+  - 全量回归：`test_gate_unit.gd` **188/0**、`test_arena_integration.gd` **116/0**、`test_bulk_scenes.gd` **21/0**、`test_all_scenes_runtime.gd` **11/11 类 / 0 failed**、`test_easy_boost_unit.gd` **91/0**、`test_easy_boost_integration.gd` **83/0**、`test_soul_fragment_drop_unit.gd` **46/0**、`test_soul_fragment_drop_integration.gd` **27/0**、`test_soul_upgrade_hold_unit.gd` **18/0**、`test_soul_upgrade_hold_integration.gd` **150/0**、`check_easy_ios_config.py` **24/0**。
+  - 日志刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out,level_unit_out,level_int_out,soul_unit_out,soul_int_out,soul_hold_unit_out,soul_hold_int_out,hero_stats_unit_out,hero_stats_int_out}.txt`。
+- **文档**：`09_低难度分支说明_20261218.md` 顶部追加说明、§2.11 更新为 +20/+5、÷50（含 4 英雄 7/6/5/5、累计取整说明与边界）、测试表、调参项、验收与风险；本文件追加 §17。
+- **风险/限制**：270/290 成长不能被 50 整除，按用户要求保持“先乘等级再整数除 50 向下取整”，因此逐级增量会 5/6 交替（1 级仍为 5）；未启动实机，属性面板/战斗显示/Buff 与战力观感需用户实机验证；100 级/秒斗魂长按与每级落盘风险同 §16；正常分支未改。

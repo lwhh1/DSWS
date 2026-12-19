@@ -1,8 +1,8 @@
 class_name CombatRules
 extends RefCounted
-const HERO_LEVEL_ATTACK_GAIN = 10
+const HERO_LEVEL_ATTACK_GAIN = 20
 const HERO_LEVEL_DEFENSE_GAIN = 5
-const HERO_LEVEL_HP_GROWTH_DIVISOR = 10
+const HERO_LEVEL_HP_GROWTH_DIVISOR = 50
 static func compare_ai ( left : float , operation : int , right : float ) -> bool :
  match operation :
   1 : return left == right
@@ -23,14 +23,14 @@ static func enemy_stats ( values : Array ) -> Dictionary :
   "defense" : int ( values [ 14 ] ) , "hit" : int ( values [ 15 ] ) , "dodge" : int ( values [ 16 ] ) ,
   "critical" : int ( values [ 17 ] ) , "level" : int ( values [ 2 ] ) , "attack_percent" : 0 ,
   "resource" : 0 , "max_resource" : 0 , "speed_percent" : 100 }
-## 人物升级 HP 成长固定为原每级成长 ÷10（先乘等级再整除，向下取整；现有 4 行均整除）。
+## 人物升级 HP 成长固定为原每级成长 ÷50（先乘等级再整除，向下取整；原 4 行成长 350/300/270/290，1 级增量 7/6/5/5；非整除按累计向下取整）。
 static func hero_level_hp_growth ( growth_per_level : int , level : int ) -> int :
  @warning_ignore ( "integer_division" )
  return maxi ( 0 , growth_per_level ) * maxi ( 0 , level ) / HERO_LEVEL_HP_GROWTH_DIVISOR
 static func hero_base_max_hp ( row : Array , level : int ) -> int :
  return int ( row [ 2 ] ) + hero_level_hp_growth ( int ( row [ 3 ] ) , level )
 ## 人物升级攻击/防御：英雄表 v[29]/v[31] 基础值为 0，原成长列 v[30]/v[32] 实测 4 行均为 0；
-## 按“每级 +10 攻击 / +5 防御”以固定常量替换成长列（不与原表成长叠加）。
+## 按“每级 +20 攻击 / +5 防御”以固定常量替换成长列（不与原表成长叠加）。
 static func hero_base_attack ( row : Array , level : int ) -> int :
  return int ( row [ 29 ] ) + HERO_LEVEL_ATTACK_GAIN * maxi ( 0 , level )
 static func hero_base_defense ( row : Array , level : int ) -> int :

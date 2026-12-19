@@ -138,7 +138,7 @@ PASS HUD level 89 xp label shows 0/1030875 经验值   0/1030875
 PASS HUD level 89 xp bar is 0 percent 0.0
 PASS HUD level 89 has no 已满级 label 
 == level 89 combat stats continue growing ==
-PASS level 89 stats max_hp matches reduced HP growth formula (per-level /10) hp88=5501 hp89=5589 expected=5589
+PASS level 89 stats max_hp matches reduced HP growth formula (per-level /50) hp88=1593 hp89=1613 expected=1613
 PASS level 89 stats defense_percent grows by table per-level 
 PASS level 89 stats max_resource grows by table per-level 
 PASS level 89 combat stats report level 89 

@@ -50,10 +50,10 @@ func _init() -> void:
 	state2["level"] = 2
 	state2["xp"] = Progression.threshold(lib, 2, 1)
 	var stats2 := CombatRules.hero_stats(lib, state2)
-	check("level 2 attack is 20 and defense is 10", int(stats2.attack) == 20 and int(stats2.defense) == 10, "atk=%d def=%d" % [int(stats2.attack), int(stats2.defense)])
-	var expected_raw2 := int(row[2]) + _idiv(int(row[3]) * 2, 10)
+	check("level 2 attack is 40 and defense is 10", int(stats2.attack) == 40 and int(stats2.defense) == 10, "atk=%d def=%d" % [int(stats2.attack), int(stats2.defense)])
+	var expected_raw2 := int(row[2]) + _idiv(int(row[3]) * 2, 50)
 	var expected_hp2 := CombatRules.health_limit(expected_raw2, int(row[4]) + int(row[5]) * 2)
-	check("level 2 max_hp uses base 300 + reduced growth 54 = 354 raw then health_limit", int(stats2.max_hp) == expected_hp2 and expected_raw2 == 354, "hp=%d expected=%d raw=%d" % [int(stats2.max_hp), expected_hp2, expected_raw2])
+	check("level 2 max_hp uses base 300 + reduced growth 10 = 310 raw then health_limit", int(stats2.max_hp) == expected_hp2 and expected_raw2 == 310, "hp=%d expected=%d raw=%d" % [int(stats2.max_hp), expected_hp2, expected_raw2])
 	var hud := LegacyHUD.new()
 	hud.configure(lib)
 	get_root().add_child(hud)
@@ -76,7 +76,7 @@ func _init() -> void:
 	var panel_stats := CombatRules.hero_stats(lib, inv_saves.state)
 	var expected_label := "等级 2   生命 %d\n攻击 %d   防御 %d" % [int(panel_stats.max_hp), int(panel_stats.attack), int(panel_stats.defense)]
 	check("inventory panel setup succeeds", inv_opened and inv_committed and inv.stats_label != null, inv_saves.last_error)
-	check("inventory stats label matches hero_stats (level 2: 20 atk / 10 def / reduced HP)", inv.stats_label != null and inv.stats_label.text.begins_with(expected_label), inv.stats_label.text if inv.stats_label != null else "null")
+	check("inventory stats label matches hero_stats (level 2: 40 atk / 10 def / reduced HP)", inv.stats_label != null and inv.stats_label.text.begins_with(expected_label), inv.stats_label.text if inv.stats_label != null else "null")
 	var combo_state := inv_saves.state.duplicate(true)
 	var item_id := 0
 	for candidate in range(0, lib.tables[2].rows.size()):
@@ -104,7 +104,7 @@ func _init() -> void:
 	check("arena hero attack/defense/max_hp equal hero_stats(level 3)",
 		int(arena.hero.stats.attack) == int(stats3.attack) and int(arena.hero.stats.defense) == int(stats3.defense) and int(arena.hero.stats.max_hp) == int(stats3.max_hp),
 		"arena atk=%d def=%d hp=%d expected atk=%d def=%d hp=%d" % [int(arena.hero.stats.attack), int(arena.hero.stats.defense), int(arena.hero.stats.max_hp), int(stats3.attack), int(stats3.defense), int(stats3.max_hp)])
-	check("arena level 3 attack/defense = +30/+15 from level growth", int(arena.hero.stats.attack) == 30 and int(arena.hero.stats.defense) == 15)
+	check("arena level 3 attack/defense = +60/+15 from level growth", int(arena.hero.stats.attack) == 60 and int(arena.hero.stats.defense) == 15)
 	var snap := arena.snapshot()
 	for record in snap.get("fighters", []):
 		if int(record.get("id", -1)) == int(arena.hero.editor_id):
@@ -138,12 +138,12 @@ func _init() -> void:
 	var reopened := reloaded.open(false)
 	check("old level 88 save commits and reloads", opened and committed and reopened and int(reloaded.state.level) == 88 and validator.validate(reloaded.state) == "", reloaded.last_error)
 	var stats88 := CombatRules.hero_stats(lib, reloaded.state)
-	var expected_raw88 := int(row[2]) + _idiv(int(row[3]) * 88, 10)
+	var expected_raw88 := int(row[2]) + _idiv(int(row[3]) * 88, 50)
 	var expected_defpct88 := int(row[4]) + int(row[5]) * 88
 	var expected_hp88 := CombatRules.health_limit(expected_raw88, expected_defpct88)
-	check("reloaded level 88 stats use new +10/+5 growth (attack 880 / defense 440)", int(stats88.attack) == 880 and int(stats88.defense) == 440, "atk=%d def=%d" % [int(stats88.attack), int(stats88.defense)])
-	check("reloaded level 88 max_hp uses base 300 + reduced growth 2376 raw then health_limit (unchanged defense_percent)",
-		int(stats88.max_hp) == expected_hp88 and expected_raw88 == 2676 and int(stats88.defense_percent) == expected_defpct88,
+	check("reloaded level 88 stats use new +20/+5 growth (attack 1760 / defense 440)", int(stats88.attack) == 1760 and int(stats88.defense) == 440, "atk=%d def=%d" % [int(stats88.attack), int(stats88.defense)])
+	check("reloaded level 88 max_hp uses base 300 + reduced growth 475 raw then health_limit (unchanged defense_percent)",
+		int(stats88.max_hp) == expected_hp88 and expected_raw88 == 775 and int(stats88.defense_percent) == expected_defpct88,
 		"hp=%d expected=%d raw=%d defpct=%d" % [int(stats88.max_hp), expected_hp88, expected_raw88, int(stats88.defense_percent)])
 	check("reloaded level 88 health limit factor still uses unchanged defense_percent", expected_defpct88 == 2640)
 	var old88_banked := state88.duplicate(true)
@@ -161,16 +161,16 @@ func _init() -> void:
 	state89["skill_points"] = 0
 	check("level 89 state validates with unchanged schema", validator.validate(state89) == "", validator.validate(state89))
 	var stats89 := CombatRules.hero_stats(lib, state89)
-	var expected_raw89 := int(row[2]) + _idiv(int(row[3]) * 89, 10)
+	var expected_raw89 := int(row[2]) + _idiv(int(row[3]) * 89, 50)
 	var expected_hp89 := CombatRules.health_limit(expected_raw89, int(row[4]) + int(row[5]) * 89)
-	check("level 89 attack/defense are 890/445", int(stats89.attack) == 890 and int(stats89.defense) == 445, "atk=%d def=%d" % [int(stats89.attack), int(stats89.defense)])
-	check("level 89 max_hp uses reduced growth (300 + 2403 raw)", int(stats89.max_hp) == expected_hp89 and expected_raw89 == 2703, "hp=%d expected=%d raw=%d" % [int(stats89.max_hp), expected_hp89, expected_raw89])
+	check("level 89 attack/defense are 1780/445", int(stats89.attack) == 1780 and int(stats89.defense) == 445, "atk=%d def=%d" % [int(stats89.attack), int(stats89.defense)])
+	check("level 89 max_hp uses reduced growth (300 + 480 raw)", int(stats89.max_hp) == expected_hp89 and expected_raw89 == 780, "hp=%d expected=%d raw=%d" % [int(stats89.max_hp), expected_hp89, expected_raw89])
 	check("level 89 LegacyHeroPower exceeds level 88", LegacyHeroPower.value(lib, state89) > LegacyHeroPower.value(lib, reloaded.state))
 	var state_million := base_state.duplicate(true)
 	state_million["level"] = 1000000
 	var stats_million := CombatRules.hero_stats(lib, state_million)
-	check("level 1,000,000 stays linear with +10/+5 and reduced HP growth",
-		int(stats_million.attack) == 10000000 and int(stats_million.defense) == 5000000 and int(stats_million.max_hp) == CombatRules.health_limit(int(row[2]) + _idiv(int(row[3]) * 1000000, 10), int(row[4]) + int(row[5]) * 1000000))
+	check("level 1,000,000 stays linear with +20/+5 and reduced HP growth",
+		int(stats_million.attack) == 20000000 and int(stats_million.defense) == 5000000 and int(stats_million.max_hp) == CombatRules.health_limit(int(row[2]) + _idiv(int(row[3]) * 1000000, 50), int(row[4]) + int(row[5]) * 1000000))
 	inv.refresh(reloaded.state)
 	var reloaded_label := "等级 88   生命 %d\n攻击 %d   防御 %d" % [int(stats88.max_hp), int(stats88.attack), int(stats88.defense)]
 	check("property panel after old 88 save reload matches recomputed hero_stats", inv.stats_label.text.begins_with(reloaded_label), inv.stats_label.text)

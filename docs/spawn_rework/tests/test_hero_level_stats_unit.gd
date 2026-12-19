@@ -43,70 +43,79 @@ func _init() -> void:
 	lib.load_tables()
 	var base_hp_table := [400, 350, 300, 320]
 	var hp_growth_table := [350, 300, 270, 290]
-	var hp_per_level_table := [35, 30, 27, 29]
+	var hp_per_level_table := [7, 6, 5, 5]
 
 	print("== constants and table audit ==")
-	check("hero attack growth constant is +10/level", CombatRules.HERO_LEVEL_ATTACK_GAIN == 10)
+	check("hero attack growth constant is +20/level", CombatRules.HERO_LEVEL_ATTACK_GAIN == 20)
 	check("hero defense growth constant is +5/level", CombatRules.HERO_LEVEL_DEFENSE_GAIN == 5)
-	check("hero HP growth divisor is 10", CombatRules.HERO_LEVEL_HP_GROWTH_DIVISOR == 10)
+	check("hero HP growth divisor is 50", CombatRules.HERO_LEVEL_HP_GROWTH_DIVISOR == 50)
 	for hero in range(0, 4):
 		var row: Array = lib.row(3, hero).values
-		check("hero %d raw base HP is %d and HP growth is %d (divisible by 10)" % [hero, base_hp_table[hero], hp_growth_table[hero]],
-			int(row[2]) == base_hp_table[hero] and int(row[3]) == hp_growth_table[hero] and int(row[3]) % 10 == 0,
+		check("hero %d raw base HP is %d and HP growth is %d" % [hero, base_hp_table[hero], hp_growth_table[hero]],
+			int(row[2]) == base_hp_table[hero] and int(row[3]) == hp_growth_table[hero],
 			"base=%d growth=%d" % [int(row[2]), int(row[3])])
+		check("hero %d level 1 HP gain floor(growth/50) is %d" % [hero, hp_per_level_table[hero]],
+			CombatRules.hero_level_hp_growth(int(row[3]), 1) == hp_per_level_table[hero],
+			"gain=%d" % CombatRules.hero_level_hp_growth(int(row[3]), 1))
 		check("hero %d original table attack/defense growth columns are both 0" % hero, int(row[30]) == 0 and int(row[32]) == 0,
 			"atk_base=%d atk_growth=%d def_base=%d def_growth=%d" % [int(row[29]), int(row[30]), int(row[31]), int(row[32])])
 
-	print("== per-hero level growth: attack +10 / defense +5 ==")
+	print("== per-hero level growth: attack +20 / defense +5 ==")
 	for hero in range(0, 4):
 		var row: Array = lib.row(3, hero).values
 		check("hero %d level 0 keeps base attack/defense" % hero,
 			CombatRules.hero_base_attack(row, 0) == int(row[29]) and CombatRules.hero_base_defense(row, 0) == int(row[31]))
-		check("hero %d level 1 adds +10 attack / +5 defense" % hero,
-			CombatRules.hero_base_attack(row, 1) == int(row[29]) + 10 and CombatRules.hero_base_defense(row, 1) == int(row[31]) + 5)
-		check("hero %d level 2 adds +20 attack / +10 defense" % hero,
-			CombatRules.hero_base_attack(row, 2) == int(row[29]) + 20 and CombatRules.hero_base_defense(row, 2) == int(row[31]) + 10)
+		check("hero %d level 1 adds +20 attack / +5 defense" % hero,
+			CombatRules.hero_base_attack(row, 1) == int(row[29]) + 20 and CombatRules.hero_base_defense(row, 1) == int(row[31]) + 5)
+		check("hero %d level 2 adds +40 attack / +10 defense" % hero,
+			CombatRules.hero_base_attack(row, 2) == int(row[29]) + 40 and CombatRules.hero_base_defense(row, 2) == int(row[31]) + 10)
 		for level in [88, 89, 100, 1000000]:
-			check("hero %d level %d attack/defense grow linearly +10/+5 per level" % [hero, level],
-				CombatRules.hero_base_attack(row, level) == int(row[29]) + 10 * level and CombatRules.hero_base_defense(row, level) == int(row[31]) + 5 * level,
+			check("hero %d level %d attack/defense grow linearly +20/+5 per level" % [hero, level],
+				CombatRules.hero_base_attack(row, level) == int(row[29]) + 20 * level and CombatRules.hero_base_defense(row, level) == int(row[31]) + 5 * level,
 				"atk=%d def=%d" % [CombatRules.hero_base_attack(row, level), CombatRules.hero_base_defense(row, level)])
 		var multi_ok := true
 		for level in range(1, 51):
-			if CombatRules.hero_base_attack(row, level) - CombatRules.hero_base_attack(row, level - 1) != 10:
+			if CombatRules.hero_base_attack(row, level) - CombatRules.hero_base_attack(row, level - 1) != 20:
 				multi_ok = false
 			if CombatRules.hero_base_defense(row, level) - CombatRules.hero_base_defense(row, level - 1) != 5:
 				multi_ok = false
-		check("hero %d continuous levels 1..50 each step is exactly +10 attack / +5 defense" % hero, multi_ok)
+		check("hero %d continuous levels 1..50 each step is exactly +20 attack / +5 defense" % hero, multi_ok)
 		check("hero %d negative level does not subtract stats" % hero,
 			CombatRules.hero_base_attack(row, -3) == int(row[29]) and CombatRules.hero_base_defense(row, -3) == int(row[31]))
 		var modified: Array = row.duplicate()
 		modified[30] = 123
 		modified[32] = 77
 		check("hero %d replaces original growth columns instead of stacking them" % hero,
-			CombatRules.hero_base_attack(modified, 2) == int(row[29]) + 20 and CombatRules.hero_base_defense(modified, 2) == int(row[31]) + 10)
+			CombatRules.hero_base_attack(modified, 2) == int(row[29]) + 40 and CombatRules.hero_base_defense(modified, 2) == int(row[31]) + 10)
 
-	print("== per-hero HP growth: original per-level growth / 10, base HP unchanged ==")
+	print("== per-hero HP growth: original per-level growth / 50, base HP unchanged ==")
 	for hero in range(0, 4):
 		var row: Array = lib.row(3, hero).values
 		check("hero %d level 0 base HP unchanged at %d" % [hero, base_hp_table[hero]], CombatRules.hero_base_max_hp(row, 0) == base_hp_table[hero])
 		check("hero %d level 1 HP is base + %d" % [hero, hp_per_level_table[hero]],
 			CombatRules.hero_base_max_hp(row, 1) == base_hp_table[hero] + hp_per_level_table[hero],
 			"hp=%d" % CombatRules.hero_base_max_hp(row, 1))
-		check("hero %d level 2 HP is base + 2*%d" % [hero, hp_per_level_table[hero]],
-			CombatRules.hero_base_max_hp(row, 2) == base_hp_table[hero] + 2 * hp_per_level_table[hero])
+		check("hero %d level 2 HP is base + floor(growth*2/50)" % hero,
+			CombatRules.hero_base_max_hp(row, 2) == base_hp_table[hero] + _idiv(hp_growth_table[hero] * 2, 50),
+			"hp=%d" % CombatRules.hero_base_max_hp(row, 2))
 		var hp_steps_ok := true
 		for level in range(1, 101):
-			if CombatRules.hero_base_max_hp(row, level) - CombatRules.hero_base_max_hp(row, level - 1) != hp_per_level_table[hero]:
+			var expected_delta := _idiv(hp_growth_table[hero] * level, 50) - _idiv(hp_growth_table[hero] * (level - 1), 50)
+			if CombatRules.hero_base_max_hp(row, level) - CombatRules.hero_base_max_hp(row, level - 1) != expected_delta:
 				hp_steps_ok = false
-		check("hero %d levels 1..100 each step adds original growth/10 = %d HP" % [hero, hp_per_level_table[hero]], hp_steps_ok)
+		check("hero %d levels 1..100 follow cumulative floor(growth*level/50) increments" % hero, hp_steps_ok)
 		for level in [88, 89, 1000000]:
-			check("hero %d level %d HP equals base + floor(growth*level/10)" % [hero, level],
-				CombatRules.hero_base_max_hp(row, level) == base_hp_table[hero] + _idiv(hp_growth_table[hero] * level, 10),
+			check("hero %d level %d HP equals base + floor(growth*level/50)" % [hero, level],
+				CombatRules.hero_base_max_hp(row, level) == base_hp_table[hero] + _idiv(hp_growth_table[hero] * level, 50),
 				"hp=%d" % CombatRules.hero_base_max_hp(row, level))
-		check("hero %d level 89 HP growth uses reduced formula not old growth" % hero,
-			CombatRules.hero_base_max_hp(row, 89) - CombatRules.hero_base_max_hp(row, 88) == hp_per_level_table[hero])
-	check("non-divisible growth rounds down after multiplying by level (355: level1=35, level2=71, level10=355)",
-		CombatRules.hero_level_hp_growth(355, 1) == 35 and CombatRules.hero_level_hp_growth(355, 2) == 71 and CombatRules.hero_level_hp_growth(355, 10) == 355)
+		check("hero %d level 88 HP increment follows reduced /50 formula" % hero,
+			CombatRules.hero_base_max_hp(row, 88) - CombatRules.hero_base_max_hp(row, 87) == _idiv(hp_growth_table[hero] * 88, 50) - _idiv(hp_growth_table[hero] * 87, 50))
+	check("non-divisible growth rounds down after multiplying by level (355: level1=7, level2=14, level10=71)",
+		CombatRules.hero_level_hp_growth(355, 1) == 7 and CombatRules.hero_level_hp_growth(355, 2) == 14 and CombatRules.hero_level_hp_growth(355, 10) == 71)
+	check("divisor denominator boundary: growth 49->0, 50->1, 51->1 at level 1",
+		CombatRules.hero_level_hp_growth(49, 1) == 0 and CombatRules.hero_level_hp_growth(50, 1) == 1 and CombatRules.hero_level_hp_growth(51, 1) == 1)
+	check("270 growth cumulative floor: L1=5, L2=10, L3=16 (marginal 5,5,6)",
+		CombatRules.hero_base_max_hp(lib.row(3, 2).values, 1) == 300 + 5 and CombatRules.hero_base_max_hp(lib.row(3, 2).values, 2) == 300 + 10 and CombatRules.hero_base_max_hp(lib.row(3, 2).values, 3) == 300 + 16)
 	check("growth below divisor rounds to 0 and negative values are guarded",
 		CombatRules.hero_level_hp_growth(5, 1) == 0 and CombatRules.hero_level_hp_growth(-350, 5) == 0 and CombatRules.hero_level_hp_growth(350, -1) == 0)
 
@@ -122,10 +131,10 @@ func _init() -> void:
 			var def_pct: int = int(row[4]) + int(row[5]) * level
 			var raw_hp: int = CombatRules.hero_base_max_hp(row, level)
 			var expected_hp: int = CombatRules.health_limit(raw_hp, def_pct)
-			check("hero %d level %d hero_stats attack/defense match +10/+5" % [hero, level],
-				int(stats.attack) == int(row[29]) + 10 * level and int(stats.defense) == int(row[31]) + 5 * level,
+			check("hero %d level %d hero_stats attack/defense match +20/+5" % [hero, level],
+				int(stats.attack) == int(row[29]) + 20 * level and int(stats.defense) == int(row[31]) + 5 * level,
 				"atk=%d def=%d" % [int(stats.attack), int(stats.defense)])
-			check("hero %d level %d hero_stats max_hp matches base + growth/10 then health_limit" % [hero, level],
+			check("hero %d level %d hero_stats max_hp matches base + growth/50 then health_limit" % [hero, level],
 				int(stats.max_hp) == expected_hp, "hp=%d expected=%d raw=%d" % [int(stats.max_hp), expected_hp, raw_hp])
 			check("hero %d level %d defense_percent and max_resource formulas unchanged" % [hero, level],
 				int(stats.defense_percent) == def_pct and int(stats.max_resource) == int(row[6]) + int(row[7]) * level)
@@ -173,10 +182,10 @@ func _init() -> void:
 	var combo_next := combo.duplicate(true)
 	combo_next["level"] = 11
 	var combo_next_stats := CombatRules.hero_stats(lib, combo_next)
-	check("with gear/soul equipped, level 10->11 still adds exactly +10 attack / +5 defense",
-		int(combo_next_stats.attack) - int(combo_stats.attack) == 10 and int(combo_next_stats.defense) - int(combo_stats.defense) == 5)
-	check("with gear/soul equipped, clean level 1->2 growth still +10 attack / +5 defense",
-		int(CombatRules.hero_stats(lib, _state_at(lib, 0, 2)).attack) - int(CombatRules.hero_stats(lib, _state_at(lib, 0, 1)).attack) == 10 and
+	check("with gear/soul equipped, level 10->11 still adds exactly +20 attack / +5 defense",
+		int(combo_next_stats.attack) - int(combo_stats.attack) == 20 and int(combo_next_stats.defense) - int(combo_stats.defense) == 5)
+	check("with gear/soul equipped, clean level 1->2 growth still +20 attack / +5 defense",
+		int(CombatRules.hero_stats(lib, _state_at(lib, 0, 2)).attack) - int(CombatRules.hero_stats(lib, _state_at(lib, 0, 1)).attack) == 20 and
 		int(CombatRules.hero_stats(lib, _state_at(lib, 0, 2)).defense) - int(CombatRules.hero_stats(lib, _state_at(lib, 0, 1)).defense) == 5)
 
 	print("== enemy stats remain independent from hero growth ==")
