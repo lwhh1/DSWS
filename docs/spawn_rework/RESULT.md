@@ -140,6 +140,8 @@
 
 ## 11. 2026-12-18 第 13 轮 福利/低难度分支（元宝获得入口 + 击杀敌怪经验×20 + 斗魂变身时长×10 + iOS 低难度共存包）
 
+> 注：元宝入口交互已由 §12（2026-12-19）替代——原商城“领取元宝 +100”按钮已移除，改为城镇 HUD 元宝框右侧“+”弹出数量输入框直接 `+N`；其余斗魂×10、击杀经验×20、iOS 共存包等仍有效。本节保留原记录。
+
 用户最终明确：本分支包含元宝获得入口、击败敌怪经验×20、斗魂变身时长×10，并调整同一 iOS build 流程产物标识与正常版共存；不改怪物 HP/攻击/防御/速度/AI/掉落/数量/出怪逻辑，不改通用伤害倍率、斗魂技能冷却/充能/回血等。2026-12-18 并行 5 路只读子线程（元宝经济、击杀经验、iOS 构建/共存、测试/分支回归、09 文档结构）核对；2026-12-19 追加 2 路只读核对（斗魂计时链路、斗魂 UI/状态/存档/测试）后落地：
 
 - **分支**：从 `feature/original-spawn-system` HEAD `36db3d3418c5a2e330e9422af5602ecebd782565` 新建独立分支 `feature/easy-yuanbao-exp20`（远端无同名）；`feature/original-spawn-system` / `main` 未改；未触发 GitHub Actions/iOS 构建。
@@ -158,3 +160,27 @@
 - **文档**：新增 `09_低难度分支说明_20261218.md`（5 路审计、改动文件/行号、集中常量与关闭方法、入口操作、同一 workflow 触发与 IPA 识别、共存安装说明、测试结果、验收与风险）。
 - **风险/限制**：未启动游戏界面、未实际触发 iOS Actions 构建；界面布局与真机共存需用户实机验证；低难度 IPA 仍无签名需自行重签；显示名固定为 ASCII `DSWS-Easy`（规避 SideStore `appIdName` 拒绝中文，勿改回中文）；元宝不限次数、无 busy 锁/无冷却/无每日限制（本地单机爽玩福利，不联网/不涉及充值；快速连点逐次同步落盘递增 revision）；斗魂变身时长×10 只拉长 ACTIVE 窗口（基础 35s→350s，满星最高 110s→1100s），旧档无标记按 1.0 restore 时 ×10，便于后续再调倍率；未启动游戏，实际观感需用户实机验证；r8-1 数据/bin 与 v5 快照 schema 未改，原出怪逻辑无回归。
 
+
+## 12. 2026-12-19 第 14 轮 铜钱礼包“+”两段式数量购买 + 元宝“+”直接输入 N 入账（补充 §11，不回退既有福利/斗魂/出怪逻辑）
+
+用户追加两项“爽玩”交互：① 铜钱显示框右侧“+”→小窗“购买”→数量输入小窗，输入 `100` 即买 100 个铜钱礼包（元宝×N 扣费、礼包内容×N 入账）；② 元宝显示框右侧“+”→直接弹输入框，填 N 得 N 元宝，不限次数/无冷却/无 busy 锁，原“领取元宝 +100”按钮可移除或改为此入口。基线为 `feature/easy-yuanbao-exp20` 上一提交 `f96a920b4c2af73a03c21ac8e6d3d0a4c9e5afac`；本轮继续并行 2 路只读审计（铜钱/元宝 HUD 与输入弹窗、礼包/购买/存档链路）后落地，未启动游戏、未触发 GitHub Actions/iOS 构建。
+
+- **入口 UI 路径**：
+  - 城镇 HUD 铜钱数字框（widget 56）右侧现有加号按钮 **widget 48**（`coins_gift`）：点击 → `CoinGiftEntryPrompt` 小窗（标题“铜钱礼包”，显示“售价 210 元宝 / 个 + 铜钱 +180000 经验 +34000”，按钮“购买/取消”）→ 点“购买” → `CoinGiftQuantityPrompt`（输入框 `PurchaseQuantity`，默认 1，1～9999，数字键盘/iOS Done，显示“共 N 个礼包 合计 210×N 元宝”与每份内容，余额不足/非法输入时提示并禁用“购买”）→ 输入 `100` 确认 → 扣 21000 元宝，+18,000,000 铜钱，+3,400,000 经验；取消/关闭不变化。
+  - 城镇 HUD 元宝数字框（widget 55）右侧加号按钮 **widget 50**（新增绑定 `ingots_gift`，并加入 `collect_opening_art` 31 组预加载）：点击直接 → `YuanbaoGrantPrompt`（输入框 `GrantQuantity`，默认 100，1～1,000,000,000，数字键盘/iOS Done，预览“将获得 N 元宝”，按钮“领取/取消”）→ 确认/Done 后 `+N` 元宝；非法/0/负数/超上限/超安全余额禁用并提示，取消不变更。原商城左上“领取元宝 +100”按钮（`StoreClaimYuanbao`）及 `claim_yuanbao_requested` / `_claim_welfare_yuanbao` 已移除，避免重复入口。
+- **礼包配置（沿用现有商城，不另造数值）**：`PurchaseService.COIN_GIFT = "54:0"`，单价 **210 元宝/份**；每份内容 **180000 铜钱 + 34000 经验**（`rewards_for` 实测：两条 coins 150000+30000，两条 xp 24000+10000；其中“经验丹”道具 kind 为 `xp`）。`rewards_for(offer_id, hero, seed, quantity)` 对非商城礼包（`offer_table != 25`）按 quantity ×N（带上限保护）；`buy()` 将 `COIN_GIFT` 纳入批量白名单（1～9999），扣 `单价×N`、发奖 ×N、`receipts` 记 `quantity=N`；非商城其它礼包仍强制 1 份。`grant_welfare_yuanbao(next, amount)` 直接 `next.ingots += amount`，输入多少得多少，无次数/日期/冷却/旧字段限制；超过单次上限 10 亿或余额安全上限 `9007199254740990` 拒绝且不静默少给。无购买冷却锁（`PurchaseService._busy` 仅单次同步提交内防重入）；防单价×数量溢出、负余额拒绝、货币入账安全上限封顶；schema=1 与旧档兼容。
+- **代码文件**：
+  - `domain/reward_boost_rules.gd`：新增 `WELFARE_YUANBAO_MAX_GRANT=1000000000`、`WELFARE_YUANBAO_GRANT_ENABLED=true`、`parse_welfare_yuanbao_grant(text)`、`grant_welfare_yuanbao(next, amount)`；保留旧 `claim_welfare_yuanbao` 供兼容回归（新 UI 不再调用）。
+  - `services/purchase_service.gd`：`SAFE_CURRENCY_CAP`；`rewards_for` 非商城礼包 ×quantity；`buy` 允许 `COIN_GIFT` 批量 1～9999、单价×数量溢出/负余额安全校验；`grant` 货币/经验入账安全封顶。
+  - `presentation/legacy_confirmation.gd`：`open_shop_quantity` 扩展 `unit_name/detail/available` 与余额不足提示；新增 `open_coin_gift_intro`（首窗“购买/取消”）、`open_yuanbao_grant`（元宝输入框/预览/“领取/取消”）；`_build` 的 `k.png` 空纹理保护使 headless 可测。
+  - `presentation/legacy_hud.gd`：31 组预加载补 widget 50；城镇 HUD 新增 `_action(50, "ingots_gift")`。
+  - `presentation/legacy_store.gd`：移除 `claim_yuanbao_requested` 信号、`StoreClaimYuanbao` 按钮与刷新函数；保留钱包刷新与正常商城/购买逻辑。
+  - `presentation/main.gd`：路由 `ingots_gift`；`_show_coins_gift()` 无 `return_action` 时走两段式铜钱礼包入口（旧 `return_action` 兜底页保留）；新增 `_coin_gift_summary`、`_show_coin_gift_entry`、`_show_coin_gift_quantity_prompt`、`_show_ingots_gift`、`_grant_welfare_yuanbao_amount`；`_buy(id, quantity=1)` 支持批量；`_show_shop` 移除旧领取连接；提交成功后刷新 `world.profile`/HUD/存档并弹提示、打日志 `DSXY_WELFARE_YUANBAO_GRANT`。
+  - 测试/文档：`docs/spawn_rework/tests/test_easy_boost_unit.gd`、`test_easy_boost_integration.gd`、`docs/spawn_rework/09_低难度分支说明_20261218.md`、`docs/spawn_rework/RESULT.md`、`docs/spawn_rework/tests/*_out.txt`。
+- **测试结果（Godot 4.7.2 headless + 静态 Python，`/home/user/XYDS_work/build/dsxy`）**：
+  - 既有全量回归：`test_gate_unit.gd` **188/0**、`test_arena_integration.gd` **116/0**、`test_bulk_scenes.gd` **21/0**、`test_all_scenes_runtime.gd` **11/11 类 / 0 failed**（226 场景/439 CF/2290 敌，failures 全 0；`OWNER_EXCLUSIONS rooms=113 enemies=903 auto_exits=114 shared_exits=1 bad=0`；`ENTRY_FIRST_FRAME rooms=32 bad=0 grace_bad=0`）。
+  - `test_easy_boost_unit.gd`：**91 passed / 0 failed**（在原有 59 基础上新增元宝“+”解析/入账 32 项：入口默认开启、1/100/99999、空/非数字/0/负数/小数/超单次上限、顺序 100100、30 次 +100 无锁、旧字段不写/旧档兼容、负余额、近安全上限拒绝/恰好补满/满额拒绝、validator 与存档往返）。
+  - `test_easy_boost_integration.gd`：**83 passed / 0 failed**（在原有 31 基础上新增 52 项：HUD widget 48/50 存在/紧贴数字框/信号动作；铜钱两段式首窗文案与购买/取消、数量窗键盘属性、非法输入、输入 100 显示 21000 元宝、确认后扣费/入账/回执/存档/HUD/钱包刷新、旧商城按钮移除且正常商城仍 2 tabs/18 商品、连续两次购买无冷却、余额不足拦截与拒绝、取消；元宝弹窗默认/非法/超上限/近上限/负余额、取消、1/100/99999（99999 用 Done 提交）累计 100100、旧字段不写、HUD/钱包刷新、存档往返、连续 5 次 +100 无锁/冷却、旧档带 day/used 兼容）。
+  - `check_easy_ios_config.py`：**24 passed / 0 failed**。
+  - 日志已刷新：`docs/spawn_rework/tests/{unit_out,int_out,bulk_out,all_scenes_out,easy_unit_out,easy_int_out,easy_ios_config_out}.txt`；`easy_int_out.txt` 因 headless 测试工程缺美术资源仍有占位资源缺失/绘制噪声，但无本轮新增逻辑报错、测试 PASS 且退出码 0。
+- **风险/限制**：未启动游戏实机，两段小窗在真机上的键盘遮挡、排版与点击手感需用户验证；铜钱礼包沿用 `54:0`（含 34000 经验/份，批量购买同时 ×N 放大经验），未改礼包内容/单价，如需只加铜钱应改 `purchase_service.gd` 的 `COIN_GIFT` 配置/表 54；元宝输入单次上限 10 亿、余额安全上限约 9e15，超过拒绝；无 busy 锁/无冷却/无次数上限为本分支明确“爽玩”要求；未触发 GitHub Actions/iOS 构建，原出怪/存档 schema 未改。

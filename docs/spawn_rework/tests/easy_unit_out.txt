@@ -63,4 +63,37 @@ PASS claim at cap rejected and balance safe
 PASS old save without welfare keys stays valid 
 PASS claimed save JSON roundtrip valid 
 PASS SaveStore commit/open roundtrip keeps unlimited ingots 
-EASY_BOOST_UNIT passed=59 failed=0
+== yuanbao + arbitrary input grant ==
+PASS max single grant constant is 1000000000 1000000000
+PASS yuanbao + entry enabled by default 
+PASS parse 1 -> 1 { "ok": true, "reason": "", "message": "", "amount": 1 }
+PASS parse 100 -> 100 { "ok": true, "reason": "", "message": "", "amount": 100 }
+PASS parse 99999 -> 99999 { "ok": true, "reason": "", "message": "", "amount": 99999 }
+PASS parse rejects '' { "ok": false, "reason": "invalid", "message": "请输入正整数，如 100。" }
+PASS parse rejects '0' { "ok": false, "reason": "invalid", "message": "请输入大于 0 的正整数。" }
+PASS parse rejects '-5' { "ok": false, "reason": "invalid", "message": "请输入大于 0 的正整数。" }
+PASS parse rejects '+0' { "ok": false, "reason": "invalid", "message": "请输入大于 0 的正整数。" }
+PASS parse rejects 'abc' { "ok": false, "reason": "invalid", "message": "请输入正整数，如 100。" }
+PASS parse rejects '1.5' { "ok": false, "reason": "invalid", "message": "请输入正整数，如 100。" }
+PASS parse rejects '12a' { "ok": false, "reason": "invalid", "message": "请输入正整数，如 100。" }
+PASS parse rejects ' 0 ' { "ok": false, "reason": "invalid", "message": "请输入大于 0 的正整数。" }
+PASS parse rejects over max single grant { "ok": false, "reason": "too_large", "message": "单次最多领取 1000000000 元宝。" }
+PASS grant 1 credits exact 1 { "ok": true, "reason": "", "message": "", "amount": 1, "balance": 1, "unlimited": true }
+PASS grant 100 credits exact 100 { "ok": true, "reason": "", "message": "", "amount": 100, "balance": 100, "unlimited": true }
+PASS grant 99999 credits exact 99999 { "ok": true, "reason": "", "message": "", "amount": 99999, "balance": 99999, "unlimited": true }
+PASS sequential 1 + 100 + 99999 = 100100 ingots=100100
+PASS 30 consecutive grants each add +100 (no cooldown/lock) ingots=3000
+PASS grant does not write legacy day/used keys 
+PASS grant rejects amount 0 { "ok": false, "reason": "invalid", "message": "请输入大于 0 的正整数。" }
+PASS grant rejects amount -1 { "ok": false, "reason": "invalid", "message": "请输入大于 0 的正整数。" }
+PASS grant rejects amount -99999 { "ok": false, "reason": "invalid", "message": "请输入大于 0 的正整数。" }
+PASS grant rejects amount 1000000001 { "ok": false, "reason": "too_large", "message": "单次最多领取 1000000000 元宝。" }
+PASS legacy fields do not block arbitrary grant and remain ignored { "ok": true, "reason": "", "message": "", "amount": 99999, "balance": 99999, "unlimited": true }
+PASS legacy granted save validates 
+PASS grant rejects negative balance and keeps value { "ok": false, "reason": "bad_balance", "message": "元宝数据异常。" }
+PASS grant over safe cap rejected without partial credit { "ok": false, "reason": "cap", "message": "元宝已达上限。" }
+PASS grant exactly to safe cap succeeds { "ok": true, "reason": "", "message": "", "amount": 10, "balance": 9007199254740990, "unlimited": true }
+PASS grant at safe cap rejected { "ok": false, "reason": "cap", "message": "元宝已达上限。" }
+PASS granted save validates 
+PASS granted save commit/reopen roundtrip keeps exact ingots 
+EASY_BOOST_UNIT passed=91 failed=0

@@ -15,11 +15,13 @@ const KILL_EXP_SAFE_CAP = 1000000000
 const DOUHUN_DURATION_MULTIPLIER = 10.0
 const DOUHUN_DURATION_SAFE_CAP = 1000000000
 
-# 元宝获得入口：本地存档免费领取，不限次数，每次入账 WELFARE_YUANBAO_AMOUNT。
-# 金额对齐 DailyQuestRules 单次日常奖励（100 元宝）。
+# 元宝获得入口：HUD 元宝显示框右侧“+”弹出输入框，输入正整数 N 直接入账 N 元宝；
+# 不限次数、无冷却、无 busy 锁。保留 WELFARE_YUANBAO_AMOUNT 作为旧兼容默认值（不再作为固定入口）。
 const WELFARE_YUANBAO_AMOUNT = 100
 const WELFARE_YUANBAO_DAILY_LIMIT = 0 # 0 = 不限次数；不写/不读每日计数，仅保留集中配置说明
 const WELFARE_YUANBAO_SAFE_CAP = 9007199254740990
+const WELFARE_YUANBAO_MAX_GRANT = 1000000000 # 单次输入上限（10 亿），防止误输入/溢出
+const WELFARE_YUANBAO_GRANT_ENABLED = true # false = 隐藏/禁用 HUD 元宝“+”输入入口
 
 static func scale_kill_experience ( base : int , multiplier : int = KILL_EXP_MULTIPLIER ) -> int :
  if base <= 0 : return 0
@@ -80,4 +82,40 @@ static func claim_welfare_yuanbao ( next : Dictionary ) -> Dictionary :
   "amount" : after - balance ,
   "balance" : after ,
   "unlimited" : bool ( status . unlimited ) ,
+ }
+
+## 解析元宝“+”输入框文本：只接受正整数，拒绝空串/非数字/0/负数/超过单次上限。
+static func parse_welfare_yuanbao_grant ( text : String ) -> Dictionary :
+ var raw = text . strip_edges ( )
+ if raw . is_empty ( ) or not raw . is_valid_int ( ) :
+  return { "ok" : false , "reason" : "invalid" , "message" : "请输入正整数，如 100。" }
+ var amount = raw . to_int ( )
+ if amount <= 0 :
+  return { "ok" : false , "reason" : "invalid" , "message" : "请输入大于 0 的正整数。" }
+ if amount > WELFARE_YUANBAO_MAX_GRANT :
+  return { "ok" : false , "reason" : "too_large" , "message" : "单次最多领取 %d 元宝。" % WELFARE_YUANBAO_MAX_GRANT }
+ return { "ok" : true , "reason" : "" , "message" : "" , "amount" : amount }
+
+## 输入多少得多少：直接给 next.ingots 增加 amount。无次数/日期/冷却/旧字段限制；
+## 只校验正整数、单次上限、负余额与安全上限（超过则拒绝，不静默少给）。
+## 返回 { ok, reason, message, amount, balance, unlimited }。
+static func grant_welfare_yuanbao ( next : Dictionary , amount : int ) -> Dictionary :
+ if amount <= 0 :
+  return { "ok" : false , "reason" : "invalid" , "message" : "请输入大于 0 的正整数。" }
+ if amount > WELFARE_YUANBAO_MAX_GRANT :
+  return { "ok" : false , "reason" : "too_large" , "message" : "单次最多领取 %d 元宝。" % WELFARE_YUANBAO_MAX_GRANT }
+ var balance = int ( next . get ( "ingots" , 0 ) )
+ if balance < 0 :
+  return { "ok" : false , "reason" : "bad_balance" , "message" : "元宝数据异常。" }
+ if balance >= WELFARE_YUANBAO_SAFE_CAP or amount > WELFARE_YUANBAO_SAFE_CAP - balance :
+  return { "ok" : false , "reason" : "cap" , "message" : "元宝已达上限。" }
+ var after = balance + amount
+ next [ "ingots" ] = after
+ return {
+  "ok" : true ,
+  "reason" : "" ,
+  "message" : "" ,
+  "amount" : amount ,
+  "balance" : after ,
+  "unlimited" : true ,
  }

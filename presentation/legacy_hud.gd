@@ -77,7 +77,7 @@ static func collect_opening_art ( library : LegacyLibrary , paths : Dictionary ,
  var groups : Dictionary
  if is_town :
   groups = { 31 : [ 1 , 2 , 8 , 9 , 11 , 14 , 22 , 24 , 25 , 26 , 27 , 29 , 30 , 32 , 33 , 34 , 35 , 36 , 37 , 39 ,
-   41 , 42 , 46 , 47 , 48 , 49 , 53 , 54 , 65 , 68 , 69 , 70 , 71 , 74 , 75 , 76 , 77 , 82 , 83 , 84 , 85 ] }
+   41 , 42 , 46 , 47 , 48 , 49 , 50 , 53 , 54 , 65 , 68 , 69 , 70 , 71 , 74 , 75 , 76 , 77 , 82 , 83 , 84 , 85 ] }
   paths [ LegacyLibrary . UI_ART_ROOT + "hud/heroXP.png" ] = true
  else :
   groups = { 14 : [ 3 , 4 , 5 , 7 , 10 , 20 , 21 , 22 , 23 , 24 , 30 , 31 , 45 , 50 , 55 , 56 , 57 , 58 ] }
@@ -252,6 +252,7 @@ func _build_town ( profile : Dictionary ) -> void :
  _action ( 24 , "shop" , true ) . animate_pressed_action = false
  _refresh_pouch_visibility ( profile )
  _action ( 48 , "coins_gift" )
+ _action ( 50 , "ingots_gift" )
  for id in [ 29 , 35 , 74 , 75 ] :
   bottom_nodes [ id ] = form . image ( id , true )
  var bottom_actions = { 27 : "god_fight" , 26 : "enhance" , 33 : "souls" , 30 : "skills" , 39 : "inventory" , 70 : "storage" , 65 : "system" }

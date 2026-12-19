@@ -161,5 +161,70 @@ func _init() -> void:
 	if remove_dir != null:
 		for file_name in remove_dir.get_files():
 			remove_dir.remove(file_name)
+	print("== yuanbao + arbitrary input grant ==")
+	check("max single grant constant is 1000000000", RewardBoostRules.WELFARE_YUANBAO_MAX_GRANT == 1000000000, str(RewardBoostRules.WELFARE_YUANBAO_MAX_GRANT))
+	check("yuanbao + entry enabled by default", RewardBoostRules.WELFARE_YUANBAO_GRANT_ENABLED)
+	for pair in [["1", 1], ["100", 100], ["99999", 99999]]:
+		var parsed_ok = RewardBoostRules.parse_welfare_yuanbao_grant(pair[0])
+		check("parse %s -> %d" % [pair[0], int(pair[1])], bool(parsed_ok.ok) and int(parsed_ok.amount) == int(pair[1]), str(parsed_ok))
+	for bad_text in ["", "0", "-5", "+0", "abc", "1.5", "12a", " 0 "]:
+		var parsed_bad = RewardBoostRules.parse_welfare_yuanbao_grant(bad_text)
+		check("parse rejects '%s'" % bad_text, not bool(parsed_bad.ok) and int(parsed_bad.get("amount", 0)) == 0, str(parsed_bad))
+	var parsed_too_large = RewardBoostRules.parse_welfare_yuanbao_grant("1000000001")
+	check("parse rejects over max single grant", not bool(parsed_too_large.ok) and str(parsed_too_large.reason) == "too_large", str(parsed_too_large))
+	var base_zero = state.duplicate(true)
+	base_zero["ingots"] = 0
+	for amount in [1, 100, 99999]:
+		var once = base_zero.duplicate(true)
+		var once_result = RewardBoostRules.grant_welfare_yuanbao(once, amount)
+		check("grant %d credits exact %d" % [amount, amount], bool(once_result.ok) and int(once_result.amount) == amount and int(once.ingots) == amount, str(once_result))
+	var sequential = base_zero.duplicate(true)
+	var seq_ok := true
+	for amount in [1, 100, 99999]:
+		var seq_result = RewardBoostRules.grant_welfare_yuanbao(sequential, amount)
+		if not bool(seq_result.ok) or int(seq_result.amount) != amount:
+			seq_ok = false
+	check("sequential 1 + 100 + 99999 = 100100", seq_ok and int(sequential.ingots) == 100100, "ingots=%d" % int(sequential.ingots))
+	var rapid_grant = base_zero.duplicate(true)
+	var rapid_grant_ok := true
+	for i in 30:
+		var rapid_result = RewardBoostRules.grant_welfare_yuanbao(rapid_grant, 100)
+		if not bool(rapid_result.ok) or int(rapid_result.amount) != 100:
+			rapid_grant_ok = false
+	check("30 consecutive grants each add +100 (no cooldown/lock)", rapid_grant_ok and int(rapid_grant.ingots) == 3000, "ingots=%d" % int(rapid_grant.ingots))
+	check("grant does not write legacy day/used keys", not rapid_grant.has("welfare_yuanbao_day") and not rapid_grant.has("welfare_yuanbao_used"))
+	for bad_amount in [0, -1, -99999, 1000000001]:
+		var reject_state = base_zero.duplicate(true)
+		var reject_result = RewardBoostRules.grant_welfare_yuanbao(reject_state, bad_amount)
+		check("grant rejects amount %d" % bad_amount, not bool(reject_result.ok) and int(reject_state.ingots) == 0, str(reject_result))
+	var legacy_grant = base_zero.duplicate(true)
+	legacy_grant["welfare_yuanbao_day"] = 20261218
+	legacy_grant["welfare_yuanbao_used"] = 99
+	var legacy_grant_result = RewardBoostRules.grant_welfare_yuanbao(legacy_grant, 99999)
+	check("legacy fields do not block arbitrary grant and remain ignored", bool(legacy_grant_result.ok) and int(legacy_grant.ingots) == 99999 and int(legacy_grant.welfare_yuanbao_day) == 20261218 and int(legacy_grant.welfare_yuanbao_used) == 99, str(legacy_grant_result))
+	check("legacy granted save validates", SaveValidator.new(lib).validate(legacy_grant) == "", SaveValidator.new(lib).validate(legacy_grant))
+	var negative_grant = base_zero.duplicate(true)
+	negative_grant["ingots"] = -1
+	var negative_grant_result = RewardBoostRules.grant_welfare_yuanbao(negative_grant, 100)
+	check("grant rejects negative balance and keeps value", not bool(negative_grant_result.ok) and str(negative_grant_result.reason) == "bad_balance" and int(negative_grant.ingots) == -1, str(negative_grant_result))
+	var near_cap = base_zero.duplicate(true)
+	near_cap["ingots"] = RewardBoostRules.WELFARE_YUANBAO_SAFE_CAP - 10
+	var over_cap_result = RewardBoostRules.grant_welfare_yuanbao(near_cap, 11)
+	check("grant over safe cap rejected without partial credit", not bool(over_cap_result.ok) and str(over_cap_result.reason) == "cap" and int(near_cap.ingots) == RewardBoostRules.WELFARE_YUANBAO_SAFE_CAP - 10, str(over_cap_result))
+	var exact_cap_result = RewardBoostRules.grant_welfare_yuanbao(near_cap, 10)
+	check("grant exactly to safe cap succeeds", bool(exact_cap_result.ok) and int(exact_cap_result.amount) == 10 and int(near_cap.ingots) == RewardBoostRules.WELFARE_YUANBAO_SAFE_CAP, str(exact_cap_result))
+	var at_cap_result = RewardBoostRules.grant_welfare_yuanbao(near_cap, 1)
+	check("grant at safe cap rejected", not bool(at_cap_result.ok) and str(at_cap_result.reason) == "cap" and int(near_cap.ingots) == RewardBoostRules.WELFARE_YUANBAO_SAFE_CAP, str(at_cap_result))
+	check("granted save validates", SaveValidator.new(lib).validate(sequential) == "", SaveValidator.new(lib).validate(sequential))
+	var granted_store_dir := "user://easy_grant_test_%d" % Time.get_ticks_usec()
+	var granted_store := SaveStore.new(granted_store_dir)
+	var granted_committed := granted_store.open(true) and granted_store.commit(sequential)
+	var granted_reloaded := SaveStore.new(granted_store_dir)
+	var granted_reopened := granted_reloaded.open(false)
+	check("granted save commit/reopen roundtrip keeps exact ingots", granted_committed and granted_reopened and int(granted_reloaded.state.ingots) == 100100 and SaveValidator.new(lib).validate(granted_reloaded.state) == "", granted_reloaded.last_error)
+	var grant_remove_dir := DirAccess.open(granted_store_dir)
+	if grant_remove_dir != null:
+		for file_name in grant_remove_dir.get_files():
+			grant_remove_dir.remove(file_name)
 	print("EASY_BOOST_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(1 if failed > 0 else 0)

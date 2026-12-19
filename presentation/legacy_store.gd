@@ -2,7 +2,6 @@ class_name LegacyStore
 extends LegacyForm
 signal closed
 signal purchase_requested ( offer : String , preview_seed : int , quantity : int )
-signal claim_yuanbao_requested
 enum Tab { BUNDLES , GOODS }
 const TAB_WIDGETS = [ 4 , 2 ]
 const TAB_CAPTIONS = [ "礼包兑换" , "道具商城" ]
@@ -20,7 +19,6 @@ var _purchases : PurchaseService
 var _cards : LegacyForm
 var _heading : Label
 var _wallet : Label
-var claim_yuanbao_button : Button
 func open ( content : LegacyLibrary , profile : Dictionary , purchases : PurchaseService ) -> void :
  configure ( content , 42 )
  widgets = widgets . duplicate ( true )
@@ -36,11 +34,6 @@ func open ( content : LegacyLibrary , profile : Dictionary , purchases : Purchas
  _wallet = ProfilePageSkin . label ( self , "" , Rect2 ( 570 , 124 , 495 , 42 ) , 20 , ProfilePageSkin . GOLD )
  _wallet . horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
  _update_wallet ( )
- claim_yuanbao_button = ProfilePageSkin . button ( self , "领取元宝" , Rect2 ( 184 , 62 , 220 , 44 ) , func ( ) : claim_yuanbao_requested . emit ( ) )
- claim_yuanbao_button . name = "StoreClaimYuanbao"
- ProfilePageSkin . skin_button ( claim_yuanbao_button , "领取元宝" , true )
- claim_yuanbao_button . z_index = 30
- _refresh_claim_yuanbao_button ( )
  button ( 12 , func ( ) : closed . emit ( ) )
  for index in TAB_WIDGETS . size ( ) :
   var choice = button ( TAB_WIDGETS [ index ] , _select_tab . bind ( index ) )
@@ -98,15 +91,9 @@ func _geometry ( control : Control , origin : Vector2 = Vector2 . ZERO ) -> Arra
  return [ control . position . x + origin . x , control . position . y + origin . y , control . size . x , control . size . y ]
 func _update_wallet ( ) -> void :
  _wallet . text = "铜钱 %d    元宝 %d" % [ int ( _profile . coins ) , int ( _profile . ingots ) ]
- _refresh_claim_yuanbao_button ( )
 func refresh_profile ( profile : Dictionary ) -> void :
  _profile = profile
  _update_wallet ( )
-func _refresh_claim_yuanbao_button ( ) -> void :
- if not is_instance_valid ( claim_yuanbao_button ) : return
- var amount = int ( RewardBoostRules . WELFARE_YUANBAO_AMOUNT )
- claim_yuanbao_button . disabled = amount <= 0
- claim_yuanbao_button . text = ("领取元宝 +%d" % amount) if amount > 0 else "福利已关闭"
 func _add_product ( offer : Dictionary , offset : Vector2 ) -> void :
  var row_id = int ( offer . row )
  var values : Array = library . row ( PurchaseService . SHOP_TABLE , row_id ) . values

@@ -331,6 +331,7 @@ func _on_hud_action ( action : String ) -> void :
   "lottery" : _show_lottery ( )
   "signin" : _show_signin ( )
   "coins_gift" : _show_coins_gift ( )
+  "ingots_gift" : _show_ingots_gift ( )
   "system" : _show_menu ( )
   "retreat" : _show_retreat_prompt ( )
   "shop" : _show_shop ( )
@@ -571,6 +572,9 @@ func _item_icon ( parent : Node , table : int , item : int , point : Vector2 ) -
  parent . add_child ( icon )
  return icon
 func _show_coins_gift ( return_action : Callable = Callable ( ) ) -> void :
+ if not return_action . is_valid ( ) :
+  _show_coin_gift_entry ( )
+  return
  var offer_id = PurchaseService . COIN_GIFT
  var form = _legacy_panel ( 83 )
  form . add_original_backdrop ( )
@@ -599,43 +603,92 @@ func _show_coins_gift ( return_action : Callable = Callable ( ) ) -> void :
   var reward_name = form . label ( 8 , str ( reward . name ) , 20 , HORIZONTAL_ALIGNMENT_CENTER )
   reward_name . position += offset
   reward_name . add_theme_color_override ( "font_color" , LegacySundryWiki . QUALITY_COLORS [ quality ] )
-func _show_shop ( ) -> LegacyStore :
- _legacy_panel ( 42 ) . queue_free ( )
- var store = LegacyStore . new ( )
- store . open ( content , saves . state , purchases )
- store . closed . connect ( _close_panel )
- store . purchase_requested . connect ( _buy_from_store . bind ( store ) )
- store . claim_yuanbao_requested . connect ( _claim_welfare_yuanbao . bind ( store ) )
- overlay . add_child ( store )
- return store
-func _claim_welfare_yuanbao ( store : LegacyStore ) -> void :
+func _coin_gift_summary ( offer_id : String ) -> String :
+ var rewards = purchases . rewards_for ( offer_id , int ( saves . state . hero ) )
+ var coins = 0
+ var ingots = 0
+ var xp = 0
+ var others : PackedStringArray = [ ]
+ for reward in rewards :
+  match str ( reward . kind ) :
+   "coins" : coins += int ( reward . quantity )
+   "ingots" : ingots += int ( reward . quantity )
+   "xp" : xp += int ( reward . quantity )
+   _ : others . append ( "%s × %d" % [ str ( reward . name ) , int ( reward . quantity ) ] )
+ var parts : PackedStringArray = [ ]
+ if coins > 0 : parts . append ( "铜钱 +%d" % coins )
+ if ingots > 0 : parts . append ( "元宝 +%d" % ingots )
+ if xp > 0 : parts . append ( "经验 +%d" % xp )
+ if not others . is_empty ( ) : parts . append ( "    " . join ( others ) )
+ return "    " . join ( parts ) if not parts . is_empty ( ) else "礼包内容"
+func _show_coin_gift_entry ( ) -> void :
+ var offer_id = PurchaseService . COIN_GIFT
+ _legacy_panel ( 61 ) . queue_free ( )
+ var prompt = LegacyConfirmation . new ( )
+ prompt . name = "CoinGiftEntryPrompt"
+ prompt . open_coin_gift_intro ( content , purchases . unit_price ( offer_id ) , _coin_gift_summary ( offer_id ) )
+ overlay . add_child ( prompt )
+ prompt . confirmed . connect ( _show_coin_gift_quantity_prompt )
+ prompt . cancelled . connect ( _close_panel )
+func _show_coin_gift_quantity_prompt ( ) -> void :
+ if not is_instance_valid ( overlay ) : return
+ var offer_id = PurchaseService . COIN_GIFT
+ var prompt = LegacyConfirmation . new ( )
+ prompt . name = "CoinGiftQuantityPrompt"
+ prompt . open_shop_quantity ( content , "购买铜钱礼包" , { "currency" : "ingots" , "amount" : purchases . unit_price ( offer_id ) } ,
+  1 , "个礼包" , "每份：" + _coin_gift_summary ( offer_id ) , int ( saves . state . get ( "ingots" , 0 ) ) )
+ overlay . add_child ( prompt )
+ prompt . confirmed . connect ( func ( ) :
+  var quantity = prompt . purchase_quantity
+  if quantity < 1 : return
+  _close_panel ( )
+  _buy ( offer_id , quantity ) )
+ prompt . cancelled . connect ( _close_panel )
+func _show_ingots_gift ( ) -> void :
+ if not RewardBoostRules . WELFARE_YUANBAO_GRANT_ENABLED : return
+ _legacy_panel ( 61 ) . queue_free ( )
+ var prompt = LegacyConfirmation . new ( )
+ prompt . name = "YuanbaoGrantPrompt"
+ prompt . open_yuanbao_grant ( content , RewardBoostRules . WELFARE_YUANBAO_MAX_GRANT , int ( saves . state . get ( "ingots" , 0 ) ) )
+ overlay . add_child ( prompt )
+ prompt . confirmed . connect ( func ( ) :
+  var amount = prompt . grant_amount
+  if amount < 1 : return
+  _close_panel ( )
+  _grant_welfare_yuanbao_amount ( amount ) )
+ prompt . cancelled . connect ( _close_panel )
+func _grant_welfare_yuanbao_amount ( amount : int ) -> void :
  if saves is TrialSaveStore : return
- if not is_instance_valid ( store ) or store . get_parent ( ) != overlay : return
  var next = saves . state . duplicate ( true )
- var result = RewardBoostRules . claim_welfare_yuanbao ( next )
+ var result = RewardBoostRules . grant_welfare_yuanbao ( next , amount )
  if not bool ( result . get ( "ok" , false ) ) :
-  store . refresh_profile ( saves . state )
-  if str ( result . get ( "reason" , "" ) ) in [ "bad_balance" , "cap" , "disabled" ] :
-   _notice ( str ( result . get ( "message" , "领取失败。" ) ) )
+  _show_popup ( str ( result . get ( "message" , "领取失败。" ) ) )
   return
  if not saves . commit ( _position_checkpoint ( next ) ) :
   _show_popup ( saves . last_error )
   return
  world . profile = saves . state
  _update_balance ( )
- store . refresh_profile ( saves . state )
  _play_combat_sound ( LegacyFeedback . CURRENCY )
- _notice ( "福利元宝到账：+%d元宝" % int ( result . amount ) )
- print ( "DSXY_WELFARE_YUANBAO_CLAIM " + JSON . stringify ( { "amount" : int ( result . amount ) ,
-  "balance" : int ( result . balance ) , "unlimited" : bool ( result . get ( "unlimited" , true ) ) , "revision" : saves . revision } ) )
+ _show_popup ( "元宝到账：+%d元宝" % int ( result . amount ) )
+ print ( "DSXY_WELFARE_YUANBAO_GRANT " + JSON . stringify ( { "amount" : int ( result . amount ) ,
+  "balance" : int ( result . balance ) , "unlimited" : true , "revision" : saves . revision } ) )
+func _show_shop ( ) -> LegacyStore :
+ _legacy_panel ( 42 ) . queue_free ( )
+ var store = LegacyStore . new ( )
+ store . open ( content , saves . state , purchases )
+ store . closed . connect ( _close_panel )
+ store . purchase_requested . connect ( _buy_from_store . bind ( store ) )
+ overlay . add_child ( store )
+ return store
 func _buy_from_store ( offer : String , preview_seed : int , quantity : int , store : LegacyStore ) -> void :
  if not is_instance_valid ( overlay ) or store . get_parent ( ) != overlay or is_instance_valid ( store . receipt ) or is_instance_valid ( purchase_popup ) : return
  var result = _commit_purchase ( offer , preview_seed , quantity )
  if result . ok : store . present_purchase ( saves . state , _purchase_experience_text ( result ) )
  else : _show_popup ( str ( result . message ) )
-func _buy ( id : String ) -> void :
+func _buy ( id : String , quantity : int = 1 ) -> void :
  if is_instance_valid ( purchase_popup ) : return
- var result = _commit_purchase ( id )
+ var result = _commit_purchase ( id , -1 , quantity )
  var strings : Dictionary = content . read_json ( "ui/strings.json" )
  _show_popup ( str ( strings . GT_PUCHASESUCCESS ) + _purchase_experience_text ( result ) if result . ok else str ( result . message ) )
 func _purchase_experience_text ( result : Dictionary ) -> String :

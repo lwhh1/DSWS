@@ -9,6 +9,7 @@ const SHOP_TABLE = 25
 const COLLECTOR_GIFT = "26:6"
 const COIN_GIFT = "54:0"
 const MAX_SHOP_QUANTITY = 9999
+const SAFE_CURRENCY_CAP = 9007199254740990
 func _init ( library : LegacyLibrary , store : SaveStore ) -> void :
  content = library
  saves = store
@@ -70,6 +71,11 @@ func rewards_for ( id : String , hero : int , random_seed : int = 0 , quantity :
   var reward = QuestRules . reward ( content , table_id , item_id , count )
   if table_id == 1 and offer_table == 54 and lower > 0 :
    reward . quantity = lower * maxi ( 1 , upper )
+  if offer_table != SHOP_TABLE and quantity > 1 :
+   if int ( reward . quantity ) > SAFE_CURRENCY_CAP / quantity :
+    reward . quantity = SAFE_CURRENCY_CAP
+   else :
+    reward . quantity = int ( reward . quantity ) * quantity
   if int ( reward . quantity ) > 0 : result . append ( reward )
  return result
 static func grant ( next_state : Dictionary , rewards : Array , library : LegacyLibrary = null , random_seed : int = 0 ,
@@ -81,7 +87,9 @@ static func grant ( next_state : Dictionary , rewards : Array , library : Legacy
   var quantity = int ( reward . quantity )
   match str ( reward . kind ) :
    "coins" , "ingots" , "xp" :
-    next_state [ reward . kind ] = int ( next_state . get ( reward . kind , 0 ) ) + quantity
+    var current = maxi ( 0 , int ( next_state . get ( reward . kind , 0 ) ) )
+    var addition = mini ( maxi ( 0 , quantity ) , maxi ( 0 , SAFE_CURRENCY_CAP - current ) )
+    next_state [ reward . kind ] = current + addition
    "equipment" :
     for _i in quantity :
      var item = { "uid" : int ( next_state . next_item_id ) , "id" : int ( reward . item ) , "level" : 0 , "refine" : 0 , "gems" : [ ] }
@@ -112,14 +120,21 @@ func buy ( offer_id : String , transaction_id : String , preview_seed : int = -1
  var offer = _offer ( offer_id )
  if offer . is_empty ( ) : return { "ok" : false , "message" : "此商品已下架。" }
  var shop_item = int ( offer . table ) == SHOP_TABLE
- if quantity < 1 or quantity > ( MAX_SHOP_QUANTITY if shop_item else 1 ) :
+ var bulk_quantity_allowed = shop_item or offer_id == COIN_GIFT
+ if quantity < 1 or quantity > ( MAX_SHOP_QUANTITY if bulk_quantity_allowed else 1 ) :
   return { "ok" : false , "message" : "购买数量无效。" }
  if _busy :
   return { "ok" : false , "message" : "正在保存，请稍候。" }
  if int ( offer . table ) == 42 and offer_id != artifact_offer ( int ( saves . state . hero ) , int ( saves . state . level ) ) :
   return { "ok" : false , "message" : "礼包已更新，请重新打开预览。" }
- var cost = int ( offer . amount ) * quantity
- if int ( saves . state [ offer . currency ] ) < cost :
+ var unit_cost = int ( offer . amount )
+ if unit_cost < 0 or ( unit_cost > 0 and quantity > SAFE_CURRENCY_CAP / unit_cost ) :
+  return { "ok" : false , "message" : "购买数量无效。" }
+ var cost = unit_cost * quantity
+ var balance = int ( saves . state . get ( offer . currency , 0 ) )
+ if balance < 0 :
+  return { "ok" : false , "reason" : "bad_balance" , "message" : "存档货币数据异常。" }
+ if balance < cost :
   return { "ok" : false , "reason" : offer . currency , "message" : "元宝不足！" if offer . currency == "ingots" else "铜钱不足！" }
  _busy = true
  var next_state = saves . state . duplicate ( true )

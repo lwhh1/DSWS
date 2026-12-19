@@ -12,6 +12,7 @@ var _accept_caption : Label
 var _center_prompt : bool = false
 var quantity_edit : LineEdit
 var purchase_quantity : int = 0
+var grant_amount : int = 0
 var unlock_plan : Dictionary = { }
 func open ( content : LegacyLibrary , title : String , subtitle : String ) -> void :
  _build ( content , Vector2 ( 400 , 200 ) )
@@ -46,7 +47,15 @@ func open_retreat ( content : LegacyLibrary ) -> void :
 func open_success ( content : LegacyLibrary , text_id : String ) -> void :
  _build ( content , Vector2 ( 400 , 200 ) , 1 , 40 )
  body . text = "[center]" + str ( library . read_json ( "ui/strings.json" ) [ text_id ] ) + "[/center]"
-func open_shop_quantity ( content : LegacyLibrary , title : String , cost : Dictionary , units : int ) -> void :
+func open_coin_gift_intro ( content : LegacyLibrary , price : int , summary : String ) -> void :
+ _build ( content , Vector2 ( 460 , 260 ) , 2 , 20 , [ "购买" , "取消" ] )
+ add_original_backdrop ( ) . z_index = -1
+ body . size . x = 440
+ body . text = "[center][color=#ffdb96][font_size=28]铜钱礼包[/font_size][/color]\n[font_size=21]售价 %d 元宝 / 个\n%s[/font_size][/center]" % [ int ( price ) , summary ]
+ accept_button . name = "CoinGiftBuyButton"
+ cancel_button . name = "CoinGiftCancelButton"
+func open_shop_quantity ( content : LegacyLibrary , title : String , cost : Dictionary , units : int ,
+  unit_name : String = "个" , detail : String = "" , available : int = -1 ) -> void :
  _build ( content , Vector2 ( 460 , 280 ) , 2 , 20 , [ "购买" , "取消" ] )
  add_original_backdrop ( ) . z_index = -1
  body . size . x = 440
@@ -80,17 +89,111 @@ func open_shop_quantity ( content : LegacyLibrary , title : String , cost : Dict
  caption . reparent ( panel , false )
  var total = label ( 8 , "" , 22 , HORIZONTAL_ALIGNMENT_CENTER )
  total . name = "PurchaseTotal"
- total . position = Vector2 ( 12 , 137 )
- total . size = Vector2 ( 436 , 46 )
+ total . position = Vector2 ( 12 , 132 )
+ total . size = Vector2 ( 436 , 42 )
  total . reparent ( panel , false )
+ var detail_label : Label = null
+ if not detail . is_empty ( ) :
+  detail_label = label ( 8 , detail , 17 , HORIZONTAL_ALIGNMENT_CENTER )
+  detail_label . name = "PurchaseDetail"
+  detail_label . position = Vector2 ( 12 , 174 )
+  detail_label . size = Vector2 ( 436 , 28 )
+  detail_label . reparent ( panel , false )
+  detail_label . add_theme_color_override ( "font_color" , Color ( "e0e7ed" ) )
  var currency = "元宝" if cost . currency == "ingots" else "铜钱"
  var update = func ( value : String ) :
-  var quantity = value . to_int ( ) if value . is_valid_int ( ) else 0
-  purchase_quantity = quantity if quantity >= 1 and quantity <= PurchaseService . MAX_SHOP_QUANTITY else 0
+  var raw = value . strip_edges ( )
+  var quantity = raw . to_int ( ) if raw . is_valid_int ( ) else 0
+  purchase_quantity = 0
+  var in_range = quantity >= 1 and quantity <= PurchaseService . MAX_SHOP_QUANTITY
+  var total_cost = int ( cost . amount ) * quantity
+  if in_range and available < 0 and int ( available ) != -1 :
+   total . text = "存档货币数据异常。"
+  elif in_range and available >= 0 and total_cost > available :
+   total . text = "%s不足：需要 %d，当前 %d" % [ currency , total_cost , available ]
+  elif in_range :
+   purchase_quantity = quantity
+   total . text = "共 %d %s    合计 %d %s" % [ units * quantity , unit_name , total_cost , currency ]
+  else :
+   total . text = "请输入 1～%d 份" % PurchaseService . MAX_SHOP_QUANTITY
   accept_button . disabled = purchase_quantity == 0
-  total . text = "共 %d 个    合计 %d %s" % [ units * quantity , int ( cost . amount ) * quantity , currency ] if purchase_quantity > 0 else "请输入 1～%d 份" % PurchaseService . MAX_SHOP_QUANTITY
   if accept_button . disabled : _accept_caption . modulate = Color ( 0.6 , 0.6 , 0.6 )
   else : _accept_caption . modulate = Color . WHITE
+ accept_button . name = "PurchaseAcceptButton"
+ cancel_button . name = "PurchaseCancelButton"
+ quantity_edit . text_changed . connect ( update )
+ quantity_edit . text_submitted . connect ( func ( _text ) :
+  quantity_edit . release_focus ( )
+  DisplayServer . virtual_keyboard_hide ( )
+  if is_instance_valid ( accept_button ) and not accept_button . disabled : accept_button . emit_signal ( "pressed" ) )
+ quantity_edit . focus_entered . connect ( func ( ) : set_process ( true ) )
+ quantity_edit . focus_exited . connect ( func ( ) :
+  panel . position . y = ( size . y - panel . size . y ) * 0.5
+  set_process ( false ) )
+ update . call ( quantity_edit . text )
+func open_yuanbao_grant ( content : LegacyLibrary , max_amount : int = RewardBoostRules . WELFARE_YUANBAO_MAX_GRANT ,
+  current_balance : int = 0 ) -> void :
+ _build ( content , Vector2 ( 460 , 260 ) , 2 , 20 , [ "领取" , "取消" ] )
+ add_original_backdrop ( ) . z_index = -1
+ body . hide ( )
+ ProfilePageSkin . heading ( panel , "获得元宝" , Rect2 ( 30 , 13 , 400 , 51 ) , 25 )
+ quantity_edit = LineEdit . new ( )
+ quantity_edit . name = "GrantQuantity"
+ quantity_edit . position = Vector2 ( 153 , 78 )
+ quantity_edit . size = Vector2 ( 154 , 46 )
+ quantity_edit . alignment = HORIZONTAL_ALIGNMENT_CENTER
+ quantity_edit . virtual_keyboard_type = LineEdit . KEYBOARD_TYPE_NUMBER
+ quantity_edit . virtual_keyboard_enabled = true
+ quantity_edit . virtual_keyboard_show_on_focus = true
+ quantity_edit . keep_editing_on_text_submit = false
+ quantity_edit . select_all_on_focus = true
+ quantity_edit . max_length = 12
+ quantity_edit . placeholder_text = "元宝数量"
+ quantity_edit . text = "100"
+ quantity_edit . add_theme_font_override ( "font" , load ( LegacyLibrary . ROOT + "font.ttf" ) )
+ quantity_edit . add_theme_font_size_override ( "font_size" , 25 )
+ var field = StyleBoxFlat . new ( )
+ field . bg_color = Color ( "081326" )
+ field . border_color = Color ( "b68c53" )
+ field . set_border_width_all ( 2 )
+ field . set_corner_radius_all ( 5 )
+ quantity_edit . add_theme_stylebox_override ( "normal" , field )
+ panel . add_child ( quantity_edit )
+ var caption = label ( 8 , "获得元宝" , 20 , HORIZONTAL_ALIGNMENT_RIGHT )
+ caption . position = Vector2 ( 26 , 78 )
+ caption . size = Vector2 ( 112 , 46 )
+ caption . reparent ( panel , false )
+ var total = label ( 8 , "" , 22 , HORIZONTAL_ALIGNMENT_CENTER )
+ total . name = "GrantPreview"
+ total . position = Vector2 ( 12 , 132 )
+ total . size = Vector2 ( 436 , 42 )
+ total . reparent ( panel , false )
+ var detail = label ( 8 , "输入多少得多少，不限次数", 17 , HORIZONTAL_ALIGNMENT_CENTER )
+ detail . name = "GrantDetail"
+ detail . position = Vector2 ( 12 , 174 )
+ detail . size = Vector2 ( 436 , 28 )
+ detail . reparent ( panel , false )
+ detail . add_theme_color_override ( "font_color" , Color ( "e0e7ed" ) )
+ var remaining = maxi ( 0 , RewardBoostRules . WELFARE_YUANBAO_SAFE_CAP - maxi ( 0 , current_balance ) )
+ var effective_max = mini ( maxi ( 0 , max_amount ) , remaining )
+ var update = func ( value : String ) :
+  grant_amount = 0
+  if current_balance < 0 :
+   total . text = "元宝数据异常。"
+  else :
+   var parsed = RewardBoostRules . parse_welfare_yuanbao_grant ( value )
+   if not bool ( parsed . get ( "ok" , false ) ) :
+    total . text = str ( parsed . get ( "message" , "请输入正整数。" ) )
+   elif int ( parsed . amount ) > effective_max :
+    total . text = "元宝已达上限。" if remaining <= 0 else "当前最多可领取 %d 元宝。" % effective_max
+   else :
+    grant_amount = int ( parsed . amount )
+    total . text = "将获得 %d 元宝" % grant_amount
+  accept_button . disabled = grant_amount == 0
+  if accept_button . disabled : _accept_caption . modulate = Color ( 0.6 , 0.6 , 0.6 )
+  else : _accept_caption . modulate = Color . WHITE
+ accept_button . name = "YuanbaoGrantButton"
+ cancel_button . name = "YuanbaoCancelButton"
  quantity_edit . text_changed . connect ( update )
  quantity_edit . text_submitted . connect ( func ( _text ) :
   quantity_edit . release_focus ( )
@@ -214,11 +317,12 @@ func _build ( content : LegacyLibrary , dimensions : Vector2 , button_count : in
  var background = NinePatchRect . new ( )
  background . texture = load ( LegacyLibrary . UI_ART_ROOT + "hud/k.png" )
  background . size = panel . size
- var margins = background . texture . get_size ( ) / 3.0
- background . patch_margin_left = int ( margins . x )
- background . patch_margin_right = int ( margins . x )
- background . patch_margin_top = int ( margins . y )
- background . patch_margin_bottom = int ( margins . y )
+ if background . texture != null :
+  var margins = background . texture . get_size ( ) / 3.0
+  background . patch_margin_left = int ( margins . x )
+  background . patch_margin_right = int ( margins . x )
+  background . patch_margin_top = int ( margins . y )
+  background . patch_margin_bottom = int ( margins . y )
  background . mouse_filter = Control . MOUSE_FILTER_IGNORE
  panel . add_child ( background )
  body . position . x = 10
