@@ -2,9 +2,17 @@ class_name SpawnGate
 extends RefCounted
 ## Original spawn-gate runtime (spawn_runtime r8-1, 226 scenes).
 ## Pure logic: CombatArena owns the fighters and applies the events returned by evaluate().
-## Rules implemented (Round 8 + Round 10 rulings; Round 13 owner-gate rollback):
+## Rules implemented (Round 8 + Round 10 rulings; Round 13 owner-gate rollback; Round 14 CF relay chain):
 ##  A. each real CF: one-time trigger when hero point is inside its box (rec15=0)
 ##     or the real camera viewport rect intersects its box (rec15=1); both edges inclusive.
+##     Round 14: CF relay chain (raw[23]=attr23 / +0x3c0). Only the chain head(s) start
+##     ARMED (+0x3a4=1); a CF may only be triggered by geometry when armed. When a CF closes,
+##     checkFieldClosed arms its next_cf (+0x3c0 successor +0x3a4=1); the successor still must
+##     satisfy its own rec15 geometry on a later tick to trigger (+0x3a5). In production the
+##     unique head equals hero.raw[19] (115/115 multi-CF rooms); single-CF rooms are their own
+##     head. If next_cf data is absent (legacy synthetic scenes) the gate fails open to the
+##     Round 13 all-CF-armed baseline. cf_hero_owner_gate stays default OFF: head=owner already
+##     gives wave 1 its owner semantics without permanently suppressing relayed successors.
 ##     Round 10's owner gate (hero a0.raw[19] == CF actor_index) is kept behind an explicit
 ##     switch but defaults OFF (r8-1 data-contract baseline): multi-CF rooms rely on every CF
 ##     group's geometry/chain to spawn waves 2/3/4. Set true only for explicit comparison.
@@ -22,7 +30,8 @@ extends RefCounted
 ##              and does not hide again when the target heals above the threshold.
 ##     runtime_override hidden_orphan / dead_hidden stay hidden by default (orphan switches off).
 ##  C. each CF closes when triggered, every linked child is dead, not yet closed and ui not busy;
-##     closing releases its "ok" slots (kind44 exit doors).
+##     closing releases its "ok" slots (kind44 exit doors) and arms next_cf (idempotent; an
+##     already-closed ring target is a no-op, never revives children or releases slots again).
 ##  D. alive count is the number of non-dead linked children (equivalent to the engine's
 ##     alive_count counter, recomputed instead of incremented so snapshots restore cleanly).
 ##  E. PLAYABLE-ONLY entry grace (Round 11; NOT original faithful): after a room loads, CF
@@ -41,6 +50,8 @@ const LEGACY_SNAPSHOT_VERSION := 1
 ## defaulted this ON, which permanently suppressed non-owner CF groups in multi-CF rooms
 ## (later chapters, tower) so only wave 1 spawned. Explicit true remains for A/B comparison.
 const CF_HERO_OWNER_GATE_DEFAULT := false
+## Round 14: CF raw[23] relay chain (armed +0x3a4 -> geometry trigger +0x3a5).
+const CF_RELAY_CHAIN_DEFAULT := true
 const MODE2_REHIDE_ON_LEAVE_DEFAULT := false
 ## Round 11 playable entry grace (NOT original): while the hero is closer than this many px
 ## to the room entry anchor, CF triggering (rec15=0 point and rec15=1 camera alike) is suspended.
@@ -52,6 +63,7 @@ const SPECIAL_KINDS := ["money", "god_fight", "boss_rush"]
 
 var scene_id: int = -1
 var cf_hero_owner_gate: bool = CF_HERO_OWNER_GATE_DEFAULT
+var cf_relay_chain: bool = CF_RELAY_CHAIN_DEFAULT
 var hero_owner_index: int = -1
 var mode2_rehide_on_leave: bool = MODE2_REHIDE_ON_LEAVE_DEFAULT
 ## Round 11 entry grace (playable default; set 0.0 for original faithful behaviour).
@@ -65,6 +77,11 @@ var _enemies: Dictionary = {}
 var _enemy_boxes: Dictionary = {}
 var _cf_of_exit: Dictionary = {}
 var _exit_cfs: Dictionary = {}
+var _has_chain_data: bool = false
+var _next_cf: Dictionary = {}
+var _heads: Dictionary = {}
+var _armed: Dictionary = {}
+var _relay_armed: Dictionary = {}
 var _triggered: Dictionary = {}
 var _closed: Dictionary = {}
 var _released: Dictionary = {}
@@ -166,6 +183,9 @@ func setup(runtime_scene: Dictionary, owner_index: int = -1) -> void:
 	_enemy_boxes.clear()
 	_cf_of_exit.clear()
 	_exit_cfs.clear()
+	_next_cf.clear()
+	_heads.clear()
+	_has_chain_data = false
 	_reset_runtime_state()
 	for cf in runtime_scene.get("cfs", []):
 		var cf_id := int(cf.get("actor_index", -1))
@@ -192,6 +212,27 @@ func setup(runtime_scene: Dictionary, owner_index: int = -1) -> void:
 		}
 		_cfs[cf_id] = record
 		_cf_ids.append(cf_id)
+		if cf.has("next_cf") and _is_whole_number(cf.get("next_cf")):
+			_has_chain_data = true
+			_next_cf[cf_id] = int(cf.get("next_cf"))
+	for cf_id in _cf_ids:
+		if not _next_cf.has(cf_id):
+			_next_cf[cf_id] = -1
+		var next_id := int(_next_cf[cf_id])
+		if next_id == cf_id or not _cfs.has(next_id):
+			_next_cf[cf_id] = -1
+	var pointed: Dictionary = {}
+	for cf_id in _cf_ids:
+		var next_id := int(_next_cf[cf_id])
+		if next_id >= 0:
+			pointed[next_id] = true
+	for cf_id in _cf_ids:
+		if not pointed.has(cf_id):
+			_heads[cf_id] = true
+	if _heads.is_empty():
+		# Pure cycle / broken chain: fail open to every CF armed.
+		for cf_id in _cf_ids:
+			_heads[cf_id] = true
 	for enemy in runtime_scene.get("enemies", []):
 		var actor_index := int(enemy.get("actor_index", -1))
 		_enemies[actor_index] = enemy
@@ -200,6 +241,7 @@ func setup(runtime_scene: Dictionary, owner_index: int = -1) -> void:
 			var parent_id := int(enemy.get("parent_actor"))
 			if _cfs.has(parent_id):
 				_cfs[parent_id].children.append(actor_index)
+	_chain_rebuild_armed()
 
 
 func _reset_runtime_state() -> void:
@@ -209,6 +251,42 @@ func _reset_runtime_state() -> void:
 	_last_visibility.clear()
 	_mode3_latched.clear()
 	_mode2_latched.clear()
+	_armed.clear()
+	_relay_armed.clear()
+
+
+## Round 14: compute the +0x3a4 armed set. Head(s) are armed from room load; each closed CF
+## arms its next_cf (relay). Missing chain data fails open to every CF armed (Round 13 base).
+func _chain_rebuild_armed() -> void:
+	_armed.clear()
+	_relay_armed.clear()
+	if not (cf_relay_chain and _has_chain_data):
+		for cf_id in _cf_ids:
+			_armed[cf_id] = true
+		return
+	for head in _heads:
+		_armed[head] = true
+	for cf_id in _closed:
+		var next_id := int(_next_cf.get(cf_id, -1))
+		if next_id >= 0 and _cfs.has(next_id) and not _closed.has(next_id):
+			_armed[next_id] = true
+			_relay_armed[next_id] = true
+
+
+func is_armed(cf_id: int) -> bool:
+	return _armed.has(cf_id)
+
+
+func chain_head_ids() -> Array[int]:
+	var out: Array[int] = []
+	for cf_id in _cf_ids:
+		if _heads.has(cf_id):
+			out.append(cf_id)
+	return out
+
+
+func next_cf_of(cf_id: int) -> int:
+	return int(_next_cf.get(cf_id, -1))
 
 
 static func default_snapshot() -> Dictionary:
@@ -228,6 +306,12 @@ func set_hero_owner_index(owner_index: int) -> void:
 
 func set_cf_hero_owner_gate(enabled: bool) -> void:
 	cf_hero_owner_gate = enabled
+
+
+## Round 14 diagnostic switch: false restores the Round 13 all-CF-armed baseline.
+func set_cf_relay_chain(enabled: bool) -> void:
+	cf_relay_chain = enabled
+	_chain_rebuild_armed()
 
 
 func set_mode2_rehide_on_leave(enabled: bool) -> void:
@@ -406,8 +490,10 @@ func evaluate(hero_point: Vector2, camera_rect: Rect2, hp_by_actor: Dictionary, 
 		for cf_id in _cf_ids:
 			if _triggered.has(cf_id):
 				continue
+			if not _armed.has(cf_id):
+				continue
 			var cf: Dictionary = _cfs[cf_id]
-			if cf_hero_owner_gate and int(cf.get("owner_index", -1)) != hero_owner_index:
+			if cf_hero_owner_gate and int(cf.get("owner_index", -1)) != hero_owner_index and not _relay_armed.has(cf_id):
 				continue
 			var rec15 := int(cf["rec15"])
 			var hit := false
@@ -463,6 +549,11 @@ func evaluate(hero_point: Vector2, camera_rect: Rect2, hp_by_actor: Dictionary, 
 			if not _released.has(target):
 				_released[target] = true
 				newly_released.append(target)
+		if cf_relay_chain and _has_chain_data:
+			var next_id := int(_next_cf.get(cf_id, -1))
+			if next_id >= 0 and _cfs.has(next_id) and not _closed.has(next_id):
+				_armed[next_id] = true
+				_relay_armed[next_id] = true
 	return {
 		"show": show,
 		"hide": hide,
@@ -578,6 +669,8 @@ func restore_state(saved: Variant) -> bool:
 	for cf_id in _closed:
 		for target: int in _cfs[cf_id]["slots"]:
 			_released[target] = true
+	# Round 14: snapshot stays v5 (no new persisted field); derive armed + relay state.
+	_chain_rebuild_armed()
 	if version == SNAPSHOT_VERSION or version == LEGACY_V4_SNAPSHOT_VERSION:
 		for raw in saved.get("mode3_latched", []):
 			if _is_whole_number(raw) and _is_latchable_mode3(int(raw)):

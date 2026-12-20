@@ -182,18 +182,18 @@ func _init() -> void:
 	arena20.hero.position = Vector2(5000, 5000)
 	arena20.camera_center = Vector2(5000, 5000)
 	arena20.tick(Vector2.ZERO)
-	check("R13 s20 initial far: no CF triggered, a5/a23 hidden", not arena20.spawn_gate.is_triggered(29) and not arena20.spawn_gate.is_triggered(8) and not arena20.spawn_gate.is_triggered(22) and not a20_5.visible and not a20_23.visible)
-	# hero inside CF8 box center (784,385), camera far: CF8/CF22 trigger; their mode1 children show as later waves
+	check("R14 s20 initial far: only head CF29 armed, no CF triggered, a5/a23 hidden", arena20.spawn_gate.chain_head_ids() == [29] and arena20.spawn_gate.is_armed(29) and not arena20.spawn_gate.is_armed(22) and not arena20.spawn_gate.is_armed(8) and not arena20.spawn_gate.is_triggered(29) and not arena20.spawn_gate.is_triggered(8) and not arena20.spawn_gate.is_triggered(22) and not a20_5.visible and not a20_23.visible)
+	# hero inside CF8 box center (784,385), camera far: CF8/CF22 are unarmed successors, nothing fires
 	arena20.hero.position = Vector2(784, 385)
 	arena20.camera_center = Vector2(5000, 5000)
 	arena20.tick(Vector2.ZERO)
-	check("R13 s20 default gate=false: hero inside CF8 box triggers CF8/CF22 and shows a5/a23", arena20.spawn_gate.is_triggered(8) and arena20.spawn_gate.is_triggered(22) and a20_5.visible and a20_23.visible)
-	# hero far, camera in CF29 box: CF29 triggers too; a27/a28 visible while a5/a23 stay visible
+	check("R14 s20 hero inside CF8 box: unarmed CF8/CF22 do NOT trigger, a5/a23 hidden", not arena20.spawn_gate.is_triggered(8) and not arena20.spawn_gate.is_triggered(22) and not arena20.spawn_gate.is_triggered(29) and not a20_5.visible and not a20_23.visible)
+	# hero far, camera in CF29 box: only head CF29 triggers; a27/a28 visible, later groups hidden
 	arena20.hero.position = Vector2(5000, 5000)
 	arena20.camera_center = Vector2(500, 300)
 	arena20.tick(Vector2.ZERO)
-	check("R13 s20 default gate=false: CF29 camera trigger fires", arena20.spawn_gate.is_triggered(29) and arena20.spawn_gate.is_triggered(8) and arena20.spawn_gate.is_triggered(22))
-	check("R13 s20 default gate=false: a27/a28 visible and CF8/22 children remain visible", a20_27.visible and a20_28.visible and not a20_27.waiting_for_activation and a20_5.visible and a20_23.visible)
+	check("R14 s20 head CF29 camera trigger fires; CF8/22 remain untriggered", arena20.spawn_gate.is_triggered(29) and not arena20.spawn_gate.is_triggered(8) and not arena20.spawn_gate.is_triggered(22))
+	check("R14 s20 a27/a28 visible; unarmed CF8/22 children a5/a23 stay hidden", a20_27.visible and a20_28.visible and not a20_27.waiting_for_activation and not a20_5.visible and not a20_23.visible)
 	arena20.queue_free()
 	# explicit owner gate ON stays available for comparison/debug only
 	var arena20on := CombatArena.new()
@@ -332,7 +332,7 @@ func _init() -> void:
 	arenaR11.hero.position = ew20_r11 + Vector2(96, 0)
 	arenaR11.camera_center = arenaR11.hero.position
 	arenaR11.tick(Vector2.ZERO)
-	check("R13/R11 s20 96px: armed, CF8/22/29 trigger, a27/a28 and a5 visible", arenaR11.spawn_gate.is_entry_armed() and arenaR11.spawn_gate.is_triggered(29) and arenaR11.spawn_gate.is_triggered(8) and arenaR11.spawn_gate.is_triggered(22) and r11_27.visible and r11_28.visible and not r11_27.waiting_for_activation and not r11_28.waiting_for_activation and r11_5.visible)
+	check("R14/R11 s20 96px: armed, only head CF29 triggers, a27/a28 visible, unarmed CF8/22 and a5 hidden", arenaR11.spawn_gate.is_entry_armed() and arenaR11.spawn_gate.is_triggered(29) and not arenaR11.spawn_gate.is_triggered(22) and not arenaR11.spawn_gate.is_triggered(8) and r11_27.visible and r11_28.visible and not r11_27.waiting_for_activation and not r11_28.waiting_for_activation and not r11_5.visible)
 	# re-enter same room: new gate resets entry anchor and suspension
 	arenaR11.load_room(lib, 20, state, ew20_r11)
 	check("R11 reload/re-enter resets entry gate to suspended", arenaR11.spawn_gate != null and not arenaR11.spawn_gate.is_entry_armed() and not arenaR11.spawn_gate.is_triggered(29))
@@ -421,44 +421,58 @@ func _init() -> void:
 	arenaR12.camera_center = arenaR12.hero.position
 	arenaR12.tick(Vector2.ZERO)
 	check("R13 s20 frame0: entry suspended, all CF untriggered, remaining 20", not gateR12.is_entry_armed() and not gateR12.is_triggered(8) and not gateR12.is_triggered(29) and arenaR12.remaining == 20)
-	# move 96 px -> CF8/22/29 trigger; first wave (mode1) of every group shows
+	# move 96 px -> only head CF29 triggers; unarmed successors CF22/CF8 stay hidden
 	arenaR12.hero.position = ew20_r11 + Vector2(96, 0)
 	arenaR12.camera_center = arenaR12.hero.position
 	arenaR12.tick(Vector2.ZERO)
-	check("R13 s20 96px: armed, CF8/22/29 triggered, first wave a5/a23/a27/a28 visible", gateR12.is_entry_armed() and gateR12.is_triggered(8) and gateR12.is_triggered(22) and gateR12.is_triggered(29) and enemy_by_actor(arenaR12, 5).visible and enemy_by_actor(arenaR12, 23).visible and enemy_by_actor(arenaR12, 27).visible and enemy_by_actor(arenaR12, 28).visible)
+	check("R14 s20 96px: only head CF29 triggers; a27/a28 visible; unarmed CF22/CF8 and a5/a23 hidden", gateR12.is_entry_armed() and gateR12.is_triggered(29) and not gateR12.is_triggered(22) and not gateR12.is_triggered(8) and not gateR12.is_armed(8) and enemy_by_actor(arenaR12, 27).visible and enemy_by_actor(arenaR12, 28).visible and not enemy_by_actor(arenaR12, 23).visible and not enemy_by_actor(arenaR12, 5).visible)
 	# CF29 mode3 chain: 27/28 dead -> 30/31 -> 32/33; remaining must drop by 2 each wave
 	kill_and_tick(arenaR12, 27)
 	kill_and_tick(arenaR12, 28)
 	var r13_30 := enemy_by_actor(arenaR12, 30)
 	var r13_31 := enemy_by_actor(arenaR12, 31)
-	check("R13 s20 CF29 after 27/28 dead: a30/a31 show, remaining 18", r13_30 != null and r13_30.visible and r13_31 != null and r13_31.visible and arenaR12.remaining == 18, "remaining=%d" % arenaR12.remaining)
+	check("R14 s20 CF29 after 27/28 dead: a30/a31 show, remaining 18", r13_30 != null and r13_30.visible and r13_31 != null and r13_31.visible and arenaR12.remaining == 18, "remaining=%d" % arenaR12.remaining)
 	kill_and_tick(arenaR12, 30)
 	kill_and_tick(arenaR12, 31)
 	var r13_32 := enemy_by_actor(arenaR12, 32)
 	var r13_33 := enemy_by_actor(arenaR12, 33)
-	check("R13 s20 CF29 after 30/31 dead: a32/a33 show, remaining 16", r13_32 != null and r13_32.visible and r13_33 != null and r13_33.visible and arenaR12.remaining == 16, "remaining=%d" % arenaR12.remaining)
+	check("R14 s20 CF29 after 30/31 dead: a32/a33 show, remaining 16", r13_32 != null and r13_32.visible and r13_33 != null and r13_33.visible and arenaR12.remaining == 16, "remaining=%d" % arenaR12.remaining)
 	kill_and_tick(arenaR12, 32)
 	kill_and_tick(arenaR12, 33)
-	check("R13 s20 CF29 chain dead only: remaining 14, NOT cleared, CF29 closed, exit 17 still gated", arenaR12.remaining == 14 and not arenaR12.cleared and not arenaR12.exits_available() and gateR12.is_closed(29) and not gateR12.is_exit_released(17) and not arenaR12._exit_released(arenaR12.exits[0]), "remaining=%d cleared=%s" % [arenaR12.remaining, str(arenaR12.cleared)])
-	# CF8/22 mode1 dead -> their mode3 children show
-	for aid in [5, 6, 7, 9, 23, 24]:
+	check("R14 s20 CF29 chain dead: CF29 closes and arms CF22, remaining 14, NOT cleared, exit17 still gated", arenaR12.remaining == 14 and not arenaR12.cleared and not arenaR12.exits_available() and gateR12.is_closed(29) and gateR12.is_armed(22) and not gateR12.is_triggered(22) and not gateR12.is_exit_released(17) and not arenaR12._exit_released(arenaR12.exits[0]), "remaining=%d cleared=%s" % [arenaR12.remaining, str(arenaR12.cleared)])
+	# Next tick: armed CF22 triggers by hero point (inside its box); its mode1 a23/a24 show, CF8 still unarmed
+	arenaR12.tick(Vector2.ZERO)
+	check("R14 s20 armed CF22 triggers next tick; a23/a24 visible, a5 hidden, CF8 still unarmed", gateR12.is_triggered(22) and not gateR12.is_armed(8) and not gateR12.is_triggered(8) and enemy_by_actor(arenaR12, 23).visible and enemy_by_actor(arenaR12, 24).visible and not enemy_by_actor(arenaR12, 5).visible)
+	for aid in [23, 24]:
 		kill_and_tick(arenaR12, aid)
-	var r13_cf8_22_children := [3, 4, 18, 19, 25, 26, 34, 35]
+	var r13_cf22_children := [25, 26, 34, 35]
 	var r13_all_shown := true
-	for aid in r13_cf8_22_children:
+	for aid in r13_cf22_children:
 		var hf2 := enemy_by_actor(arenaR12, aid)
 		if hf2 == null or not hf2.visible or hf2.waiting_for_activation:
 			r13_all_shown = false
-	check("R13 s20 CF8/CF22 after mode1 dead: mode3 children a3/a4/a18/a19/a25/a26/a34/a35 show", r13_all_shown)
-	check("R13 s20 after killing 12: remaining 8, still not cleared while CF8/22 children alive", arenaR12.remaining == 8 and not arenaR12.cleared and not gateR12.is_closed(8) and not gateR12.is_closed(22) and not gateR12.is_exit_released(17), "remaining=%d" % arenaR12.remaining)
-	# kill CF22 regular children first: CF22 closes, but bosses 3/18 still alive -> remaining 4, not cleared, exit17 still gated by CF8
-	for aid in [25, 26, 34, 35]:
+	check("R14 s20 CF22 after mode1 a23/a24 dead: mode3 a25/a26/a34/a35 show", r13_all_shown)
+	check("R14 s20 CF22 remains open while mode3 children alive; CF8 not yet armed, remaining 12", arenaR12.remaining == 12 and not arenaR12.cleared and not gateR12.is_closed(22) and not gateR12.is_armed(8) and not gateR12.is_exit_released(17), "remaining=%d" % arenaR12.remaining)
+	for aid in r13_cf22_children:
 		kill_and_tick(arenaR12, aid)
-	check("R13 s20 CF22 children dead: CF22 closed, remaining 4, still not cleared, exit17 still gated", gateR12.is_closed(22) and arenaR12.remaining == 4 and not arenaR12.cleared and not gateR12.is_exit_released(17) and not arenaR12.exits_available(), "remaining=%d" % arenaR12.remaining)
+	check("R14 s20 CF22 children dead: CF22 closed and arms CF8, remaining 8, not cleared, exit17 still gated", gateR12.is_closed(22) and gateR12.is_armed(8) and not gateR12.is_triggered(8) and arenaR12.remaining == 8 and not arenaR12.cleared and not gateR12.is_exit_released(17) and not arenaR12.exits_available(), "remaining=%d" % arenaR12.remaining)
+	# Next tick: armed CF8 triggers by hero point; its mode1 a5/a6/a7/a9 show, mode3 a3/a4/a18/a19 still hidden
+	arenaR12.tick(Vector2.ZERO)
+	check("R14 s20 armed CF8 triggers next tick: a5/a6/a7/a9 visible; mode3 children hidden while targets alive", gateR12.is_triggered(8) and enemy_by_actor(arenaR12, 5).visible and enemy_by_actor(arenaR12, 6).visible and enemy_by_actor(arenaR12, 7).visible and enemy_by_actor(arenaR12, 9).visible and not enemy_by_actor(arenaR12, 3).visible and not enemy_by_actor(arenaR12, 18).visible)
+	for aid in [5, 6, 7, 9]:
+		kill_and_tick(arenaR12, aid)
+	var r13_cf8_children := [3, 4, 18, 19]
+	var r13_cf8_ok := true
+	for aid in r13_cf8_children:
+		var hf3 := enemy_by_actor(arenaR12, aid)
+		if hf3 == null or not hf3.visible or hf3.waiting_for_activation:
+			r13_cf8_ok = false
+	check("R14 s20 CF8 after mode1 dead: mode3 a3/a4/a18/a19 show; remaining 4, not cleared, CF8 open, exit gated", r13_cf8_ok and arenaR12.remaining == 4 and not arenaR12.cleared and not gateR12.is_closed(8) and not gateR12.is_exit_released(17) and not arenaR12.exits_available(), "remaining=%d" % arenaR12.remaining)
+	check("R14 s20 visible-wave bosses 3/18 registered as live bosses", arenaR12._bosses_remaining == 2 and arenaR12._has_live_boss(), "bosses_rem=%d" % arenaR12._bosses_remaining)
 	# kill CF8 children (including bosses 3/18) -> CF8 closes and releases exit17; all bosses dead -> cleared
-	for aid in [3, 4, 18, 19]:
+	for aid in r13_cf8_children:
 		kill_and_tick(arenaR12, aid)
-	check("R13 s20 all 20 killed: remaining 0, cleared true, CF8 closed, exits available and exit17 visible", arenaR12.remaining == 0 and arenaR12.cleared and gateR12.is_closed(8) and arenaR12.exits_available() and arenaR12._exit_released(arenaR12.exits[0]) and arenaR12.exits[0].art != null and arenaR12.exits[0].art.visible and not arenaR12._has_live_boss(), "remaining=%d cleared=%s" % [arenaR12.remaining, str(arenaR12.cleared)])
+	check("R14 s20 all 20 killed: remaining 0, cleared true, CF8 closed, exits available and exit17 visible", arenaR12.remaining == 0 and arenaR12.cleared and gateR12.is_closed(8) and arenaR12.exits_available() and arenaR12._exit_released(arenaR12.exits[0]) and arenaR12.exits[0].art != null and arenaR12.exits[0].art.visible and not arenaR12._has_live_boss(), "remaining=%d cleared=%s" % [arenaR12.remaining, str(arenaR12.cleared)])
 	# snapshot + validator roundtrip for fully cleared room
 	var snap_r13: Dictionary = arenaR12.snapshot()
 	var sv_r13 = SaveValidator.new(lib)

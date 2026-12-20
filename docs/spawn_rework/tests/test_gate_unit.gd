@@ -339,14 +339,13 @@ func _init() -> void:
 		if int(c["actor_index"]) == 8: cf8_box = c["box"]
 		if int(c["actor_index"]) == 29: cf29_box = c["box"]
 	var cf8_center := Vector2((float(cf8_box[0]) + float(cf8_box[2])) * 0.5, (float(cf8_box[1]) + float(cf8_box[3])) * 0.5)
+	check("R14 s20 chain head is owner CF29; CF22/CF8 start unarmed", g20.chain_head_ids() == [29] and g20.is_armed(29) and not g20.is_armed(22) and not g20.is_armed(8) and g20.next_cf_of(29) == 22 and g20.next_cf_of(22) == 8 and g20.next_cf_of(8) == -1)
 	ev = g20.evaluate(cf8_center, Rect2(-5000, -5000, 1280, 720), hp20a, dead20a, false)
-	check("R13 s20 default gate=false: CF8/CF22 trigger by hero point", g20.is_triggered(8) and g20.is_triggered(22), str(ev))
-	check("R13 s20 default gate=false: CF8/CF22 mode1 children show as wave 2", ev.show.has(5) and ev.show.has(6) and ev.show.has(7) and ev.show.has(9) and ev.show.has(23) and ev.show.has(24), str(ev.show))
+	check("R14 s20 unarmed CF8/CF22 do NOT trigger by hero point", not g20.is_triggered(8) and not g20.is_triggered(22), str(ev))
+	check("R14 s20 unarmed CF8/CF22 children stay hidden", not ev.show.has(5) and not ev.show.has(23), str(ev.show))
 	ev = g20.evaluate(Vector2(5000, 5000), Rect2(100, 40, 1280, 720), hp20a, dead20a, false)
-	check("R13 s20 default gate=false: CF29 also triggers by camera rect", g20.is_triggered(29))
-	check("R13 s20 default gate=false: CF29 mode1 a27/a28 show same frame", ev.show.has(27) and ev.show.has(28), str(ev.show))
-	check("R13 s20 default gate=false: every CF group remains triggered", g20.is_triggered(8) and g20.is_triggered(22) and g20.is_triggered(29))
-	check("R13 s20 default gate=false: CF8/22 mode1 children stay visible", bool(g20._last_visibility.get(5, false)) and bool(g20._last_visibility.get(23, false)))
+	check("R14 s20 head CF29 triggers by camera rect", g20.is_triggered(29))
+	check("R14 s20 CF29 mode1 a27/a28 show same frame; later groups hidden", ev.show.has(27) and ev.show.has(28) and not g20.is_triggered(8) and not g20.is_triggered(22) and not ev.show.has(5) and not ev.show.has(23), str(ev.show))
 	# explicit opt-in owner gate (comparison/debug only): non-owner CFs still never trigger
 	var g20_on := SpawnGate.new()
 	g20_on.setup(index[20], owner_index_for(lib, 20))
@@ -361,8 +360,8 @@ func _init() -> void:
 	g20b.setup(index[20], owner_index_for(lib, 20))
 	g20b.set_cf_hero_owner_gate(false)
 	ev = g20b.evaluate(cf8_center, Rect2(-5000, -5000, 1280, 720), hp20a, dead20a, false)
-	check("s20 baseline gate=false: non-owner CF8 triggers by hero point", g20b.is_triggered(8))
-	check("s20 baseline gate=false: CF8 mode1 children show", ev.show.has(5) and ev.show.has(6) and ev.show.has(7) and ev.show.has(9), str(ev.show))
+	check("R14 s20 baseline gate=false: unarmed CF8 stays untriggered by hero point", not g20b.is_triggered(8) and not g20b.is_triggered(22))
+	check("R14 s20 baseline gate=false: CF8 mode1 children stay hidden before relay", not ev.show.has(5) and not ev.show.has(23), str(ev.show))
 
 	# ---- s210 owner CF1 (mode2 a4/a5 + mode1 a6/a7) vs non-owner CF15 (mode1 a11-13 + mode3 a14)
 	var g210 := SpawnGate.new()
@@ -373,14 +372,26 @@ func _init() -> void:
 	ev = g210.evaluate(Vector2(419, 500), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
 	check("R13 s210 default gate=false: CF1 triggers and mode2 a4/a5 show + latch", g210.is_triggered(1) and ev.show.has(4) and ev.show.has(5) and g210._mode2_latched.has(4) and g210._mode2_latched.has(5), str(ev.show))
 	check("R13 s210 default gate=false: CF1 mode1 a6/a7 show same frame", ev.show.has(6) and ev.show.has(7), str(ev.show))
-	check("R13 s210 default gate=false: CF15 also triggers and shows a11-13 as later wave", g210.is_triggered(15) and ev.show.has(11) and ev.show.has(12) and ev.show.has(13), str(ev.show))
+	check("R14 s210 CF15 is unarmed next_cf; does not trigger/show with CF1", not g210.is_triggered(15) and not ev.show.has(11) and not ev.show.has(12) and not ev.show.has(13), str(ev.show))
 	ev = g210.evaluate(Vector2(1000, 500), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
 	check("s210 mode2 a4/a5 stay visible after leaving their boxes", ev.hide.is_empty() and bool(g210._last_visibility.get(4, false)) and bool(g210._last_visibility.get(5, false)), str(ev.hide))
 	var g210b := SpawnGate.new()
 	g210b.setup(index[210], owner_index_for(lib, 210))
 	g210b.set_cf_hero_owner_gate(false)
 	ev = g210b.evaluate(Vector2(500, -30), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
-	check("s210 baseline gate=false: only non-owner CF15 in its box triggers a11-13", g210b.is_triggered(15) and not g210b.is_triggered(1) and ev.show.has(11) and ev.show.has(12) and ev.show.has(13), str(ev.show))
+	check("R14 s210 unarmed CF15 does not trigger before CF1 closes", not g210b.is_triggered(15) and not g210b.is_triggered(1) and not ev.show.has(11), str(ev.show))
+	# Trigger head CF1 from a point that is inside CF1 (but outside CF15), then clear it.
+	ev = g210b.evaluate(Vector2(419, 500), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
+	check("R14 s210 head CF1 triggers from inside its box", g210b.is_triggered(1) and not g210b.is_triggered(15), str(ev.show))
+	for child in [4, 5, 6, 7]:
+		dead210[child] = true
+		hp210[child] = 0
+	ev = g210b.evaluate(Vector2(500, -30), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
+	check("R14 s210 CF1 closes and arms successor CF15; same evaluate A ran before close, so CF15 not triggered yet", g210b.is_closed(1) and g210b.is_armed(15) and not g210b.is_triggered(15), str(ev))
+	ev = g210b.evaluate(Vector2(100, 450), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
+	check("R14 s210 hero outside CF15 box -> armed successor stays untriggered", not g210b.is_triggered(15), str(ev.show))
+	ev = g210b.evaluate(Vector2(500, -30), Rect2(-5000, -5000, 1280, 720), hp210, dead210, false)
+	check("R14 s210 armed CF15 triggers at hero point inside its box and shows a11-13", g210b.is_triggered(15) and ev.show.has(11) and ev.show.has(12) and ev.show.has(13), str(ev.show))
 
 	# ---- s342 owner CF20 mode2 a24; non-owner empty CF26 (slot->a21 kind44) must not arm
 	var g342 := SpawnGate.new()
@@ -390,9 +401,18 @@ func _init() -> void:
 	var dead342: Dictionary = st342["dead"]
 	ev = g342.evaluate(Vector2(200, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
 	check("R13 s342 default gate=false: CF20 triggers and mode2 a24 shows + latches", g342.is_triggered(20) and ev.show.has(24) and g342._mode2_latched.has(24), str(ev.show))
-	check("R13 s342 default gate=false: empty CF26 triggers, closes immediately and releases exit a21", g342.is_triggered(26) and g342.is_closed(26) and g342.is_exit_released(21), str(ev))
+	check("R14 s342 CF26 is unarmed successor; stays untriggered/hidden while CF20 alive", not g342.is_armed(26) and not g342.is_triggered(26) and not g342.is_closed(26) and not g342.is_exit_released(21), str(ev))
 	ev = g342.evaluate(Vector2(1000, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
-	check("s342 mode2 a24 stays visible after leaving its box", ev.hide.is_empty() and bool(g342._last_visibility.get(24, false)), str(ev.hide))
+	check("s342 mode2 a24 latched: stays visible after leaving its box (no hide)", ev.hide.is_empty() and bool(g342._last_visibility.get(24, false)), str(ev.hide))
+	for child342 in [22, 23, 24, 25, 27, 28, 29, 30, 32]:
+		dead342[child342] = true
+		hp342[child342] = 0
+	ev = g342.evaluate(Vector2(200, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
+	check("R14 s342 CF20 closes and arms CF26", g342.is_closed(20) and g342.is_armed(26) and not g342.is_triggered(26), str(ev))
+	ev = g342.evaluate(Vector2(200, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
+	check("R14 s342 armed empty CF26 triggers, closes immediately and releases exit a21", g342.is_triggered(26) and g342.is_closed(26) and g342.is_exit_released(21), str(ev))
+	ev = g342.evaluate(Vector2(1000, 450), Rect2(-5000, -5000, 1280, 720), hp342, dead342, false)
+	check("s342 CF20 children dead incl a24: no hide emitted for dead latched mode2", ev.hide.is_empty() and not bool(g342._last_visibility.get(24, false)), str(ev.hide))
 
 	# ---- hidden orphan priority: s90/a5 never latches/show even under parent CF; mode2 latch isolation
 	var g90c := SpawnGate.new()
@@ -610,7 +630,7 @@ func _init() -> void:
 	ev = g20off.evaluate(ew20, Rect2(ew20 - Vector2(640, 360), Vector2(1280, 720)), hp20, dead20, false)
 	check("R11 gate=false entry frame0 suspended (no CF8/22/29)", not g20off.is_entry_armed() and not g20off.is_triggered(8) and not g20off.is_triggered(22) and not g20off.is_triggered(29), str(ev.show))
 	ev = g20off.evaluate(p96_20, Rect2(p96_20 - Vector2(640, 360), Vector2(1280, 720)), hp20, dead20, false)
-	check("R11 gate=false after 96px non-owner CF8/22 trigger by point", g20off.is_entry_armed() and g20off.is_triggered(8) and g20off.is_triggered(22) and bool(g20off._last_visibility.get(5, false)), str(ev.show))
+	check("R14 after 96px only head CF29 triggers; unarmed CF22/8 stay hidden", g20off.is_entry_armed() and g20off.is_triggered(29) and not g20off.is_triggered(22) and not g20off.is_triggered(8) and not g20off._last_visibility.get(5, false) and bool(g20off._last_visibility.get(27, false)), str(ev.show))
 	# mode5 unaffected by entry grace (s14 entry 256,544; mode5 a16 always visible)
 	var ew14 := Vector2(256, 544)
 	var st14r11 := hp_dead_for(index[14])
@@ -636,7 +656,7 @@ func _init() -> void:
 	g342x.setup(index[342], owner_index_for(lib, 342))
 	var st342x := hp_dead_for(index[342])
 	var ev342x := g342x.evaluate(Vector2(200, 450), Rect2(-5000, -5000, 1280, 720), st342x["hp"], st342x["dead"], false)
-	check("R13 s342 empty CF26 triggers via geometry, closes and releases exit21", g342x.is_triggered(26) and g342x.is_closed(26) and g342x.is_exit_released(21), str(ev342x))
+	check("R14 s342 unarmed CF26 stays untriggered/gated while owner CF20 alive", not g342x.is_triggered(26) and not g342x.is_closed(26) and not g342x.is_exit_released(21), str(ev342x))
 	# s75 exit14 is shared by CF1 and CF16: stays gated until one of them actually closes
 	var g75x := SpawnGate.new()
 	g75x.setup(index[75], owner_index_for(lib, 75))
@@ -650,6 +670,84 @@ func _init() -> void:
 	g342onx.setup(index[342], owner_index_for(lib, 342))
 	g342onx.set_cf_hero_owner_gate(true)
 	check("R13 explicit owner gate ON: s342 exit21 not auto-released without trigger/close", g342onx.is_cf_owner_blocked(26) and not g342onx.is_exit_released(21) and not g342onx.is_triggered(26) and not g342onx.is_closed(26))
+
+	# ---- Round 14: CF relay chain unit cases (s111 1->8->9, s148 8->7->6->4, s157 7->6->5->1, s158 ring, s302 door link)
+	var g111 := SpawnGate.new()
+	g111.setup(index[111], owner_index_for(lib, 111))
+	check("R14 s111 chain 1->8->9, head=1 armed only", g111.chain_head_ids() == [1] and g111.next_cf_of(1) == 8 and g111.next_cf_of(8) == 9 and g111.next_cf_of(9) == -1 and g111.is_armed(1) and not g111.is_armed(8) and not g111.is_armed(9))
+	var st111 := hp_dead_for(index[111])
+	var hp111: Dictionary = st111["hp"]; var dead111: Dictionary = st111["dead"]
+	var in111 := Vector2(900, 400)
+	var ev111 := g111.evaluate(in111, Rect2(-5000, -5000, 1280, 720), hp111, dead111, false)
+	check("R14 s111 head CF1 triggers; children a5/a6 are mode2 and hidden until own box", g111.is_triggered(1) and not ev111.show.has(5) and not ev111.show.has(6) and not g111.is_triggered(8), str(ev111.show))
+	dead111[5] = true; dead111[6] = true; hp111[5] = 0; hp111[6] = 0
+	ev111 = g111.evaluate(Vector2(200, 500), Rect2(-5000, -5000, 1280, 720), hp111, dead111, false)
+	check("R14 s111 CF1 closes and arms CF8; wrong hero position leaves CF8 untriggered", g111.is_closed(1) and g111.is_armed(8) and not g111.is_triggered(8), str(ev111))
+	ev111 = g111.evaluate(in111, Rect2(-5000, -5000, 1280, 720), hp111, dead111, false)
+	check("R14 s111 armed CF8 triggers by hero point and shows mode1 a7/a10/a11", g111.is_triggered(8) and ev111.show.has(7) and ev111.show.has(10) and ev111.show.has(11) and not g111.is_triggered(9), str(ev111.show))
+	var g148 := SpawnGate.new()
+	g148.setup(index[148], owner_index_for(lib, 148))
+	check("R14 s148 tower chain 8->7->6->4 head8 armed only; exit CF4 tail", g148.chain_head_ids() == [8] and g148.next_cf_of(8) == 7 and g148.next_cf_of(7) == 6 and g148.next_cf_of(6) == 4 and g148.next_cf_of(4) == -1 and g148.is_armed(8) and not g148.is_armed(7) and not g148.is_exit_released(5))
+	var g157 := SpawnGate.new()
+	g157.setup(index[157], owner_index_for(lib, 157))
+	check("R14 s157 tower chain 7->6->5->1 head7 armed only; exit CF1 tail", g157.chain_head_ids() == [7] and g157.next_cf_of(7) == 6 and g157.next_cf_of(6) == 5 and g157.next_cf_of(5) == 1 and g157.next_cf_of(1) == -1 and g157.is_armed(7) and not g157.is_armed(1))
+	var g158 := SpawnGate.new()
+	g158.setup(index[158], owner_index_for(lib, 158))
+	check("R14 s158 ring 4->3->2->3 head4 only armed; ring next kept", g158.chain_head_ids() == [4] and g158.next_cf_of(4) == 3 and g158.next_cf_of(3) == 2 and g158.next_cf_of(2) == 3 and g158.is_armed(4) and not g158.is_armed(3) and not g158.is_armed(2))
+	var st158 := hp_dead_for(index[158])
+	var hp158: Dictionary = st158["hp"]; var dead158: Dictionary = st158["dead"]
+	var in158 := Vector2(500, 400)
+	var ev158 := g158.evaluate(in158, Rect2(-5000, -5000, 1280, 720), hp158, dead158, false)
+	check("R14 s158 only CF4 triggers first", g158.is_triggered(4) and not g158.is_triggered(3) and not g158.is_triggered(2), str(ev158.show))
+	var chain158 := {4: [5, 6, 9, 10], 3: [7, 11, 12, 13, 14, 15, 16, 17], 2: [8, 18, 19, 20, 21, 22, 23, 24]}
+	for cfid in [4, 3, 2]:
+		for aid in chain158[cfid]:
+			dead158[aid] = true; hp158[aid] = 0
+		for step in range(2):
+			ev158 = g158.evaluate(in158, Rect2(-5000, -5000, 1280, 720), hp158, dead158, false)
+	check("R14 s158 ring 4->3->2 all trigger/close; re-arm closed CF3 is no-op; exit1 released", g158.is_closed(4) and g158.is_closed(3) and g158.is_closed(2) and g158.is_triggered(3) and g158.is_exit_released(1), str(ev158))
+	var snap158_after: Dictionary = g158.snapshot()
+	var ev158_extra: Dictionary = g158.evaluate(in158, Rect2(-5000, -5000, 1280, 720), hp158, dead158, false)
+	check("R14 s158 ring closed CF3 re-arm no-op is idempotent (snapshot unchanged, no show)", g158.snapshot() == snap158_after and ev158_extra.show.is_empty(), str(ev158_extra))
+	var g302 := SpawnGate.new()
+	g302.setup(index[302], owner_index_for(lib, 302))
+	check("R14 s302 single CF raw23 points door -> next_cf=-1, self head armed", g302.chain_head_ids() == [1] and g302.next_cf_of(1) == -1 and g302.is_armed(1))
+	# Round 14 mid-wave snapshot v5 (no new persisted fields): armed/relay derived from closed+heads
+	var gs111 := SpawnGate.new()
+	gs111.setup(index[111], owner_index_for(lib, 111))
+	var sts111 := hp_dead_for(index[111])
+	var hps111: Dictionary = sts111["hp"]; var deads111: Dictionary = sts111["dead"]
+	gs111.evaluate(in111, Rect2(-5000, -5000, 1280, 720), hps111, deads111, false)
+	var snap_mid1: Dictionary = gs111.snapshot()
+	var gr111a := SpawnGate.new(); gr111a.setup(index[111], owner_index_for(lib, 111))
+	check("R14 s111 mid-wave snapshot restore: CF1 triggered, CF8 unarmed, v5 snapshot identical", gr111a.restore_state(snap_mid1) and gr111a.snapshot() == snap_mid1 and gr111a.is_triggered(1) and not gr111a.is_closed(1) and not gr111a.is_armed(8) and not gr111a.is_triggered(8) and SpawnGate.validate_snapshot(lib, 111, snap_mid1) == "")
+	deads111[5] = true; deads111[6] = true; hps111[5] = 0; hps111[6] = 0
+	gs111.evaluate(Vector2(200, 500), Rect2(-5000, -5000, 1280, 720), hps111, deads111, false)
+	var snap_mid2: Dictionary = gs111.snapshot()
+	var gr111b := SpawnGate.new(); gr111b.setup(index[111], owner_index_for(lib, 111))
+	check("R14 s111 snapshot after CF1 close: restore rebuilds armed CF8, successor still untriggered", gr111b.restore_state(snap_mid2) and gr111b.snapshot() == snap_mid2 and gr111b.is_closed(1) and gr111b.is_armed(8) and not gr111b.is_triggered(8) and not gr111b.is_closed(8) and not gr111b.is_armed(9))
+	# legacy v1-v4 snapshots stay readable and rebuild relay armed state (v4 + v1-v3)
+	var sv4: Dictionary = snap_mid2.duplicate(true); sv4["version"] = 4; sv4.erase("entry_armed")
+	var grv4 := SpawnGate.new(); grv4.setup(index[111], owner_index_for(lib, 111))
+	check("R14 legacy v4 restore with chain: entry armed true, CF1 closed, CF8 armed, valid", SpawnGate.validate_snapshot(lib, 111, sv4) == "" and grv4.restore_state(sv4) and grv4.is_entry_armed() and grv4.is_closed(1) and grv4.is_armed(8) and not grv4.is_triggered(8))
+	var sv3: Dictionary = {"version": 3, "triggered": [1], "closed": [], "mode3_latched": []}
+	var grv3 := SpawnGate.new(); grv3.setup(index[111], owner_index_for(lib, 111))
+	check("R14 legacy v3 restore with chain: CF1 triggered, CF8 unarmed, valid", SpawnGate.validate_snapshot(lib, 111, sv3) == "" and grv3.restore_state(sv3) and grv3.is_triggered(1) and not grv3.is_closed(1) and not grv3.is_armed(8))
+	var sv2: Dictionary = {"version": 2, "triggered": [1], "closed": [], "spawned": []}
+	var grv2 := SpawnGate.new(); grv2.setup(index[111], owner_index_for(lib, 111))
+	check("R14 legacy v2 restore with chain: CF1 triggered, CF8 unarmed, valid", SpawnGate.validate_snapshot(lib, 111, sv2) == "" and grv2.restore_state(sv2) and grv2.is_triggered(1) and not grv2.is_armed(8))
+	var sv1: Dictionary = {"version": 1, "triggered": [1], "closed": []}
+	var grv1 := SpawnGate.new(); grv1.setup(index[111], owner_index_for(lib, 111))
+	check("R14 legacy v1 restore with chain: CF1 triggered, CF8 unarmed, valid", SpawnGate.validate_snapshot(lib, 111, sv1) == "" and grv1.restore_state(sv1) and grv1.is_triggered(1) and not grv1.is_armed(8))
+	# diagnostic switch off restores Round13 all-CF-armed baseline
+	var g20sw := SpawnGate.new()
+	g20sw.setup(index[20], owner_index_for(lib, 20))
+	g20sw.set_cf_relay_chain(false)
+	check("R14 diagnostic relay off restores all CF armed", g20sw.is_armed(29) and g20sw.is_armed(22) and g20sw.is_armed(8))
+	# legacy synthetic scene without next_cf keys fails open to all CF armed
+	var gsyn := SpawnGate.new()
+	gsyn.setup({"scene_id": 9999, "cfs": [{"actor_index": 1, "rec15": 0, "box": [0, 0, 100, 100], "slots": []}, {"actor_index": 2, "rec15": 0, "box": [0, 0, 100, 100], "slots": []}], "enemies": []}, 1)
+	check("R14 legacy synthetic runtime without next_cf fails open all CF armed", gsyn.is_armed(1) and gsyn.is_armed(2))
 
 	print("GATE_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(0 if failed == 0 else 1)

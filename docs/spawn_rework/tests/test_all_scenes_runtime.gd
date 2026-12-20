@@ -1,13 +1,14 @@
 extends SceneTree
-## Round 13 runtime sweep: every one of the 226 runtime scenes is set up with the real
+## Round 14 runtime sweep: every one of the 226 runtime scenes is set up with the real
 ## compiled spawn_runtime table + a0 owner_index and exercised through SpawnGate:
-##   playable default  = owner gate OFF (r8-1 baseline: every CF triggers by rec15 geometry),
-##                        mode2 one-shot latch (leave does not hide), snapshot v5;
-##   baseline mode     = owner gate OFF + mode2 rehide ON (legacy 708d772 parity);
+##   playable default  = owner gate OFF + CF raw[23] relay chain: only chain heads armed,
+##                        clearing a CF's children closes it and arms its next_cf; successor still
+##                        needs its own rec15 geometry; mode2 one-shot latch, snapshot v5;
+##   baseline mode     = owner gate OFF + relay chain OFF + mode2 rehide ON (legacy direct-geometry parity);
 ##   explicit ON mode  = owner gate ON kept only as a diagnostic/comparison switch.
-## Round 13 rollback sweep: only hidden_orphan/dead_hidden are clear-excluded; owner-blocked
-## children stay countable and no exit is auto-released without a real CF close.
-## Covers CF trigger rules, mode1/mode2/mode3 visibility, snapshot validate/restore and counts.
+## Round 13 rollback: only hidden_orphan/dead_hidden are clear-excluded; owner-blocked children stay
+## countable and no exit is auto-released without a real CF close. Sweep also proves every CF in all
+## 226 scenes is reachable/closed via the relay chain (no orphan CF / dead chain).
 
 func _fail(failures: Array[String], msg: String) -> void:
 	failures.append(msg)
@@ -88,33 +89,95 @@ func _init() -> void:
 			elif m0 in [1, 2, 3] and vis0:
 				initial_bad += 1
 				_fail(failures, "initial mode%d visible before CF trigger s%d/a%d" % [m0, sid, ai2])
-		# 2) Round 13 default gate=false: trigger EVERY CF by its rec15 geometry rule
+		# 2) Round 14 default gate=false + relay chain ON: only chain heads start armed;
+		#    walk the chain: trigger an armed CF by its rec15 geometry, mark its children dead,
+		#    close it on a far tick -> arms next_cf; repeat until every CF is triggered and closed.
 		if gate.cf_hero_owner_gate or SpawnGate.CF_HERO_OWNER_GATE_DEFAULT:
 			trigger_bad += 1
 			_fail(failures, "owner gate default not OFF s%d" % sid)
+		var head_ids: Array = gate.chain_head_ids()
+		if head_ids.is_empty():
+			trigger_bad += 1
+			_fail(failures, "no chain head s%d" % sid)
 		for cf in sc["cfs"]:
-			cf_checked += 1
 			var cf_id := int(cf["actor_index"])
 			var expect_owner := owner_cf_ids.has(cf_id)
 			if expect_owner:
 				owner_cf_checked += 1
 			else:
 				nonowner_cf_checked += 1
-			var rec15 := int(cf.get("rec15", 0))
-			var box: Array = cf["box"]
-			var cx := (float(box[0]) + float(box[2])) * 0.5
-			var cy := (float(box[1]) + float(box[3])) * 0.5
-			if rec15 == 0:
-				gate.evaluate(Vector2(cx, cy), far_rect, hp, dead, false)
-			elif rec15 == 1:
-				gate.evaluate(far_point, Rect2(cx - 640.0, cy - 360.0, 1280.0, 720.0), hp, dead, false)
-			else:
-				_fail(failures, "unexpected rec15 s%d/a%d=%d" % [sid, cf_id, rec15])
+			if gate.is_armed(cf_id) != head_ids.has(cf_id):
 				trigger_bad += 1
+				_fail(failures, "initial armed mismatch (only heads) s%d/a%d head=%s" % [sid, cf_id, str(head_ids)])
+		var chain_hp := hp.duplicate()
+		var chain_dead := dead.duplicate()
+		var cf_children := {}
+		for cf0b in sc["cfs"]:
+			cf_children[int(cf0b["actor_index"])] = []
+		for e0b in sc["enemies"]:
+			if str(e0b.get("parent_class", "")) == "real_cf" and e0b.get("parent_actor") != null:
+				var pa0b := int(e0b["parent_actor"])
+				if cf_children.has(pa0b):
+					cf_children[pa0b].append(int(e0b["actor_index"]))
+		var chain_guard: int = int(sc["cfs"].size()) * 3 + 8
+		var chain_steps: int = 0
+		while chain_steps < chain_guard:
+			chain_steps += 1
+			var progressed := false
+			for cf in sc["cfs"]:
+				var cf_id := int(cf["actor_index"])
+				if gate.is_triggered(cf_id) or not gate.is_armed(cf_id):
+					continue
+				var rec15 := int(cf.get("rec15", 0))
+				var box: Array = cf["box"]
+				var cx := (float(box[0]) + float(box[2])) * 0.5
+				var cy := (float(box[1]) + float(box[3])) * 0.5
+				if rec15 == 0:
+					gate.evaluate(Vector2(cx, cy), far_rect, chain_hp, chain_dead, false)
+				elif rec15 == 1:
+					gate.evaluate(far_point, Rect2(cx - 640.0, cy - 360.0, 1280.0, 720.0), chain_hp, chain_dead, false)
+				else:
+					_fail(failures, "unexpected rec15 s%d/a%d=%d" % [sid, cf_id, rec15])
+					trigger_bad += 1
+				if gate.is_triggered(cf_id):
+					progressed = true
+			var closed_before := 0
+			var closed_after := 0
+			for cf in sc["cfs"]:
+				var cf_id := int(cf["actor_index"])
+				if gate.is_closed(cf_id):
+					closed_before += 1
+				if gate.is_triggered(cf_id) and not gate.is_closed(cf_id):
+					for ch in cf_children.get(cf_id, []):
+						chain_dead[int(ch)] = true
+						chain_hp[int(ch)] = 0
+			gate.evaluate(far_point, far_rect, chain_hp, chain_dead, false)
+			for cf in sc["cfs"]:
+				if gate.is_closed(int(cf["actor_index"])):
+					closed_after += 1
+			if closed_after > closed_before:
+				progressed = true
+			if not progressed:
+				break
+		for cf in sc["cfs"]:
+			cf_checked += 1
+			var cf_id := int(cf["actor_index"])
 			if not gate.is_triggered(cf_id):
 				trigger_bad += 1
-				_fail(failures, "cf not triggered (default gate off) s%d/a%d rec15=%d owner=%s" % [sid, cf_id, rec15, str(expect_owner)])
-		# 3) far evaluation after owner CF triggered (mode2 checked separately below):
+				_fail(failures, "cf not reached by relay chain s%d/a%d head=%s" % [sid, cf_id, str(head_ids)])
+			if not gate.is_closed(cf_id):
+				trigger_bad += 1
+				_fail(failures, "cf not closed after children dead s%d/a%d" % [sid, cf_id])
+		# Keep all CF triggered/closed, but clear latches left by the chain-clear simulation so
+		# visibility rules below are tested from a clean, undamaged state (restore also proves
+		# armed state can be rebuilt from closed CFs without persisting new fields).
+		var trig_clean: Dictionary = gate.snapshot()
+		trig_clean["mode3_latched"] = []
+		trig_clean["mode2_latched"] = []
+		if not gate.restore_state(trig_clean):
+			trigger_bad += 1
+			_fail(failures, "restore triggered-clean state failed s%d" % sid)
+		# 3) far evaluation after all CFs triggered (mode2 checked separately below):
 		#    mode1 under triggered owner CF visible, under non-owner CF hidden; mode3 hidden before damage;
 		#    hidden overrides never visible; mode5 visible.
 		ev = gate.evaluate(far_point, far_rect, hp, dead, false)
@@ -243,6 +306,7 @@ func _init() -> void:
 		var gate_off := SpawnGate.new()
 		gate_off.setup(sc, owner_index)
 		gate_off.set_cf_hero_owner_gate(false)
+		gate_off.set_cf_relay_chain(false)
 		gate_off.set_mode2_rehide_on_leave(true)
 		for cf2 in sc["cfs"]:
 			baseline_cf_checked += 1
@@ -361,9 +425,10 @@ func _init() -> void:
 			if gate_on.is_exit_released(int(ex_key2)):
 				owner_exclude_bad += 1
 				_fail(failures, "explicit ON derived exit release s%d/exit%d" % [sid, int(ex_key2)])
-	# 8) Round 11: real entry_world first frame (table generated from combat_plan.json).
-	#    faithful D=0 -> 32 rooms / 61 mode1 + 3 mode2 ; playable default D=96 -> 0 visible on frame 0,
-	#    then the same 61+3 once the hero has moved 96 px from the entry anchor.
+	# 8) Round 14: entry_world first frame table regenerated from the real runtime under relay chain.
+	#    faithful D=0 -> only chain heads whose geometry hits at entry show their own mode1/own-box mode2;
+	#    playable default D=96 -> 0 visible on frame 0, suspended at +95px, armed at +96px with only
+	#    chain-head children showing (non-head CFs stay unarmed/hidden).
 	var entry_bad := 0
 	var grace_bad := 0
 	var entry_rooms_checked := 0
@@ -428,7 +493,7 @@ func _init() -> void:
 					if want0.has(int(shown0)):
 						grace_bad += 1
 						_fail(failures, "entry grace frame0 showed first-frame actor s%d/a%d" % [esid, int(shown0)])
-				# 8c) moving 95 px stays suspended; 96 px arms and all expected mode1 actors show
+				# 8c) moving 95 px stays suspended; 96 px arms and expected chain-head mode1 actors show
 				#     (mode2 keeps its original own-box rule: it shows once the hero is inside its box).
 				var p95 := ew + Vector2(95.0, 0.0)
 				var ev95: Dictionary = g1.evaluate(p95, Rect2(p95 - Vector2(640.0, 360.0), Vector2(1280.0, 720.0)), ehp, edead, false)

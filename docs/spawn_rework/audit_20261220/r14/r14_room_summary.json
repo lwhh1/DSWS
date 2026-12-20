@@ -1,0 +1,3623 @@
+{
+ "4": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "枉死城2",
+  "quest": 12,
+  "ncf": 1,
+  "nen": 5,
+  "modes": {
+   "3": 3,
+   "1": 1,
+   "5": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "9": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "陈塘村副本1",
+  "quest": 1,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "2": 3,
+   "3": 4,
+   "5": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "11": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "陈塘村副本1",
+  "quest": 1,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 2,
+   "2": 2,
+   "3": 4
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "12": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "陈塘村副本2",
+  "quest": 2,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "1": 2,
+   "2": 2,
+   "3": 4,
+   "5": 1
+  },
+  "cfs": [
+   4
+  ]
+ },
+ "14": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "陈塘村副本2",
+  "quest": 2,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 5,
+   "1": 3,
+   "5": 1
+  },
+  "cfs": [
+   4
+  ]
+ },
+ "15": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "龙宫前殿2",
+  "quest": 4,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "2": 4,
+   "3": 4,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "17": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "龙宫前殿2",
+  "quest": 4,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 5,
+   "2": 3,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "20": {
+  "group": "challenge",
+  "region": "东海龙宫",
+  "name": "龙宫前殿3",
+  "quest": 107,
+  "ncf": 3,
+  "nen": 20,
+  "modes": {
+   "3": 12,
+   "1": 8
+  },
+  "cfs": [
+   8,
+   22,
+   29
+  ]
+ },
+ "21": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "龙宫前殿1",
+  "quest": 3,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 4,
+   "1": 4
+  },
+  "cfs": [
+   4
+  ]
+ },
+ "23": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "龙宫前殿1",
+  "quest": 3,
+  "ncf": 1,
+  "nen": 2,
+  "modes": {
+   "1": 1,
+   "5": 1
+  },
+  "cfs": [
+   10
+  ]
+ },
+ "27": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "盘龙殿1",
+  "quest": 5,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "2": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "29": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "盘龙殿1",
+  "quest": 5,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "1": 3,
+   "3": 5,
+   "5": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "30": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "盘龙殿2",
+  "quest": 6,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "1": 2,
+   "3": 4,
+   "2": 2,
+   "5": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "32": {
+  "group": "early_normal",
+  "region": "东海龙宫",
+  "name": "盘龙殿2",
+  "quest": 6,
+  "ncf": 1,
+  "nen": 6,
+  "modes": {
+   "1": 1,
+   "3": 4,
+   "5": 1
+  },
+  "cfs": [
+   4
+  ]
+ },
+ "33": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "九幽府1",
+  "quest": 7,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "1": 3
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "34": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "九幽府1",
+  "quest": 7,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 4,
+   "2": 2,
+   "1": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "35": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "九幽府1",
+  "quest": 7,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "1": 4,
+   "2": 2,
+   "3": 3,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "36": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "九幽府2",
+  "quest": 8,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "38": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "九幽府2",
+  "quest": 8,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "1": 1,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "39": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "黄泉路1",
+  "quest": 9,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "2": 2,
+   "3": 5
+  },
+  "cfs": [
+   4
+  ]
+ },
+ "40": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "黄泉路1",
+  "quest": 9,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "2": 3,
+   "3": 5,
+   "5": 2
+  },
+  "cfs": [
+   5
+  ]
+ },
+ "41": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "黄泉路1",
+  "quest": 9,
+  "ncf": 2,
+  "nen": 10,
+  "modes": {
+   "2": 4,
+   "1": 4,
+   "5": 2
+  },
+  "cfs": [
+   6,
+   13
+  ]
+ },
+ "42": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "黄泉路2",
+  "quest": 10,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "2": 1,
+   "1": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "44": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "黄泉路2",
+  "quest": 10,
+  "ncf": 1,
+  "nen": 5,
+  "modes": {
+   "3": 3,
+   "1": 1,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "47": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "枉死城1",
+  "quest": 11,
+  "ncf": 3,
+  "nen": 23,
+  "modes": {
+   "3": 11,
+   "1": 9,
+   "5": 3
+  },
+  "cfs": [
+   1,
+   23,
+   24
+  ]
+ },
+ "50": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "阎罗殿1",
+  "quest": 13,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 4,
+   "3": 4
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "51": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "阎罗殿1",
+  "quest": 13,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "1": 1,
+   "3": 4,
+   "2": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "52": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "阎罗殿1",
+  "quest": 13,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "2": 4,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "53": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "阎罗殿2",
+  "quest": 14,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "54": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "阎罗殿2",
+  "quest": 14,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "2": 2,
+   "1": 2,
+   "3": 4,
+   "5": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "55": {
+  "group": "early_normal",
+  "region": "地府",
+  "name": "阎罗殿2",
+  "quest": 14,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 8,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "57": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门1",
+  "quest": 43,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 4,
+   "3": 4
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "58": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门1",
+  "quest": 43,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "3": 5,
+   "2": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "59": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门1",
+  "quest": 43,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "1": 2,
+   "3": 5
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "60": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门2",
+  "quest": 44,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 4,
+   "3": 4
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "61": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门2",
+  "quest": 44,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   13,
+   14
+  ]
+ },
+ "62": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门2",
+  "quest": 44,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "1": 4,
+   "3": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "63": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门3",
+  "quest": 45,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 2,
+   "3": 4,
+   "2": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "64": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门3",
+  "quest": 45,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 4,
+   "2": 4
+  },
+  "cfs": [
+   1,
+   14
+  ]
+ },
+ "65": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "南天门3",
+  "quest": 45,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "2": 3,
+   "1": 1,
+   "3": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "66": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池1",
+  "quest": 46,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   14
+  ]
+ },
+ "67": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池1",
+  "quest": 46,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "68": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池1",
+  "quest": 46,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "1": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "69": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池2",
+  "quest": 47,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 4,
+   "2": 4
+  },
+  "cfs": [
+   1,
+   13
+  ]
+ },
+ "70": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池2",
+  "quest": 47,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "2": 2,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "71": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池2",
+  "quest": 47,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "1": 1,
+   "2": 2,
+   "3": 4
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "72": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池3",
+  "quest": 48,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "1": 5,
+   "3": 1
+  },
+  "cfs": [
+   1,
+   15
+  ]
+ },
+ "73": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池3",
+  "quest": 48,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "3": 5,
+   "2": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "74": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "瑶池3",
+  "quest": 48,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 8,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "75": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台1",
+  "quest": 49,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   1,
+   15,
+   16
+  ]
+ },
+ "76": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台1",
+  "quest": 49,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   12,
+   13
+  ]
+ },
+ "77": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台1",
+  "quest": 49,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   14,
+   15
+  ]
+ },
+ "78": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台2",
+  "quest": 50,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   15,
+   16
+  ]
+ },
+ "79": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台2",
+  "quest": 50,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "2": 1,
+   "1": 7
+  },
+  "cfs": [
+   1,
+   11,
+   12
+  ]
+ },
+ "80": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台2",
+  "quest": 50,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   11,
+   12
+  ]
+ },
+ "81": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台3",
+  "quest": 51,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "3": 6,
+   "2": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "82": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台3",
+  "quest": 51,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "83": {
+  "group": "later_normal",
+  "region": "南天门",
+  "name": "封禅台3",
+  "quest": 51,
+  "ncf": 1,
+  "nen": 5,
+  "modes": {
+   "1": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "84": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺1",
+  "quest": 24,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 1,
+   "1": 2,
+   "3": 4,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "85": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺1",
+  "quest": 24,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 4,
+   "1": 5
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "86": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺1",
+  "quest": 24,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 7,
+   "1": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "87": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺2",
+  "quest": 25,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "2": 1,
+   "3": 5,
+   "1": 2,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "88": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺2",
+  "quest": 25,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "2": 1,
+   "3": 6
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "89": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺2",
+  "quest": 25,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "1": 3,
+   "3": 7
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "90": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "藏经阁1",
+  "quest": 28,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   19
+  ]
+ },
+ "91": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "藏经阁1",
+  "quest": 28,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "1": 7,
+   "2": 1,
+   "5": 1
+  },
+  "cfs": [
+   2,
+   18
+  ]
+ },
+ "92": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "藏经阁1",
+  "quest": 28,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 8,
+   "5": 1
+  },
+  "cfs": [
+   2,
+   18,
+   19
+  ]
+ },
+ "93": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "藏经阁2",
+  "quest": 29,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "1": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "94": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "藏经阁2",
+  "quest": 29,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "3": 6
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "95": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "藏经阁2",
+  "quest": 29,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "3": 8,
+   "5": 1,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "96": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺之围1",
+  "quest": 26,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "1": 3
+  },
+  "cfs": [
+   9
+  ]
+ },
+ "97": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺之围1",
+  "quest": 26,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "1": 3,
+   "3": 6,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "98": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺之围1",
+  "quest": 26,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "1": 3,
+   "2": 2,
+   "3": 4,
+   "5": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "99": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺之围2",
+  "quest": 27,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   7,
+   19,
+   20
+  ]
+ },
+ "100": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺之围2",
+  "quest": 27,
+  "ncf": 2,
+  "nen": 12,
+  "modes": {
+   "1": 7,
+   "5": 5
+  },
+  "cfs": [
+   2,
+   17
+  ]
+ },
+ "101": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "金山寺之围2",
+  "quest": 27,
+  "ncf": 3,
+  "nen": 13,
+  "modes": {
+   "1": 10,
+   "5": 3
+  },
+  "cfs": [
+   2,
+   19,
+   20
+  ]
+ },
+ "104": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "妖神之战1",
+  "quest": 31,
+  "ncf": 3,
+  "nen": 23,
+  "modes": {
+   "1": 9,
+   "3": 11,
+   "5": 3
+  },
+  "cfs": [
+   2,
+   23,
+   24
+  ]
+ },
+ "105": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "妖神之战2",
+  "quest": 32,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "1": 7,
+   "2": 2
+  },
+  "cfs": [
+   1,
+   12
+  ]
+ },
+ "106": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "妖神之战2",
+  "quest": 32,
+  "ncf": 3,
+  "nen": 14,
+  "modes": {
+   "1": 8,
+   "5": 6
+  },
+  "cfs": [
+   2,
+   21,
+   22
+  ]
+ },
+ "107": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "妖神之战2",
+  "quest": 32,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   2,
+   19
+  ]
+ },
+ "108": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "妖神之战3",
+  "quest": 33,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 4,
+   "2": 4
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "109": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "妖神之战3",
+  "quest": 33,
+  "ncf": 1,
+  "nen": 12,
+  "modes": {
+   "1": 1,
+   "3": 6,
+   "2": 2,
+   "5": 3
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "110": {
+  "group": "later_normal",
+  "region": "金山寺",
+  "name": "妖神之战3",
+  "quest": 33,
+  "ncf": 1,
+  "nen": 15,
+  "modes": {
+   "3": 13,
+   "5": 1,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "111": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞1",
+  "quest": 15,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "1": 6
+  },
+  "cfs": [
+   1,
+   8,
+   9
+  ]
+ },
+ "112": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞1",
+  "quest": 15,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 9,
+   "5": 1
+  },
+  "cfs": [
+   1,
+   6,
+   7
+  ]
+ },
+ "113": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞1",
+  "quest": 15,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   6,
+   7,
+   13
+  ]
+ },
+ "114": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞2",
+  "quest": 16,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   7,
+   8
+  ]
+ },
+ "115": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞2",
+  "quest": 16,
+  "ncf": 3,
+  "nen": 11,
+  "modes": {
+   "1": 10,
+   "5": 1
+  },
+  "cfs": [
+   1,
+   7,
+   8
+  ]
+ },
+ "116": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞2",
+  "quest": 16,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 8,
+   "5": 1
+  },
+  "cfs": [
+   1,
+   8,
+   9
+  ]
+ },
+ "117": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞3",
+  "quest": 17,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   6
+  ]
+ },
+ "118": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞3",
+  "quest": 17,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 9,
+   "5": 1
+  },
+  "cfs": [
+   1,
+   7,
+   12
+  ]
+ },
+ "119": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞3",
+  "quest": 17,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   1,
+   8,
+   9
+  ]
+ },
+ "120": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞4",
+  "quest": 18,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   8,
+   9
+  ]
+ },
+ "121": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞4",
+  "quest": 18,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 8,
+   "5": 1
+  },
+  "cfs": [
+   1,
+   7,
+   8
+  ]
+ },
+ "122": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞4",
+  "quest": 18,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "3": 5,
+   "1": 1,
+   "5": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "123": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞5",
+  "quest": 19,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   6,
+   7
+  ]
+ },
+ "124": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞5",
+  "quest": 19,
+  "ncf": 3,
+  "nen": 11,
+  "modes": {
+   "1": 8,
+   "5": 3
+  },
+  "cfs": [
+   1,
+   7,
+   8
+  ]
+ },
+ "125": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞5",
+  "quest": 19,
+  "ncf": 3,
+  "nen": 11,
+  "modes": {
+   "1": 8,
+   "5": 3
+  },
+  "cfs": [
+   1,
+   6,
+   7
+  ]
+ },
+ "128": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞6",
+  "quest": 20,
+  "ncf": 3,
+  "nen": 22,
+  "modes": {
+   "3": 9,
+   "1": 13
+  },
+  "cfs": [
+   1,
+   10,
+   17
+  ]
+ },
+ "129": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞7",
+  "quest": 21,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   6,
+   7
+  ]
+ },
+ "130": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞7",
+  "quest": 21,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   4
+  ]
+ },
+ "131": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞7",
+  "quest": 21,
+  "ncf": 3,
+  "nen": 11,
+  "modes": {
+   "1": 8,
+   "5": 3
+  },
+  "cfs": [
+   1,
+   9,
+   10
+  ]
+ },
+ "132": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞8",
+  "quest": 22,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   7
+  ]
+ },
+ "133": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞8",
+  "quest": 22,
+  "ncf": 2,
+  "nen": 13,
+  "modes": {
+   "1": 8,
+   "5": 5
+  },
+  "cfs": [
+   1,
+   8
+  ]
+ },
+ "134": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞8",
+  "quest": 22,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   11,
+   12
+  ]
+ },
+ "135": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞9",
+  "quest": 23,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "1": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "136": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞9",
+  "quest": 23,
+  "ncf": 1,
+  "nen": 11,
+  "modes": {
+   "1": 2,
+   "2": 1,
+   "3": 5,
+   "5": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "137": {
+  "group": "later_normal",
+  "region": "万妖洞",
+  "name": "万妖洞9",
+  "quest": 23,
+  "ncf": 1,
+  "nen": 13,
+  "modes": {
+   "3": 11,
+   "1": 1,
+   "5": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "183": {
+  "group": "challenge",
+  "region": "东海龙宫",
+  "name": "龙王挑战",
+  "quest": 98,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "1": 2,
+   "3": 4,
+   "2": 2,
+   "5": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "184": {
+  "group": "challenge",
+  "region": "东海龙宫",
+  "name": "龙王挑战",
+  "quest": 98,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "2": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "185": {
+  "group": "challenge",
+  "region": "东海龙宫",
+  "name": "龙王挑战",
+  "quest": 98,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "1": 1,
+   "3": 6
+  },
+  "cfs": [
+   4
+  ]
+ },
+ "186": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "白无常挑战",
+  "quest": 99,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "187": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "白无常挑战",
+  "quest": 99,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "1": 3
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "188": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "白无常挑战",
+  "quest": 99,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "3": 6,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "189": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "黑无常挑战",
+  "quest": 100,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "2": 1,
+   "1": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "190": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "黑无常挑战",
+  "quest": 100,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "3": 4,
+   "1": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "191": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "黑无常挑战",
+  "quest": 100,
+  "ncf": 1,
+  "nen": 4,
+  "modes": {
+   "3": 3,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "192": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "黑白无常挑战",
+  "quest": 101,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 4,
+   "2": 2,
+   "1": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "193": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "黑白无常挑战",
+  "quest": 101,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 4,
+   "2": 4
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "194": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "黑白无常挑战",
+  "quest": 101,
+  "ncf": 1,
+  "nen": 4,
+  "modes": {
+   "1": 2,
+   "3": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "195": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "阎王挑战",
+  "quest": 102,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "196": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "阎王挑战",
+  "quest": 102,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "1": 2,
+   "3": 4
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "197": {
+  "group": "challenge",
+  "region": "地府",
+  "name": "阎王挑战",
+  "quest": 102,
+  "ncf": 1,
+  "nen": 5,
+  "modes": {
+   "3": 4,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "198": {
+  "group": "challenge",
+  "region": "万妖洞",
+  "name": "白晶晶挑战",
+  "quest": 103,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   8,
+   9
+  ]
+ },
+ "199": {
+  "group": "challenge",
+  "region": "万妖洞",
+  "name": "白晶晶挑战",
+  "quest": 103,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   7,
+   8
+  ]
+ },
+ "200": {
+  "group": "challenge",
+  "region": "万妖洞",
+  "name": "白晶晶挑战",
+  "quest": 103,
+  "ncf": 1,
+  "nen": 7,
+  "modes": {
+   "3": 6,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "201": {
+  "group": "challenge",
+  "region": "万妖洞",
+  "name": "骨妖挑战",
+  "quest": 104,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "1": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "202": {
+  "group": "challenge",
+  "region": "万妖洞",
+  "name": "骨妖挑战",
+  "quest": 104,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 2,
+   "2": 1,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "203": {
+  "group": "challenge",
+  "region": "万妖洞",
+  "name": "骨妖挑战",
+  "quest": 104,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "3": 9,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "204": {
+  "group": "challenge",
+  "region": "金山寺",
+  "name": "金刚挑战",
+  "quest": 105,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "1": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "205": {
+  "group": "challenge",
+  "region": "金山寺",
+  "name": "金刚挑战",
+  "quest": 105,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "3": 6
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "206": {
+  "group": "challenge",
+  "region": "金山寺",
+  "name": "金刚挑战",
+  "quest": 105,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "5": 1,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "207": {
+  "group": "challenge",
+  "region": "金山寺",
+  "name": "二郎神挑战",
+  "quest": 106,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 4,
+   "2": 4
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "208": {
+  "group": "challenge",
+  "region": "金山寺",
+  "name": "二郎神挑战",
+  "quest": 106,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "1": 1,
+   "3": 6,
+   "2": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "209": {
+  "group": "challenge",
+  "region": "金山寺",
+  "name": "二郎神挑战",
+  "quest": 106,
+  "ncf": 1,
+  "nen": 11,
+  "modes": {
+   "3": 9,
+   "1": 2
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "210": {
+  "group": "challenge",
+  "region": "南天门",
+  "name": "瑶池觅霞影（挑战）",
+  "quest": 111,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "1": 5,
+   "3": 1
+  },
+  "cfs": [
+   1,
+   15
+  ]
+ },
+ "211": {
+  "group": "challenge",
+  "region": "南天门",
+  "name": "瑶池觅霞影（挑战）",
+  "quest": 111,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "3": 5,
+   "2": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "212": {
+  "group": "challenge",
+  "region": "南天门",
+  "name": "瑶池觅霞影（挑战）",
+  "quest": 111,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 8,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "213": {
+  "group": "challenge",
+  "region": "南天门",
+  "name": "神灯照封禅（挑战）",
+  "quest": 112,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "3": 6,
+   "2": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "214": {
+  "group": "challenge",
+  "region": "南天门",
+  "name": "神灯照封禅（挑战）",
+  "quest": 112,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "215": {
+  "group": "challenge",
+  "region": "南天门",
+  "name": "神灯照封禅（挑战）",
+  "quest": 112,
+  "ncf": 1,
+  "nen": 5,
+  "modes": {
+   "3": 4,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "247": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "万妖集结1",
+  "quest": 34,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   1,
+   4,
+   5
+  ]
+ },
+ "248": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "万妖集结1",
+  "quest": 34,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 9,
+   "5": 1
+  },
+  "cfs": [
+   1,
+   5,
+   6
+  ]
+ },
+ "249": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "万妖集结1",
+  "quest": 34,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   1,
+   5,
+   6
+  ]
+ },
+ "250": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "万妖集结2",
+  "quest": 35,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "251": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "万妖集结2",
+  "quest": 35,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 8
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "252": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "万妖集结2",
+  "quest": 35,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 6,
+   "2": 2
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "255": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "万妖集结3",
+  "quest": 36,
+  "ncf": 4,
+  "nen": 24,
+  "modes": {
+   "1": 14,
+   "3": 10
+  },
+  "cfs": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "256": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "风雪昆仑1",
+  "quest": 37,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "1": 6,
+   "2": 2
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "257": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "风雪昆仑1",
+  "quest": 37,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 9,
+   "5": 1
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "258": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "风雪昆仑1",
+  "quest": 37,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "261": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "风雪昆仑2",
+  "quest": 38,
+  "ncf": 4,
+  "nen": 19,
+  "modes": {
+   "1": 13,
+   "3": 4,
+   "2": 2
+  },
+  "cfs": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "262": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "风雪昆仑3",
+  "quest": 39,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 10
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "263": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "风雪昆仑3",
+  "quest": 39,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "264": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "风雪昆仑3",
+  "quest": 39,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "3": 9,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "265": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "入胜登仙台1",
+  "quest": 40,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 10
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "266": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "入胜登仙台1",
+  "quest": 40,
+  "ncf": 3,
+  "nen": 11,
+  "modes": {
+   "1": 10,
+   "5": 1
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "267": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "入胜登仙台1",
+  "quest": 40,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "270": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "入胜登仙台2",
+  "quest": 41,
+  "ncf": 4,
+  "nen": 19,
+  "modes": {
+   "1": 17,
+   "3": 2
+  },
+  "cfs": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "271": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "入胜登仙台3",
+  "quest": 42,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "2": 2,
+   "1": 7
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "272": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "入胜登仙台3",
+  "quest": 42,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 9,
+   "5": 1
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "273": {
+  "group": "later_normal",
+  "region": "昆仑山",
+  "name": "入胜登仙台3",
+  "quest": 42,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 8,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "281": {
+  "group": "challenge",
+  "region": "昆仑山",
+  "name": "风雪昆仑3（挑战）",
+  "quest": 108,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "1": 10
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "282": {
+  "group": "challenge",
+  "region": "昆仑山",
+  "name": "风雪昆仑3（挑战）",
+  "quest": 108,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "283": {
+  "group": "challenge",
+  "region": "昆仑山",
+  "name": "风雪昆仑3（挑战）",
+  "quest": 108,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "3": 9,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "284": {
+  "group": "challenge",
+  "region": "昆仑山",
+  "name": "入胜登仙台3（挑战）",
+  "quest": 109,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "2": 2,
+   "1": 7
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "285": {
+  "group": "challenge",
+  "region": "昆仑山",
+  "name": "入胜登仙台3（挑战）",
+  "quest": 109,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "1": 9
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "286": {
+  "group": "challenge",
+  "region": "昆仑山",
+  "name": "入胜登仙台3（挑战）",
+  "quest": 109,
+  "ncf": 1,
+  "nen": 11,
+  "modes": {
+   "3": 10,
+   "1": 1
+  },
+  "cfs": [
+   2
+  ]
+ },
+ "292": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫1",
+  "quest": 52,
+  "ncf": 3,
+  "nen": 7,
+  "modes": {
+   "2": 2,
+   "1": 5
+  },
+  "cfs": [
+   1,
+   2,
+   3
+  ]
+ },
+ "293": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫1",
+  "quest": 52,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "2": 2,
+   "1": 6
+  },
+  "cfs": [
+   1,
+   2,
+   3
+  ]
+ },
+ "294": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫1",
+  "quest": 52,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "2": 3,
+   "1": 3,
+   "3": 3
+  },
+  "cfs": [
+   2,
+   4
+  ]
+ },
+ "295": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫2",
+  "quest": 53,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "2": 4,
+   "1": 2,
+   "3": 3
+  },
+  "cfs": [
+   1,
+   2
+  ]
+ },
+ "296": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫2",
+  "quest": 53,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "1": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "297": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫2",
+  "quest": 53,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "2": 3,
+   "1": 3,
+   "3": 3
+  },
+  "cfs": [
+   1,
+   2
+  ]
+ },
+ "298": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫3",
+  "quest": 54,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "2": 2,
+   "3": 5
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "299": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫3",
+  "quest": 54,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "2": 3,
+   "1": 2,
+   "3": 3
+  },
+  "cfs": [
+   1,
+   2,
+   3
+  ]
+ },
+ "300": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫3",
+  "quest": 54,
+  "ncf": 3,
+  "nen": 8,
+  "modes": {
+   "2": 5,
+   "1": 1,
+   "3": 2
+  },
+  "cfs": [
+   1,
+   2,
+   3
+  ]
+ },
+ "301": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫4",
+  "quest": 55,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 5,
+   "3": 3
+  },
+  "cfs": [
+   1,
+   2
+  ]
+ },
+ "302": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫4",
+  "quest": 55,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "2": 6,
+   "1": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "303": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫4",
+  "quest": 55,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "1": 6,
+   "3": 3
+  },
+  "cfs": [
+   1,
+   2
+  ]
+ },
+ "304": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫5",
+  "quest": 56,
+  "ncf": 3,
+  "nen": 10,
+  "modes": {
+   "2": 2,
+   "3": 2,
+   "1": 6
+  },
+  "cfs": [
+   1,
+   2,
+   3
+  ]
+ },
+ "305": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫5",
+  "quest": 56,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 4,
+   "3": 2,
+   "2": 2
+  },
+  "cfs": [
+   1,
+   2
+  ]
+ },
+ "306": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫5",
+  "quest": 56,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 6,
+   "1": 3
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "307": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫6",
+  "quest": 57,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "1": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "308": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫6",
+  "quest": 57,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "2": 2,
+   "1": 7
+  },
+  "cfs": [
+   1,
+   2,
+   3
+  ]
+ },
+ "309": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫6",
+  "quest": 57,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 8,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "310": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫7",
+  "quest": 58,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "2": 4,
+   "3": 5
+  },
+  "cfs": [
+   16
+  ]
+ },
+ "311": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫7",
+  "quest": 58,
+  "ncf": 2,
+  "nen": 8,
+  "modes": {
+   "1": 6,
+   "2": 2
+  },
+  "cfs": [
+   18,
+   23
+  ]
+ },
+ "312": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫7",
+  "quest": 58,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "1": 3,
+   "3": 4,
+   "2": 2
+  },
+  "cfs": [
+   18,
+   27
+  ]
+ },
+ "313": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫8",
+  "quest": 59,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 3,
+   "3": 5
+  },
+  "cfs": [
+   17
+  ]
+ },
+ "314": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫8",
+  "quest": 59,
+  "ncf": 1,
+  "nen": 10,
+  "modes": {
+   "1": 3,
+   "3": 7
+  },
+  "cfs": [
+   18
+  ]
+ },
+ "315": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫8",
+  "quest": 59,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 5,
+   "1": 3
+  },
+  "cfs": [
+   18
+  ]
+ },
+ "318": {
+  "group": "later_normal",
+  "region": "兜率宫",
+  "name": "兜率宫9",
+  "quest": 60,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "3": 8,
+   "1": 1
+  },
+  "cfs": [
+   20,
+   26
+  ]
+ },
+ "337": {
+  "group": "challenge",
+  "region": "兜率宫",
+  "name": "太极八卦阵3（挑战）",
+  "quest": 113,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "3": 6,
+   "1": 2
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "338": {
+  "group": "challenge",
+  "region": "兜率宫",
+  "name": "太极八卦阵3（挑战）",
+  "quest": 113,
+  "ncf": 3,
+  "nen": 9,
+  "modes": {
+   "2": 2,
+   "1": 7
+  },
+  "cfs": [
+   1,
+   2,
+   3
+  ]
+ },
+ "339": {
+  "group": "challenge",
+  "region": "兜率宫",
+  "name": "太极八卦阵3（挑战）",
+  "quest": 113,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "3": 8,
+   "1": 1
+  },
+  "cfs": [
+   1
+  ]
+ },
+ "340": {
+  "group": "challenge",
+  "region": "兜率宫",
+  "name": "斗神归来三（挑战）",
+  "quest": 114,
+  "ncf": 1,
+  "nen": 8,
+  "modes": {
+   "1": 1,
+   "3": 5,
+   "2": 2
+  },
+  "cfs": [
+   15
+  ]
+ },
+ "341": {
+  "group": "challenge",
+  "region": "兜率宫",
+  "name": "斗神归来三（挑战）",
+  "quest": 114,
+  "ncf": 1,
+  "nen": 9,
+  "modes": {
+   "2": 4,
+   "3": 5
+  },
+  "cfs": [
+   20
+  ]
+ },
+ "342": {
+  "group": "challenge",
+  "region": "兜率宫",
+  "name": "斗神归来三（挑战）",
+  "quest": 114,
+  "ncf": 2,
+  "nen": 9,
+  "modes": {
+   "3": 7,
+   "2": 1,
+   "1": 1
+  },
+  "cfs": [
+   20,
+   26
+  ]
+ },
+ "217": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F1",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 14,
+  "modes": {
+   "1": 13,
+   "2": 1
+  },
+  "cfs": [
+   2,
+   8,
+   9
+  ]
+ },
+ "218": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F2",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 15,
+  "modes": {
+   "1": 15
+  },
+  "cfs": [
+   2,
+   11,
+   12
+  ]
+ },
+ "219": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F3",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 15,
+  "modes": {
+   "1": 15
+  },
+  "cfs": [
+   4,
+   6,
+   7
+  ]
+ },
+ "145": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F4",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 15,
+  "modes": {
+   "1": 14,
+   "2": 1
+  },
+  "cfs": [
+   2,
+   6,
+   7
+  ]
+ },
+ "146": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F5",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 17,
+  "modes": {
+   "1": 17
+  },
+  "cfs": [
+   2,
+   7,
+   8
+  ]
+ },
+ "147": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F6",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 14,
+  "modes": {
+   "1": 14
+  },
+  "cfs": [
+   4,
+   6,
+   7
+  ]
+ },
+ "148": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F7",
+  "quest": 92,
+  "ncf": 4,
+  "nen": 22,
+  "modes": {
+   "1": 22
+  },
+  "cfs": [
+   4,
+   6,
+   7,
+   8
+  ]
+ },
+ "149": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F8",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 14,
+  "modes": {
+   "1": 14
+  },
+  "cfs": [
+   2,
+   6,
+   7
+  ]
+ },
+ "150": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F9",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 15,
+  "modes": {
+   "1": 15
+  },
+  "cfs": [
+   3,
+   5,
+   6
+  ]
+ },
+ "151": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F10",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 15,
+  "modes": {
+   "1": 15
+  },
+  "cfs": [
+   1,
+   3,
+   4
+  ]
+ },
+ "152": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F11",
+  "quest": 92,
+  "ncf": 4,
+  "nen": 17,
+  "modes": {
+   "1": 17
+  },
+  "cfs": [
+   1,
+   3,
+   4,
+   5
+  ]
+ },
+ "153": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F12",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 18,
+  "modes": {
+   "1": 18
+  },
+  "cfs": [
+   4,
+   6,
+   7
+  ]
+ },
+ "154": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F13",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 19,
+  "modes": {
+   "1": 19
+  },
+  "cfs": [
+   2,
+   5,
+   6
+  ]
+ },
+ "155": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F14",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 17,
+  "modes": {
+   "1": 17
+  },
+  "cfs": [
+   3,
+   4,
+   5
+  ]
+ },
+ "156": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F15",
+  "quest": 92,
+  "ncf": 4,
+  "nen": 22,
+  "modes": {
+   "1": 22
+  },
+  "cfs": [
+   1,
+   3,
+   4,
+   5
+  ]
+ },
+ "157": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F16",
+  "quest": 92,
+  "ncf": 4,
+  "nen": 25,
+  "modes": {
+   "3": 5,
+   "1": 20
+  },
+  "cfs": [
+   1,
+   5,
+   6,
+   7
+  ]
+ },
+ "158": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F17",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 20,
+  "modes": {
+   "1": 20
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "159": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F18",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 18,
+  "modes": {
+   "1": 18
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "160": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F19",
+  "quest": 92,
+  "ncf": 4,
+  "nen": 21,
+  "modes": {
+   "1": 21
+  },
+  "cfs": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "161": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F20",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 19,
+  "modes": {
+   "1": 19
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "162": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F21",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 18,
+  "modes": {
+   "1": 18
+  },
+  "cfs": [
+   2,
+   3,
+   4
+  ]
+ },
+ "163": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F22",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 19,
+  "modes": {
+   "1": 19
+  },
+  "cfs": [
+   2,
+   14,
+   16
+  ]
+ },
+ "164": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F23",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 24,
+  "modes": {
+   "1": 18,
+   "3": 6
+  },
+  "cfs": [
+   2,
+   13,
+   14
+  ]
+ },
+ "165": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F24",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 22,
+  "modes": {
+   "1": 22
+  },
+  "cfs": [
+   2,
+   4,
+   5
+  ]
+ },
+ "166": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F25",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 19,
+  "modes": {
+   "1": 17,
+   "3": 2
+  },
+  "cfs": [
+   2,
+   4,
+   5
+  ]
+ },
+ "167": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F26",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 19,
+  "modes": {
+   "1": 19
+  },
+  "cfs": [
+   1,
+   3,
+   4
+  ]
+ },
+ "168": {
+  "group": "tower",
+  "region": "镇妖塔",
+  "name": "镇妖塔F27",
+  "quest": 92,
+  "ncf": 3,
+  "nen": 23,
+  "modes": {
+   "1": 23
+  },
+  "cfs": [
+   1,
+   3,
+   4
+  ]
+ }
+}
