@@ -24,7 +24,7 @@ static func scale_soul_fragment_drop ( table : int , base_quantity : int , multi
 static func roll ( random : RandomNumberGenerator , width : int , lower : int = 0 ) -> int :
  return EquipmentRules . scaled_roll ( lower , lower + width - 1 , int ( random . randi ( ) >> 1 ) )
 static func experience ( enemy : Array , hero_level : int , bonus : int = 0 ) -> int :
- ## 经验只由怪物等级决定：基数10 × 等级 ÷ 2（即 5×等级，20级=100），不再按英雄等级差折减。
+ ## 经验只由怪物等级决定：基础值 20 × 怪物等级（1级=20，20级=400，100级=2000，0级=0），不再按英雄等级差折减。
  return maxi ( 0 , EnemyDropRules . experience_base ( int ( enemy [ 2 ] ) ) + bonus )
 static func coin_drop ( enemy : Array , boss : bool , random : RandomNumberGenerator , chance_bonus : int = 0 ) -> Vector2i :
  if roll ( random , 101 ) >= int ( enemy [ 20 ] ) + chance_bonus :
@@ -45,13 +45,16 @@ static func draw_count ( row : Dictionary , random : RandomNumberGenerator ) -> 
  var width = maxi ( 1 , int ( row . values [ 0 ] ) ) - minimum + 1
  return maxi ( 0 , roll ( random , width , minimum ) ) if width != 0 else 0
 static func select_good ( library : LegacyLibrary , row : Dictionary , role : int , later : bool ,
-  random : RandomNumberGenerator , forced : bool = false ) -> Dictionary :
+  random : RandomNumberGenerator , forced : bool = false , level : int = 0 ) -> Dictionary :
+ var source = row
+ if level > 0 :
+  source = LootPoolRules . filter_pool_for_level ( library , row , level )
  var non_equip : Array = [ ]
  var non_equip_total = 0
  var equip_by_role : Dictionary = { }
  var equip_own_total = 0
  var equip_others_total = 0
- for link in row . links :
+ for link in source . links :
   var table = int ( link [ 0 ] )
   if not table in [ 1 , 2 , 14 ] :
    continue

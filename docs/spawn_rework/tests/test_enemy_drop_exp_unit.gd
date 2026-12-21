@@ -1,6 +1,6 @@
 extends SceneTree
 
-# 轮2_D 单元测试：怪物掉落覆盖 + 经验口径（5×等级 / 低难度×20 / 连战经验 / 幂等）
+# 轮2_D 单元测试：怪物掉落覆盖 + 经验口径（20×等级 / 低难度外层×20 / 连战经验 / 幂等）
 # 表数据一律走运行时表（LegacyLibrary.load_tables() 编译表），不读静态 JSON。
 
 var failed := 0
@@ -59,14 +59,14 @@ func _init() -> void:
 		if _candidates(pools[pid], tables).is_empty():
 			bad_weight.append(eid)
 		var level: int = int(v[2])
-		if int(v[22]) != maxi(0, level) * 5:
+		if int(v[22]) != maxi(0, level) * 20:
 			bad_exp.append([eid, level, int(v[22])])
 
 	check("all enemies item chance v[18]>0", bad_chance.is_empty(), str(bad_chance))
 	check("all enemies coin chance/base v[20]/v[21]>0", bad_coin.is_empty(), str(bad_coin))
 	check("all enemies pool link valid & non-empty", bad_pool.is_empty(), str(bad_pool))
 	check("all pools have >=1 positive-weight drop", bad_weight.is_empty(), str(bad_weight))
-	check("all exp v[22]==5*max(0,level)", bad_exp.is_empty(), str(bad_exp))
+	check("all exp v[22]==20*max(0,level)", bad_exp.is_empty(), str(bad_exp))
 
 	# ---------- B. 三类修复名单精确集合 ----------
 	var empty_pool_expected := [0, 1, 215, 216, 217, 218, 228, 229, 230, 231, 273, 274, 275, 276, 277, 296, 297, 298, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404]
@@ -115,21 +115,24 @@ func _init() -> void:
 	var t20: Array = []
 	t20.resize(23)
 	t20[2] = 20
-	t20[22] = 100
+	t20[22] = 400
 	var exp_hero1: int = gl.experience(t20, 1, 0)
 	var exp_hero60: int = gl.experience(t20, 60, 0)
-	check("normal exp 20lvl == 100", exp_hero1 == 100, "got=%d" % exp_hero1)
+	check("normal exp 20lvl == 400", exp_hero1 == 400, "got=%d" % exp_hero1)
 	check("exp no hero-level reduction (hero1==hero60)", exp_hero1 == exp_hero60, "%d vs %d" % [exp_hero1, exp_hero60])
-	check("exp adds bonus 25", gl.experience(t20, 20, 25) == 125)
-	check("exp negative bonus floored at 0", gl.experience(t20, 20, -200) == 0)
+	check("exp adds bonus 25", gl.experience(t20, 20, 25) == 425)
+	check("exp negative bonus floored at 0", gl.experience(t20, 20, -500) == 0)
 
+	check("experience_base level1 == 20", EnemyDropRules.experience_base(1) == 20)
+	check("experience_base level20 == 400", EnemyDropRules.experience_base(20) == 400)
+	check("experience_base level100 == 2000", EnemyDropRules.experience_base(100) == 2000)
 	check("experience_base level0 == 0", EnemyDropRules.experience_base(0) == 0)
 	check("experience_base negative level == 0", EnemyDropRules.experience_base(-5) == 0)
-	check("experience_base level60 == 300", EnemyDropRules.experience_base(60) == 300)
+	check("experience_base level60 == 1200", EnemyDropRules.experience_base(60) == 1200)
 
 	var is_easy: bool = gl.has_method("kill_experience")
 	if is_easy:
-		check("easy kill_experience 20lvl == 2000 (x20)", gl.kill_experience(t20, 60, 0) == 2000, "got=%d" % gl.kill_experience(t20, 60, 0))
+		check("easy kill_experience 20lvl == 8000 (outer x20 on inner 400)", gl.kill_experience(t20, 60, 0) == 8000, "got=%d" % gl.kill_experience(t20, 60, 0))
 		check("easy kill_experience no double x20", gl.kill_experience(t20, 60, 0) == 20 * gl.experience(t20, 60, 0))
 	else:
 		check("normal branch has no kill_experience", not gl.has_method("kill_experience"))
@@ -139,7 +142,7 @@ func _init() -> void:
 	var ref: Array = tables[4].rows[291].values.duplicate()
 	var looted: Array = BossRushRules.loot_enemy(lib, stage, ref)
 	check("loot_enemy rewrites level to player stage 30", int(looted[2]) == 30, "got=%d" % int(looted[2]))
-	check("loot_enemy writes exp == 5*30 == 150", int(looted[22]) == 150, "got=%d" % int(looted[22]))
+	check("loot_enemy writes exp == 20*30 == 600", int(looted[22]) == 600, "got=%d" % int(looted[22]))
 
 	# ---------- E. 幂等 + 不破坏关卡侧表引用 ----------
 	var other_before := {}

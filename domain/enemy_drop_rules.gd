@@ -3,8 +3,8 @@ extends RefCounted
 ## 怪物掉落与经验补全（运行时，不改 tables.bin）：
 ## 1) 修复所有指向空掉落池/无掉落池的怪，沿用同等级普通怪的现有材料池；
 ## 2) 贪财鬼等物品掉率 0 的怪补为普通怪标准 8%，金币配置原样保留；
-## 3) 怪物经验基数统一为 5×等级（用户口径：基数10×等级÷2，20级=100）。
-const EXP_PER_LEVEL_DIVIDED = 5
+## 3) 怪物经验基础值统一为 20×等级（用户口径：基础值20，不除以2；1级=20，20级=400，100级=2000，0级=0）。
+const EXP_PER_LEVEL = 20
 const DEFAULT_ITEM_DROP_CHANCE = 8
 const EMPTY_POOL_TEMPLATE = {
  0 : 2 , 1 : 2 ,
@@ -39,7 +39,7 @@ static func extend_tables ( tables : Array ) -> void :
   values [ 22 ] = experience_base ( level )
  tables [ 4 ] [ "enemy_drop_rule_applied" ] = 1
 static func experience_base ( level : int ) -> int :
- return maxi ( 0 , level ) * EXP_PER_LEVEL_DIVIDED
+ return maxi ( 0 , level ) * EXP_PER_LEVEL
 static func _pool_for_level ( level : int ) -> int :
  if level <= 5 : return 2
  if level <= 12 : return 5

@@ -24,7 +24,7 @@ func _init() -> void:
 	check("first red set copy id1707", int(items[1707].values[2]) == 7 and str(items[1707].values[0]).begins_with("红·"))
 	check("last old pink set red copy id1890", int(items[1890].values[2]) == 7 and str(items[1890].values[0]).begins_with("红·"))
 	check("first red non-set copy starts at1891", int(items[1891].values[2]) == 7 and int(items[1891].values[11]) == 0, str(items[1891].values[0]))
-	check("48 sets per quality (44 old + 4 new 60)", sets.size() == 144, "sets=%d" % sets.size())
+	check("248 sets after 104 new suit covers (144 old + 104 new)", sets.size() == 248, "sets=%d" % sets.size())
 	var quality_counts := { 0 : 0 , 1 : 0 , 2 : 0 , 3 : 0 , 4 : 0 , 5 : 0 , 6 : 0 , 7 : 0 }
 	for row in items: quality_counts[int(row.values[2])] += 1
 	check("green set items = pink = red = 208", int(quality_counts[5]) == 208 and int(quality_counts[6]) == 208 and int(quality_counts[7]) == 471, str(quality_counts))
@@ -68,7 +68,7 @@ func _init() -> void:
 	for row in items:
 		if int(row.values[2]) == 7 and int(row.values[11]) != 0 and int(row.values[30][1]) < 0:
 			red_nonset_armor += 1
-	check("red non-set armor = 208", red_nonset_armor == 208, str(red_nonset_armor))
+	check("red non-set armor = 0 (all 208 red armors covered by new suits)", red_nonset_armor == 0, str(red_nonset_armor))
 
 	print("== set families and 60 level roster ==")
 	var set_quality_counts := { 5 : 0 , 6 : 0 , 7 : 0 }
@@ -86,11 +86,11 @@ func _init() -> void:
 			missing_control += 1
 		else:
 			var cid = int(controls[0])
-			var ok_tier = (q == 5 and cid >= 332 and cid <= 340) or (q == 6 and cid >= 350 and cid <= 358) or (q == 7 and cid >= 368 and cid <= 376)
+			var ok_tier = (q == 4 and cid >= 332 and cid <= 340) or (q == 5 and cid >= 332 and cid <= 340) or (q == 6 and cid >= 350 and cid <= 358) or (q == 7 and cid >= 368 and cid <= 376)
 			if not ok_tier: control_tier_bad += 1
-	check("set families = 48 green / 48 pink / 48 red", int(set_quality_counts[5]) == 48 and int(set_quality_counts[6]) == 48 and int(set_quality_counts[7]) == 48, str(set_quality_counts))
+	check("set families = 52 gold / 48 green / 48 pink / 100 red", int(set_quality_counts[4]) == 52 and int(set_quality_counts[5]) == 48 and int(set_quality_counts[6]) == 48 and int(set_quality_counts[7]) == 100, str(set_quality_counts))
 	check("every green/pink/red set 2pc group has exactly one control special skill", missing_control == 0, str(missing_control))
-	check("control tiers green1 / pink3 / red5", control_tier_bad == 0, str(control_tier_bad))
+	check("control tiers gold/green1 / pink3 / red5", control_tier_bad == 0, str(control_tier_bad))
 	var expected_60 = { 0 : [ 6 , 7 , 8 , 132 ] , 1 : [ 15 , 16 , 17 , 133 ] , 2 : [ 28 , 29 , 30 , 134 ] , 3 : [ 39 , 40 , 41 , 135 ] }
 	var new_names = [ "太初镇岳套装" , "混元伏魔套装" , "九尾焚天套装" , "白骨罗刹套装" ]
 	var roster_ok := true
@@ -178,7 +178,7 @@ func _init() -> void:
 			var set_id = int(base_id) + offset
 			var row = sets[set_id]
 			var members = row.values.slice(4)
-			check("8-piece set %d has 8 member entries" % set_id, members.size() == 8, str(members.size()))
+			check("旧集合同 set_id 含两组共%d条成员条目（高低两组各4件，四件即可触发2/3/4累加）" % set_id, members.size() == 8, str(members.size()))
 
 	print("== active suit effects wiring ==")
 	var green_effects = EquipmentRules.active_suit_effects(lib, [ { "id" : 650 } , { "id" : 651 } ])
@@ -193,13 +193,17 @@ func _init() -> void:
 	check("red 2pc set88 activates control effect 368", red_effects.has(368), str(red_effects))
 
 	print("== boss rush pool/rules ==")
-	check("drop categories add red 7", BossRushRules.DROP_CATEGORIES == [ 5 , 6 , 14 , 4 , 3 , 7 ])
-	check("drop percentages sum 100", BossRushRules.DROP_PERCENTAGES.reduce(func(a, b): return a + b) == 100 and BossRushRules.SINGLE_DROP_PERCENTAGES.reduce(func(a, b): return a + b) == 100)
-	check("red 5% / gold -5% both modes", BossRushRules.DROP_PERCENTAGES[3] == 15 and BossRushRules.DROP_PERCENTAGES[5] == 5 and BossRushRules.SINGLE_DROP_PERCENTAGES[3] == 15 and BossRushRules.SINGLE_DROP_PERCENTAGES[5] == 5)
-	check("normal category boundaries", BossRushRules.category(0, 1) == 5 and BossRushRules.category(15, 1) == 6 and BossRushRules.category(25, 1) == 14 and BossRushRules.category(60, 1) == 4 and BossRushRules.category(75, 1) == 3 and BossRushRules.category(95, 1) == 7)
-	check("single category boundaries", BossRushRules.category(0, 0) == 5 and BossRushRules.category(15, 0) == 6 and BossRushRules.category(23, 0) == 14 and BossRushRules.category(59, 0) == 4 and BossRushRules.category(74, 0) == 3 and BossRushRules.category(95, 0) == 7)
+	check("drop categories keep green/pink/frag/gold/red, orange q3 removed", BossRushRules.DROP_CATEGORIES == [ 5 , 6 , 14 , 4 , 7 ])
+	check("drop weights sum 400 both modes", BossRushRules.DROP_WEIGHTS.reduce(func(a, b): return a + b) == 400 and BossRushRules.SINGLE_DROP_WEIGHTS.reduce(func(a, b): return a + b) == 400)
+	check("drop percentages sum 100 both modes", absf(BossRushRules.DROP_PERCENTAGES.reduce(func(a, b): return a + b) - 100.0) < 0.001 and absf(BossRushRules.SINGLE_DROP_PERCENTAGES.reduce(func(a, b): return a + b) - 100.0) < 0.001)
+	check("multi gold20 red10", BossRushRules.DROP_PERCENTAGES[3] == 20 and BossRushRules.DROP_PERCENTAGES[4] == 10)
+	check("single gold20.25 red10.25", absf(BossRushRules.SINGLE_DROP_PERCENTAGES[3] - 20.25) < 0.001 and absf(BossRushRules.SINGLE_DROP_PERCENTAGES[4] - 10.25) < 0.001)
+	check("normal category boundaries", BossRushRules.category(0, 1) == 5 and BossRushRules.category(80, 1) == 6 and BossRushRules.category(140, 1) == 14 and BossRushRules.category(280, 1) == 4 and BossRushRules.category(360, 1) == 7)
+	check("single category boundaries", BossRushRules.category(0, 0) == 5 and BossRushRules.category(81, 0) == 6 and BossRushRules.category(134, 0) == 14 and BossRushRules.category(278, 0) == 4 and BossRushRules.category(359, 0) == 7)
+	check("category never returns orange q3", BossRushRules.category(199, 1) != 3 and BossRushRules.category(199, 0) != 3)
 	var stage := { "attributes" : { "level" : 60 } , "mode" : 1 }
 	var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
+	var band60 := BossRushRules.set_band_of_level(60)
 	for role in 4:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 9917 + role
@@ -224,47 +228,50 @@ func _init() -> void:
 		var _q_total := own_count + other_count
 		var _own_share := float(own_count) / float(_q_total) if _q_total > 0 else 0.0
 		check("boss rush role %d own-role share ~1/2 under 1/2+1/6 weighted rule" % role, _q_total > 100 and _own_share >= 0.35 and _own_share <= 0.65, "own=%.2f n=%d" % [_own_share, _q_total])
-		var expected_sets := [ ]
-		for set_id in sets.size():
-			var first = items[int(sets[set_id].values[4][1])]
-			if int(first.values[8]) != role: continue
-			if int(first.values[2]) == 5 or int(first.values[2]) == 6 or int(first.values[2]) == 7:
-				expected_sets.append(set_id)
-		# compare every set's linked items for each quality
-		var all_expected_ok := true
+		# 等级60 池只含 band5 套装；抽样套装件必须同档；本职业未拥有优先阶段开出的本职业件不得重复。
+		var band_bad := 0
+		var pool_by_q: Dictionary = { 5: 0, 6: 0, 7: 0 }
+		for link in pool.links:
+			if int(link[0]) != 2: continue
+			var prow = items[int(link[1])]
+			if int(prow.values[8]) == role and pool_by_q.has(int(prow.values[2])):
+				pool_by_q[int(prow.values[2])] += 1
+		var distinct_ok := true
 		for q in [ 5 , 6 , 7 ]:
-			var expected_ids := { }
-			for row in items:
-				if int(row.values[2]) != q: continue
-				if int(row.values[30][0]) != 13 or int(row.values[30][1]) < 0: continue
-				if int(row.values[8]) != role: continue
-				var set_id = int(row.values[30][1])
-				if int(items[int(sets[set_id].values[4][1])].values[2]) != q: continue
-				expected_ids[int(row.id)] = true
-			for id in expected_ids:
-				if not seen[q].has(id):
-					all_expected_ok = false
-					print("  missing role=", role, " q=", q, " item=", id, " set=", items[id].values[30])
-			# unowned preference: own-role drops before completion are distinct
-			var first_part: Array = own_order[q].slice(0, mini(expected_ids.size(), own_order[q].size()))
+			for id in seen[q]:
+				var srow: Dictionary = items[id]
+				if int(srow.values[30][0]) == 13 and int(srow.values[30][1]) >= 0:
+					if BossRushRules.row_set_band(lib, srow) != band60:
+						band_bad += 1
+			# 未集齐前本职业件不得重复；集齐后回退重复属预期，只比对前 N（池内本职业该品质件数）件。
+			var first_part: Array = own_order[q].slice(0, mini(pool_by_q[q], own_order[q].size()))
 			var first_set := { }
-			for id in first_part: first_set[id] = true
-			if first_set.size() != first_part.size(): all_expected_ok = false
-		check("boss rush role %d can collect all green/pink/red set pieces without duplicates before completion" % role, all_expected_ok)
-	# red weapon in pool when tier window includes
-	var pool_has_all_red := true
+			for id in first_part:
+				if first_set.has(id): distinct_ok = false
+				first_set[id] = true
+		check("boss rush role %d sampled set pieces all band%d" % [role, band60], band_bad == 0, str(band_bad))
+		check("boss rush role %d own-role drops distinct before completion" % role, distinct_ok)
+	# 池内结构：红装/绿粉套装件各 >0，无橙装(q3)，套装件均属 band5。
 	var pool_red_count := 0
 	var pool_green_pink_sets := 0
+	var pool_q3 := 0
+	var pool_band_bad := 0
 	for link in pool.links:
 		if int(link[0]) != 2: continue
 		var prow = items[int(link[1])]
-		if int(prow.values[2]) == 7:
+		var pq = int(prow.values[2])
+		if pq == 3:
+			pool_q3 += 1
+		elif pq == 7:
 			pool_red_count += 1
-		elif int(prow.values[2]) in [ 5 , 6 ] and int(prow.values[30][0]) == 13 and int(prow.values[30][1]) >= 0:
+		elif pq in [ 5 , 6 ] and int(prow.values[30][0]) == 13 and int(prow.values[30][1]) >= 0:
 			pool_green_pink_sets += 1
-	check("boss rush pool contains all 471 red items", pool_red_count == 471, str(pool_red_count))
-	check("boss rush pool contains all 416 green/pink set items", pool_green_pink_sets == 416, str(pool_green_pink_sets))
-	check("boss rush pool has no missing red item link", pool_has_all_red)
+			if BossRushRules.row_set_band(lib, prow) != band60:
+				pool_band_bad += 1
+	check("boss rush pool keeps red items (count>0)", pool_red_count > 0, str(pool_red_count))
+	check("boss rush pool keeps green/pink set items (count>0)", pool_green_pink_sets > 0, str(pool_green_pink_sets))
+	check("boss rush pool has no orange q3 link", pool_q3 == 0, str(pool_q3))
+	check("boss rush pool set pieces all band5", pool_band_bad == 0, str(pool_band_bad))
 	var has_red_weapon := false
 	for link in pool.links:
 		if int(link[0]) == 2 and int(items[int(link[1])].values[2]) == 7 and int(items[int(link[1])].values[11]) == 0:
@@ -284,7 +291,7 @@ func _init() -> void:
 		var v: Array = row.values
 		if int(v[18]) <= 0: bad_chance += 1
 		if int(v[20]) <= 0 or int(v[21]) <= 0: bad_coin += 1
-		if int(v[22]) != int(v[2]) * 5: exp_field_bad += 1
+		if int(v[22]) != int(v[2]) * 20: exp_field_bad += 1
 		var pool_id = int(v[19][1]) if int(v[19][0]) == 17 else - 1
 		if pool_id < 0 or pool_id >= tables[17].rows.size() or tables[17].rows[pool_id].links.is_empty():
 			bad_pool += 1
@@ -302,15 +309,17 @@ func _init() -> void:
 	check("all enemies have coin chance/base > 0", bad_coin == 0, str(bad_coin))
 	check("all enemies have valid non-empty drop pool", bad_pool == 0, str(bad_pool))
 	check("all enemy pools contain at least one positive-weight drop", bad_weight == 0, str(bad_weight))
-	check("all enemy exp fields normalized to 5*level", exp_field_bad == 0, str(exp_field_bad))
+	check("all enemy exp fields normalized to 20*level", exp_field_bad == 0, str(exp_field_bad))
 	var t20: Array = []
 	t20.resize(23)
 	t20[2] = 20
-	t20[22] = 100
-	check("exp base 20 level = 100", EnemyDropRules.experience_base(20) == 100)
-	check("exp formula level20 gives 100 regardless hero level", GroundLootRules.experience(t20, 20, 0) == 100 and GroundLootRules.experience(t20, 60, 0) == 100 and GroundLootRules.experience(t20, 1, 0) == 100)
-	check("exp bonus added after level base", GroundLootRules.experience(t20, 20, 25) == 125)
-	check("exp level1 = 5", EnemyDropRules.experience_base(1) == 5)
+	t20[22] = 400
+	check("exp base 20 level = 400", EnemyDropRules.experience_base(20) == 400)
+	check("exp formula level20 gives 400 regardless hero level", GroundLootRules.experience(t20, 20, 0) == 400 and GroundLootRules.experience(t20, 60, 0) == 400 and GroundLootRules.experience(t20, 1, 0) == 400)
+	check("exp bonus added after level base", GroundLootRules.experience(t20, 20, 25) == 425)
+	check("exp level1 = 20", EnemyDropRules.experience_base(1) == 20)
+	check("exp level100 = 2000", EnemyDropRules.experience_base(100) == 2000)
+	check("exp level0 = 0", EnemyDropRules.experience_base(0) == 0)
 	var greed_rows = [ 344 , 345 , 346 , 347 , 348 , 349 , 350 , 351 , 352 , 353 ]
 	var greed_ok := true
 	for id in greed_rows:

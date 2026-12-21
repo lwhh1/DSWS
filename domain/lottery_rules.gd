@@ -19,16 +19,24 @@ static func _select ( library : LegacyLibrary , level : int , currency : String 
   var tier = int ( row . values [ 4 ] )
   if regular . has ( tier ) : initial [ tier ] = row
   else : regular [ tier ] = row
- var bucket = ( level - 1 ) / 5
- if first_draw :
-  for tier in range ( bucket , 0 if bucket > 0 else -1 , -1 ) :
-   if initial . has ( tier ) : return initial [ tier ]
- for tier in range ( bucket , -1 , -1 ) :
+ ## 目标档与 10 级装备窗口/60 周期对齐：基础目标等级 = ceil(level/10)*10 - 60*floor((level-1)/60)。
+ var safe_level = maxi ( 1 , int ( level ) )
+ var cycle = int ( floor ( float ( safe_level - 1 ) / 60.0 ) )
+ var base_tier = ceili ( float ( safe_level ) / 10.0 ) * 10 - 60 * cycle
+ var target_tier = int ( base_tier ) / 5 - 1
+ if first_draw and initial . has ( target_tier ) : return initial [ target_tier ]
+ if regular . has ( target_tier ) : return regular [ target_tier ]
+ # 回退：仅在缺失目标档时选不高于目标档的最近行，仍由 _pool 按等级严格过滤。
+ for tier in range ( target_tier , -1 , -1 ) :
   if regular . has ( tier ) : return regular [ tier ]
  return { }
-static func _pool ( library : LegacyLibrary , row : Dictionary , role : int ) -> Array :
+static func _pool ( library : LegacyLibrary , row : Dictionary , role : int , level : int = 0 ) -> Array :
  ## 装备候选含全部职业；职业条件概率在 _pick_lottery 内两阶段分配。role 形参保留以兼容调用点。
- return row . links . filter ( func ( link ) : return int ( link [ 0 ] ) == 1 or int ( link [ 0 ] ) == 2 )
+ ## level>0 时按关卡等级过滤：套装档位周期 / 非套窗口，高周期映射生成副本。
+ var source = row
+ if level > 0 :
+  source = LootPoolRules . filter_pool_for_level ( library , row , level )
+ return source . links . filter ( func ( link ) : return int ( link [ 0 ] ) == 1 or int ( link [ 0 ] ) == 2 )
 static func _special ( library : LegacyLibrary , row : Dictionary ) -> Dictionary :
  return library . row ( 28 , int ( row . values [ 3 ] [ 1 ] ) )
 static func _quantity ( link : Array ) -> int :
@@ -101,8 +109,8 @@ static func draw ( library : LegacyLibrary , state : Dictionary , currency : Str
  var role = int ( state . hero )
  var special = _special ( library , row )
  var guaranteed = int ( special . values [ 1 ] ) if count == 10 else 0
- var rare_pool = _pool ( library , special , role ) if guaranteed > 0 else [ ]
- var normal_pool = _pool ( library , row , role )
+ var rare_pool = _pool ( library , special , role , int ( state . level ) ) if guaranteed > 0 else [ ]
+ var normal_pool = _pool ( library , row , role , int ( state . level ) )
  if rare_pool . size ( ) < guaranteed or normal_pool . size ( ) < count - guaranteed :
   return { "ok" : false , "reason" : "pool" }
  var next = state . duplicate ( true )
@@ -144,8 +152,8 @@ static func valid_result ( library : LegacyLibrary , state : Dictionary ) -> boo
  var role = int ( state . hero )
  var special = _special ( library , row )
  var guaranteed = int ( special . values [ 1 ] ) if count == 10 else 0
- var rare_pool = _pool ( library , special , role ) if guaranteed > 0 else [ ]
- var normal_pool = _pool ( library , row , role )
+ var rare_pool = _pool ( library , special , role , int ( state . level ) ) if guaranteed > 0 else [ ]
+ var normal_pool = _pool ( library , row , role , int ( state . level ) )
  var rare_budget = { "equip" : _equip_budget ( library , rare_pool , role ) }
  var normal_budget = { "equip" : _equip_budget ( library , normal_pool , role ) }
  var seen : Dictionary = { }

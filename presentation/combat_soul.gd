@@ -33,7 +33,7 @@ func bind ( battle : CombatArena , fragment_id : int ) -> void :
  _mote_values = battle . content . row ( 7 , int ( row [ 32 ] [ 1 ] ) ) . values
  effects = SoulService . evolution_effects ( row , SoulService . stars ( battle . profile , fragment ) )
  capacity = int ( row [ 4 ] )
- duration = int ( row [ 5 ] ) + int ( effects . duration )
+ duration = SoulDurationRules . normal_duration ( int ( row [ 5 ] ) + int ( effects . duration ) )
  max_health = SoulService . battle_health ( row , SoulService . level ( battle . profile , fragment ) , int ( battle . hero . stats . defense_percent ) )
  var level = SoulService . level ( battle . profile , fragment )
  for index in _skill_rows . size ( ) :

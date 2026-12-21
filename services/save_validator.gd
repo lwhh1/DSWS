@@ -513,7 +513,7 @@ func _combat_soul ( saved : Variant , state : Dictionary ) -> bool :
  var phase = int ( saved . phase )
  var row = SoulService . linked_row ( library , int ( state . active_soul ) )
  var effects = SoulService . evolution_effects ( row , SoulService . stars ( state , int ( state . active_soul ) ) )
- if not integer ( saved . get ( "charge" ) , 0 , int ( row [ 4 ] ) ) or not integer ( saved . get ( "remaining" ) , 0 , int ( row [ 5 ] ) + int ( effects . duration ) ) :
+ if not integer ( saved . get ( "charge" ) , 0 , int ( row [ 4 ] ) ) or not integer ( saved . get ( "remaining" ) , 0 , SoulDurationRules . normal_duration ( int ( row [ 5 ] ) + int ( effects . duration ) ) ) :
   return false
  if not integer ( saved . get ( "max_health" ) , 1 ) or not integer ( saved . get ( "health" ) , 0 , int ( saved . max_health ) ) : return false
  if phase != CombatSoul . Phase . ACTIVE and int ( saved . remaining ) != 0 : return false

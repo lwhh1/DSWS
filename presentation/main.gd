@@ -1007,6 +1007,13 @@ func _position_checkpoint ( next_state : Dictionary , excluded_drops : Array = [
  next_state . pending_xp = pending_xp
  next_state . combat = world . snapshot ( excluded_drops , hero_hp )
  return next_state
+func _patch_combat_hero_hp ( combat : Dictionary , hp : int ) -> void :
+ if combat . is_empty ( ) : return
+ var hero_id = world . hero . editor_id if is_instance_valid ( world . hero ) else -1
+ for record in combat . get ( "fighters" , [ ] ) :
+  if int ( record . get ( "id" , -1 ) ) == hero_id :
+   record . hp = hp
+   return
 func _checkpoint_daily ( next : Dictionary ) -> void :
  if saves is TrialSaveStore : return
  var previous : Dictionary = next . get ( "combat" , { } )
@@ -1052,28 +1059,33 @@ func _claim_ground_drops ( candidates : Array ) -> Array :
  var gained = Progression . settle ( content , next )
  if active_stage . get ( "kind" ) == MoneyStageRules . KIND :
   next . money_coins = int ( next . get ( "money_coins" , 0 ) ) + int ( next . coins ) - int ( saves . state . coins )
+ var full_heal = gained > 0 and not hero . dead
+ var snapshot_hp = hp
+ if full_heal :
+  snapshot_hp = int ( CombatRules . hero_stats ( content , next ) . max_hp )
  var started = Time . get_ticks_usec ( )
- if not saves . commit ( _position_checkpoint ( next , accepted , hp ) ) :
+ if not saves . commit ( _position_checkpoint ( next , accepted , snapshot_hp ) ) :
   _notice ( saves . last_error )
   return [ ]
  var commit_usec = Time . get_ticks_usec ( ) - started
- hero . stats . hp = hp
+ hero . stats . hp = snapshot_hp
  hero . queue_redraw ( )
  world . profile = saves . state
- if gained > 0 : _refresh_hero_stats ( )
+ if gained > 0 : _refresh_hero_stats ( false , full_heal )
  _update_balance ( )
  for handle in pickup_sounds : _play_combat_sound ( int ( handle ) )
  if healing > 0 : world . show_heal_feedback ( hero , healing , true )
  print ( "DSXY_GROUND_PICKUP " + JSON . stringify ( { "scene" : current_scene , "items" : rewards , "revision" : saves . revision ,
   "heal_number" : healing , "hp" : hp , "commit_usec" : commit_usec } ) )
  return accepted
-func _refresh_hero_stats ( keep_current_hp : bool = false ) -> void :
+func _refresh_hero_stats ( keep_current_hp : bool = false , full_heal : bool = false ) -> void :
  var current_hp = int ( hero . stats . hp )
  var missing_hp = int ( hero . stats . max_hp ) - current_hp
  var missing_resource = int ( hero . stats . max_resource ) - int ( hero . stats . resource )
  var previous_recovery : Array = hero . stats . recovery_effects
  hero . stats = CombatRules . hero_stats ( content , saves . state )
  if hero . dead : hero . stats . hp = 0
+ elif full_heal : hero . stats . hp = int ( hero . stats . max_hp )
  elif keep_current_hp : hero . stats . hp = mini ( current_hp , int ( hero . stats . max_hp ) )
  else : hero . stats . hp = maxi ( 1 , int ( hero . stats . max_hp ) - missing_hp )
  hero . stats . resource = maxi ( 0 , int ( hero . stats . max_resource ) - missing_resource )
@@ -1628,11 +1640,15 @@ func _on_room_cleared ( ) -> void :
  next . position = [ hero . position . x , hero . position . y ]
  next . active_stage = active_stage
  next . pending_xp = 0
- next . combat = world . snapshot ( )
+ var full_heal = levels > 0 and not hero . dead
+ var snapshot_hp = -1
+ if full_heal :
+  snapshot_hp = int ( CombatRules . hero_stats ( content , next ) . max_hp )
+ next . combat = world . snapshot ( [ ] , snapshot_hp )
  if saves . commit ( next ) :
   pending_xp = 0
   _update_balance ( )
-  _refresh_hero_stats ( )
+  _refresh_hero_stats ( false , full_heal )
   if levels > 0 : _play_combat_sound ( LegacyFeedback . LEVEL_UP )
   if world . victory_ticks < 0 : _notice ( "敌人已清除，前往传送阵" )
  else :
@@ -1823,12 +1839,15 @@ func _settlement_action ( command : String , slot : int = -1 ) -> void :
  var next = _position_checkpoint ( result . state )
  next . combat . rng_state = next . settlement . rng_state
  var gained = Progression . settle ( content , next )
+ var full_heal = gained > 0 and not hero . dead
+ if full_heal :
+  _patch_combat_hero_hp ( next . combat , int ( CombatRules . hero_stats ( content , next ) . max_hp ) )
  if not saves . commit ( next ) :
   _show_popup ( saves . last_error )
   return
  world . random . state = int ( next . settlement . rng_state )
  world . profile = saves . state
- if gained > 0 : _refresh_hero_stats ( )
+ if gained > 0 : _refresh_hero_stats ( false , full_heal )
  _update_balance ( )
  print ( "DSXY_SETTLEMENT_COMMIT " + JSON . stringify ( { "scene" : current_scene , "command" : command , "slots" : result . slots ,
   "cost" : result . cost , "awarded" : result . awarded , "revision" : saves . revision } ) )

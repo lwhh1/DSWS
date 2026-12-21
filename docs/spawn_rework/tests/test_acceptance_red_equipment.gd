@@ -46,10 +46,10 @@ func _init() -> void:
 			red_nonset += 1
 			if int(row.values[11]) == 0: red_weapon += 1
 			else: red_armor += 1
-	check("red set pieces 208", red_set == 208, str(red_set))
-	check("red non-set 263", red_nonset == 263, str(red_nonset))
+	check("red set pieces 416 (208 old + 208 new suit covers)", red_set == 416, str(red_set))
+	check("red non-set 55 weapons (armor now in suits)", red_nonset == 55, str(red_nonset))
 	check("red weapon 55", red_weapon == 55, str(red_weapon))
-	check("red non-set armor 208", red_armor == 208, str(red_armor))
+	check("red non-set armor 0 (all covered)", red_armor == 0, str(red_armor))
 
 	var gold_weapon := 0
 	var gold_armor := 0
@@ -63,12 +63,12 @@ func _init() -> void:
 	check("gold armor 208", gold_armor == 208, str(gold_armor))
 	check("gold non-set total 263", gold_by_id.size() == 263, str(gold_by_id.size()))
 
-	check("table13 set count 144", sets.size() == 144, str(sets.size()))
-	var set_qc := {5:0,6:0,7:0}
+	check("table13 set count 248", sets.size() == 248, str(sets.size()))
+	var set_qc := {4:0,5:0,6:0,7:0}
 	for s in sets:
 		var first = items[int(s.values[4][1])]
 		set_qc[int(first.values[2])] += 1
-	check("set quality 48/48/48", set_qc == {5:48,6:48,7:48}, str(set_qc))
+	check("set quality 52 gold / 48 green / 48 pink / 100 red", set_qc == {4:52,5:48,6:48,7:100}, str(set_qc))
 
 	# ---------- B. 红非套装 ----------
 	print("== B. 红非套装 ==")
@@ -241,16 +241,27 @@ func _init() -> void:
 	print("== F. 掉落池 ==")
 	var stage := { "attributes": { "level": 60 }, "mode": 1 }
 	var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
+	var band60 := BossRushRules.set_band_of_level(60)
 	var pool_red := 0
 	var pool_gp_set := 0
+	var pool_q3 := 0
+	var pool_band_bad := 0
 	for link in pool.links:
 		if int(link[0]) != 2: continue
 		var prow = items[int(link[1])]
-		if int(prow.values[2]) == 7: pool_red += 1
-		elif int(prow.values[2]) in [5, 6] and int(prow.values[30][0]) == 13 and int(prow.values[30][1]) >= 0:
+		var pq = int(prow.values[2])
+		if pq == 3:
+			pool_q3 += 1
+		elif pq == 7:
+			pool_red += 1
+		elif pq in [5, 6] and int(prow.values[30][0]) == 13 and int(prow.values[30][1]) >= 0:
 			pool_gp_set += 1
-	check("pool contains all 471 red", pool_red == 471, str(pool_red))
-	check("pool contains all 416 green/pink set", pool_gp_set == 416, str(pool_gp_set))
+			if BossRushRules.row_set_band(lib, prow) != band60:
+				pool_band_bad += 1
+	check("pool keeps red items (count>0)", pool_red > 0, str(pool_red))
+	check("pool keeps green/pink set items (count>0)", pool_gp_set > 0, str(pool_gp_set))
+	check("pool has no orange q3 link", pool_q3 == 0, str(pool_q3))
+	check("pool set pieces all band5", pool_band_bad == 0, str(pool_band_bad))
 
 	# ---------- G. 效果描述数字替换 ----------
 	print("== G. 效果描述替换 ==")
@@ -261,6 +272,7 @@ func _init() -> void:
 	var eff_count := 0
 	for eff in tables[5].rows:
 		if int(eff.id) < 510: continue
+		if bool(eff.get("weapon_special", false)): continue
 		eff_count += 1
 		var name = str(eff.values[0])
 		if name.begins_with("粉·") or name.begins_with("红·"):
