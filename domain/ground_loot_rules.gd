@@ -1,14 +1,14 @@
 class_name GroundLootRules
 extends RefCounted
-const SOUL_FRAGMENT_TABLE = 14
-## 斗魂碎片掉落物数量倍率：仅作用于斗魂碎片（表 14），不改掉率、不改其它道具。
-## 低难度分支 = 5；正常分支 = 2。
-const SOUL_FRAGMENT_DROP_MULTIPLIER = 5
-const SOUL_FRAGMENT_SAFE_CAP = 9007199254740990
 const GOOD = "good"
 const COINS = "coins"
 const HEAL = "heal"
 const MAX_CHECKPOINT_DROPS = 1024
+const SOUL_FRAGMENT_TABLE = 14
+## 斗魂碎片掉落物数量倍率：仅作用于斗魂碎片（表 14），不改掉率、不改其它道具。
+## 正常分支 = 2；改 1 恢复原版。
+const SOUL_FRAGMENT_DROP_MULTIPLIER = 5
+const SOUL_FRAGMENT_SAFE_CAP = 9007199254740990
 static func is_soul_fragment_table ( table : int ) -> bool :
  return table == SOUL_FRAGMENT_TABLE
 static func scale_soul_fragment_quantity ( base_quantity : int , multiplier : int = SOUL_FRAGMENT_DROP_MULTIPLIER ) -> int :
@@ -24,9 +24,8 @@ static func scale_soul_fragment_drop ( table : int , base_quantity : int , multi
 static func roll ( random : RandomNumberGenerator , width : int , lower : int = 0 ) -> int :
  return EquipmentRules . scaled_roll ( lower , lower + width - 1 , int ( random . randi ( ) >> 1 ) )
 static func experience ( enemy : Array , hero_level : int , bonus : int = 0 ) -> int :
- ## 经验只由怪物等级决定：基数10 × 等级 ÷ 2（即 5×等级，20级=100），不再按英雄等级差折减。
+ ## 经验只由怪物等级决定：基础值 20 × 怪物等级（1级=20，20级=400，100级=2000，0级=0），不再按英雄等级差折减；低难度击杀外层倍率由 kill_experience 单独保留。
  return maxi ( 0 , EnemyDropRules . experience_base ( int ( enemy [ 2 ] ) ) + bonus )
-## 仅击杀敌怪信号调用；原版 experience() 公式保持不变，倍率集中由 RewardBoostRules 管理。
 static func kill_experience ( enemy : Array , hero_level : int , bonus : int = 0 ) -> int :
  return RewardBoostRules . scale_kill_experience ( experience ( enemy , hero_level , bonus ) )
 static func coin_drop ( enemy : Array , boss : bool , random : RandomNumberGenerator , chance_bonus : int = 0 ) -> Vector2i :
@@ -48,13 +47,16 @@ static func draw_count ( row : Dictionary , random : RandomNumberGenerator ) -> 
  var width = maxi ( 1 , int ( row . values [ 0 ] ) ) - minimum + 1
  return maxi ( 0 , roll ( random , width , minimum ) ) if width != 0 else 0
 static func select_good ( library : LegacyLibrary , row : Dictionary , role : int , later : bool ,
-  random : RandomNumberGenerator , forced : bool = false ) -> Dictionary :
+  random : RandomNumberGenerator , forced : bool = false , level : int = 0 ) -> Dictionary :
+ var source = row
+ if level > 0 :
+  source = LootPoolRules . filter_pool_for_level ( library , row , level )
  var non_equip : Array = [ ]
  var non_equip_total = 0
  var equip_by_role : Dictionary = { }
  var equip_own_total = 0
  var equip_others_total = 0
- for link in row . links :
+ for link in source . links :
   var table = int ( link [ 0 ] )
   if not table in [ 1 , 2 , 14 ] :
    continue

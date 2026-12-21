@@ -7,6 +7,7 @@ var attribute_labels : Array [ LegacyWikiLabel ] = [ ]
 var rare_labels : Array [ LegacyWikiLabel ] = [ ]
 var mount_labels : Array [ LegacyWikiLabel ] = [ ]
 var suit_labels : Array [ LegacyWikiLabel ] = [ ]
+var special_labels : Array [ LegacyWikiLabel ] = [ ]
 var comparisons : Dictionary = { }
 var socket_icons : Array [ LegacyActor ] = [ ]
 var socket_boxes : Array [ Rect2 ] = [ ]
@@ -118,7 +119,10 @@ func configure ( library : LegacyLibrary , item : Dictionary , profile : Diction
   for index in rare . size ( ) :
    var text = str ( library . row ( 5 , int ( rare [ index ] ) ) . values [ 1 ] )
    rare_labels . append ( _text ( attributes , "rare_%d" % index , text , 20 , EquipmentRules . ADVANCED_COLOR if index >= 4 else Color ( "fcff00" ) , 20 ) )
- _add_suit ( library , values [ 30 ] , profile , strings )
+ if int ( values [ 11 ] ) == 0 :
+  _add_weapon_special ( library , item , strings )
+ else :
+  _add_suit ( library , values [ 30 ] , profile , strings )
  footer . mouse_filter = Control . MOUSE_FILTER_IGNORE
  add_child ( footer )
  separators . append ( _image ( footer , "xian.png" ) )
@@ -159,6 +163,7 @@ func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary ,
  var count = 0
  var equipped : Dictionary = profile . get ( "equipped" , { } )
  for slot in 5 :
+  if slot == 0 : continue
   var uid = int ( equipped . get ( str ( slot ) , -1 ) )
   for entry in profile . get ( "equipment" , [ ] ) :
    if int ( entry . uid ) != uid : continue
@@ -183,6 +188,15 @@ func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary ,
   for effect in effects :
    suit_labels . append ( _text ( attributes , "suit_effect_%d_%d" % [ pieces , effect ] , str ( library . row ( 5 , effect ) . values [ 1 ] ) , 20 ,
     suit_color if active else Color ( "555555" ) , 20 ) )
+func _add_weapon_special ( library : LegacyLibrary , item : Dictionary , _strings : Dictionary ) -> void :
+ var entry = WeaponSpecialEffectRules . effect_entry ( library , int ( item . get ( "id" , -1 ) ) )
+ if entry . is_empty ( ) : return
+ var row_values : Array = library . row ( 2 , int ( item . id ) ) . values
+ var fx_color = RedEquipmentRules . COLOR if int ( row_values [ 2 ] ) == 7 else Color ( "f4a701" )
+ _text ( attributes , "weapon_special_caption" , "武器特殊效果：" , 24 , BROWN , 10 )
+ var name_label = _text ( attributes , "weapon_special_name" , str ( entry . name ) , 24 , fx_color , 20 )
+ special_labels . append ( name_label )
+ special_labels . append ( _text ( attributes , "weapon_special_desc" , str ( entry . description ) , 20 , Color . WHITE , 20 ) )
 func _ready ( ) -> void :
  _layout . call_deferred ( )
 func _layout ( ) -> void :
@@ -248,6 +262,13 @@ func _layout ( ) -> void :
   labels . rare_caption . position . y = y
   y += labels . rare_caption . size . y
   for label in rare_labels :
+   label . position . y = y
+   y += label . size . y
+ if labels . has ( "weapon_special_caption" ) :
+  y += 10
+  labels . weapon_special_caption . position . y = y
+  y += labels . weapon_special_caption . size . y + 10
+  for label in special_labels :
    label . position . y = y
    y += label . size . y
  if labels . has ( "suit_caption" ) :

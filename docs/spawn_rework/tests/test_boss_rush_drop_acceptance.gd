@@ -19,32 +19,47 @@ func _init() -> void:
 	lib.load_tables()
 	var items: Array = lib.tables[2].rows
 
-	print("== A 掉率常量/类别概率不漂移 ==")
-	check("DROP_CATEGORIES = [5,6,14,4,3,7]", BossRushRules.DROP_CATEGORIES == [5, 6, 14, 4, 3, 7])
+	print("== A 掉率常量/类别概率不漂移（橙装 q3 已移除） ==")
+	check("DROP_CATEGORIES = [5,6,14,4,7]", BossRushRules.DROP_CATEGORIES == [5, 6, 14, 4, 7])
 	var dp: Array = BossRushRules.DROP_PERCENTAGES
 	var sp: Array = BossRushRules.SINGLE_DROP_PERCENTAGES
-	check("多人概率长度6 合计100", dp.size() == 6 and dp.reduce(func(a, b): return a + b) == 100)
-	check("单人概率长度6 合计100", sp.size() == 6 and sp.reduce(func(a, b): return a + b) == 100)
-	check("多人 绿15 粉10 碎片35 金15 橙20 红5", dp == [15, 10, 35, 15, 20, 5])
-	check("单人 绿15 粉8 碎片36 金15 橙21 红5", sp == [15, 8, 36, 15, 21, 5])
-	# 类别频率与常量一致（大样本），确认职业权重没有被重复加权到类别掉率上。
+	check("多人概率长度5 合计100", dp.size() == 5 and absf(dp.reduce(func(a, b): return a + b) - 100.0) < 0.001)
+	check("单人概率长度5 合计100", sp.size() == 5 and absf(sp.reduce(func(a, b): return a + b) - 100.0) < 0.001)
+	check("多人权重合计400", BossRushRules.DROP_WEIGHTS.reduce(func(a, b): return a + b) == 400)
+	check("单人权重合计400", BossRushRules.SINGLE_DROP_WEIGHTS.reduce(func(a, b): return a + b) == 400)
+	check("多人 绿20 粉15 碎片35 金20 红10", dp == [20, 15, 35, 20, 10])
+	check("单人 绿20.25 粉13.25 碎片36 金20.25 红10.25", sp == [20.25, 13.25, 36.0, 20.25, 10.25])
+	# 类别频率与权重一致（大样本），确认职业权重没有被重复加权到类别掉率上；橙装(q3)命中恒为 0。
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 31337
-	var cat_count := { 5: 0, 6: 0, 14: 0, 4: 0, 3: 0, 7: 0 }
+	var cat_count := { 5: 0, 6: 0, 14: 0, 4: 0, 7: 0 }
 	var N := 60000
 	for i in N:
-		var c = BossRushRules.category(rng.randi_range(0, 99), 1)
+		var c = BossRushRules.category(rng.randi_range(0, BossRushRules.DROP_WEIGHT_SUM - 1), 1)
 		cat_count[c] = int(cat_count.get(c, 0)) + 1
 	var cat_drift_ok := true
-	for i in 6:
+	for i in 5:
 		var cat = BossRushRules.DROP_CATEGORIES[i]
-		var expect = float(dp[i]) / 100.0
+		var expect = float(BossRushRules.DROP_WEIGHTS[i]) / float(BossRushRules.DROP_WEIGHT_SUM)
 		var actual = float(cat_count[cat]) / float(N)
 		if absf(actual - expect) > 0.02:
 			cat_drift_ok = false
-	check("多人类别频率与常量一致（容差2%）", cat_drift_ok)
+	check("多人类别频率与权重一致（容差2%）", cat_drift_ok)
+	check("多人采样橙装(q3)命中为0", cat_count.get(3, 0) == 0)
+	var cat_s := { 5: 0, 6: 0, 14: 0, 4: 0, 7: 0 }
+	for i in N:
+		var c = BossRushRules.category(rng.randi_range(0, BossRushRules.DROP_WEIGHT_SUM - 1), 0)
+		cat_s[c] = int(cat_s.get(c, 0)) + 1
+	var sdrift := true
+	for i in 5:
+		var cat = BossRushRules.DROP_CATEGORIES[i]
+		var expect = float(BossRushRules.SINGLE_DROP_WEIGHTS[i]) / float(BossRushRules.DROP_WEIGHT_SUM)
+		if absf(float(cat_s[cat]) / float(N) - expect) > 0.02:
+			sdrift = false
+	check("单人类别频率与权重一致（容差2%）", sdrift)
+	check("单人采样橙装(q3)命中为0", cat_s.get(3, 0) == 0)
 
-	print("== B 池构成/去重/等级窗口 ==")
+	print("== B 池构成/去重/等级窗口/无橙装 ==")
 	for level in [10, 30, 60]:
 		var stage := { "attributes": { "level": level }, "mode": 1 }
 		var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
@@ -60,27 +75,29 @@ func _init() -> void:
 			seen[k] = true
 			pool_ids[k] = true
 		check("level %d 池无重复表2行" % level, not dup)
-		var miss_red: Array = []
-		var miss_set: Array = []
+		var tier = ceili(float(level) / 10.0) * 10
+		var band = BossRushRules.set_band_of_level(level)
+		var q3_bad: Array = []
 		var window_bad: Array = []
-		var tier = clampi((level + 9) / 10, 1, 6) * 10
+		var band_bad: Array = []
 		for row in items:
+			if not pool_ids.has(int(row.id)):
+				continue
 			var v: Array = row.values
 			var q = int(v[2])
 			var lvl = int(v[5])
 			var is_set = int(v[30][0]) == 13 and int(v[30][1]) >= 0
-			if q == 7:
-				if not pool_ids.has(int(row.id)):
-					miss_red.append(int(row.id))
-			elif q in [5, 6] and is_set:
-				if not pool_ids.has(int(row.id)):
-					miss_set.append(int(row.id))
-			elif q in [3, 4]:
-				if pool_ids.has(int(row.id)) and not (lvl > tier - 10 and lvl <= tier):
+			if q == 3:
+				q3_bad.append(int(row.id))
+			elif is_set:
+				if BossRushRules.row_set_band(lib, row) != band:
+					band_bad.append(int(row.id))
+			elif q == 4:
+				if not (lvl > tier - 10 and lvl <= tier):
 					window_bad.append(int(row.id))
-		check("level %d 全部红装入池" % level, miss_red.is_empty(), str(miss_red.size()))
-		check("level %d 全部绿/粉套装件入池" % level, miss_set.is_empty(), str(miss_set.size()))
-		check("level %d 金/橙散件按等级窗口裁切" % level, window_bad.is_empty(), str(window_bad.size()))
+		check("level %d 池内无橙装(q3)" % level, q3_bad.is_empty(), str(q3_bad.size()))
+		check("level %d 套装件档位 band%d" % [level, band], band_bad.is_empty(), str(band_bad.size()))
+		check("level %d 金装散件按等级窗口裁切" % level, window_bad.is_empty(), str(window_bad.size()))
 
 	print("== C 装备职业条件分布 1/2 + 1/6×3 ==")
 	var stage60 := { "id": 1, "kind": BossRushRules.KIND, "mode": 1, "round": 0, "rounds": [[0]],
@@ -236,16 +253,13 @@ func _init() -> void:
 
 	print("== F 掉率文案对账 ==")
 	var gfd := FileAccess.get_file_as_string("res://presentation/legacy_god_fight.gd")
-	var drops_line := ""
-	for line in gfd.split("\n"):
-		if line.contains("绿装") and line.contains("红装"):
-			drops_line = line
-	check("文案行存在", not drops_line.is_empty())
-	var text_ok := (sp == [15, 8, 36, 15, 21, 5]) and (dp == [15, 10, 35, 15, 20, 5])
-	if drops_line.contains("金装20"):
-		text_ok = false
-	check("文案数字与常量一致、无金装20%残留", text_ok)
-	check("文案含金装15%/红装5%", drops_line.contains("金装15%") and drops_line.contains("红装5%"))
+	check("UI 文案由 BossRushRules.drop_text 同源生成", gfd.contains("BossRushRules . drop_text ( mode )"))
+	check("UI 源码无橙装文字", not gfd.contains("橙装"))
+	var text0 := BossRushRules.drop_text(0)
+	var text1 := BossRushRules.drop_text(1)
+	check("单人文案与单人权重/百分比一致", text0 == "绿装20.25% · 粉装13.25% · 碎片36% · 金装20.25% · 红装10.25%", text0)
+	check("多人文案与多人权重/百分比一致", text1 == "绿装20% · 粉装15% · 碎片35% · 金装20% · 红装10%", text1)
+	check("文案无橙装字样", not text0.contains("橙") and not text1.contains("橙"))
 
 	print("BOSS_RUSH_ACCEPTANCE passed=%d failed=%d" % [passed, failed])
 	quit(1 if failed > 0 else 0)

@@ -31,13 +31,19 @@ func _init() -> void:
 	var enemy: Array = []
 	enemy.resize(23)
 	enemy[2] = 10
-	enemy[22] = 100
-	check("GroundLootRules.experience level10 = 50", GroundLootRules.experience(enemy, 10, 0) == 50)
-	check("GroundLootRules.experience ignores hero level (+1 still 50)", GroundLootRules.experience(enemy, 11, 0) == 50)
-	check("GroundLootRules.experience ignores hero level (+4 still 50)", GroundLootRules.experience(enemy, 14, 0) == 50)
-	check("kill_experience level10 x20 = 1000", GroundLootRules.kill_experience(enemy, 10, 0) == 1000)
-	check("kill_experience hero level diff still 1000", GroundLootRules.kill_experience(enemy, 11, 0) == 1000)
-	check("kill_experience bonus included before x20 = 2000", GroundLootRules.kill_experience(enemy, 10, 50) == 2000)
+	enemy[22] = 200
+	check("GroundLootRules.experience level10 = 200 (inner 20*level)", GroundLootRules.experience(enemy, 10, 0) == 200)
+	check("GroundLootRules.experience ignores hero level (+1 still 200)", GroundLootRules.experience(enemy, 11, 0) == 200)
+	check("GroundLootRules.experience ignores hero level (+4 still 200)", GroundLootRules.experience(enemy, 14, 0) == 200)
+	check("kill_experience level10 x20 = 4000 (outer 20 on inner 200)", GroundLootRules.kill_experience(enemy, 10, 0) == 4000)
+	check("kill_experience hero level diff still 4000", GroundLootRules.kill_experience(enemy, 11, 0) == 4000)
+	check("kill_experience bonus included before x20 = 5000 ((200+50)*20)", GroundLootRules.kill_experience(enemy, 10, 50) == 5000)
+	var enemy20: Array = []
+	enemy20.resize(23)
+	enemy20[2] = 20
+	enemy20[22] = 400
+	check("kill_experience 20lvl inner 400 -> outer x20 = 8000", GroundLootRules.kill_experience(enemy20, 10, 0) == 8000)
+	check("non-kill experience 20lvl inner = 400 (no outer multiplier)", GroundLootRules.experience(enemy20, 10, 0) == 400)
 	var threshold := Progression.threshold(lib, int(state.hero), 1)
 	var normal_xp := maxi(1, ceili(float(threshold) / float(RewardBoostRules.KILL_EXP_MULTIPLIER)))
 	var boosted_xp := RewardBoostRules.scale_kill_experience(normal_xp)

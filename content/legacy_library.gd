@@ -326,6 +326,8 @@ func load_tables ( ) -> void :
  PinkEquipmentRules . extend_tables ( tables )
  RedEquipmentRules . extend_tables ( tables )
  EquipmentExpansionRules . extend_tables ( tables )
+ NonSetSuitRules . extend_tables ( tables )
+ WeaponSpecialEffectRules . extend_tables ( tables )
  EnemyDropRules . extend_tables ( tables )
 func row ( table_id : int , row_id : int ) -> Dictionary :
  return tables [ table_id ] . rows [ row_id ]

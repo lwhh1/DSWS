@@ -153,12 +153,19 @@ static func suit_effects ( library : LegacyLibrary , set_id : int , pieces : int
  return effects
 static func active_suit_effects ( library : LegacyLibrary , equipped_items : Array ) -> Array [ int ] :
  var piece_counts : Dictionary = { }
+ var seen : Dictionary = { }
  for item in equipped_items :
   if not item . has ( "id" ) : continue
-  var link : Array = library . row ( 2 , int ( item . id ) ) . values [ 30 ]
-  if int ( link [ 0 ] ) == 13 and int ( link [ 1 ] ) >= 0 :
-   var set_id = int ( link [ 1 ] )
-   piece_counts [ set_id ] = int ( piece_counts . get ( set_id , 0 ) ) + 1
+  var suit_row = library . row ( 2 , int ( item . id ) )
+  if int ( suit_row . values [ 11 ] ) == 0 : continue
+  var link : Array = suit_row . values [ 30 ]
+  if int ( link [ 0 ] ) != 13 or int ( link [ 1 ] ) < 0 : continue
+  var set_id = int ( link [ 1 ] )
+  if not seen . has ( set_id ) : seen [ set_id ] = { }
+  var piece_key = str ( int ( suit_row . values [ 11 ] ) ) + ":" + str ( int ( item . id ) )
+  if seen [ set_id ] . has ( piece_key ) : continue
+  seen [ set_id ] [ piece_key ] = true
+  piece_counts [ set_id ] = int ( piece_counts . get ( set_id , 0 ) ) + 1
  var result : Array [ int ] = [ ]
  var sets = piece_counts . keys ( )
  sets . sort ( )
@@ -170,6 +177,9 @@ static func equipped_effects ( library : LegacyLibrary , equipped_items : Array 
  var ids : Array = [ ]
  for item in equipped_items :
   ids . append_array ( item . get ( "rare_attributes" , [ ] ) )
+  var weapon_effect = WeaponSpecialEffectRules . effect_id_for_item ( library , int ( item . get ( "id" , -1 ) ) )
+  if weapon_effect >= 0 :
+   ids . append ( weapon_effect )
  ids . append_array ( active_suit_effects ( library , equipped_items ) )
  return merge_effects ( library , ids )
 static func merge_effects ( library : LegacyLibrary , ids : Array ) -> Dictionary :

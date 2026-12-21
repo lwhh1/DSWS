@@ -11,9 +11,14 @@ const BOSSES = [
  [ 122 , 12 , "白晶晶" ] , [ 137 , 12 , "白晶晶·变身" ] , [ 95 , 17 , "护法金刚" ] , [ 110 , 19 , "二郎神" ] ,
  [ 264 , 6 , "鲲鹏" ] , [ 273 , 5 , "陆吾" ] , [ 74 , 14 , "哪吒" ] , [ 309 , 10 , "太上老君" ] , [ 318 , 25 , "太上老君·真身" ] ]
 const FRAGMENTS = [ [ 0 , 8 ] , [ 1 ] , [ 2 ] , [ 4 , 10 ] , [ 3 ] , [ 3 ] , [ 6 ] , [ 14 ] , [ 5 , 12 ] , [ 9 , 15 ] , [ 7 ] , [ 11 , 13 ] , [ 11 , 13 ] ]
-const DROP_CATEGORIES = [ 5 , 6 , 14 , 4 , 3 , 7 ]
-const DROP_PERCENTAGES = [ 15 , 10 , 35 , 15 , 20 , 5 ]
-const SINGLE_DROP_PERCENTAGES = [ 15 , 8 , 36 , 15 , 21 , 5 ]
+const DROP_CATEGORIES = [ 5 , 6 , 14 , 4 , 7 ]
+## 400 权重采样：绿/粉/碎片/金/红；橙装(q3)已从斗神连战掉落移除，原橙装掉率平分给绿/粉/金/红四档。
+const DROP_WEIGHTS = [ 80 , 60 , 140 , 80 , 40 ]
+const SINGLE_DROP_WEIGHTS = [ 81 , 53 , 144 , 81 , 41 ]
+## 展示用百分比（等价于权重/400）。
+const DROP_PERCENTAGES = [ 20 , 15 , 35 , 20 , 10 ]
+const SINGLE_DROP_PERCENTAGES = [ 20.25 , 13.25 , 36.0 , 20.25 , 10.25 ]
+const DROP_WEIGHT_SUM = 400
 static func entry_cost ( mode : int ) -> int :
  return 60 if mode == GRAND_SLAM else ENTRY_INGOTS
 static func group_size ( mode : int ) -> int :
@@ -135,20 +140,34 @@ static func spawn_point ( index : int , count : int ) -> Vector2 :
  var columns = mini ( 5 , count )
  return Vector2 ( 600 + ( index % columns ) * 205 , 540 + ( index / columns ) * 45 )
 static func loot_pool ( library : LegacyLibrary , stage : Dictionary , source_pool : int , settlement_slot : int = -1 , boss : int = -1 ) -> Dictionary :
- var tier = clampi ( ( int ( stage . attributes . level ) + 9 ) / 10 , 1 , 6 ) * 10
+ var level = int ( stage . attributes . level )
+ ## 目标档 = 等级向上取整到 10 级档（61→70，70→70，71→80，100→100，121→130，200→200），不再截断到 60 级档。
+ var tier = ceili ( float ( level ) / 10.0 ) * 10
+ ## 目标套装档：按 60 级周期归档，0=1-10，1=11-20，…，5=51-60；61-70 回到 0，71-80 回到 1，121-130 回到 0。
+ var target_band = set_band_of_level ( level )
+ ## 目标周期 = floor((level-1)/60)；高等级池只保留目标周期的生成副本，避免其它周期副本混入同档套装。
+ var target_cycle = int ( floor ( float ( level - 1 ) / 60.0 ) )
+ ## 高等级段(>60)：先确保核心模块已把目标档对应的周期生成行追加到表2。
+ if tier > 60 :
+  EquipmentLevelRules . ensure_for_level ( library , tier )
  var base = library . row ( 17 , 413 if settlement_slot < 0 else ( 430 if settlement_slot < 4 else 431 ) )
  var result : Dictionary = { "values" : base . values . duplicate ( ) , "links" : [ ] }
- var qualities = [ 3 , 4 , 5 , 6 , 7 ]
+ var qualities = [ 4 , 5 , 6 , 7 ]
  for row in library . tables [ 2 ] . rows :
   var v : Array = row . values
   var quality = int ( v [ 2 ] )
   if not quality in qualities : continue
+  ## 高等级段(>60)只保留核心模块周期生成行，基线旧行不进池，避免高等级 Boss 掉出 1/15/20 级旧装。
+  var is_generated = row . has ( "level_rule_source" )
+  if tier > 60 and not is_generated : continue
+  if tier > 60 and int ( row . get ( "level_rule_cycle" , -1 ) ) != target_cycle : continue
   var is_set_piece = int ( v [ 30 ] [ 0 ] ) == 13 and int ( v [ 30 ] [ 1 ] ) >= 0
-  ## 绿/粉套装件与全部红装(套装/红色武器/红色散件)不按等级窗口裁切：全部套装与全等级红装都能在斗神连战掉落；金/橙散件仍按原等级窗口。
+  ## 套装件只按套装档位过滤（不被等级窗口误杀）；武器/非套装装备按怪物等级 10 级窗口匹配。
   var include = false
-  if quality == 7 : include = true
-  elif quality in [ 5 , 6 ] and is_set_piece : include = true
-  elif int ( v [ 5 ] ) > tier - 10 and int ( v [ 5 ] ) <= tier : include = true
+  if is_set_piece :
+   include = row_set_band ( library , row ) == target_band
+  else :
+   include = int ( v [ 5 ] ) > tier - 10 and int ( v [ 5 ] ) <= tier
   if include :
    result . links . append ( [ 2 , int ( row . id ) , 0 , 0 ] )
  if boss >= 0 :
@@ -157,11 +176,23 @@ static func loot_pool ( library : LegacyLibrary , stage : Dictionary , source_po
   for id in library . tables [ 14 ] . rows . size ( ) : result . links . append ( [ 14 , id , 0 , 0 ] )
  return result
 static func category ( roll : int , mode : int = 1 ) -> int :
- var percentages = SINGLE_DROP_PERCENTAGES if mode == 0 else DROP_PERCENTAGES
+ var weights : Array = SINGLE_DROP_WEIGHTS if mode == 0 else DROP_WEIGHTS
  for index in DROP_CATEGORIES . size ( ) :
-  if roll < int ( percentages [ index ] ) : return DROP_CATEGORIES [ index ]
-  roll -= int ( percentages [ index ] )
- return 3
+  if roll < int ( weights [ index ] ) : return DROP_CATEGORIES [ index ]
+  roll -= int ( weights [ index ] )
+ return 7
+static func drop_text ( mode : int ) -> String :
+ var percents : Array = SINGLE_DROP_PERCENTAGES if mode == 0 else DROP_PERCENTAGES
+ var labels : Dictionary = { 5 : "绿装" , 6 : "粉装" , 14 : "碎片" , 4 : "金装" , 7 : "红装" }
+ var parts : Array = [ ]
+ for index in DROP_CATEGORIES . size ( ) :
+  var label : String = labels [ int ( DROP_CATEGORIES [ index ] ) ]
+  parts . append ( "%s%s" % [ label , _percent_text ( percents [ index ] ) ] )
+ return " · " . join ( parts )
+static func _percent_text ( value : float ) -> String :
+ var n = round ( float ( value ) * 100.0 ) / 100.0
+ if abs ( n - round ( n ) ) < 1e-9 : return "%d%%" % [ int ( round ( n ) ) ]
+ return str ( n ) + "%"
 static func owned_item_ids ( profile : Dictionary ) -> Dictionary :
  var owned : Dictionary = { }
  for key in [ "equipment" , "storage_equipment" , "pouch_equipment" ] :
@@ -170,7 +201,7 @@ static func owned_item_ids ( profile : Dictionary ) -> Dictionary :
  return owned
 static func select_good ( library : LegacyLibrary , stage : Dictionary , pool : Dictionary , role : int ,
   later : bool , random : RandomNumberGenerator , owned : Dictionary = { } ) -> Dictionary :
- var chosen = category ( random . randi_range ( 0 , 99 ) , int ( stage . mode ) )
+ var chosen = category ( random . randi_range ( 0 , DROP_WEIGHT_SUM - 1 ) , int ( stage . mode ) )
  var candidates : Array = [ ]
  for link in pool . links :
   if chosen == 14 :
@@ -179,7 +210,7 @@ static func select_good ( library : LegacyLibrary , stage : Dictionary , pool : 
    var row : Dictionary = library . row ( 2 , int ( link [ 1 ] ) )
    if int ( row . values [ 2 ] ) != chosen : continue
    candidates . append ( link )
- if chosen in [ 3 , 4 , 5 , 6 , 7 ] and not candidates . is_empty ( ) :
+ if chosen in [ 4 , 5 , 6 , 7 ] and not candidates . is_empty ( ) :
   ## 两阶段职业抽选（全品质装备）：本职业 3、其余各 1（总权 6；缺候选职业跳过并在在场职业间归一化）；
   ## 命中职业内未拥有优先，全拥有才回退整组。职业权重只作用于装备职业选择，不乘品质/类别掉率、不改装备总掉率。
   var by_role : Dictionary = { }
@@ -204,9 +235,15 @@ static func select_good ( library : LegacyLibrary , stage : Dictionary , pool : 
   if not unowned . is_empty ( ) : candidates = unowned
   else : candidates = role_candidates
  return GroundLootRules . select_good ( library , { "links" : candidates } , role , false , random )
+## 套装档位归档与成员档位判定统一委托 LootPoolRules（共享掉落池过滤规则）。
+static func set_band_of_level ( level : int ) -> int :
+ return LootPoolRules . set_band_of_level ( level )
+static func row_set_band ( library : LegacyLibrary , row : Dictionary ) -> int :
+ return LootPoolRules . row_set_band ( library , row )
 static func loot_enemy ( library : LegacyLibrary , stage : Dictionary , original : Array ) -> Array :
  var result = original . duplicate ( true )
- var tier = clampi ( ( int ( stage . attributes . level ) + 9 ) / 10 , 1 , 6 )
+ ## 档位不再截断到 6：≥51 级沿用最高档参考怪 388；怪物等级重写为玩家等级，装备等级匹配由 loot_pool 保证。
+ var tier = ceili ( float ( int ( stage . attributes . level ) ) / 10.0 )
  var reference : Array = library . row ( 4 , 291 if tier <= 4 else ( 387 if tier == 5 else 388 ) ) . values
  result [ 2 ] = int ( stage . attributes . level )
  result [ 18 ] = reference [ 18 ]

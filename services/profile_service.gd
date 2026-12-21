@@ -32,6 +32,7 @@ static func prepare ( library : LegacyLibrary , store : SaveStore ) -> bool :
  var next = store . state . duplicate ( true )
  return store . commit ( next ) if complete ( library , next ) else true
 static func complete ( library : LegacyLibrary , next : Dictionary ) -> bool :
+ EquipmentLevelRules . ensure_for_state ( library , next )
  var changed = false
  if not next . get ( "intro_received" , false ) and not next . has ( "hero_name" ) :
   var script_scene = { 0 : 0 , 1 : 1 } . get ( int ( next . hero ) , -1 )

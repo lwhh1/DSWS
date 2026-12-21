@@ -9,6 +9,11 @@ var rest_height : float
 var shadow : LegacyActor
 var caption : Label
 var quality_glow : LegacyRefineParticle
+static func _preview_level ( state : Dictionary ) -> int :
+ var stage : Dictionary = state . get ( "active_stage" , { } )
+ if stage . has ( "attributes" ) and stage . attributes . has ( "level" ) :
+  return int ( stage . attributes . level )
+ return 0
 static func collect_room_art ( content : LegacyLibrary , paths : Dictionary , room : Dictionary , state : Dictionary ,
   warm_frames : bool = false ) -> void :
  var pools : Dictionary = { }
@@ -24,7 +29,7 @@ static func collect_room_art ( content : LegacyLibrary , paths : Dictionary , ro
   if int ( enemy [ 30 ] [ 0 ] ) == 1 and int ( enemy [ 30 ] [ 1 ] ) >= 0 : items [ Vector2i ( 1 , int ( enemy [ 30 ] [ 1 ] ) ) ] = true
  for pool in pools :
   if int ( pool ) >= content . tables [ 17 ] . rows . size ( ) : continue
-  var row = BossRushRules . loot_pool ( content , state . active_stage , int ( pool ) ) if BossRushRules . active ( state ) else content . row ( 17 , int ( pool ) )
+  var row = BossRushRules . loot_pool ( content , state . active_stage , int ( pool ) ) if BossRushRules . active ( state ) else LootPoolRules . filter_pool_for_level ( content , content . row ( 17 , int ( pool ) ) , _preview_level ( state ) )
   for link in row . links :
    if int ( link [ 0 ] ) in [ 1 , 2 , 14 ] and int ( link [ 1 ] ) >= 0 : items [ Vector2i ( int ( link [ 0 ] ) , int ( link [ 1 ] ) ) ] = true
  if BossRushRules . active ( state ) :

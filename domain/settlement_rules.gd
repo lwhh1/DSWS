@@ -63,7 +63,16 @@ static func pool ( library : LegacyLibrary , record : Dictionary , slot : int ) 
  var god_fight = record . get ( "kind" ) == GodFightRules . KIND
  var small_column = 7 if god_fight else 5
  var reference : Array = library . row ( 33 if god_fight else 19 , int ( record . stage ) ) . values [ small_column + int ( slot == SPECIAL ) ]
- return library . row ( 17 , int ( reference [ 1 ] ) )
+ var pool_row = library . row ( 17 , int ( reference [ 1 ] ) )
+ var level = 0
+ if god_fight :
+  var origin : Dictionary = record . get ( "origin_stage" , { } )
+  level = int ( origin . get ( "attributes" , { } ) . get ( "level" , 0 ) )
+ elif record . has ( "origin_stage" ) and record . origin_stage . has ( "attributes" ) :
+  level = int ( record . origin_stage . attributes . get ( "level" , 0 ) )
+ else :
+  level = int ( library . row ( 19 , int ( record . stage ) ) . values [ 1 ] )
+ return LootPoolRules . filter_pool_for_level ( library , pool_row , level )
 static func free_small_left ( record : Dictionary ) -> int :
  if bool ( record . paid ) : return 0
  var spent = 0
