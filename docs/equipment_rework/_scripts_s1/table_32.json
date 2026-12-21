@@ -1,0 +1,68 @@
+{
+ "id": 32.0,
+ "name": "bagSpace",
+ "schema": [
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 879540.0,
+   "values": [
+    80.0,
+    32.0,
+    10.0,
+    2.0
+   ],
+   "links": []
+  },
+  {
+   "id": 1.0,
+   "source_offset": 879560.0,
+   "values": [
+    120.0,
+    32.0,
+    10.0,
+    2.0
+   ],
+   "links": []
+  },
+  {
+   "id": 2.0,
+   "source_offset": 879580.0,
+   "values": [
+    60.0,
+    16.0,
+    10.0,
+    2.0
+   ],
+   "links": []
+  },
+  {
+   "id": 3.0,
+   "source_offset": 879600.0,
+   "values": [
+    20.0,
+    20.0,
+    0.0,
+    0.0
+   ],
+   "links": []
+  }
+ ]
+}

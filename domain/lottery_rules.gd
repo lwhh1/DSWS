@@ -27,12 +27,65 @@ static func _select ( library : LegacyLibrary , level : int , currency : String 
   if regular . has ( tier ) : return regular [ tier ]
  return { }
 static func _pool ( library : LegacyLibrary , row : Dictionary , role : int ) -> Array :
- return row . links . filter ( func ( link ) :
-  return int ( link [ 0 ] ) == 1 or ( int ( link [ 0 ] ) == 2 and int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] ) == role ) )
+ ## 装备候选含全部职业；职业条件概率在 _pick_lottery 内两阶段分配。role 形参保留以兼容调用点。
+ return row . links . filter ( func ( link ) : return int ( link [ 0 ] ) == 1 or int ( link [ 0 ] ) == 2 )
 static func _special ( library : LegacyLibrary , row : Dictionary ) -> Dictionary :
  return library . row ( 28 , int ( row . values [ 3 ] [ 1 ] ) )
 static func _quantity ( link : Array ) -> int :
  return maxi ( 1 , int ( link [ 2 ] ) )
+static func _own_equip_count ( library : LegacyLibrary , pool : Array , role : int ) -> int :
+ var n = 0
+ for link in pool :
+  if int ( link [ 0 ] ) == 2 and int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] ) == role :
+   n += 1
+ return n
+static func _equip_budget ( library : LegacyLibrary , pool : Array , role : int ) -> int :
+ var own = _own_equip_count ( library , pool , role )
+ if own > 0 : return own
+ var total = 0
+ for link in pool :
+  if int ( link [ 0 ] ) == 2 : total += 1
+ return total
+static func _pick_lottery ( library : LegacyLibrary , pool : Array , role : int ,
+  random : RandomNumberGenerator , budget : Dictionary ) -> Array :
+ var non_equip : Array = [ ]
+ var equip_by_role : Dictionary = { }
+ for link in pool :
+  var table = int ( link [ 0 ] )
+  if table == 2 :
+   var link_role = int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] )
+   if not equip_by_role . has ( link_role ) : equip_by_role [ link_role ] = [ ]
+   equip_by_role [ link_role ] . append ( link )
+  else :
+   non_equip . append ( link )
+ var item_total = non_equip . size ( )
+ var equip_total = int ( budget . get ( "equip" , 0 ) )
+ var grand_total = item_total + equip_total
+ if grand_total == 0 : return [ ]
+ var ticket = GroundLootRules . roll ( random , grand_total )
+ if ticket < item_total :
+  var pick_index = GroundLootRules . roll ( random , non_equip . size ( ) )
+  var link : Array = non_equip [ pick_index ]
+  pool . erase ( link )
+  return link
+ var role_keys : Array = equip_by_role . keys ( )
+ var weights : Array = [ ]
+ var role_total = 0
+ for link_role in role_keys :
+  var w = 3 if int ( link_role ) == role else 1
+  weights . append ( w )
+  role_total += w
+ var ticket2 = GroundLootRules . roll ( random , role_total )
+ var picked_role = int ( role_keys [ 0 ] )
+ for i in role_keys . size ( ) :
+  if ticket2 < int ( weights [ i ] ) : picked_role = int ( role_keys [ i ] ) ; break
+  ticket2 -= int ( weights [ i ] )
+ var role_links : Array = equip_by_role [ picked_role ]
+ var pick_index = GroundLootRules . roll ( random , role_links . size ( ) )
+ var link : Array = role_links [ pick_index ]
+ pool . erase ( link )
+ budget [ "equip" ] = int ( budget . get ( "equip" , 0 ) ) - 1
+ return link
 static func draw ( library : LegacyLibrary , state : Dictionary , currency : String , count : int ,
   random : RandomNumberGenerator , repeat : bool = false ) -> Dictionary :
  if not MoneyStageRules . is_unlocked ( state ) or currency not in CURRENCIES or count not in COUNTS :
@@ -57,10 +110,13 @@ static func draw ( library : LegacyLibrary , state : Dictionary , currency : Str
  next . system_vars [ FIRST_FLAGS [ currency ] ] = 1
  var rewards : Array [ Dictionary ] = [ ]
  var uid = int ( next . next_item_id )
+ var rare_budget = { "equip" : _equip_budget ( library , rare_pool , role ) }
+ var normal_budget = { "equip" : _equip_budget ( library , normal_pool , role ) }
  for index in count :
   var pool = rare_pool if index < guaranteed else normal_pool
-  var selected = mini ( pool . size ( ) - 1 , GroundLootRules . roll ( random , pool . size ( ) ) )
-  var link : Array = pool . pop_at ( selected )
+  var budget = rare_budget if index < guaranteed else normal_budget
+  var link : Array = _pick_lottery ( library , pool , role , random , budget )
+  if link . is_empty ( ) : return { "ok" : false , "reason" : "pool" }
   var reward = QuestRules . reward ( library , int ( link [ 0 ] ) , int ( link [ 1 ] ) , _quantity ( link ) )
   if reward . kind == "equipment" :
    reward . uid = uid
@@ -90,6 +146,8 @@ static func valid_result ( library : LegacyLibrary , state : Dictionary ) -> boo
  var guaranteed = int ( special . values [ 1 ] ) if count == 10 else 0
  var rare_pool = _pool ( library , special , role ) if guaranteed > 0 else [ ]
  var normal_pool = _pool ( library , row , role )
+ var rare_budget = { "equip" : _equip_budget ( library , rare_pool , role ) }
+ var normal_budget = { "equip" : _equip_budget ( library , normal_pool , role ) }
  var seen : Dictionary = { }
  var inventory : Array = state . equipment + state . get ( "pouch_equipment" , [ ] )
  for index in count :
@@ -97,6 +155,7 @@ static func valid_result ( library : LegacyLibrary , state : Dictionary ) -> boo
   if not reward is Dictionary or not reward . has_all ( [ "table" , "item" , "quantity" , "kind" , "name" ] ) or not SaveValidator . integer ( reward . table , 1 , 2 ) or not SaveValidator . integer ( reward . item ) or not SaveValidator . integer ( reward . quantity , 1 ) or not reward . name is String :
    return false
   var pool = rare_pool if index < guaranteed else normal_pool
+  var budget = rare_budget if index < guaranteed else normal_budget
   var found = pool . find_custom ( func ( link ) :
    return int ( link [ 0 ] ) == int ( reward . table ) and int ( link [ 1 ] ) == int ( reward . item ) and _quantity ( link ) == int ( reward . quantity ) )
   if found < 0 : return false
@@ -104,6 +163,8 @@ static func valid_result ( library : LegacyLibrary , state : Dictionary ) -> boo
   var expected = QuestRules . reward ( library , int ( reward . table ) , int ( reward . item ) , int ( reward . quantity ) )
   if reward . name != expected . name or reward . kind != expected . kind : return false
   if int ( reward . table ) == 2 :
+   if int ( budget [ "equip" ] ) <= 0 : return false
+   budget [ "equip" ] = int ( budget [ "equip" ] ) - 1
    if not SaveValidator . integer ( reward . get ( "uid" ) , 1 ) : return false
    var uid = int ( reward . uid )
    if seen . has ( uid ) or not inventory . any ( func ( item ) : return int ( item . uid ) == uid and int ( item . id ) == int ( reward . item ) ) :

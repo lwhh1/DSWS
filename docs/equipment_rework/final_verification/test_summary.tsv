@@ -1,0 +1,44 @@
+script	branch	exit	passed	failed	elapsed_s	status	note
+compile_spawn_runtime.gd	normal	SKIP	-	-	-	SKIP	non-assert probe/compile script
+probe_b_audit.gd	normal	SKIP	-	-	-	SKIP	non-assert probe/compile script
+probe_keyboard.gd	normal	SKIP	-	-	-	SKIP	non-assert probe/compile script
+test_acceptance_red_equipment.gd	normal	0	42	0	10	PASS	
+test_all_scenes_runtime.gd	normal	0	11	0	11	PASS	
+test_arena_integration.gd	normal	0	123	0	12	PASS	
+test_boss_rush_drop_acceptance.gd	normal	0	36	0	60	PASS	
+test_bulk_scenes.gd	normal	0	21	0	11	PASS	
+test_enemy_drop_exp_unit.gd	normal	0	79	0	9	PASS	
+test_equipment_expansion_unit.gd	normal	0	65	0	29	PASS	
+test_gate_unit.gd	normal	0	217	0	10	PASS	
+test_ground_lottery_drop_unit.gd	normal	0	15	0	23	PASS	
+test_level_uncap_integration.gd	normal	0	25	0	11	PASS	
+test_level_uncap_unit.gd	normal	0	53	0	10	PASS	
+test_normal_hero_level_stats_unit.gd	normal	0	360	0	9	PASS	
+test_soul_fragment_drop_integration.gd	normal	0	27	0	9	PASS	
+test_soul_fragment_drop_unit.gd	normal	0	46	0	9	PASS	
+test_soul_upgrade_hold_integration.gd	normal	0	70	0	30	PASS	
+test_soul_upgrade_hold_unit.gd	normal	0	18	0	9	PASS	
+test_spawn_wave_chain_integration.gd	normal	0	54	0	12	PASS	
+compile_spawn_runtime.gd	easy	SKIP	-	-	-	SKIP	non-assert probe/compile script
+probe_b_audit.gd	easy	SKIP	-	-	-	SKIP	non-assert probe/compile script
+probe_keyboard.gd	easy	SKIP	-	-	-	SKIP	non-assert probe/compile script
+test_acceptance_red_equipment.gd	easy	0	42	0	9	PASS	
+test_all_scenes_runtime.gd	easy	0	11	0	12	PASS	
+test_arena_integration.gd	easy	0	123	0	13	PASS	
+test_boss_rush_drop_acceptance.gd	easy	0	36	0	62	PASS	
+test_bulk_scenes.gd	easy	0	21	0	11	PASS	
+test_easy_boost_integration.gd	easy	0	83	0	22	PASS	
+test_easy_boost_unit.gd	easy	0	88	0	9	PASS	
+test_enemy_drop_exp_unit.gd	easy	0	80	0	10	PASS	
+test_equipment_expansion_unit.gd	easy	0	65	0	30	PASS	
+test_gate_unit.gd	easy	0	217	0	11	PASS	
+test_ground_lottery_drop_unit.gd	easy	0	15	0	22	PASS	
+test_hero_level_stats_integration.gd	easy	0	26	0	16	PASS	
+test_hero_level_stats_unit.gd	easy	0	217	0	8	PASS	
+test_level_uncap_integration.gd	easy	0	25	0	11	PASS	
+test_level_uncap_unit.gd	easy	0	53	0	9	PASS	
+test_soul_fragment_drop_integration.gd	easy	0	27	0	9	PASS	
+test_soul_fragment_drop_unit.gd	easy	0	46	0	9	PASS	
+test_soul_upgrade_hold_integration.gd	easy	0	150	0	43	PASS	
+test_soul_upgrade_hold_unit.gd	easy	0	18	0	9	PASS	
+test_spawn_wave_chain_integration.gd	easy	0	54	0	12	PASS	

@@ -1,0 +1,20 @@
+{
+ "id": 38.0,
+ "name": "withInformation",
+ "schema": [
+  {
+   "type": 0.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 888118.0,
+   "values": [
+    "无"
+   ],
+   "links": []
+  }
+ ]
+}

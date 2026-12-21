@@ -1,0 +1,70 @@
+{
+ "id": 10.0,
+ "name": "pet_skill",
+ "schema": [
+  {
+   "type": 0.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 0.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 4.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 4.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 4.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 690095.0,
+   "values": [
+    "无",
+    "生命值低于30%时有10%概率触发霸体效果，持续10秒，每10分钟触发一次",
+    0.0,
+    6000.0,
+    0.0,
+    10.0,
+    2.0,
+    600.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "links": []
+  }
+ ]
+}

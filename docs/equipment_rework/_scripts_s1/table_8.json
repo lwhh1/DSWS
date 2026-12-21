@@ -1,0 +1,79 @@
+{
+ "id": 8.0,
+ "name": "partical_spine",
+ "schema": [
+  {
+   "type": 0.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 0.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 689799.0,
+   "values": [
+    "partical/paopao.plist",
+    "无"
+   ],
+   "links": []
+  },
+  {
+   "id": 1.0,
+   "source_offset": 689831.0,
+   "values": [
+    "partical/ghostfire.plist",
+    "无"
+   ],
+   "links": []
+  },
+  {
+   "id": 2.0,
+   "source_offset": 689866.0,
+   "values": [
+    "partical/copperStar.plist",
+    "无"
+   ],
+   "links": []
+  },
+  {
+   "id": 3.0,
+   "source_offset": 689902.0,
+   "values": [
+    "partical/silverStar.plist",
+    "无"
+   ],
+   "links": []
+  },
+  {
+   "id": 4.0,
+   "source_offset": 689938.0,
+   "values": [
+    "partical/goldStar.plist",
+    "无"
+   ],
+   "links": []
+  },
+  {
+   "id": 5.0,
+   "source_offset": 689972.0,
+   "values": [
+    "partical/crownStar.plist",
+    "无"
+   ],
+   "links": []
+  },
+  {
+   "id": 6.0,
+   "source_offset": 690007.0,
+   "values": [
+    "partical/silverflash.plist",
+    "无"
+   ],
+   "links": []
+  }
+ ]
+}

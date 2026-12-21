@@ -1,0 +1,169 @@
+{
+ "id": 39.0,
+ "name": "MoneyPoint",
+ "schema": [
+  {
+   "type": 0.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 888129.0,
+   "values": [
+    "购买经验丹",
+    20.0
+   ],
+   "links": []
+  },
+  {
+   "id": 1.0,
+   "source_offset": 888154.0,
+   "values": [
+    "首充礼包",
+    60.0
+   ],
+   "links": []
+  },
+  {
+   "id": 2.0,
+   "source_offset": 888176.0,
+   "values": [
+    "优惠礼包",
+    20.0
+   ],
+   "links": []
+  },
+  {
+   "id": 3.0,
+   "source_offset": 888198.0,
+   "values": [
+    "超值礼包",
+    50.0
+   ],
+   "links": []
+  },
+  {
+   "id": 4.0,
+   "source_offset": 888220.0,
+   "values": [
+    "豪华礼包",
+    100.0
+   ],
+   "links": []
+  },
+  {
+   "id": 5.0,
+   "source_offset": 888242.0,
+   "values": [
+    "典藏礼包",
+    200.0
+   ],
+   "links": []
+  },
+  {
+   "id": 6.0,
+   "source_offset": 888264.0,
+   "values": [
+    "至尊礼包",
+    300.0
+   ],
+   "links": []
+  },
+  {
+   "id": 7.0,
+   "source_offset": 888286.0,
+   "values": [
+    "存档解锁",
+    50.0
+   ],
+   "links": []
+  },
+  {
+   "id": 8.0,
+   "source_offset": 888308.0,
+   "values": [
+    "新手礼包",
+    1.0
+   ],
+   "links": []
+  },
+  {
+   "id": 9.0,
+   "source_offset": 888330.0,
+   "values": [
+    "斗魂连升十级",
+    40.0
+   ],
+   "links": []
+  },
+  {
+   "id": 10.0,
+   "source_offset": 888358.0,
+   "values": [
+    "20元套装计费点",
+    200.0
+   ],
+   "links": []
+  },
+  {
+   "id": 11.0,
+   "source_offset": 888388.0,
+   "values": [
+    "5元经验礼包计费点",
+    50.0
+   ],
+   "links": []
+  },
+  {
+   "id": 12.0,
+   "source_offset": 888423.0,
+   "values": [
+    "10元经验礼包计费点",
+    100.0
+   ],
+   "links": []
+  },
+  {
+   "id": 13.0,
+   "source_offset": 888459.0,
+   "values": [
+    "20元经验礼包计费点",
+    200.0
+   ],
+   "links": []
+  },
+  {
+   "id": 14.0,
+   "source_offset": 888495.0,
+   "values": [
+    "30元经验礼包计费点",
+    300.0
+   ],
+   "links": []
+  },
+  {
+   "id": 15.0,
+   "source_offset": 888531.0,
+   "values": [
+    "15元铜钱礼包",
+    150.0
+   ],
+   "links": []
+  },
+  {
+   "id": 16.0,
+   "source_offset": 888558.0,
+   "values": [
+    "30元元宝礼包",
+    300.0
+   ],
+   "links": []
+  }
+ ]
+}

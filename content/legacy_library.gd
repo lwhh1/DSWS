@@ -324,6 +324,9 @@ func load_tables ( ) -> void :
  tables = read_json ( "tables.json" )
  GemRules . extend_table ( tables [ 1 ] )
  PinkEquipmentRules . extend_tables ( tables )
+ RedEquipmentRules . extend_tables ( tables )
+ EquipmentExpansionRules . extend_tables ( tables )
+ EnemyDropRules . extend_tables ( tables )
 func row ( table_id : int , row_id : int ) -> Dictionary :
  return tables [ table_id ] . rows [ row_id ]
 func ai_machine ( id : int ) -> Dictionary :

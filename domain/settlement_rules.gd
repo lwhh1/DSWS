@@ -107,10 +107,13 @@ static func plan ( library : LegacyLibrary , state : Dictionary , command : Stri
  var random = RandomNumberGenerator . new ( )
  random . state = int ( record . rng_state )
  var awarded : Array [ Dictionary ] = [ ]
+ var boss_rush = record . get ( "kind" ) == BossRushRules . KIND
+ var owned : Dictionary = BossRushRules . owned_item_ids ( state ) if boss_rush else { }
  for index in chosen :
-  var good = BossRushRules . select_good ( library , record . origin_stage , pool ( library , record , index ) , int ( state . hero ) , false , random ) if record . get ( "kind" ) == BossRushRules . KIND else GroundLootRules . select_good ( library , pool ( library , record , index ) , int ( state . hero ) , false , random )
+  var good = BossRushRules . select_good ( library , record . origin_stage , pool ( library , record , index ) , int ( state . hero ) , false , random , owned ) if boss_rush else GroundLootRules . select_good ( library , pool ( library , record , index ) , int ( state . hero ) , false , random )
   updated . opened [ str ( index ) ] = good
   if not good . is_empty ( ) :
+   if boss_rush and int ( good . table ) == 2 : owned [ int ( good . item ) ] = true
    var reward = QuestRules . reward ( library , int ( good . table ) , int ( good . item ) )
    PurchaseService . grant ( next , [ reward ] , library , int ( good . seed ) )
    awarded . append ( { "slot" : index , "reward" : reward } )

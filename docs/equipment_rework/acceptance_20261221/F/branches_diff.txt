@@ -1,0 +1,117 @@
+# 双分支文件比对清单（Task F 只读审计）
+# 范围：accept/F/work_03_normal（正常 feature/original-spawn-system 37c7e06） vs
+#       accept/F/work_02_easy（低难度 feature/easy-yuanbao-exp20 eb2a3b3）
+# 排除：.godot/ .git/ assets/ compiled/ tables.bin
+# 统计：正常侧文件 473；低难度侧 419；共享 406（哈希一致 373，内容不同 33）；仅正常 67；仅低难度 13。
+
+## A. 共享且哈希一致（373）——本轮装备改动双分支已同步，未发现只在一边的共享改动
+# 关键装备/规则/UI 双分支一致（SHA256 相同）：
+#   domain/equipment_rules.gd domain/boss_rush_rules.gd domain/pink_equipment_rules.gd
+#   domain/red_equipment_rules.gd domain/equipment_expansion_rules.gd domain/enemy_drop_rules.gd
+#   domain/god_fight_rules.gd domain/settlement_rules.gd domain/quest_rules.gd
+#   presentation/legacy_inventory.gd presentation/legacy_inlay.gd presentation/legacy_refine.gd
+#   presentation/legacy_strengthen.gd presentation/legacy_settlement.gd presentation/legacy_actor.gd
+#   presentation/legacy_equipment_wiki.gd presentation/legacy_god_fight.gd
+#   services/equipment_service.gd services/inventory_service.gd
+# 完整清单见 _tools/shared_same.txt。
+
+## B. 共享但内容不同（33）——逐项核对，全部为预期分叉（见 §7 共识），未发现装备共享改动漏同步
+### B.1 源码/配置（15，预期分支专属保留）
+1.  domain/combat_rules.gd
+    - 正常：HERO_LEVEL_ATTACK_GAIN=10，DEFENSE +5，HP 线性 v[2]+v[3]*level（正常版升级属性成长说明）。
+    - 低难度：ATTACK_GAIN=20，DEFENSE +5，HP=原成长×等级÷50（hero_base_max_hp/hero_level_hp_growth）。
+    - 结论：分叉保留正确。
+2.  domain/ground_loot_rules.gd
+    - 正常：SOUL_FRAGMENT_DROP_MULTIPLIER=2；无 kill_experience。
+    - 低难度：倍率=5；新增 kill_experience()→RewardBoostRules.scale_kill_experience（×20）。
+    - 结论：分叉保留正确；select_good/roll/coin/经验基数等共享逻辑两侧一致。
+3.  presentation/combat_arena.gd
+    - 正常：experience_earned 接 GroundLootRules.experience。
+    - 低难度：接 GroundLootRules.kill_experience（×20 入口）。
+    - 结论：分叉保留正确；装备 owned 过滤（equipment/storage/pouch）两侧均在。
+4.  presentation/combat_soul.gd
+    - 正常：duration=row[5]+effects.duration；存档无 duration_multiplier。
+    - 低难度：duration 经 RewardBoostRules.scale_soul_duration（×10）；存档记录/恢复 duration_multiplier 并 rescale。
+    - 结论：分叉保留正确。
+5.  presentation/legacy_confirmation.gd
+    - 低难度：新增铜钱礼包对话框 open_coin_gift_intro 与带 unit_name/detail 的购买数量重载；正常为旧 open_shop_quantity。
+    - 结论：分叉保留正确。
+6.  presentation/legacy_hero_power.gd
+    - 正常：HP 战力按线性 HP/25。
+    - 低难度：HP 战力按 CombatRules.hero_base_max_hp（÷50 口径）。
+    - 结论：分叉保留正确。
+7.  presentation/legacy_hud.gd
+    - 低难度：新增元宝“+”入口动作 50（ingots_gift）；动作表多一项；soul_time 进度 clampf 0..100。
+    - 结论：分叉保留正确。
+8.  presentation/legacy_souls.gd
+    - 正常：长按间隔 0.05s/50ms、20 级每秒、补帧 40、EPSILON 1e-6。
+    - 低难度：0.01s/10ms、100 级每秒、补帧 200、EPSILON 1e-7。
+    - 结论：分叉保留正确。
+9.  presentation/legacy_store.gd
+    - 低难度：新增 refresh_profile(profile) 刷新钱包；正常无。
+    - 结论：分叉保留正确。
+10. presentation/main.gd
+    - 低难度：新增 ingots_gift 面板入口、coin gift entry 兜底、礼包摘要/入账方法；正常无。
+    - 结论：分叉保留正确。
+11. project.godot
+    - 正常：custom_user_dir_name=DSXYOffline；低难度：DSXYOfflineEasy（存档隔离）。
+    - 结论：分叉保留正确。
+12. services/purchase_service.gd
+    - 低难度：SAFE_CURRENCY_CAP 安全上限、批量数量上限保护、余额负数校验、COIN_GIFT 允许批量；正常无 cap。
+    - 结论：分叉保留正确。
+13. services/save_validator.gd
+    - 低难度：校验 duration_multiplier 数值、按 RewardBoostRules 倍率换算 remaining 上限；旧字段 welfare_yuanbao_day/used 兼容放行。
+    - 正常：无 duration_multiplier 校验。
+    - 结论：分叉保留正确。
+14. export_presets.cfg
+    - 低难度：bundle id .easy、version 143、DisplayName DSWS-Easy；正常 com.lwhh1.dsws/142/DSWS。
+    - 结论：打包标识分叉，符合预期。
+15. .github/workflows/ios.yml
+    - 低难度：ios-easy 标签/ASSET_PREFIX/DSWS-easy IPA 名/低难度标注；正常 ios-build/DSWS。
+    - 结论：CI 标识分叉，符合预期。
+
+### B.2 文档/测试/日志（18，历史记录与分支专属测试输出）
+# docs/spawn_rework/01_改动说明.md 02_测试报告.md RESULT.md
+# tests/bulk_out.txt int_out.txt level_int_out.txt level_unit_out.txt soul_hold_int_out.txt
+# soul_hold_unit_out.txt soul_int_out.txt soul_unit_out.txt spawn_wave_chain_out.txt
+# tests/test_level_uncap_integration.gd test_level_uncap_unit.gd
+# tests/test_soul_fragment_drop_integration.gd test_soul_fragment_drop_unit.gd
+# tests/test_soul_upgrade_hold_integration.gd test_soul_upgrade_hold_unit.gd
+# 说明：测试脚本源码本体双分支哈希一致（同属 B.1 未列出即共享）；上述 .gd 分叉为分支专属断言口径
+# （低难度成长/倍率断言），输出 .txt 为历史复跑记录。
+
+## C. 仅正常分支（67）
+### C.1 预期正常专属（1）
+- docs/spawn_rework/tests/test_normal_hero_level_stats_unit.gd（正常版线性成长专属单测；低难度对应 test_hero_level_stats_unit.gd）。
+### C.2 正常侧已有 .uid 侧车（低难度侧缺失，见 D 节风险）
+- diagnostics/startup_diagnostics.gd.uid
+- docs/spawn_rework/tests/*.gd.uid（compile_spawn_runtime/probe_keyboard/all_scenes/arena/bulk/equipment_expansion/gate/
+  level_uncap×2/normal_hero_level_stats/soul_fragment×2/soul_hold×2/wave_chain）
+- domain/enemy_drop_rules.gd.uid domain/equipment_expansion_rules.gd.uid domain/red_equipment_rules.gd.uid
+- presentation/red_equipment_glow.gdshader.uid
+### C.3 Godot 导入生成物（审计侧车，非源码）
+- docs/spawn_rework/audit_20261220/**/*.translation 与 *.csv.import（编辑器导入生成，随正常侧 .godot 扫描遗留）。
+
+## D. 仅低难度分支（13）——预期分支专属，全部保留
+- domain/reward_boost_rules.gd（低难度唯一福利配置：击杀经验×20、斗魂时长×10、元宝入账）
+- domain/reward_boost_rules.gd.uid
+- docs/spawn_rework/09_低难度分支说明_20261218.md
+- docs/spawn_rework/tests/check_easy_ios_config.py
+- docs/spawn_rework/tests/easy_int_out.txt easy_ios_config_out.txt easy_unit_out.txt hero_stats_int_out.txt hero_stats_unit_out.txt
+- docs/spawn_rework/tests/test_easy_boost_integration.gd test_easy_boost_unit.gd
+- docs/spawn_rework/tests/test_hero_level_stats_integration.gd test_hero_level_stats_unit.gd
+
+## E. .uid 侧车缺失核对（重点）
+### E.1 低难度侧缺失 .uid 的脚本（28，_tools/uid_missing_easy.txt）
+- 本轮 3 个新增规则：domain/enemy_drop_rules.gd、equipment_expansion_rules.gd、red_equipment_rules.gd（与交接线索一致）。
+- 测试脚本：probe_keyboard/compile_spawn_runtime/all_scenes/arena/bulk/equipment_expansion/gate/
+  easy_boost×2/hero_stats×2/level_uncap×2/soul_fragment×2/soul_hold×2/wave_chain（18 个）。
+- 资源：presentation/red_equipment_glow.gdshader；main.tscn；presentation/red_equipment_glow.tres；
+  presentation/pink_equipment_glow.tres；presentation/startup/intro.tscn；loading.tscn；diagnostics/startup_diagnostics.gd。
+### E.2 正常侧缺失 .uid（5，_tools/uid_missing_normal.txt）
+- main.tscn、presentation/pink_equipment_glow.tres、presentation/red_equipment_glow.tres、
+  presentation/startup/intro.tscn、presentation/startup/loading.tscn。
+### E.3 影响评估
+- 全库无 uid:// 形式的场景/资源引用（grep 无命中）；新规则均以 class_name 全局类名被引用，不依赖 .uid。
+- headless -s 运行时，.godot/global_script_class_cache.cfg 由导入扫描重建，缺 .uid 不影响本次脚本解析与执行。
+- 风险：仓库缺 .uid 会在下次编辑器/CI 导入时由 Godot 自动补写；若后续脚本/场景按 uid 引用，缺侧车会导致引用漂移。建议两分支统一跑 --import 并提交生成的 .uid。

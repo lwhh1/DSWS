@@ -1,0 +1,265 @@
+{
+ "id": 56.0,
+ "name": "UI_ID",
+ "schema": [
+  {
+   "type": 3.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 894861.0,
+   "values": [
+    [
+     0.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 1.0,
+   "source_offset": 894869.0,
+   "values": [
+    [
+     1.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 2.0,
+   "source_offset": 894877.0,
+   "values": [
+    [
+     2.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 3.0,
+   "source_offset": 894885.0,
+   "values": [
+    [
+     4.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 4.0,
+   "source_offset": 894893.0,
+   "values": [
+    [
+     5.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 5.0,
+   "source_offset": 894901.0,
+   "values": [
+    [
+     6.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 6.0,
+   "source_offset": 894909.0,
+   "values": [
+    [
+     7.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 7.0,
+   "source_offset": 894917.0,
+   "values": [
+    [
+     8.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 8.0,
+   "source_offset": 894925.0,
+   "values": [
+    [
+     9.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 9.0,
+   "source_offset": 894933.0,
+   "values": [
+    [
+     10.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 10.0,
+   "source_offset": 894941.0,
+   "values": [
+    [
+     11.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 11.0,
+   "source_offset": 894949.0,
+   "values": [
+    [
+     12.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 12.0,
+   "source_offset": 894957.0,
+   "values": [
+    [
+     13.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 13.0,
+   "source_offset": 894965.0,
+   "values": [
+    [
+     14.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 14.0,
+   "source_offset": 894973.0,
+   "values": [
+    [
+     15.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 15.0,
+   "source_offset": 894981.0,
+   "values": [
+    [
+     16.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 16.0,
+   "source_offset": 894989.0,
+   "values": [
+    [
+     17.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 17.0,
+   "source_offset": 894997.0,
+   "values": [
+    [
+     18.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 18.0,
+   "source_offset": 895005.0,
+   "values": [
+    [
+     19.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 19.0,
+   "source_offset": 895013.0,
+   "values": [
+    [
+     20.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 20.0,
+   "source_offset": 895021.0,
+   "values": [
+    [
+     21.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 21.0,
+   "source_offset": 895029.0,
+   "values": [
+    [
+     145.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 22.0,
+   "source_offset": 895037.0,
+   "values": [
+    [
+     3.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  }
+ ]
+}

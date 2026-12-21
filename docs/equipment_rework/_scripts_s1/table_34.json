@@ -1,0 +1,260 @@
+{
+ "id": 34.0,
+ "name": "BOSSfubengMap",
+ "schema": [
+  {
+   "type": 5.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 881186.0,
+   "values": [
+    224.0,
+    100.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 1.0,
+   "source_offset": 881200.0,
+   "values": [
+    227.0,
+    100.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 2.0,
+   "source_offset": 881214.0,
+   "values": [
+    230.0,
+    100.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 3.0,
+   "source_offset": 881228.0,
+   "values": [
+    233.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 4.0,
+   "source_offset": 881242.0,
+   "values": [
+    234.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 5.0,
+   "source_offset": 881256.0,
+   "values": [
+    235.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 6.0,
+   "source_offset": 881270.0,
+   "values": [
+    236.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 7.0,
+   "source_offset": 881284.0,
+   "values": [
+    237.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 8.0,
+   "source_offset": 881298.0,
+   "values": [
+    238.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 9.0,
+   "source_offset": 881312.0,
+   "values": [
+    239.0,
+    20.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 10.0,
+   "source_offset": 881326.0,
+   "values": [
+    240.0,
+    20.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 11.0,
+   "source_offset": 881340.0,
+   "values": [
+    241.0,
+    20.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 12.0,
+   "source_offset": 881354.0,
+   "values": [
+    242.0,
+    20.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 13.0,
+   "source_offset": 881368.0,
+   "values": [
+    274.0,
+    100.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 14.0,
+   "source_offset": 881382.0,
+   "values": [
+    277.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 15.0,
+   "source_offset": 881396.0,
+   "values": [
+    278.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 16.0,
+   "source_offset": 881410.0,
+   "values": [
+    279.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 17.0,
+   "source_offset": 881424.0,
+   "values": [
+    280.0,
+    20.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 18.0,
+   "source_offset": 881438.0,
+   "values": [
+    320.0,
+    100.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 19.0,
+   "source_offset": 881452.0,
+   "values": [
+    323.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 20.0,
+   "source_offset": 881466.0,
+   "values": [
+    324.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 21.0,
+   "source_offset": 881480.0,
+   "values": [
+    -1.0,
+    30.0,
+    6400.0
+   ],
+   "links": []
+  },
+  {
+   "id": 22.0,
+   "source_offset": 881494.0,
+   "values": [
+    325.0,
+    30.0,
+    0.0
+   ],
+   "links": []
+  },
+  {
+   "id": 23.0,
+   "source_offset": 881508.0,
+   "values": [
+    326.0,
+    30.0,
+    0.0
+   ],
+   "links": []
+  }
+ ]
+}

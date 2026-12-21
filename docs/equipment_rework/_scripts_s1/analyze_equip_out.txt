@@ -1,0 +1,436 @@
+table2 rows = 1523
+
+== col2（品质）分布 ==
+  quality 0.0 x260
+  quality 1.0 x280
+  quality 2.0 x260
+  quality 3.0 x276
+  quality 4.0 x263
+  quality 5.0 x184
+
+== col1 取值（前 30） ==
+[1.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0, 60.0, 62.0, 64.0, 66.0, 68.0, 70.0, 72.0, 74.0, 76.0, 78.0, 80.0, 82.0, 84.0, 86.0, 88.0, 90.0, 92.0, 94.0, 96.0, 98.0, 100.0, 102.0, 104.0, 106.0, 108.0, 110.0, 112.0, 114.0, 116.0, 118.0, 120.0, 122.0, 124.0, 126.0, 128.0, 130.0]
+
+== col3 取值 ==
+[20.0, 40.0, 100.0, 300.0]
+
+== col5 取值（前 40） ==
+[1.0, 5.0, 10.0, 15.0, 20.0, 23.0, 24.0, 25.0, 27.0, 30.0, 33.0, 35.0, 37.0, 40.0, 43.0, 45.0, 47.0, 50.0, 53.0, 55.0, 57.0, 60.0, 65.0]
+
+== col8 取值 == [0.0, 1.0, 2.0, 3.0]
+== col9 取值 == [0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+== col10 取值 == [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+== col11 取值 == [0.0, 1.0, 2.0, 3.0, 4.0]
+== col31 取值 == [1.0, 2.0, 3.0, 4.0, 5.0]
+== col32 取值 == [0.0]
+== col34 取值 == [10.0, 12.0, 15.0]
+== col35 取值 == [1.0, 2.0, 3.0, 4.0]
+== col36 取值 == [0.0, 1.0, 2.0, 3.0, 4.0]
+== col37 取值 == [0.0, 1.0, 2.0, 3.0, 4.0]
+== col38 取值 == [0.0, 1.0]
+
+== 套装统计 ==
+无套装绑定行数: 1331
+套装数（set_id>=0）: 44
+各套装件数分布: {4: 40, 8: 4}
+
+== 表13 suitAttribute 全量 ==
+set_id= 0 name=北冥寒骨套装       件引用=[[2.0, 650.0], [2.0, 651.0], [2.0, 652.0], [2.0, 653.0]]
+set_id= 1 name=惊涛猎影套装       件引用=[[2.0, 654.0], [2.0, 655.0], [2.0, 656.0], [2.0, 657.0]]
+set_id= 2 name=铁面骷髅套装       件引用=[[2.0, 658.0], [2.0, 659.0], [2.0, 660.0], [2.0, 661.0]]
+set_id= 3 name=越羽勾戈套装       件引用=[[2.0, 662.0], [2.0, 663.0], [2.0, 664.0], [2.0, 665.0]]
+set_id= 4 name=破军瑶光套装       件引用=[[2.0, 666.0], [2.0, 667.0], [2.0, 668.0], [2.0, 669.0]]
+set_id= 5 name=阴符帝君套装       件引用=[[2.0, 670.0], [2.0, 671.0], [2.0, 672.0], [2.0, 673.0]]
+set_id= 6 name=龙战九霄套装       件引用=[[2.0, 674.0], [2.0, 675.0], [2.0, 676.0], [2.0, 677.0]]
+set_id= 7 name=太极玉虚套装       件引用=[[2.0, 678.0], [2.0, 679.0], [2.0, 680.0], [2.0, 681.0]]
+set_id= 8 name=紫环苍玄套装       件引用=[[2.0, 682.0], [2.0, 683.0], [2.0, 684.0], [2.0, 685.0]]
+set_id= 9 name=鬼契紫金套装       件引用=[[2.0, 686.0], [2.0, 687.0], [2.0, 688.0], [2.0, 689.0]]
+set_id=10 name=血涯七殇套装       件引用=[[2.0, 690.0], [2.0, 691.0], [2.0, 692.0], [2.0, 693.0]]
+set_id=11 name=狂冥阴煞套装       件引用=[[2.0, 694.0], [2.0, 695.0], [2.0, 696.0], [2.0, 697.0]]
+set_id=12 name=云龙渺尘套装       件引用=[[2.0, 698.0], [2.0, 699.0], [2.0, 700.0], [2.0, 701.0]]
+set_id=13 name=傲骨玄腾套装       件引用=[[2.0, 702.0], [2.0, 703.0], [2.0, 704.0], [2.0, 705.0]]
+set_id=14 name=法光尊者套装       件引用=[[2.0, 706.0], [2.0, 707.0], [2.0, 708.0], [2.0, 709.0]]
+set_id=15 name=啸天无双套装       件引用=[[2.0, 710.0], [2.0, 711.0], [2.0, 712.0], [2.0, 713.0]]
+set_id=16 name=乾坤回尘套装       件引用=[[2.0, 714.0], [2.0, 715.0], [2.0, 716.0], [2.0, 717.0]]
+set_id=17 name=大圣灭魔套装       件引用=[[2.0, 718.0], [2.0, 719.0], [2.0, 720.0], [2.0, 721.0]]
+set_id=18 name=队长套装         件引用=[[2.0, 732.0], [2.0, 733.0], [2.0, 734.0], [2.0, 735.0]]
+set_id=19 name=极光惊鸿套装       件引用=[[2.0, 740.0], [2.0, 741.0], [2.0, 742.0], [2.0, 743.0]]
+set_id=20 name=蜘蛛侠套装        件引用=[[2.0, 736.0], [2.0, 737.0], [2.0, 738.0], [2.0, 739.0]]
+set_id=21 name=风雷御敌套装       件引用=[[2.0, 744.0], [2.0, 745.0], [2.0, 746.0], [2.0, 747.0]]
+set_id=22 name=30级妖狐套装1     件引用=[[2.0, 1088.0], [2.0, 1089.0], [2.0, 1090.0], [2.0, 1091.0]]
+set_id=23 name=30级妖狐套装2     件引用=[[2.0, 1092.0], [2.0, 1093.0], [2.0, 1094.0], [2.0, 1095.0]]
+set_id=24 name=40级妖狐套装1     件引用=[[2.0, 1096.0], [2.0, 1097.0], [2.0, 1098.0], [2.0, 1099.0]]
+set_id=25 name=40级妖狐套装2     件引用=[[2.0, 1100.0], [2.0, 1101.0], [2.0, 1102.0], [2.0, 1103.0]]
+set_id=26 name=50级妖狐套装1     件引用=[[2.0, 1104.0], [2.0, 1105.0], [2.0, 1106.0], [2.0, 1107.0]]
+set_id=27 name=50级妖狐套装2     件引用=[[2.0, 1108.0], [2.0, 1109.0], [2.0, 1110.0], [2.0, 1111.0]]
+set_id=28 name=60级妖狐套装1     件引用=[[2.0, 1112.0], [2.0, 1113.0], [2.0, 1114.0], [2.0, 1115.0]]
+set_id=29 name=60级妖狐套装2     件引用=[[2.0, 1116.0], [2.0, 1117.0], [2.0, 1118.0], [2.0, 1119.0]]
+set_id=30 name=60级妖狐套装3     件引用=[[2.0, 1120.0], [2.0, 1121.0], [2.0, 1122.0], [2.0, 1123.0]]
+set_id=31 name=10级妖狐套装1     件引用=[[2.0, 1129.0], [2.0, 1130.0], [2.0, 1131.0], [2.0, 1132.0]]
+set_id=32 name=20级妖狐套装1     件引用=[[2.0, 1133.0], [2.0, 1134.0], [2.0, 1135.0], [2.0, 1136.0]]
+set_id=33 name=30级骨魅套装1     件引用=[[2.0, 1468.0], [2.0, 1469.0], [2.0, 1470.0], [2.0, 1471.0]]
+set_id=34 name=30级骨魅套装2     件引用=[[2.0, 1472.0], [2.0, 1473.0], [2.0, 1474.0], [2.0, 1475.0]]
+set_id=35 name=40级骨魅套装1     件引用=[[2.0, 1476.0], [2.0, 1477.0], [2.0, 1478.0], [2.0, 1479.0]]
+set_id=36 name=40级骨魅套装2     件引用=[[2.0, 1480.0], [2.0, 1481.0], [2.0, 1482.0], [2.0, 1483.0]]
+set_id=37 name=50级骨魅套装1     件引用=[[2.0, 1484.0], [2.0, 1485.0], [2.0, 1486.0], [2.0, 1487.0]]
+set_id=38 name=50级骨魅套装2     件引用=[[2.0, 1488.0], [2.0, 1489.0], [2.0, 1490.0], [2.0, 1491.0]]
+set_id=39 name=60级骨魅套装1     件引用=[[2.0, 1492.0], [2.0, 1493.0], [2.0, 1494.0], [2.0, 1495.0]]
+set_id=40 name=60级骨魅套装2     件引用=[[2.0, 1496.0], [2.0, 1497.0], [2.0, 1498.0], [2.0, 1499.0]]
+set_id=41 name=60级骨魅套装3     件引用=[[2.0, 1500.0], [2.0, 1501.0], [2.0, 1502.0], [2.0, 1503.0]]
+set_id=42 name=10级骨魅套装1     件引用=[[2.0, 1509.0], [2.0, 1510.0], [2.0, 1511.0], [2.0, 1512.0]]
+set_id=43 name=20级骨魅套装1     件引用=[[2.0, 1513.0], [2.0, 1514.0], [2.0, 1515.0], [2.0, 1516.0]]
+
+== 套装装备明细（按 set_id） ==
+
+-- set_id=0 北冥寒骨套装  件数=4 --
+  eq_id=650   name=北冥寒骨肩      q=5.0 lvl(col1)=1.0 req(col5)=23.0 col8=0.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=651   name=北冥寒骨胸      q=5.0 lvl(col1)=1.0 req(col5)=25.0 col8=0.0 col9=3.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=652   name=北冥寒骨腰      q=5.0 lvl(col1)=1.0 req(col5)=27.0 col8=0.0 col9=4.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=653   name=北冥寒骨靴      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=0.0 col9=2.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=1 惊涛猎影套装  件数=4 --
+  eq_id=654   name=惊涛猎影肩      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=0.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=655   name=惊涛猎影胸      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=0.0 col9=3.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=656   name=惊涛猎影腰      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=0.0 col9=4.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=657   name=惊涛猎影       q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=0.0 col9=2.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=2 铁面骷髅套装  件数=4 --
+  eq_id=658   name=铁面骷髅肩      q=5.0 lvl(col1)=1.0 req(col5)=33.0 col8=0.0 col9=5.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=659   name=铁面骷髅胸      q=5.0 lvl(col1)=1.0 req(col5)=35.0 col8=0.0 col9=3.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=660   name=铁面骷髅腰      q=5.0 lvl(col1)=1.0 req(col5)=37.0 col8=0.0 col9=4.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=661   name=铁面骷髅靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=0.0 col9=2.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=3 越羽勾戈套装  件数=4 --
+  eq_id=662   name=越羽勾戈肩      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=0.0 col9=5.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=663   name=越羽勾戈胸      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=0.0 col9=3.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=664   name=越羽勾戈腰      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=0.0 col9=4.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=665   name=越羽勾戈靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=0.0 col9=2.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=4 破军瑶光套装  件数=4 --
+  eq_id=666   name=破军瑶光肩      q=5.0 lvl(col1)=1.0 req(col5)=43.0 col8=0.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=667   name=破军瑶光胸      q=5.0 lvl(col1)=1.0 req(col5)=45.0 col8=0.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=668   name=破军瑶光腰      q=5.0 lvl(col1)=1.0 req(col5)=47.0 col8=0.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=669   name=破军瑶光靴      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=0.0 col9=2.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=5 阴符帝君套装  件数=4 --
+  eq_id=670   name=阴符帝君肩      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=0.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=671   name=阴符帝君胸      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=0.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=672   name=阴符帝君腰      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=0.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=673   name=阴符帝君靴      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=0.0 col9=2.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=6 龙战九霄套装  件数=4 --
+  eq_id=674   name=龙战九霄肩      q=5.0 lvl(col1)=1.0 req(col5)=53.0 col8=0.0 col9=5.0 col10=5.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=675   name=龙战九霄胸      q=5.0 lvl(col1)=1.0 req(col5)=55.0 col8=0.0 col9=3.0 col10=5.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=676   name=龙战九霄腰      q=5.0 lvl(col1)=1.0 req(col5)=57.0 col8=0.0 col9=4.0 col10=5.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=677   name=龙战九霄靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=2.0 col10=5.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=7 太极玉虚套装  件数=4 --
+  eq_id=678   name=太极玉虚肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=5.0 col10=5.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=679   name=太极玉虚胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=3.0 col10=5.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=680   name=太极玉虚腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=4.0 col10=5.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=681   name=太极玉虚靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=2.0 col10=5.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=8 紫环苍玄套装  件数=4 --
+  eq_id=682   name=紫环苍玄肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=5.0 col10=5.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=683   name=紫环苍玄胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=3.0 col10=5.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=684   name=紫环苍玄腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=4.0 col10=5.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=685   name=紫环苍玄靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=0.0 col9=2.0 col10=5.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=9 鬼契紫金套装  件数=4 --
+  eq_id=686   name=鬼契紫金肩      q=5.0 lvl(col1)=1.0 req(col5)=23.0 col8=1.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=687   name=鬼契紫金胸      q=5.0 lvl(col1)=1.0 req(col5)=25.0 col8=1.0 col9=3.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=688   name=鬼契紫金腰      q=5.0 lvl(col1)=1.0 req(col5)=27.0 col8=1.0 col9=4.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=689   name=鬼契紫金靴      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=1.0 col9=0.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=10 血涯七殇套装  件数=4 --
+  eq_id=690   name=血涯七殇肩      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=1.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=691   name=血涯七殇胸      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=1.0 col9=3.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=692   name=血涯七殇腰      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=1.0 col9=4.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=693   name=血涯七殇靴      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=1.0 col9=0.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=11 狂冥阴煞套装  件数=4 --
+  eq_id=694   name=狂冥阴煞肩      q=5.0 lvl(col1)=1.0 req(col5)=33.0 col8=1.0 col9=5.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=695   name=狂冥阴煞胸      q=5.0 lvl(col1)=1.0 req(col5)=35.0 col8=1.0 col9=3.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=696   name=狂冥阴煞腰      q=5.0 lvl(col1)=1.0 req(col5)=37.0 col8=1.0 col9=4.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=697   name=狂冥阴煞靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=1.0 col9=0.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=12 云龙渺尘套装  件数=4 --
+  eq_id=698   name=云龙渺尘肩      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=1.0 col9=5.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=699   name=云龙渺尘胸      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=1.0 col9=3.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=700   name=云龙渺尘腰      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=1.0 col9=4.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=701   name=云龙渺尘靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=1.0 col9=0.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=13 傲骨玄腾套装  件数=4 --
+  eq_id=702   name=傲骨玄腾肩      q=5.0 lvl(col1)=1.0 req(col5)=43.0 col8=1.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=703   name=傲骨玄腾胸      q=5.0 lvl(col1)=1.0 req(col5)=45.0 col8=1.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=704   name=傲骨玄腾腰      q=5.0 lvl(col1)=1.0 req(col5)=47.0 col8=1.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=705   name=傲骨玄腾靴      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=1.0 col9=0.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=14 法光尊者套装  件数=4 --
+  eq_id=706   name=法光尊者肩      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=1.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=707   name=法光尊者胸      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=1.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=708   name=法光尊者2腰     q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=1.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=709   name=法光尊者2靴     q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=1.0 col9=0.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=15 啸天无双套装  件数=4 --
+  eq_id=710   name=啸天无双肩      q=5.0 lvl(col1)=1.0 req(col5)=53.0 col8=1.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=711   name=啸天无双胸      q=5.0 lvl(col1)=1.0 req(col5)=55.0 col8=1.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=712   name=啸天无双腰      q=5.0 lvl(col1)=1.0 req(col5)=57.0 col8=1.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=713   name=啸天无双靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=0.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=16 乾坤回尘套装  件数=4 --
+  eq_id=714   name=乾坤回尘肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=715   name=乾坤回尘胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=716   name=乾坤回尘腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=717   name=乾坤回尘靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=0.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=17 大圣灭魔套装  件数=4 --
+  eq_id=718   name=大圣灭魔肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=719   name=大圣灭魔胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=720   name=大圣灭魔腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=721   name=大圣灭魔靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=1.0 col9=0.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=18 队长套装  件数=4 --
+  eq_id=732   name=队长肩甲       q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=0.0 col9=5.0 col10=6.0 col11=2.0 col31=2.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=733   name=队长胸甲       q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=0.0 col9=3.0 col10=6.0 col11=1.0 col31=3.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=734   name=队长腰带       q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=0.0 col9=4.0 col10=6.0 col11=3.0 col31=4.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=735   name=队长靴子       q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=0.0 col9=2.0 col10=6.0 col11=4.0 col31=5.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+
+-- set_id=19 极光惊鸿套装  件数=4 --
+  eq_id=740   name=蜘蛛侠肩甲      q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=1.0 col9=5.0 col10=5.0 col11=2.0 col31=2.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=741   name=蜘蛛侠胸甲      q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=1.0 col9=3.0 col10=5.0 col11=1.0 col31=3.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=742   name=蜘蛛侠腰带      q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=1.0 col9=4.0 col10=5.0 col11=3.0 col31=4.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=743   name=蜘蛛侠靴子      q=5.0 lvl(col1)=26.0 req(col5)=1.0 col8=1.0 col9=0.0 col10=5.0 col11=4.0 col31=5.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+
+-- set_id=20 蜘蛛侠套装  件数=8 --
+  eq_id=736   name=极光惊鸿肩      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=0.0 col9=5.0 col10=5.0 col11=2.0 col31=2.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=737   name=极光惊鸿甲      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=0.0 col9=3.0 col10=5.0 col11=1.0 col31=3.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=738   name=极光惊鸿腰      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=0.0 col9=4.0 col10=5.0 col11=3.0 col31=4.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=739   name=极光惊鸿靴      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=0.0 col9=2.0 col10=5.0 col11=4.0 col31=5.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=750   name=八骑破阵肩      q=5.0 lvl(col1)=48.0 req(col5)=20.0 col8=0.0 col9=5.0 col10=1.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=751   name=八骑破阵甲      q=5.0 lvl(col1)=48.0 req(col5)=23.0 col8=0.0 col9=3.0 col10=1.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=752   name=八骑破阵束带     q=5.0 lvl(col1)=48.0 req(col5)=24.0 col8=0.0 col9=4.0 col10=1.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=753   name=八骑破阵靴      q=5.0 lvl(col1)=48.0 req(col5)=25.0 col8=0.0 col9=2.0 col10=1.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=21 风雷御敌套装  件数=8 --
+  eq_id=744   name=风雷御敌肩      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=1.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=745   name=风雷御敌甲      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=1.0 col9=3.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=746   name=风雷御敌腰      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=1.0 col9=4.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=747   name=风雷御敌靴      q=5.0 lvl(col1)=36.0 req(col5)=1.0 col8=1.0 col9=0.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=3.0 col36=2.0 col37=2.0 col38=0.0
+  eq_id=754   name=九曲镇魔肩      q=5.0 lvl(col1)=48.0 req(col5)=20.0 col8=1.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=755   name=九曲镇魔甲      q=5.0 lvl(col1)=48.0 req(col5)=23.0 col8=1.0 col9=3.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=756   name=九曲镇魔带      q=5.0 lvl(col1)=48.0 req(col5)=24.0 col8=1.0 col9=4.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=757   name=九曲镇魔靴      q=5.0 lvl(col1)=48.0 req(col5)=25.0 col8=1.0 col9=0.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=22 30级妖狐套装1  件数=4 --
+  eq_id=1088  name=暗影流波肩      q=5.0 lvl(col1)=1.0 req(col5)=23.0 col8=2.0 col9=5.0 col10=1.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1089  name=暗影流波胸      q=5.0 lvl(col1)=1.0 req(col5)=25.0 col8=2.0 col9=4.0 col10=1.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1090  name=暗影流波腰      q=5.0 lvl(col1)=1.0 req(col5)=27.0 col8=2.0 col9=3.0 col10=1.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1091  name=暗影流波靴      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=2.0 col9=2.0 col10=1.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=23 30级妖狐套装2  件数=4 --
+  eq_id=1092  name=龙吟凤鸣肩      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=2.0 col9=5.0 col10=1.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1093  name=龙吟凤鸣胸      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=2.0 col9=4.0 col10=1.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1094  name=龙吟凤鸣腰      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=2.0 col9=3.0 col10=1.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1095  name=龙吟凤鸣靴      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=2.0 col9=2.0 col10=1.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=24 40级妖狐套装1  件数=4 --
+  eq_id=1096  name=寂灭无痕肩      q=5.0 lvl(col1)=1.0 req(col5)=33.0 col8=2.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1097  name=寂灭无痕胸      q=5.0 lvl(col1)=1.0 req(col5)=35.0 col8=2.0 col9=4.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1098  name=寂灭无痕腰      q=5.0 lvl(col1)=1.0 req(col5)=37.0 col8=2.0 col9=3.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1099  name=寂灭无痕靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=2.0 col9=2.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=25 40级妖狐套装2  件数=4 --
+  eq_id=1100  name=万法无极肩      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=2.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1101  name=万法无极胸      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=2.0 col9=4.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1102  name=万法无极腰      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=2.0 col9=3.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1103  name=万法无极靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=2.0 col9=2.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=26 50级妖狐套装1  件数=4 --
+  eq_id=1104  name=红绫天舞肩      q=5.0 lvl(col1)=1.0 req(col5)=43.0 col8=2.0 col9=5.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1105  name=红绫天舞胸      q=5.0 lvl(col1)=1.0 req(col5)=45.0 col8=2.0 col9=4.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1106  name=红绫天舞腰      q=5.0 lvl(col1)=1.0 req(col5)=47.0 col8=2.0 col9=3.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1107  name=红绫天舞靴      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=2.0 col9=2.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=27 50级妖狐套装2  件数=4 --
+  eq_id=1108  name=亡灵意愿肩      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=2.0 col9=5.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1109  name=亡灵意愿胸      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=2.0 col9=4.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1110  name=亡灵意愿腰      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=2.0 col9=3.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1111  name=亡灵意愿靴      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=2.0 col9=2.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=28 60级妖狐套装1  件数=4 --
+  eq_id=1112  name=怒雷麒麟肩      q=5.0 lvl(col1)=1.0 req(col5)=53.0 col8=2.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1113  name=怒雷麒麟胸      q=5.0 lvl(col1)=1.0 req(col5)=55.0 col8=2.0 col9=4.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1114  name=怒雷麒麟腰      q=5.0 lvl(col1)=1.0 req(col5)=57.0 col8=2.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1115  name=怒雷麒麟靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=2.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=29 60级妖狐套装2  件数=4 --
+  eq_id=1116  name=无轩幻魄肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1117  name=无轩幻魄胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=4.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1118  name=无轩幻魄腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1119  name=无轩幻魄靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=2.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=30 60级妖狐套装3  件数=4 --
+  eq_id=1120  name=飞天裂日肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1121  name=飞天裂日胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=4.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1122  name=飞天裂日腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1123  name=飞天裂日靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=2.0 col9=2.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=31 10级妖狐套装1  件数=4 --
+  eq_id=1129  name=迷月炫羽肩      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=5.0 col10=5.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1130  name=迷月炫羽胸      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=4.0 col10=5.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1131  name=迷月炫羽腰      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=3.0 col10=5.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1132  name=迷月炫羽靴      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=2.0 col10=5.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=32 20级妖狐套装1  件数=8 --
+  eq_id=1133  name=刹那轮回肩      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=5.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1134  name=刹那轮回胸      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=4.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1135  name=刹那轮回腰      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1136  name=刹那轮回靴      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=2.0 col9=2.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1139  name=烈日幻影肩      q=3.0 lvl(col1)=48.0 req(col5)=20.0 col8=2.0 col9=5.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1140  name=烈日幻影胸      q=3.0 lvl(col1)=48.0 req(col5)=23.0 col8=2.0 col9=4.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1141  name=烈日幻影腰      q=3.0 lvl(col1)=48.0 req(col5)=24.0 col8=2.0 col9=3.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1142  name=烈日幻影靴      q=3.0 lvl(col1)=48.0 req(col5)=25.0 col8=2.0 col9=2.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=33 30级骨魅套装1  件数=4 --
+  eq_id=1468  name=九幽魂殇肩      q=5.0 lvl(col1)=1.0 req(col5)=23.0 col8=3.0 col9=0.0 col10=1.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1469  name=九幽魂殇胸      q=5.0 lvl(col1)=1.0 req(col5)=25.0 col8=3.0 col9=2.0 col10=1.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1470  name=九幽魂殇腰      q=5.0 lvl(col1)=1.0 req(col5)=27.0 col8=3.0 col9=3.0 col10=1.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1471  name=九幽魂殇靴      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=3.0 col9=1.0 col10=1.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=34 30级骨魅套装2  件数=4 --
+  eq_id=1472  name=血之挽歌肩      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=3.0 col9=0.0 col10=1.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1473  name=血之挽歌胸      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=3.0 col9=2.0 col10=1.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1474  name=血之挽歌腰      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=3.0 col9=3.0 col10=1.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1475  name=血之挽歌靴      q=5.0 lvl(col1)=1.0 req(col5)=30.0 col8=3.0 col9=1.0 col10=1.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=35 40级骨魅套装1  件数=4 --
+  eq_id=1476  name=流光星陨肩      q=5.0 lvl(col1)=1.0 req(col5)=33.0 col8=3.0 col9=0.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1477  name=流光星陨胸      q=5.0 lvl(col1)=1.0 req(col5)=35.0 col8=3.0 col9=2.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1478  name=流光星陨腰      q=5.0 lvl(col1)=1.0 req(col5)=37.0 col8=3.0 col9=3.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1479  name=流光星陨靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=3.0 col9=1.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=36 40级骨魅套装2  件数=4 --
+  eq_id=1480  name=末日审判肩      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=3.0 col9=0.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1481  name=末日审判胸      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=3.0 col9=2.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1482  name=末日审判腰      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=3.0 col9=3.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1483  name=末日审判靴      q=5.0 lvl(col1)=1.0 req(col5)=40.0 col8=3.0 col9=1.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=37 50级骨魅套装1  件数=4 --
+  eq_id=1484  name=血舞旋月肩      q=5.0 lvl(col1)=1.0 req(col5)=43.0 col8=3.0 col9=0.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1485  name=血舞旋月胸      q=5.0 lvl(col1)=1.0 req(col5)=45.0 col8=3.0 col9=2.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1486  name=血舞旋月腰      q=5.0 lvl(col1)=1.0 req(col5)=47.0 col8=3.0 col9=3.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1487  name=血舞旋月靴      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=3.0 col9=1.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=38 50级骨魅套装2  件数=4 --
+  eq_id=1488  name=亘古不灭肩      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=3.0 col9=0.0 col10=3.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1489  name=亘古不灭胸      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=3.0 col9=2.0 col10=3.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1490  name=亘古不灭腰      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=3.0 col9=3.0 col10=3.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1491  name=亘古不灭靴      q=5.0 lvl(col1)=1.0 req(col5)=50.0 col8=3.0 col9=1.0 col10=3.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=39 60级骨魅套装1  件数=4 --
+  eq_id=1492  name=赤凰龙骨肩      q=5.0 lvl(col1)=1.0 req(col5)=53.0 col8=3.0 col9=0.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1493  name=赤凰龙骨胸      q=5.0 lvl(col1)=1.0 req(col5)=55.0 col8=3.0 col9=2.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1494  name=赤凰龙骨腰      q=5.0 lvl(col1)=1.0 req(col5)=57.0 col8=3.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1495  name=赤凰龙骨靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=1.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=40 60级骨魅套装2  件数=4 --
+  eq_id=1496  name=焱纹封魔肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=0.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1497  name=焱纹封魔胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=2.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1498  name=焱纹封魔腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1499  name=焱纹封魔靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=1.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=41 60级骨魅套装3  件数=4 --
+  eq_id=1500  name=阴阳轮回肩      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=0.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1501  name=阴阳轮回胸      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=2.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1502  name=阴阳轮回腰      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1503  name=阴阳轮回靴      q=5.0 lvl(col1)=1.0 req(col5)=60.0 col8=3.0 col9=1.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=42 10级骨魅套装1  件数=4 --
+  eq_id=1509  name=破空裂天肩      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=0.0 col10=5.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1510  name=破空裂天胸      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=2.0 col10=5.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1511  name=破空裂天腰      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=3.0 col10=5.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1512  name=破空裂天靴      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=1.0 col10=5.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+-- set_id=43 20级骨魅套装1  件数=8 --
+  eq_id=1513  name=血啸怒灵肩      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=0.0 col10=4.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1514  name=血啸怒灵胸      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=2.0 col10=4.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1515  name=血啸怒灵腰      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=3.0 col10=4.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1516  name=血啸怒灵靴      q=5.0 lvl(col1)=1.0 req(col5)=1.0 col8=3.0 col9=1.0 col10=4.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1519  name=梦魇缚灵肩      q=3.0 lvl(col1)=48.0 req(col5)=20.0 col8=3.0 col9=0.0 col10=2.0 col11=2.0 col31=2.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1520  name=梦魇缚灵胸      q=3.0 lvl(col1)=48.0 req(col5)=23.0 col8=3.0 col9=2.0 col10=2.0 col11=1.0 col31=3.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1521  name=梦魇缚灵腰      q=3.0 lvl(col1)=48.0 req(col5)=24.0 col8=3.0 col9=3.0 col10=2.0 col11=3.0 col31=4.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+  eq_id=1522  name=梦魇缚灵靴      q=3.0 lvl(col1)=48.0 req(col5)=25.0 col8=3.0 col9=1.0 col10=2.0 col11=4.0 col31=5.0 col34=15.0 col35=4.0 col36=3.0 col37=3.0 col38=0.0
+
+== 名字后缀统计（col0 最后一个字） ==
+  '肩' x266
+  '带' x225
+  '靴' x142
+  '甲' x138
+  '腰' x74
+  '鞋' x52
+  '袍' x46
+  '胸' x42
+  '棍' x41
+  '履' x34
+  '爪' x30
+  '衣' x29
+  '衫' x22
+  '铠' x20
+  '枪' x17
+  '影' x14
+  '杖' x14
+  '屐' x9
+  '魂' x8
+  '饰' x8
+  '裙' x8
+  '服' x8
+  '月' x7
+  '盔' x7
+  '踏' x7
+  '华' x7
+  '花' x6
+  '裳' x6
+  '烟' x6
+  '裘' x6
+
+非套装行数: 1331  其中名字以武器字结尾: 111
+  eq_id=4     name=紫霄连环枪      q=4.0 col11=0.0
+  eq_id=5     name=断刃枪        q=0.0 col11=0.0
+  eq_id=6     name=龙牙戟        q=1.0 col11=0.0
+  eq_id=10    name=冷杉尖枪       q=0.0 col11=0.0
+  eq_id=12    name=狂杀重戟       q=2.0 col11=0.0
+  eq_id=14    name=护国金枪       q=4.0 col11=0.0
+  eq_id=15    name=青棱枪        q=0.0 col11=0.0
+  eq_id=16    name=紫铜枪        q=1.0 col11=0.0
+  eq_id=17    name=方天画戟       q=2.0 col11=0.0
+  eq_id=25    name=素纹钢枪       q=0.0 col11=0.0
+  eq_id=26    name=八棱金枪       q=1.0 col11=0.0
+  eq_id=31    name=点钢枪        q=1.0 col11=0.0
+  eq_id=36    name=三尖黄铜枪      q=1.0 col11=0.0
+  eq_id=45    name=九命王戟       q=0.0 col11=0.0
+  eq_id=46    name=雁翎枪        q=1.0 col11=0.0
+  eq_id=49    name=紫金魔皇枪      q=4.0 col11=0.0
+  eq_id=50    name=飞雁枪        q=0.0 col11=0.0
+  eq_id=55    name=柳月枪        q=0.0 col11=0.0
+  eq_id=60    name=无影枪        q=0.0 col11=0.0
+  eq_id=61    name=赤铜镏金枪      q=1.0 col11=0.0
+
+== 表17 enemy_drop rows == 582
+   0.0 [1.0, 1.0]
+   1.0 [1.0, 1.0]
+   2.0 [1.0, 1.0]
+   3.0 [1.0, 1.0]
+   4.0 [1.0, 1.0]
+   5.0 [1.0, 1.0]
+   6.0 [1.0, 1.0]
+   7.0 [1.0, 1.0]
+   8.0 [1.0, 1.0]
+   9.0 [1.0, 1.0]
+   10.0 [1.0, 1.0]
+   11.0 [1.0, 1.0]
+   12.0 [1.0, 1.0]
+   13.0 [1.0, 1.0]
+   14.0 [1.0, 1.0]
+引用装备表2 的掉落条目数: 582
+非装备引用取值: {}

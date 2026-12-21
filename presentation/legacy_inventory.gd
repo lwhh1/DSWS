@@ -1,6 +1,7 @@
 class_name LegacyInventory
 extends LegacyForm
 const PINK_GLOW = preload ( "res://presentation/pink_equipment_glow.tres" )
+const RED_GLOW = preload ( "res://presentation/red_equipment_glow.tres" )
 signal closed
 signal item_selected ( entry : Dictionary )
 signal profile_changed
@@ -217,7 +218,7 @@ func _update_cell ( cell : PageCell , entry : Dictionary , locked : bool ) -> vo
  if cell . normal_sequence != quality :
   cell . normal_sequence = quality
   cell . _refresh_art ( 0 )
- if not entry . is_empty ( ) and int ( entry . table ) == 2 and quality in [ 4 , 5 , 6 ] :
+ if not entry . is_empty ( ) and int ( entry . table ) == 2 and quality in [ 4 , 5 , 6 , 7 ] :
   var widget : Dictionary = widgets [ 51 + mini ( quality , 5 ) ]
   if cell . quality_glow == null :
    cell . quality_glow = LegacyActor . new ( )
@@ -226,7 +227,7 @@ func _update_cell ( cell : PageCell , entry : Dictionary , locked : bool ) -> vo
    cell . quality_glow . z_index = 1
    cell . add_child ( cell . quality_glow )
   cell . quality_glow . play ( int ( widget . action ) )
-  cell . quality_glow . material = PINK_GLOW if quality == 6 else null
+  cell . quality_glow . material = RED_GLOW if quality == 7 else ( PINK_GLOW if quality == 6 else null )
   cell . quality_glow . show ( )
  elif cell . quality_glow != null :
   cell . quality_glow . hide ( )

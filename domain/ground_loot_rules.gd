@@ -24,12 +24,8 @@ static func scale_soul_fragment_drop ( table : int , base_quantity : int , multi
 static func roll ( random : RandomNumberGenerator , width : int , lower : int = 0 ) -> int :
  return EquipmentRules . scaled_roll ( lower , lower + width - 1 , int ( random . randi ( ) >> 1 ) )
 static func experience ( enemy : Array , hero_level : int , bonus : int = 0 ) -> int :
- var base = int ( enemy [ 22 ] ) + bonus
- match hero_level - int ( enemy [ 2 ] ) :
-  1 : return int ( PackedFloat32Array ( [ base * 0.6 ] ) [ 0 ] )
-  2 : return int ( PackedFloat32Array ( [ base * 0.4 ] ) [ 0 ] )
-  3 : return int ( PackedFloat32Array ( [ base * 0.2 ] ) [ 0 ] )
- return base if hero_level <= int ( enemy [ 2 ] ) else 1
+ ## 经验只由怪物等级决定：基数10 × 等级 ÷ 2（即 5×等级，20级=100），不再按英雄等级差折减。
+ return maxi ( 0 , EnemyDropRules . experience_base ( int ( enemy [ 2 ] ) ) + bonus )
 ## 仅击杀敌怪信号调用；原版 experience() 公式保持不变，倍率集中由 RewardBoostRules 管理。
 static func kill_experience ( enemy : Array , hero_level : int , bonus : int = 0 ) -> int :
  return RewardBoostRules . scale_kill_experience ( experience ( enemy , hero_level , bonus ) )
@@ -53,31 +49,72 @@ static func draw_count ( row : Dictionary , random : RandomNumberGenerator ) -> 
  return maxi ( 0 , roll ( random , width , minimum ) ) if width != 0 else 0
 static func select_good ( library : LegacyLibrary , row : Dictionary , role : int , later : bool ,
   random : RandomNumberGenerator , forced : bool = false ) -> Dictionary :
- var candidates : Array = [ ]
- var total = 0
+ var non_equip : Array = [ ]
+ var non_equip_total = 0
+ var equip_by_role : Dictionary = { }
+ var equip_own_total = 0
+ var equip_others_total = 0
  for link in row . links :
   var table = int ( link [ 0 ] )
   if not table in [ 1 , 2 , 14 ] :
    continue
   var item = int ( link [ 1 ] )
   var values : Array = library . row ( table , item ) . values
-  var weight = int ( values [ 8 if table == 14 else 3 ] )
   if table == 2 :
-   if ( forced and int ( values [ 8 ] ) != role ) or ( later and int ( values [ 2 ] ) >= 3 ) :
+   if later and int ( values [ 2 ] ) >= 3 :
     continue
-   if not forced and int ( values [ 8 ] ) == role :
-    weight *= 3
-  if weight <= 0 :
-   continue
-  total += weight
-  candidates . append ( [ table , item , total ] )
- if total == 0 :
+   var w = int ( values [ 3 ] )
+   if w <= 0 :
+    continue
+   var link_role = int ( values [ 8 ] )
+   if not equip_by_role . has ( link_role ) : equip_by_role [ link_role ] = [ ]
+   equip_by_role [ link_role ] . append ( [ item , w ] )
+   if link_role == role : equip_own_total += w
+   else : equip_others_total += w
+  else :
+   var weight = int ( values [ 8 if table == 14 else 3 ] )
+   if weight <= 0 :
+    continue
+   non_equip . append ( [ table , item , weight ] )
+   non_equip_total += weight
+ ## 原装备总权口径：非forced = 3*本职业权 + 跨职业权；forced = 本职业权。保持装备 vs 非装备总概率不变。
+ var equip_total = equip_own_total if forced else ( 3 * equip_own_total + equip_others_total )
+ if equip_total <= 0 and not equip_by_role . is_empty ( ) :
+  var all_equip = 0
+  for entry_list in equip_by_role . values ( ) :
+   for entry in entry_list : all_equip += int ( entry [ 1 ] )
+  equip_total = all_equip
+ var grand_total = non_equip_total + equip_total
+ if grand_total == 0 :
   return { }
- var ticket = roll ( random , total )
- for candidate in candidates :
-  if ticket < int ( candidate [ 2 ] ) :
-   var seed = random . randi ( ) if int ( candidate [ 0 ] ) == 2 else 0
-   return { "kind" : GOOD , "table" : int ( candidate [ 0 ] ) , "item" : int ( candidate [ 1 ] ) , "seed" : seed }
+ var ticket = roll ( random , grand_total )
+ if ticket < non_equip_total :
+  for entry in non_equip :
+   if ticket < int ( entry [ 2 ] ) :
+    return { "kind" : GOOD , "table" : int ( entry [ 0 ] ) , "item" : int ( entry [ 1 ] ) , "seed" : 0 }
+   ticket -= int ( entry [ 2 ] )
+  return { }
+ # 装备：两阶段职业抽选 3:1:1:1（缺候选职业跳过，在在场职业间归一化），职业内按原权重选件。
+ var role_keys : Array = equip_by_role . keys ( )
+ var weights : Array = [ ]
+ var role_total = 0
+ for link_role in role_keys :
+  var w = 3 if int ( link_role ) == role else 1
+  weights . append ( w )
+  role_total += w
+ var ticket2 = roll ( random , role_total )
+ var picked_role = int ( role_keys [ 0 ] )
+ for i in role_keys . size ( ) :
+  if ticket2 < int ( weights [ i ] ) : picked_role = int ( role_keys [ i ] ) ; break
+  ticket2 -= int ( weights [ i ] )
+ var role_entries : Array = equip_by_role [ picked_role ]
+ var role_base = 0
+ for entry in role_entries : role_base += int ( entry [ 1 ] )
+ var ticket3 = roll ( random , role_base )
+ for entry in role_entries :
+  if ticket3 < int ( entry [ 1 ] ) :
+   return { "kind" : GOOD , "table" : 2 , "item" : int ( entry [ 0 ] ) , "seed" : random . randi ( ) }
+  ticket3 -= int ( entry [ 1 ] )
  return { }
 static func icon ( library : LegacyLibrary , item : Dictionary ) -> Array :
  match str ( item . kind ) :

@@ -1,0 +1,29 @@
+任务C 改动文件清单（基线 ↔ 隔离副本）
+工作根：/home/user/XYDS_work/equip_20261221
+对比命令：diff -ruN --exclude=.godot --exclude=.git <基线> <副本>
+
+== 正常分支  accept/C/work_03_normal（基线 work_03_normal @37c7e06）==
+domain/boss_rush_rules.gd
+  - 全装备品质 q3/q4/q5/q6/q7 两阶段职业抽选：先按在场职业 3:1:1:1 抽职业（缺候选跳过、在场职业归一化），再职业内未拥有优先。
+  - owned_item_ids 回退基线原样（移除上一轮 null/字典容器容错加固）。
+domain/settlement_rules.gd
+  - boss_rush 分支传入 owned=owned_item_ids(state)；同批抽中表2件回写 owned 去重；非 boss_rush 分支保持原 GroundLootRules 调用。
+domain/ground_loot_rules.gd
+  - 地面/forced 两阶段精确口径：非装备权重原样；装备总权 forced=Wown、非forced=3*Wown+Wothers（保原聚合口径，P(装备) 不漂移）；装备桶内 3:1:1:1 抽职业、职业内按原权值选件；forced 不再排除其他职业。
+domain/lottery_rules.gd
+  - _pool 放开全职业装备（不再按 values[8]==role 过滤表2）；_pick_lottery 跨调用维护装备预算（初始=原本职业装备数，每抽中一件装备无论职业扣1，道具取当前剩余，无放回）；valid_result 镜像同一套预算/职业合法性，兼容旧记录与跨职业装备。
+docs/spawn_rework/tests/test_equipment_expansion_unit.gd
+  - 职业断言由“只掉本职业”改为“本职业占比 ~1/2”权重口径。
+docs/spawn_rework/tests/test_boss_rush_drop_acceptance.gd（新增）
+  - BossRush 常量/类别频率/池构成/去重/等级窗口/4职业条件分布/单职业归一化/未拥有优先/结算 owned 传递与同批去重/文案对账。
+docs/spawn_rework/tests/test_ground_lottery_drop_unit.gd（新增）
+  - 地面装备总概率、条件职业分布、forced 跨职业与 Wown 口径、单职业归一化、表17 全不等权池；抽卡全职业池、装备总概率、条件职业分布、10连预算一致性、draw/valid_result。
+
+== 低难度分支  accept/C/work_02_easy（基线 work_02_easy @eb2a3b3）==
+与正常分支相同的 7 个文件；共享源码逐字节一致。
+ground_loot_rules.gd 保留 easy 专属差异：SOUL_FRAGMENT_DROP_MULTIPLIER=5、kill_experience()（RewardBoostRules.scale_kill_experience）。
+
+== 未改动（固定保底，保留原语义）==
+signin_rules.gd:16   签到固定奖励本职业过滤
+reward_rules.gd:28   通关固定奖励本职业过滤
+quest_rules.gd:64    任务固定奖励本职业过滤

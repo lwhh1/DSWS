@@ -1,0 +1,75 @@
+{
+ "id": 9.0,
+ "name": "pet",
+ "schema": [
+  {
+   "type": 0.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 2.0,
+   "reference_table": 10.0
+  },
+  {
+   "type": 1.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 2.0,
+   "reference_table": 1.0
+  },
+  {
+   "type": 2.0,
+   "reference_table": 1.0
+  },
+  {
+   "type": 2.0,
+   "reference_table": 1.0
+  },
+  {
+   "type": 2.0,
+   "reference_table": 1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 690046.0,
+   "values": [
+    "三尾狐",
+    30.0,
+    100.0,
+    [
+     -1.0,
+     -1.0
+    ],
+    0.0,
+    [
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     -1.0
+    ]
+   ],
+   "links": []
+  }
+ ]
+}
