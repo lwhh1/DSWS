@@ -3,8 +3,8 @@ extends RefCounted
 static func f32 ( value : float ) -> float :
  return PackedFloat32Array ( [ value ] ) [ 0 ]
 static func base_value ( row : Array , level : int ) -> float :
- var attack = f32 ( int ( row [ 29 ] ) + int ( row [ 30 ] ) * level )
- var defense = f32 ( int ( row [ 31 ] ) + int ( row [ 32 ] ) * level )
+ var attack = f32 ( float ( CombatRules . hero_base_attack ( row , level ) ) )
+ var defense = f32 ( float ( CombatRules . hero_base_defense ( row , level ) ) )
  var power = f32 ( f32 ( attack / f32 ( 1.2 ) ) + f32 ( defense * 0.5 ) )
  for column in [ 0 , 4 ] :
   power = f32 ( power + f32 ( f32 ( int ( row [ column ] ) + int ( row [ column + 1 ] ) * level ) * f32 ( 0.15 ) ) )

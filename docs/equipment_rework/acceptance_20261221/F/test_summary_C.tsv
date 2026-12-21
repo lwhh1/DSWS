@@ -1,0 +1,34 @@
+script	branch	exit	passed	failed	elapsed_s	status	note
+test_all_scenes_runtime.gd	normal	0	11	0	12	PASS	
+test_arena_integration.gd	normal	0	123	0	12	PASS	
+test_boss_rush_drop_acceptance.gd	normal	0	36	0	63	PASS	
+test_bulk_scenes.gd	normal	0	21	0	11	PASS	
+test_equipment_expansion_unit.gd	normal	0	65	0	29	PASS	
+test_gate_unit.gd	normal	0	217	0	10	PASS	
+test_ground_lottery_drop_unit.gd	normal	1	-	-	1	NO_SUMMARY	parse error line 125 (B1)
+test_level_uncap_integration.gd	normal	0	-	-	10	NO_SUMMARY	no passed/failed line
+test_level_uncap_unit.gd	normal	0	53	0	9	PASS	
+test_normal_hero_level_stats_unit.gd	normal	0	240	0	9	PASS	
+test_soul_fragment_drop_integration.gd	normal	0	27	0	9	PASS	
+test_soul_fragment_drop_unit.gd	normal	0	46	0	10	PASS	
+test_soul_upgrade_hold_integration.gd	normal	0	-	-	10	NO_SUMMARY	no passed/failed line
+test_soul_upgrade_hold_unit.gd	normal	0	18	0	10	PASS	
+test_spawn_wave_chain_integration.gd	normal	0	54	0	11	PASS	
+test_all_scenes_runtime.gd	easy	0	11	0	13	PASS	
+test_arena_integration.gd	easy	0	123	0	12	PASS	
+test_boss_rush_drop_acceptance.gd	easy	0	36	0	60	PASS	
+test_bulk_scenes.gd	easy	0	21	0	13	PASS	
+test_easy_boost_integration.gd	easy	0	-	-	14	NO_SUMMARY	no passed/failed line
+test_easy_boost_unit.gd	easy	0	88	0	9	PASS	
+test_equipment_expansion_unit.gd	easy	0	65	0	32	PASS	
+test_gate_unit.gd	easy	0	217	0	11	PASS	
+test_ground_lottery_drop_unit.gd	easy	1	-	-	1	NO_SUMMARY	parse error line 125 (B1)
+test_hero_level_stats_integration.gd	easy	1	21	5	13	FAIL	assertions failed
+test_hero_level_stats_unit.gd	easy	0	217	0	9	PASS	
+test_level_uncap_integration.gd	easy	0	-	-	10	NO_SUMMARY	no passed/failed line
+test_level_uncap_unit.gd	easy	0	53	0	10	PASS	
+test_soul_fragment_drop_integration.gd	easy	0	27	0	10	PASS	
+test_soul_fragment_drop_unit.gd	easy	0	46	0	9	PASS	
+test_soul_upgrade_hold_integration.gd	easy	0	-	-	9	NO_SUMMARY	no passed/failed line
+test_soul_upgrade_hold_unit.gd	easy	0	18	0	9	PASS	
+test_spawn_wave_chain_integration.gd	easy	0	54	0	11	PASS	

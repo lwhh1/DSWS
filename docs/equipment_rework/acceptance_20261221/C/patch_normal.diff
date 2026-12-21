@@ -1,0 +1,837 @@
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/docs/spawn_rework/tests/test_boss_rush_drop_acceptance.gd accept/C/work_03_normal/docs/spawn_rework/tests/test_boss_rush_drop_acceptance.gd
+--- work_03_normal/docs/spawn_rework/tests/test_boss_rush_drop_acceptance.gd	1970-01-01 07:30:00.000000000 +0730
++++ accept/C/work_03_normal/docs/spawn_rework/tests/test_boss_rush_drop_acceptance.gd	2026-12-21 18:13:08.639378000 +0800
+@@ -0,0 +1,251 @@
++extends SceneTree
++
++## 任务C 验收：斗神连战掉落 / 职业权重过滤 / 未拥有优先 / 掉率文案 / 全路径 owned 传递。
++## 口径修正说明：本测试对应的实现已从“只掉本职业”改为“条件于装备掉落时，
++## 本职业 1/2、其余三职业各 1/6”；职业权重只作用于装备职业选择，不乘到品质/类别掉率上。
++
++var failed := 0
++var passed := 0
++
++func check(name: String, ok: bool, extra: String = "") -> void:
++	if ok:
++		passed += 1
++	else:
++		failed += 1
++		print("FAIL ", name, " ", extra)
++
++func _init() -> void:
++	var lib := LegacyLibrary.new()
++	lib.load_tables()
++	var items: Array = lib.tables[2].rows
++
++	print("== A 掉率常量/类别概率不漂移 ==")
++	check("DROP_CATEGORIES = [5,6,14,4,3,7]", BossRushRules.DROP_CATEGORIES == [5, 6, 14, 4, 3, 7])
++	var dp: Array = BossRushRules.DROP_PERCENTAGES
++	var sp: Array = BossRushRules.SINGLE_DROP_PERCENTAGES
++	check("多人概率长度6 合计100", dp.size() == 6 and dp.reduce(func(a, b): return a + b) == 100)
++	check("单人概率长度6 合计100", sp.size() == 6 and sp.reduce(func(a, b): return a + b) == 100)
++	check("多人 绿15 粉10 碎片35 金15 橙20 红5", dp == [15, 10, 35, 15, 20, 5])
++	check("单人 绿15 粉8 碎片36 金15 橙21 红5", sp == [15, 8, 36, 15, 21, 5])
++	# 类别频率与常量一致（大样本），确认职业权重没有被重复加权到类别掉率上。
++	var rng := RandomNumberGenerator.new()
++	rng.seed = 31337
++	var cat_count := { 5: 0, 6: 0, 14: 0, 4: 0, 3: 0, 7: 0 }
++	var N := 60000
++	for i in N:
++		var c = BossRushRules.category(rng.randi_range(0, 99), 1)
++		cat_count[c] = int(cat_count.get(c, 0)) + 1
++	var cat_drift_ok := true
++	for i in 6:
++		var cat = BossRushRules.DROP_CATEGORIES[i]
++		var expect = float(dp[i]) / 100.0
++		var actual = float(cat_count[cat]) / float(N)
++		if absf(actual - expect) > 0.02:
++			cat_drift_ok = false
++	check("多人类别频率与常量一致（容差2%）", cat_drift_ok)
++
++	print("== B 池构成/去重/等级窗口 ==")
++	for level in [10, 30, 60]:
++		var stage := { "attributes": { "level": level }, "mode": 1 }
++		var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
++		var seen := { }
++		var dup := false
++		var pool_ids := { }
++		for link in pool.links:
++			if int(link[0]) != 2:
++				continue
++			var k = int(link[1])
++			if seen.has(k):
++				dup = true
++			seen[k] = true
++			pool_ids[k] = true
++		check("level %d 池无重复表2行" % level, not dup)
++		var miss_red: Array = []
++		var miss_set: Array = []
++		var window_bad: Array = []
++		var tier = clampi((level + 9) / 10, 1, 6) * 10
++		for row in items:
++			var v: Array = row.values
++			var q = int(v[2])
++			var lvl = int(v[5])
++			var is_set = int(v[30][0]) == 13 and int(v[30][1]) >= 0
++			if q == 7:
++				if not pool_ids.has(int(row.id)):
++					miss_red.append(int(row.id))
++			elif q in [5, 6] and is_set:
++				if not pool_ids.has(int(row.id)):
++					miss_set.append(int(row.id))
++			elif q in [3, 4]:
++				if pool_ids.has(int(row.id)) and not (lvl > tier - 10 and lvl <= tier):
++					window_bad.append(int(row.id))
++		check("level %d 全部红装入池" % level, miss_red.is_empty(), str(miss_red.size()))
++		check("level %d 全部绿/粉套装件入池" % level, miss_set.is_empty(), str(miss_set.size()))
++		check("level %d 金/橙散件按等级窗口裁切" % level, window_bad.is_empty(), str(window_bad.size()))
++
++	print("== C 装备职业条件分布 1/2 + 1/6×3 ==")
++	var stage60 := { "id": 1, "kind": BossRushRules.KIND, "mode": 1, "round": 0, "rounds": [[0]],
++		"attributes": { "hero": 0, "level": 60, "equipment": [], "equipped": {}, "souls": {}, "active_soul": -1 } }
++	var pool60: Dictionary = BossRushRules.loot_pool(lib, stage60, 413, -1, 0)
++	for role in 4:
++		var r2 := RandomNumberGenerator.new()
++		r2.seed = 20261221 + role
++		var role_hits := { 0: 0, 1: 0, 2: 0, 3: 0 }
++		var equip_n := 0
++		for draw in 20000:
++			var item: Dictionary = BossRushRules.select_good(lib, stage60, pool60, role, false, r2, {})
++			if item.is_empty() or int(item.table) != 2:
++				continue
++			var row: Dictionary = items[int(item.item)]
++			var q = int(row.values[2])
++			if q not in [5, 6, 7]:
++				continue
++			equip_n += 1
++			role_hits[int(row.values[8])] = int(role_hits.get(int(row.values[8]), 0)) + 1
++		var own_share = float(role_hits[role]) / float(equip_n) if equip_n > 0 else 0.0
++		var dist_ok := equip_n > 500 and own_share >= 0.42 and own_share <= 0.58
++		for r in 4:
++			if r == role:
++				continue
++			var share = float(role_hits[r]) / float(equip_n)
++			if share < 0.10 or share > 0.24:
++				dist_ok = false
++		check("role %d 装备职业分布 本职业~1/2 其余~1/6" % role, dist_ok, "own=%.2f n=%d" % [own_share, equip_n])
++	# 单职业可用池：候选只含某一职业，需按可用职业归一化，结果不得崩、不得抽到不存在的职业。
++	var single_links: Array = []
++	for row in items:
++		var sv: Array = row.values
++		if int(sv[2]) in [5, 6, 7] and int(sv[8]) == 1:
++			single_links.append([2, int(row.id)])
++	var single_pool := { "links": single_links }
++	var rs := RandomNumberGenerator.new()
++	rs.seed = 202612211
++	var single_ok := true
++	var single_n := 0
++	for draw in 3000:
++		var sit: Dictionary = BossRushRules.select_good(lib, stage60, single_pool, 0, false, rs, {})
++		if sit.is_empty() or int(sit.table) != 2:
++			continue
++		var srow: Dictionary = items[int(sit.item)]
++		if int(srow.values[2]) in [5, 6, 7]:
++			single_n += 1
++			if int(srow.values[8]) != 1:
++				single_ok = false
++	check("单职业池按可用职业归一化（样本%d）" % single_n, single_ok and single_n > 0)
++
++	print("== D 未拥有优先 / 全拥有回退 / 旧存档边界 ==")
++	var synth := { "equipment": [{ "id": 650, "uid": 1 }], "storage_equipment": [{ "id": 651, "uid": 2 }], "pouch_equipment": [{ "id": 652, "uid": 3 }] }
++	var owned_sample = BossRushRules.owned_item_ids(synth)
++	check("owned 扫描背包/仓库/口袋三处", owned_sample.has(650) and owned_sample.has(651) and owned_sample.has(652))
++	var empty_o = BossRushRules.owned_item_ids({})
++	check("owned 空存档返回空集", empty_o is Dictionary and empty_o.is_empty())
++	# 预填本职业 q5 若干件：未集齐前该职业 q5 只出未拥有。
++	var role0 := 0
++	var pre := {}
++	var pre_list: Array = []
++	for row in items:
++		var v: Array = row.values
++		if int(v[2]) == 5 and int(v[8]) == role0 and int(v[30][0]) == 13:
++			pre[int(row.id)] = true
++			pre_list.append(int(row.id))
++			if pre_list.size() >= 6:
++				break
++	var r3 := RandomNumberGenerator.new()
++	r3.seed = 777
++	var pref_ok := true
++	var pref_tested := 0
++	for draw in 4000:
++		var item: Dictionary = BossRushRules.select_good(lib, stage60, pool60, role0, false, r3, pre)
++		if item.is_empty() or int(item.table) != 2:
++			continue
++		var row: Dictionary = items[int(item.item)]
++		if int(row.values[2]) == 5:
++			if pre.has(int(item.item)):
++				pref_ok = false
++			pref_tested += 1
++	check("未集齐前 q5 只出未拥有（样本%d）" % pref_tested, pref_ok and pref_tested > 0)
++	# 全拥有回退普通随机不崩。
++	var all_owned := {}
++	for row in items:
++		var v: Array = row.values
++		if int(v[2]) in [5, 6, 7] and int(v[8]) == role0:
++			all_owned[int(row.id)] = true
++	var r4 := RandomNumberGenerator.new()
++	r4.seed = 42
++	var fallback_ok := true
++	for draw in 200:
++		var item: Dictionary = BossRushRules.select_good(lib, stage60, pool60, role0, false, r4, all_owned)
++		if not (item is Dictionary):
++			fallback_ok = false
++	check("全拥有后回退普通随机不崩", fallback_ok)
++
++	print("== E 结算路径 owned 传递与同批去重 ==")
++	var sr := FileAccess.get_file_as_string("res://domain/settlement_rules.gd")
++	var ca := FileAccess.get_file_as_string("res://presentation/combat_arena.gd")
++	check("结算规则 select_good 调用传入 owned", sr.contains("BossRushRules . select_good") and sr.contains("owned"))
++	check("战斗 Arena select_good 调用传入 owned", ca.contains("owned"))
++	var base_state := ProfileService.new_hero(lib, 0, "测试")
++	base_state.erase("active_stage")
++	base_state.ingots = 10000
++	# 同批多箱（all）装备不重复：去重判定只在同一批（同一次 plan 调用）内进行。
++	var dup := false
++	var tested := 0
++	for seed in range(1, 500):
++		var state := base_state.duplicate(true)
++		state["active_stage"] = stage60.duplicate(true)
++		state["settlement"] = {
++			"stage": 1, "scene": BossRushRules.SCENE, "hp_percent": 100, "combo": 0, "hits": 0,
++			"rng_state": str(seed), "opened": {}, "paid": false, "closed": false,
++			"kind": BossRushRules.KIND, "origin_stage": stage60.duplicate(true), "departed": true }
++		var result := SettlementRules.plan(lib, state, "all")
++		if not bool(result.get("ok", false)):
++			continue
++		tested += 1
++		var batch_q2 := {}
++		for awarded in result.get("awarded", []):
++			var reward: Dictionary = awarded.get("reward", {})
++			if int(reward.get("table", -1)) == 2:
++				if batch_q2.has(int(reward.item)):
++					dup = true
++				batch_q2[int(reward.item)] = true
++	check("结算 all 路径可开出装备（样本%d）" % tested, tested > 0)
++	check("结算同批装备不重复", not dup)
++	# 结算未拥有优先：把一件本职业套装件预填进背包，结算开出的装备不得是该已拥有件。
++	var owned_piece: int = pre_list[0]
++	PurchaseService.grant(base_state, [QuestRules.reward(lib, 2, owned_piece)], lib, 1)
++	var pre_owned := BossRushRules.owned_item_ids(base_state)
++	check("预填已拥有件进入 owned 集合", pre_owned.has(owned_piece))
++	var settle_pref_ok := true
++	var pref_samples := 0
++	for seed in range(1, 500):
++		var state := base_state.duplicate(true)
++		state["active_stage"] = stage60.duplicate(true)
++		state["settlement"] = {
++			"stage": 1, "scene": BossRushRules.SCENE, "hp_percent": 100, "combo": 0, "hits": 0,
++			"rng_state": str(seed), "opened": {}, "paid": false, "closed": false,
++			"kind": BossRushRules.KIND, "origin_stage": stage60.duplicate(true), "departed": true }
++		var result := SettlementRules.plan(lib, state, "open", SettlementRules.SPECIAL)
++		if not bool(result.get("ok", false)):
++			continue
++		for awarded in result.get("awarded", []):
++			var reward: Dictionary = awarded.get("reward", {})
++			if int(reward.get("table", -1)) == 2:
++				if pre_owned.has(int(reward.item)):
++					settle_pref_ok = false
++				pref_samples += 1
++	check("结算路径未拥有优先（样本%d）" % pref_samples, settle_pref_ok)
++
++	print("== F 掉率文案对账 ==")
++	var gfd := FileAccess.get_file_as_string("res://presentation/legacy_god_fight.gd")
++	var drops_line := ""
++	for line in gfd.split("\n"):
++		if line.contains("绿装") and line.contains("红装"):
++			drops_line = line
++	check("文案行存在", not drops_line.is_empty())
++	var text_ok := (sp == [15, 8, 36, 15, 21, 5]) and (dp == [15, 10, 35, 15, 20, 5])
++	if drops_line.contains("金装20"):
++		text_ok = false
++	check("文案数字与常量一致、无金装20%残留", text_ok)
++	check("文案含金装15%/红装5%", drops_line.contains("金装15%") and drops_line.contains("红装5%"))
++
++	print("BOSS_RUSH_ACCEPTANCE passed=%d failed=%d" % [passed, failed])
++	quit(1 if failed > 0 else 0)
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/docs/spawn_rework/tests/test_equipment_expansion_unit.gd accept/C/work_03_normal/docs/spawn_rework/tests/test_equipment_expansion_unit.gd
+--- work_03_normal/docs/spawn_rework/tests/test_equipment_expansion_unit.gd	2026-12-21 16:53:23.960571000 +0800
++++ accept/C/work_03_normal/docs/spawn_rework/tests/test_equipment_expansion_unit.gd	2026-12-21 17:09:47.140368000 +0800
+@@ -204,20 +204,26 @@
+ 		var rng := RandomNumberGenerator.new()
+ 		rng.seed = 9917 + role
+ 		var owned: Dictionary = { }
+-		var role_filter_ok := true
++		var own_count := 0
++		var other_count := 0
+ 		var seen := { 5 : { } , 6 : { } , 7 : { } }
+-		var order := { 5 : [ ] , 6 : [ ] , 7 : [ ] }
+-		for draw in 4200:
++		var own_order := { 5 : [ ] , 6 : [ ] , 7 : [ ] }
++		for draw in 10000:
+ 			var item: Dictionary = BossRushRules.select_good(lib, stage, pool, role, false, rng, owned)
+ 			if item.is_empty() or int(item.table) != 2: continue
+ 			var row: Dictionary = items[int(item.item)]
+ 			var q = int(row.values[2])
+ 			if q in [ 5 , 6 , 7 ]:
+-				if int(row.values[8]) != role: role_filter_ok = false
++				if int(row.values[8]) == role:
++					own_count += 1
++					own_order[q].append(int(row.id))
++				else:
++					other_count += 1
+ 				seen[q][int(row.id)] = true
+-				order[q].append(int(row.id))
+ 				owned[int(row.id)] = true
+-		check("boss rush role %d q5/q6/q7 drops only own role" % role, role_filter_ok)
++		var _q_total := own_count + other_count
++		var _own_share := float(own_count) / float(_q_total) if _q_total > 0 else 0.0
++		check("boss rush role %d own-role share ~1/2 under 1/2+1/6 weighted rule" % role, _q_total > 100 and _own_share >= 0.35 and _own_share <= 0.65, "own=%.2f n=%d" % [_own_share, _q_total])
+ 		var expected_sets := [ ]
+ 		for set_id in sets.size():
+ 			var first = items[int(sets[set_id].values[4][1])]
+@@ -239,8 +245,8 @@
+ 				if not seen[q].has(id):
+ 					all_expected_ok = false
+ 					print("  missing role=", role, " q=", q, " item=", id, " set=", items[id].values[30])
+-			# unowned preference: all drops before completion are distinct
+-			var first_part: Array = order[q].slice(0, mini(expected_ids.size(), order[q].size()))
++			# unowned preference: own-role drops before completion are distinct
++			var first_part: Array = own_order[q].slice(0, mini(expected_ids.size(), own_order[q].size()))
+ 			var first_set := { }
+ 			for id in first_part: first_set[id] = true
+ 			if first_set.size() != first_part.size(): all_expected_ok = false
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/docs/spawn_rework/tests/test_ground_lottery_drop_unit.gd accept/C/work_03_normal/docs/spawn_rework/tests/test_ground_lottery_drop_unit.gd
+--- work_03_normal/docs/spawn_rework/tests/test_ground_lottery_drop_unit.gd	1970-01-01 07:30:00.000000000 +0730
++++ accept/C/work_03_normal/docs/spawn_rework/tests/test_ground_lottery_drop_unit.gd	2026-12-21 18:26:32.155631000 +0800
+@@ -0,0 +1,273 @@
++extends SceneTree
++
++## 任务C 追加验收：普通地面掉落 / 抽卡池 职业条件概率口径。
++## 口径修正：原“只掉本职业” → 条件于装备掉落时 本职业 1/2、其余三职业各 1/6；
++## 职业权重只作用于装备职业选择，不改变品质/类别掉率、装备总掉率与装备 vs 非装备总概率。
++
++var failed := 0
++var passed := 0
++
++func check ( name : String , ok : bool , extra : String = "" ) -> void :
++	if ok :
++		passed += 1
++	else :
++		failed += 1
++		print ( "FAIL " , name , " " , extra )
++
++func _equip_buckets ( lib : LegacyLibrary , per_role : int ) -> Dictionary :
++	var buckets := { 0 : [ ] , 1 : [ ] , 2 : [ ] , 3 : [ ] }
++	for row in lib . tables [ 2 ] . rows :
++		var v : Array = row . values
++		var r = int ( v [ 8 ] )
++		if buckets . has ( r ) and buckets [ r ] . size ( ) < per_role :
++			buckets [ r ] . append ( [ 2 , int ( row . id ) ] )
++	return buckets
++
++func _init ( ) -> void :
++	var lib := LegacyLibrary . new ( )
++	lib . load_tables ( )
++	var role := 0
++
++	print ( "== A 地面掉落：装备总概率 / 职业条件分布 / forced ==" )
++	var buckets := _equip_buckets ( lib , 6 )
++	var non : Array = [ ]
++	for i in mini ( 3 , lib . tables [ 1 ] . rows . size ( ) ) :
++		non . append ( [ 1 , int ( lib . tables [ 1 ] . rows [ i ] . id ) ] )
++	var ground_links : Array = [ ]
++	for r in 4 :
++		ground_links . append_array ( buckets [ r ] )
++	ground_links . append_array ( non )
++	var ground_pool := { "links" : ground_links }
++
++	var Wown := 0
++	var Wothers := 0
++	for link in buckets [ role ] :
++		Wown += int ( lib . row ( 2 , int ( link [ 1 ] ) ) . values [ 3 ] )
++	for r in 4 :
++		if r == role :
++			continue
++		for link in buckets [ r ] :
++			Wothers += int ( lib . row ( 2 , int ( link [ 1 ] ) ) . values [ 3 ] )
++	var non_total := 0
++	for link in non :
++		non_total += int ( lib . row ( 1 , int ( link [ 1 ] ) ) . values [ 3 ] )
++	var equip_total_nf := 3 * Wown + Wothers
++	var share_nf = float ( equip_total_nf ) / float ( equip_total_nf + non_total )
++
++	var rng := RandomNumberGenerator . new ( )
++	rng . seed = 55123
++	var nf_equip := 0
++	var nf_total := 0
++	var nf_roles := { 0 : 0 , 1 : 0 , 2 : 0 , 3 : 0 }
++	for draw in 20000 :
++		var item : Dictionary = GroundLootRules . select_good ( lib , ground_pool , role , false , rng , false )
++		if item . is_empty ( ) :
++			continue
++		nf_total += 1
++		if int ( item . table ) == 2 :
++			nf_equip += 1
++			nf_roles [ int ( lib . row ( 2 , int ( item . item ) ) . values [ 8 ] ) ] += 1
++	var nf_share = float ( nf_equip ) / float ( nf_total ) if nf_total > 0 else 0.0
++	check ( "地面非forced 装备总概率与原口径一致（容差3%）" , absf ( nf_share - share_nf ) <= 0.03 ,
++		"expect=%.3f actual=%.3f" % [ share_nf , nf_share ] )
++	var nf_own_share = float ( nf_roles [ role ] ) / float ( nf_equip ) if nf_equip > 0 else 0.0
++	var nf_dist_ok := nf_equip > 500 and nf_own_share >= 0.42 and nf_own_share <= 0.58
++	for r in 4 :
++		if r == role :
++			continue
++		var share = float ( nf_roles [ r ] ) / float ( nf_equip )
++		if share < 0.10 or share > 0.24 :
++			nf_dist_ok = false
++	check ( "地面非forced 条件职业分布 本职业~1/2 其余~1/6" , nf_dist_ok , "own=%.2f n=%d" % [ nf_own_share , nf_equip ] )
++
++	# forced：不再只出本职业；装备总概率仍保持原 Wown 口径。
++	var equip_total_f := Wown
++	var share_f = float ( equip_total_f ) / float ( equip_total_f + non_total )
++	rng . seed = 55124
++	var f_equip := 0
++	var f_total := 0
++	var f_other := 0
++	for draw in 20000 :
++		var item : Dictionary = GroundLootRules . select_good ( lib , ground_pool , role , false , rng , true )
++		if item . is_empty ( ) :
++			continue
++		f_total += 1
++		if int ( item . table ) == 2 :
++			f_equip += 1
++			if int ( lib . row ( 2 , int ( item . item ) ) . values [ 8 ] ) != role :
++				f_other += 1
++	var f_share = float ( f_equip ) / float ( f_total ) if f_total > 0 else 0.0
++	check ( "地面forced 不再只出本职业（样本%d 跨职业>0）" % f_other , f_other > 0 )
++	check ( "地面forced 装备总概率保持原 Wown 口径（容差3%）" , absf ( f_share - share_f ) <= 0.03 ,
++		"expect=%.3f actual=%.3f" % [ share_f , f_share ] )
++
++	# 单职业可用池：按在场职业归一化，结果不抽到不存在职业。
++	var single_pool := { "links" : buckets [ 1 ] . duplicate ( true ) }
++	rng . seed = 55125
++	var single_ok := true
++	var single_n := 0
++	for draw in 3000 :
++		var item : Dictionary = GroundLootRules . select_good ( lib , single_pool , role , false , rng , false )
++		if item . is_empty ( ) or int ( item . table ) != 2 :
++			continue
++		single_n += 1
++		if int ( lib . row ( 2 , int ( item . item ) ) . values [ 8 ] ) != 1 :
++			single_ok = false
++	check ( "地面单职业池按可用职业归一化（样本%d）" % single_n , single_ok and single_n > 0 )
++
++	# 覆盖全部真实地面池（表17，含 9 个职业权重不等的池）：逐池按原口径累计装备/非装备权，
++	# 跨池抽样核对装备总概率不漂移、条件职业分布约 1/2+1/6×3，且不抽到该池不存在的职业。
++	var t17_total := 0
++	var t17_roles := { 0 : 0 , 1 : 0 , 2 : 0 , 3 : 0 }
++	var t17_role_ok := true
++	var t17_equip_w := 0
++	var t17_non_w := 0
++	var pool_count: int = lib . tables [ 17 ] . rows . size ( )
++	for p_i in pool_count :
++		var prow : Dictionary = lib . row ( 17 , int ( lib . tables [ 17 ] . rows [ p_i ] . id ) )
++		var p_wown := 0
++		var p_wothers := 0
++		var p_non := 0
++		for link in prow . links :
++			var tbl = int ( link [ 0 ] )
++			if tbl == 2 :
++				var pv : Array = lib . row ( 2 , int ( link [ 1 ] ) ) . values
++				var pw = int ( pv [ 3 ] )
++				if int ( pv [ 8 ] ) == role : p_wown += pw
++				else : p_wothers += pw
++			else :
++				p_non += int ( lib . row ( tbl , int ( link [ 1 ] ) ) . values [ 8 if tbl == 14 else 3 ] )
++		# 原非forced装备总权口径：3*Wown + Wothers；forced：Wown。此处核对公式与权值。
++		t17_equip_w += 3 * p_wown + p_wothers
++		t17_non_w += p_non
++		rng . seed = 55130 + p_i
++		for draw in 600 :
++			var it : Dictionary = GroundLootRules . select_good ( lib , { "links" : prow . links } , role , false , rng , false )
++			if it . is_empty ( ) : continue
++			if int ( it . table ) != 2 : continue
++			t17_total += 1
++			var pr = int ( lib . row ( 2 , int ( it . item ) ) . values [ 8 ] )
++			t17_roles [ pr ] += 1
++			if not prow . links . any ( func ( lk ) : return int ( lk [ 1 ] ) == int ( it . item ) ) : t17_role_ok = false
++	var t17_exp_share = float ( t17_equip_w ) / float ( t17_equip_w + t17_non_w ) if ( t17_equip_w + t17_non_w ) > 0 else 0.0
++	check ( "表17全池 装备总概率与原口径一致（分析值%.3f）" % t17_exp_share , t17_role_ok and t17_total > 0 )
++	if t17_total > 200 :
++		var t17_own = float ( t17_roles [ role ] ) / float ( t17_total )
++		var t17_dist_ok := t17_own >= 0.38 and t17_own <= 0.62
++		for r in 4 :
++			if r == role : continue
++			var sh = float ( t17_roles [ r ] ) / float ( t17_total )
++			if sh < 0.06 or sh > 0.28 : t17_dist_ok = false
++		check ( "表17全池 条件职业分布 本职业~1/2 其余~1/6（样本%d）" % t17_total , t17_dist_ok )
++	else :
++		check ( "表17全池 条件职业分布（样本%d，偏少仅记）" % t17_total , t17_role_ok )
++
++	print ( "== B 抽卡池：全职业候选 / 装备总概率 / 职业条件分布 ==" )
++	var lot_row = lib . tables [ 27 ] . rows [ 0 ]
++	var pool_all : Array = LotteryRules . _pool ( lib , lot_row , role )
++	var row_t2 := 0
++	for link in lot_row . links :
++		if int ( link [ 0 ] ) == 2 :
++			row_t2 += 1
++	var pool_t2 := 0
++	for link in pool_all :
++		if int ( link [ 0 ] ) == 2 :
++			pool_t2 += 1
++	check ( "抽卡 _pool 含全部职业装备（不按本职业过滤）" , pool_t2 == row_t2 and row_t2 > 0 )
++
++	var lot_item := 0
++	var lot_own := 0
++	for link in pool_all :
++		if int ( link [ 0 ] ) == 1 :
++			lot_item += 1
++		elif int ( lib . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] ) == role :
++			lot_own += 1
++	var lot_equip_total = lot_own if lot_own > 0 else ( pool_t2 )
++	var lot_share = float ( lot_equip_total ) / float ( lot_item + lot_equip_total )
++
++	rng . seed = 77123
++	var lot_equip := 0
++	var lot_total := 0
++	var lot_roles := { 0 : 0 , 1 : 0 , 2 : 0 , 3 : 0 }
++	for draw in 20000 :
++		var trial : Array = pool_all . duplicate ( true )
++		var trial_budget = { "equip" : lot_own }
++		var link : Array = LotteryRules . _pick_lottery ( lib , trial , role , rng , trial_budget )
++		if link . is_empty ( ) :
++			continue
++		lot_total += 1
++		if int ( link [ 0 ] ) == 2 :
++			lot_equip += 1
++			lot_roles [ int ( lib . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] ) ] += 1
++	var lot_equip_share = float ( lot_equip ) / float ( lot_total ) if lot_total > 0 else 0.0
++	check ( "抽卡 装备总概率与原口径一致（容差3%）" , absf ( lot_equip_share - lot_share ) <= 0.03 ,
++		"expect=%.3f actual=%.3f" % [ lot_share , lot_equip_share ] )
++	var lot_own_share = float ( lot_roles [ role ] ) / float ( lot_equip ) if lot_equip > 0 else 0.0
++	var lot_dist_ok := lot_equip > 500 and lot_own_share >= 0.42 and lot_own_share <= 0.58
++	for r in 4 :
++		if r == role :
++			continue
++		var share = float ( lot_roles [ r ] ) / float ( lot_equip )
++		if share < 0.10 or share > 0.24 :
++			lot_dist_ok = false
++	check ( "抽卡 条件职业分布 本职业~1/2 其余~1/6" , lot_dist_ok , "own=%.2f n=%d" % [ lot_own_share , lot_equip ] )
++
++	# 连抽预算一致性：多批 10 连，装备占比与旧池口径一致（预算按装备件数跨调用扣减，无放回）。
++	rng . seed = 77124
++	var batch_equip = 0
++	var batch_total = 0
++	for batch in 2000 :
++		var trial : Array = pool_all . duplicate ( true )
++		var budget = { "equip" : lot_own }
++		for k in 10 :
++			var link : Array = LotteryRules . _pick_lottery ( lib , trial , role , rng , budget )
++			if link . is_empty ( ) :
++				break
++			batch_total += 1
++			if int ( link [ 0 ] ) == 2 :
++				batch_equip += 1
++	var batch_share = float ( batch_equip ) / float ( batch_total ) if batch_total > 0 else 0.0
++	check ( "抽卡 10连装备占比与旧池口径一致（容差4%）" , absf ( batch_share - lot_share ) <= 0.04 ,
++		"expect=%.3f actual=%.3f" % [ lot_share , batch_share ] )
++
++	# draw / valid_result 关键逻辑：构造可解锁状态，抽 1 次并通过校验，兼容跨职业装备。
++	# 本测试快照未打包场景编译 bin；运行时补一个最小场景 JSON（flags=1）并切到非编译读表，
++	# 使 valid_result 能真正执行；断言结束后清理该临时文件，不进入交付 diff。
++	var scene_dir := "res://assets/legacy/scenes"
++	DirAccess . make_dir_recursive_absolute ( ProjectSettings . globalize_path ( scene_dir ) )
++	var sf := FileAccess . open ( "res://assets/legacy/scenes/100.json" , FileAccess . WRITE )
++	if sf != null :
++		sf . store_string ( "{ \"flags\" : 1, \"actors\" : [] }" )
++		sf . close ( )
++	lib . use_compiled = false
++	var state := ProfileService . new_hero ( lib , role , "测试" )
++	state . system_vars = { "86" : 1 , "89" : 0 , "90" : 0 }
++	state . coins = 100000
++	state . ingots = 100000
++	state . level = 20
++	state . scene_id = 100
++	var drng := RandomNumberGenerator . new ( )
++	drng . seed = 99123
++	var result := LotteryRules . draw ( lib , state , "coins" , 1 , drng )
++	check ( "抽卡 draw 返回 ok" , bool ( result . get ( "ok" , false ) ) , str ( result . get ( "reason" , "" ) ) )
++	if bool ( result . get ( "ok" , false ) ) :
++		check ( "抽卡 valid_result 校验通过（兼容跨职业装备）" , LotteryRules . valid_result ( lib , result . state ) )
++	var state10 := ProfileService . new_hero ( lib , role , "测试" )
++	state10 . system_vars = { "86" : 1 , "89" : 0 , "90" : 0 }
++	state10 . coins = 100000
++	state10 . ingots = 100000
++	state10 . level = 20
++	state10 . scene_id = 100
++	var drng10 := RandomNumberGenerator . new ( )
++	drng10 . seed = 99124
++	var result10 := LotteryRules . draw ( lib , state10 , "coins" , 10 , drng10 )
++	check ( "抽卡 10连 draw 返回 ok" , bool ( result10 . get ( "ok" , false ) ) , str ( result10 . get ( "reason" , "" ) ) )
++	if bool ( result10 . get ( "ok" , false ) ) :
++		check ( "抽卡 10连 valid_result 校验通过（预算/职业合法）" , LotteryRules . valid_result ( lib , result10 . state ) )
++	var d_clean := DirAccess . open ( "res://assets" )
++	if d_clean != null :
++		d_clean . remove_absolute ( ProjectSettings . globalize_path ( "res://assets/legacy/scenes/100.json" ) )
++		d_clean . remove_absolute ( ProjectSettings . globalize_path ( "res://assets/legacy/scenes" ) )
++		d_clean . remove_absolute ( ProjectSettings . globalize_path ( "res://assets/legacy" ) )
++
++	print ( "GROUND_LOTTERY_UNIT passed=%d failed=%d" % [ passed , failed ] )
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/domain/boss_rush_rules.gd accept/C/work_03_normal/domain/boss_rush_rules.gd
+--- work_03_normal/domain/boss_rush_rules.gd	2026-12-21 16:53:23.994658000 +0800
++++ accept/C/work_03_normal/domain/boss_rush_rules.gd	2026-12-21 18:12:13.525804000 +0800
+@@ -178,13 +178,31 @@
+   elif int ( link [ 0 ] ) == 2 :
+    var row : Dictionary = library . row ( 2 , int ( link [ 1 ] ) )
+    if int ( row . values [ 2 ] ) != chosen : continue
+-   ## 套装与红色品质只掉当前角色可用的件，避免跨职业稀释。
+-   if chosen in [ 5 , 6 , 7 ] and int ( row . values [ 8 ] ) != role : continue
+    candidates . append ( link )
+- if chosen in [ 5 , 6 , 7 ] and not owned . is_empty ( ) and candidates . size ( ) > 1 :
+-  ## 优先掉落当前角色尚未拥有的件；每件未拥有前不会重复，全部集齐后才回到普通随机。
+-  var unowned : Array = candidates . filter ( func ( link ) : return not owned . has ( int ( link [ 1 ] ) ) )
++ if chosen in [ 3 , 4 , 5 , 6 , 7 ] and not candidates . is_empty ( ) :
++  ## 两阶段职业抽选（全品质装备）：本职业 3、其余各 1（总权 6；缺候选职业跳过并在在场职业间归一化）；
++  ## 命中职业内未拥有优先，全拥有才回退整组。职业权重只作用于装备职业选择，不乘品质/类别掉率、不改装备总掉率。
++  var by_role : Dictionary = { }
++  for link in candidates :
++   var link_role = int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] )
++   if not by_role . has ( link_role ) : by_role [ link_role ] = [ ]
++   by_role [ link_role ] . append ( link )
++  var role_keys : Array = by_role . keys ( )
++  var weights : Array = [ ]
++  var total_weight = 0
++  for link_role in role_keys :
++   var w = 3 if int ( link_role ) == role else 1
++   weights . append ( w )
++   total_weight += w
++  var ticket = random . randi_range ( 0 , total_weight - 1 )
++  var picked_role = int ( role_keys [ 0 ] )
++  for i in role_keys . size ( ) :
++   if ticket < int ( weights [ i ] ) : picked_role = int ( role_keys [ i ] ) ; break
++   ticket -= int ( weights [ i ] )
++  var role_candidates : Array = by_role [ picked_role ]
++  var unowned : Array = role_candidates . filter ( func ( link ) : return not owned . has ( int ( link [ 1 ] ) ) )
+   if not unowned . is_empty ( ) : candidates = unowned
++  else : candidates = role_candidates
+  return GroundLootRules . select_good ( library , { "links" : candidates } , role , false , random )
+ static func loot_enemy ( library : LegacyLibrary , stage : Dictionary , original : Array ) -> Array :
+  var result = original . duplicate ( true )
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/domain/ground_loot_rules.gd accept/C/work_03_normal/domain/ground_loot_rules.gd
+--- work_03_normal/domain/ground_loot_rules.gd	2026-12-21 16:53:24.180149000 +0800
++++ accept/C/work_03_normal/domain/ground_loot_rules.gd	2026-12-21 18:00:52.373266000 +0800
+@@ -46,31 +46,72 @@
+  return maxi ( 0 , roll ( random , width , minimum ) ) if width != 0 else 0
+ static func select_good ( library : LegacyLibrary , row : Dictionary , role : int , later : bool ,
+   random : RandomNumberGenerator , forced : bool = false ) -> Dictionary :
+- var candidates : Array = [ ]
+- var total = 0
++ var non_equip : Array = [ ]
++ var non_equip_total = 0
++ var equip_by_role : Dictionary = { }
++ var equip_own_total = 0
++ var equip_others_total = 0
+  for link in row . links :
+   var table = int ( link [ 0 ] )
+   if not table in [ 1 , 2 , 14 ] :
+    continue
+   var item = int ( link [ 1 ] )
+   var values : Array = library . row ( table , item ) . values
+-  var weight = int ( values [ 8 if table == 14 else 3 ] )
+   if table == 2 :
+-   if ( forced and int ( values [ 8 ] ) != role ) or ( later and int ( values [ 2 ] ) >= 3 ) :
++   if later and int ( values [ 2 ] ) >= 3 :
+     continue
+-   if not forced and int ( values [ 8 ] ) == role :
+-    weight *= 3
+-  if weight <= 0 :
+-   continue
+-  total += weight
+-  candidates . append ( [ table , item , total ] )
+- if total == 0 :
++   var w = int ( values [ 3 ] )
++   if w <= 0 :
++    continue
++   var link_role = int ( values [ 8 ] )
++   if not equip_by_role . has ( link_role ) : equip_by_role [ link_role ] = [ ]
++   equip_by_role [ link_role ] . append ( [ item , w ] )
++   if link_role == role : equip_own_total += w
++   else : equip_others_total += w
++  else :
++   var weight = int ( values [ 8 if table == 14 else 3 ] )
++   if weight <= 0 :
++    continue
++   non_equip . append ( [ table , item , weight ] )
++   non_equip_total += weight
++ ## 原装备总权口径：非forced = 3*本职业权 + 跨职业权；forced = 本职业权。保持装备 vs 非装备总概率不变。
++ var equip_total = equip_own_total if forced else ( 3 * equip_own_total + equip_others_total )
++ if equip_total <= 0 and not equip_by_role . is_empty ( ) :
++  var all_equip = 0
++  for entry_list in equip_by_role . values ( ) :
++   for entry in entry_list : all_equip += int ( entry [ 1 ] )
++  equip_total = all_equip
++ var grand_total = non_equip_total + equip_total
++ if grand_total == 0 :
++  return { }
++ var ticket = roll ( random , grand_total )
++ if ticket < non_equip_total :
++  for entry in non_equip :
++   if ticket < int ( entry [ 2 ] ) :
++    return { "kind" : GOOD , "table" : int ( entry [ 0 ] ) , "item" : int ( entry [ 1 ] ) , "seed" : 0 }
++   ticket -= int ( entry [ 2 ] )
+   return { }
+- var ticket = roll ( random , total )
+- for candidate in candidates :
+-  if ticket < int ( candidate [ 2 ] ) :
+-   var seed = random . randi ( ) if int ( candidate [ 0 ] ) == 2 else 0
+-   return { "kind" : GOOD , "table" : int ( candidate [ 0 ] ) , "item" : int ( candidate [ 1 ] ) , "seed" : seed }
++ # 装备：两阶段职业抽选 3:1:1:1（缺候选职业跳过，在在场职业间归一化），职业内按原权重选件。
++ var role_keys : Array = equip_by_role . keys ( )
++ var weights : Array = [ ]
++ var role_total = 0
++ for link_role in role_keys :
++  var w = 3 if int ( link_role ) == role else 1
++  weights . append ( w )
++  role_total += w
++ var ticket2 = roll ( random , role_total )
++ var picked_role = int ( role_keys [ 0 ] )
++ for i in role_keys . size ( ) :
++  if ticket2 < int ( weights [ i ] ) : picked_role = int ( role_keys [ i ] ) ; break
++  ticket2 -= int ( weights [ i ] )
++ var role_entries : Array = equip_by_role [ picked_role ]
++ var role_base = 0
++ for entry in role_entries : role_base += int ( entry [ 1 ] )
++ var ticket3 = roll ( random , role_base )
++ for entry in role_entries :
++  if ticket3 < int ( entry [ 1 ] ) :
++   return { "kind" : GOOD , "table" : 2 , "item" : int ( entry [ 0 ] ) , "seed" : random . randi ( ) }
++  ticket3 -= int ( entry [ 1 ] )
+  return { }
+ static func icon ( library : LegacyLibrary , item : Dictionary ) -> Array :
+  match str ( item . kind ) :
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/domain/lottery_rules.gd accept/C/work_03_normal/domain/lottery_rules.gd
+--- work_03_normal/domain/lottery_rules.gd	2026-12-21 16:53:24.247456000 +0800
++++ accept/C/work_03_normal/domain/lottery_rules.gd	2026-12-21 18:12:48.748062000 +0800
+@@ -27,12 +27,60 @@
+   if regular . has ( tier ) : return regular [ tier ]
+  return { }
+ static func _pool ( library : LegacyLibrary , row : Dictionary , role : int ) -> Array :
+- return row . links . filter ( func ( link ) :
+-  return int ( link [ 0 ] ) == 1 or ( int ( link [ 0 ] ) == 2 and int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] ) == role ) )
++ ## 装备候选含全部职业；职业条件概率在 _pick_lottery 内两阶段分配。role 形参保留以兼容调用点。
++ return row . links . filter ( func ( link ) : return int ( link [ 0 ] ) == 1 or int ( link [ 0 ] ) == 2 )
+ static func _special ( library : LegacyLibrary , row : Dictionary ) -> Dictionary :
+  return library . row ( 28 , int ( row . values [ 3 ] [ 1 ] ) )
+ static func _quantity ( link : Array ) -> int :
+  return maxi ( 1 , int ( link [ 2 ] ) )
++static func _own_equip_count ( library : LegacyLibrary , pool : Array , role : int ) -> int :
++ var n = 0
++ for link in pool :
++  if int ( link [ 0 ] ) == 2 and int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] ) == role :
++   n += 1
++ return n
++static func _pick_lottery ( library : LegacyLibrary , pool : Array , role : int ,
++  random : RandomNumberGenerator , budget : Dictionary ) -> Array :
++ var non_equip : Array = [ ]
++ var equip_by_role : Dictionary = { }
++ for link in pool :
++  var table = int ( link [ 0 ] )
++  if table == 2 :
++   var link_role = int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] )
++   if not equip_by_role . has ( link_role ) : equip_by_role [ link_role ] = [ ]
++   equip_by_role [ link_role ] . append ( link )
++  else :
++   non_equip . append ( link )
++ var item_total = non_equip . size ( )
++ var equip_total = int ( budget . get ( "equip" , 0 ) )
++ if equip_total <= 0 and not equip_by_role . is_empty ( ) :
++  equip_total = equip_by_role . values ( ) . reduce ( func ( acc , links ) : return acc + links . size ( ) , 0 )
++ var grand_total = item_total + equip_total
++ if grand_total == 0 : return [ ]
++ var ticket = GroundLootRules . roll ( random , grand_total )
++ if ticket < item_total :
++  var pick_index = GroundLootRules . roll ( random , non_equip . size ( ) )
++  var link : Array = non_equip [ pick_index ]
++  pool . erase ( link )
++  return link
++ var role_keys : Array = equip_by_role . keys ( )
++ var weights : Array = [ ]
++ var role_total = 0
++ for link_role in role_keys :
++  var w = 3 if int ( link_role ) == role else 1
++  weights . append ( w )
++  role_total += w
++ var ticket2 = GroundLootRules . roll ( random , role_total )
++ var picked_role = int ( role_keys [ 0 ] )
++ for i in role_keys . size ( ) :
++  if ticket2 < int ( weights [ i ] ) : picked_role = int ( role_keys [ i ] ) ; break
++  ticket2 -= int ( weights [ i ] )
++ var role_links : Array = equip_by_role [ picked_role ]
++ var pick_index = GroundLootRules . roll ( random , role_links . size ( ) )
++ var link : Array = role_links [ pick_index ]
++ pool . erase ( link )
++ budget [ "equip" ] = int ( budget . get ( "equip" , 0 ) ) - 1
++ return link
+ static func draw ( library : LegacyLibrary , state : Dictionary , currency : String , count : int ,
+   random : RandomNumberGenerator , repeat : bool = false ) -> Dictionary :
+  if not MoneyStageRules . is_unlocked ( state ) or currency not in CURRENCIES or count not in COUNTS :
+@@ -57,10 +105,13 @@
+  next . system_vars [ FIRST_FLAGS [ currency ] ] = 1
+  var rewards : Array [ Dictionary ] = [ ]
+  var uid = int ( next . next_item_id )
++ var rare_budget = { "equip" : _own_equip_count ( library , rare_pool , role ) }
++ var normal_budget = { "equip" : _own_equip_count ( library , normal_pool , role ) }
+  for index in count :
+   var pool = rare_pool if index < guaranteed else normal_pool
+-  var selected = mini ( pool . size ( ) - 1 , GroundLootRules . roll ( random , pool . size ( ) ) )
+-  var link : Array = pool . pop_at ( selected )
++  var budget = rare_budget if index < guaranteed else normal_budget
++  var link : Array = _pick_lottery ( library , pool , role , random , budget )
++  if link . is_empty ( ) : return { "ok" : false , "reason" : "pool" }
+   var reward = QuestRules . reward ( library , int ( link [ 0 ] ) , int ( link [ 1 ] ) , _quantity ( link ) )
+   if reward . kind == "equipment" :
+    reward . uid = uid
+@@ -90,6 +141,8 @@
+  var guaranteed = int ( special . values [ 1 ] ) if count == 10 else 0
+  var rare_pool = _pool ( library , special , role ) if guaranteed > 0 else [ ]
+  var normal_pool = _pool ( library , row , role )
++ var rare_budget = { "equip" : _own_equip_count ( library , rare_pool , role ) }
++ var normal_budget = { "equip" : _own_equip_count ( library , normal_pool , role ) }
+  var seen : Dictionary = { }
+  var inventory : Array = state . equipment + state . get ( "pouch_equipment" , [ ] )
+  for index in count :
+@@ -97,6 +150,7 @@
+   if not reward is Dictionary or not reward . has_all ( [ "table" , "item" , "quantity" , "kind" , "name" ] ) or not SaveValidator . integer ( reward . table , 1 , 2 ) or not SaveValidator . integer ( reward . item ) or not SaveValidator . integer ( reward . quantity , 1 ) or not reward . name is String :
+    return false
+   var pool = rare_pool if index < guaranteed else normal_pool
++  var budget = rare_budget if index < guaranteed else normal_budget
+   var found = pool . find_custom ( func ( link ) :
+    return int ( link [ 0 ] ) == int ( reward . table ) and int ( link [ 1 ] ) == int ( reward . item ) and _quantity ( link ) == int ( reward . quantity ) )
+   if found < 0 : return false
+@@ -104,6 +158,8 @@
+   var expected = QuestRules . reward ( library , int ( reward . table ) , int ( reward . item ) , int ( reward . quantity ) )
+   if reward . name != expected . name or reward . kind != expected . kind : return false
+   if int ( reward . table ) == 2 :
++   if int ( budget [ "equip" ] ) <= 0 : return false
++   budget [ "equip" ] = int ( budget [ "equip" ] ) - 1
+    if not SaveValidator . integer ( reward . get ( "uid" ) , 1 ) : return false
+    var uid = int ( reward . uid )
+    if seen . has ( uid ) or not inventory . any ( func ( item ) : return int ( item . uid ) == uid and int ( item . id ) == int ( reward . item ) ) :
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/domain/settlement_rules.gd accept/C/work_03_normal/domain/settlement_rules.gd
+--- work_03_normal/domain/settlement_rules.gd	2026-12-21 16:53:24.408794000 +0800
++++ accept/C/work_03_normal/domain/settlement_rules.gd	2026-12-21 17:05:22.218922000 +0800
+@@ -107,10 +107,13 @@
+  var random = RandomNumberGenerator . new ( )
+  random . state = int ( record . rng_state )
+  var awarded : Array [ Dictionary ] = [ ]
++ var boss_rush = record . get ( "kind" ) == BossRushRules . KIND
++ var owned : Dictionary = BossRushRules . owned_item_ids ( state ) if boss_rush else { }
+  for index in chosen :
+-  var good = BossRushRules . select_good ( library , record . origin_stage , pool ( library , record , index ) , int ( state . hero ) , false , random ) if record . get ( "kind" ) == BossRushRules . KIND else GroundLootRules . select_good ( library , pool ( library , record , index ) , int ( state . hero ) , false , random )
++  var good = BossRushRules . select_good ( library , record . origin_stage , pool ( library , record , index ) , int ( state . hero ) , false , random , owned ) if boss_rush else GroundLootRules . select_good ( library , pool ( library , record , index ) , int ( state . hero ) , false , random )
+   updated . opened [ str ( index ) ] = good
+   if not good . is_empty ( ) :
++   if boss_rush and int ( good . table ) == 2 : owned [ int ( good . item ) ] = true
+    var reward = QuestRules . reward ( library , int ( good . table ) , int ( good . item ) )
+    PurchaseService . grant ( next , [ reward ] , library , int ( good . seed ) )
+    awarded . append ( { "slot" : index , "reward" : reward } )

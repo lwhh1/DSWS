@@ -11,9 +11,9 @@ const BOSSES = [
  [ 122 , 12 , "白晶晶" ] , [ 137 , 12 , "白晶晶·变身" ] , [ 95 , 17 , "护法金刚" ] , [ 110 , 19 , "二郎神" ] ,
  [ 264 , 6 , "鲲鹏" ] , [ 273 , 5 , "陆吾" ] , [ 74 , 14 , "哪吒" ] , [ 309 , 10 , "太上老君" ] , [ 318 , 25 , "太上老君·真身" ] ]
 const FRAGMENTS = [ [ 0 , 8 ] , [ 1 ] , [ 2 ] , [ 4 , 10 ] , [ 3 ] , [ 3 ] , [ 6 ] , [ 14 ] , [ 5 , 12 ] , [ 9 , 15 ] , [ 7 ] , [ 11 , 13 ] , [ 11 , 13 ] ]
-const DROP_CATEGORIES = [ 5 , 6 , 14 , 4 , 3 ]
-const DROP_PERCENTAGES = [ 15 , 10 , 35 , 20 , 20 ]
-const SINGLE_DROP_PERCENTAGES = [ 15 , 8 , 36 , 20 , 21 ]
+const DROP_CATEGORIES = [ 5 , 6 , 14 , 4 , 3 , 7 ]
+const DROP_PERCENTAGES = [ 15 , 10 , 35 , 15 , 20 , 5 ]
+const SINGLE_DROP_PERCENTAGES = [ 15 , 8 , 36 , 15 , 21 , 5 ]
 static func entry_cost ( mode : int ) -> int :
  return 60 if mode == GRAND_SLAM else ENTRY_INGOTS
 static func group_size ( mode : int ) -> int :
@@ -138,10 +138,18 @@ static func loot_pool ( library : LegacyLibrary , stage : Dictionary , source_po
  var tier = clampi ( ( int ( stage . attributes . level ) + 9 ) / 10 , 1 , 6 ) * 10
  var base = library . row ( 17 , 413 if settlement_slot < 0 else ( 430 if settlement_slot < 4 else 431 ) )
  var result : Dictionary = { "values" : base . values . duplicate ( ) , "links" : [ ] }
- var qualities = [ 3 , 4 , 5 , 6 ]
+ var qualities = [ 3 , 4 , 5 , 6 , 7 ]
  for row in library . tables [ 2 ] . rows :
   var v : Array = row . values
-  if int ( v [ 2 ] ) in qualities and int ( v [ 5 ] ) > tier - 10 and int ( v [ 5 ] ) <= tier :
+  var quality = int ( v [ 2 ] )
+  if not quality in qualities : continue
+  var is_set_piece = int ( v [ 30 ] [ 0 ] ) == 13 and int ( v [ 30 ] [ 1 ] ) >= 0
+  ## 绿/粉套装件与全部红装(套装/红色武器/红色散件)不按等级窗口裁切：全部套装与全等级红装都能在斗神连战掉落；金/橙散件仍按原等级窗口。
+  var include = false
+  if quality == 7 : include = true
+  elif quality in [ 5 , 6 ] and is_set_piece : include = true
+  elif int ( v [ 5 ] ) > tier - 10 and int ( v [ 5 ] ) <= tier : include = true
+  if include :
    result . links . append ( [ 2 , int ( row . id ) , 0 , 0 ] )
  if boss >= 0 :
   for fragment in FRAGMENTS [ boss ] : result . links . append ( [ 14 , fragment , 0 , 0 ] )
@@ -154,11 +162,47 @@ static func category ( roll : int , mode : int = 1 ) -> int :
   if roll < int ( percentages [ index ] ) : return DROP_CATEGORIES [ index ]
   roll -= int ( percentages [ index ] )
  return 3
+static func owned_item_ids ( profile : Dictionary ) -> Dictionary :
+ var owned : Dictionary = { }
+ for key in [ "equipment" , "storage_equipment" , "pouch_equipment" ] :
+  for entry in profile . get ( key , [ ] ) :
+   if entry is Dictionary and entry . has ( "id" ) : owned [ int ( entry . id ) ] = true
+ return owned
 static func select_good ( library : LegacyLibrary , stage : Dictionary , pool : Dictionary , role : int ,
-  later : bool , random : RandomNumberGenerator ) -> Dictionary :
+  later : bool , random : RandomNumberGenerator , owned : Dictionary = { } ) -> Dictionary :
  var chosen = category ( random . randi_range ( 0 , 99 ) , int ( stage . mode ) )
- var candidates : Array = pool . links . filter ( func ( link ) :
-  return int ( link [ 0 ] ) == 14 if chosen == 14 else int ( link [ 0 ] ) == 2 and int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 2 ] ) == chosen )
+ var candidates : Array = [ ]
+ for link in pool . links :
+  if chosen == 14 :
+   if int ( link [ 0 ] ) == 14 : candidates . append ( link )
+  elif int ( link [ 0 ] ) == 2 :
+   var row : Dictionary = library . row ( 2 , int ( link [ 1 ] ) )
+   if int ( row . values [ 2 ] ) != chosen : continue
+   candidates . append ( link )
+ if chosen in [ 3 , 4 , 5 , 6 , 7 ] and not candidates . is_empty ( ) :
+  ## 两阶段职业抽选（全品质装备）：本职业 3、其余各 1（总权 6；缺候选职业跳过并在在场职业间归一化）；
+  ## 命中职业内未拥有优先，全拥有才回退整组。职业权重只作用于装备职业选择，不乘品质/类别掉率、不改装备总掉率。
+  var by_role : Dictionary = { }
+  for link in candidates :
+   var link_role = int ( library . row ( 2 , int ( link [ 1 ] ) ) . values [ 8 ] )
+   if not by_role . has ( link_role ) : by_role [ link_role ] = [ ]
+   by_role [ link_role ] . append ( link )
+  var role_keys : Array = by_role . keys ( )
+  var weights : Array = [ ]
+  var total_weight = 0
+  for link_role in role_keys :
+   var w = 3 if int ( link_role ) == role else 1
+   weights . append ( w )
+   total_weight += w
+  var ticket = random . randi_range ( 0 , total_weight - 1 )
+  var picked_role = int ( role_keys [ 0 ] )
+  for i in role_keys . size ( ) :
+   if ticket < int ( weights [ i ] ) : picked_role = int ( role_keys [ i ] ) ; break
+   ticket -= int ( weights [ i ] )
+  var role_candidates : Array = by_role [ picked_role ]
+  var unowned : Array = role_candidates . filter ( func ( link ) : return not owned . has ( int ( link [ 1 ] ) ) )
+  if not unowned . is_empty ( ) : candidates = unowned
+  else : candidates = role_candidates
  return GroundLootRules . select_good ( library , { "links" : candidates } , role , false , random )
 static func loot_enemy ( library : LegacyLibrary , stage : Dictionary , original : Array ) -> Array :
  var result = original . duplicate ( true )
@@ -168,7 +212,7 @@ static func loot_enemy ( library : LegacyLibrary , stage : Dictionary , original
  result [ 18 ] = reference [ 18 ]
  result [ 20 ] = reference [ 20 ]
  result [ 21 ] = reference [ 21 ]
- result [ 22 ] = reference [ 22 ]
+ result [ 22 ] = EnemyDropRules . experience_base ( int ( result [ 2 ] ) )
  return result
 static func valid_stage ( library : LegacyLibrary , state : Dictionary , stage : Dictionary ) -> bool :
  if not SaveValidator . integer ( stage . get ( "mode" ) , 0 , NAMES . size ( ) - 1 ) or stage . get ( "entry_scene" ) != SCENE or int ( state . get ( "scene_id" , -1 ) ) != SCENE or not SaveValidator . integer ( stage . get ( "return_scene" ) ) or int ( stage . return_scene ) not in StageRules . TOWNS :

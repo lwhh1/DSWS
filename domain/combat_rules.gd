@@ -1,5 +1,10 @@
 class_name CombatRules
 extends RefCounted
+## 正常版人物升级固定成长：每级 +10 攻击 / +5 防御。
+## 英雄表 v[29]/v[31] 基础值为 0，原成长列 v[30]/v[32] 实测 4 行均为 0；
+## 用固定常量替换成长列（不与原表成长叠加），装备/灵石/斗魂加成照常叠在 hero_base_* 之上。
+const HERO_LEVEL_ATTACK_GAIN = 10
+const HERO_LEVEL_DEFENSE_GAIN = 5
 static func compare_ai ( left : float , operation : int , right : float ) -> bool :
  match operation :
   1 : return left == right
@@ -20,11 +25,15 @@ static func enemy_stats ( values : Array ) -> Dictionary :
   "defense" : int ( values [ 14 ] ) , "hit" : int ( values [ 15 ] ) , "dodge" : int ( values [ 16 ] ) ,
   "critical" : int ( values [ 17 ] ) , "level" : int ( values [ 2 ] ) , "attack_percent" : 0 ,
   "resource" : 0 , "max_resource" : 0 , "speed_percent" : 100 }
+static func hero_base_attack ( row : Array , level : int ) -> int :
+ return int ( row [ 29 ] ) + HERO_LEVEL_ATTACK_GAIN * maxi ( 0 , level )
+static func hero_base_defense ( row : Array , level : int ) -> int :
+ return int ( row [ 31 ] ) + HERO_LEVEL_DEFENSE_GAIN * maxi ( 0 , level )
 static func hero_stats ( library : LegacyLibrary , state : Dictionary ) -> Dictionary :
  var v : Array = library . row ( 3 , int ( state . hero ) ) . values
  var level = int ( state . level )
  var stats = { "max_hp" : int ( v [ 2 ] ) + int ( v [ 3 ] ) * level ,
-  "attack" : int ( v [ 29 ] ) + int ( v [ 30 ] ) * level , "defense" : int ( v [ 31 ] ) + int ( v [ 32 ] ) * level ,
+  "attack" : hero_base_attack ( v , level ) , "defense" : hero_base_defense ( v , level ) ,
   "hit" : int ( v [ 8 ] ) + int ( v [ 9 ] ) * level , "dodge" : int ( v [ 10 ] ) + int ( v [ 11 ] ) * level ,
   "critical" : int ( v [ 12 ] ) + int ( v [ 13 ] ) * level , "level" : level ,
   "attack_percent" : int ( v [ 0 ] ) + int ( v [ 1 ] ) * level ,

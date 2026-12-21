@@ -1,0 +1,96 @@
+diff -ruN '--exclude=.godot' '--exclude=.git' work_03_normal/docs/spawn_rework/tests/test_normal_hero_level_stats_unit.gd accept/E/work_03_normal/docs/spawn_rework/tests/test_normal_hero_level_stats_unit.gd
+--- work_03_normal/docs/spawn_rework/tests/test_normal_hero_level_stats_unit.gd	2026-12-21 16:53:23.968651000 +0800
++++ accept/E/work_03_normal/docs/spawn_rework/tests/test_normal_hero_level_stats_unit.gd	2026-12-21 17:09:55.766468000 +0800
+@@ -170,5 +170,91 @@
+ 	check("normal enemy_stats still reads raw enemy table HP/attack/defense",
+ 		int(enemy.hp) == 1234 and int(enemy.max_hp) == 1234 and int(enemy.attack) == 55 and int(enemy.defense) == 22)
+ 
++	print("== hero_stats field completeness and row formulas for all heroes ==")
++	for hero in range(0, 4):
++		var row: Array = lib.row(3, hero).values
++		for level in [1, 10, 88, 100]:
++			var st := _state_at(lib, hero, level)
++			var st_stats := CombatRules.hero_stats(lib, st)
++			var keys := ["max_hp", "hp", "attack", "defense", "hit", "dodge", "critical", "level",
++				"attack_percent", "defense_percent", "max_resource", "resource", "speed_percent"]
++			var missing := ""
++			for k in keys:
++				if not st_stats.has(k): missing += k + " "
++			check("normal hero %d level %d hero_stats exposes every required field" % [hero, level], missing == "", "missing=" + missing)
++			var def_pct: int = int(row[4]) + int(row[5]) * level
++			var raw_hp: int = int(row[2]) + int(row[3]) * level
++			var exp_hp: int = CombatRules.health_limit(raw_hp, def_pct)
++			check("normal hero %d level %d completeness: attack/defense/hp/defense_percent/max_resource match formulas" % [hero, level],
++				int(st_stats.attack) == int(row[29]) + 10 * level and int(st_stats.defense) == int(row[31]) + 5 * level and
++				int(st_stats.max_hp) == exp_hp and int(st_stats.hp) == exp_hp and
++				int(st_stats.defense_percent) == def_pct and int(st_stats.max_resource) == int(row[6]) + int(row[7]) * level and
++				int(st_stats.resource) == int(st_stats.max_resource),
++				"atk=%d def=%d hp=%d defpct=%d res=%d" % [int(st_stats.attack), int(st_stats.defense), int(st_stats.max_hp), int(st_stats.defense_percent), int(st_stats.max_resource)])
++			check("normal hero %d level %d completeness: hit/dodge/critical/attack_percent/speed_percent match row" % [hero, level],
++				int(st_stats.hit) == int(row[8]) + int(row[9]) * level and int(st_stats.dodge) == int(row[10]) + int(row[11]) * level and
++				int(st_stats.critical) == int(row[12]) + int(row[13]) * level and int(st_stats.attack_percent) == int(row[0]) + int(row[1]) * level and
++				int(st_stats.speed_percent) == int(row[28]))
++
++	print("== old save recomputes live from level, no persisted combat stats, validator accepts ==")
++	for hero in range(0, 4):
++		for level in [1, 88, 100]:
++			var old := _state_at(lib, hero, level)
++			var leaked := ""
++			for persisted in ["attack", "defense", "hp", "max_hp", "resource", "max_resource"]:
++				if old.has(persisted): leaked += persisted + " "
++			check("normal hero %d level %d old-style save stores no attack/defense/hp/resource field" % [hero, level], leaked == "", "leaked=" + leaked)
++			# 本快照缺少 assets/compiled/scenes/config.bin，完整 SaveValidator.validate 的场景/位置校验无法在此运行；
++			# 这里直接核对本次升级改动触及的 schema 字段与等级区间谓词，确认旧存档不因新公式缺字段而误报。
++			check("normal hero %d level %d old-style save keeps every required schema field" % [hero, level],
++				old.has_all(SaveStore.fresh_state().keys()))
++			check("normal hero %d level %d level passes SaveValidator range check 1..MAX_LEVEL" % [hero, level],
++				SaveValidator.integer(old.level, 1, Progression.MAX_LEVEL))
++			var live_a := CombatRules.hero_stats(lib, old)
++			var live_b := CombatRules.hero_stats(lib, old)
++			check("normal hero %d level %d stats recompute identically and stay level-derived" % [hero, level],
++				int(live_a.attack) == int(live_b.attack) and int(live_a.defense) == int(live_b.defense) and
++				int(live_a.attack) == int(lib.row(3, hero).values[29]) + 10 * level and
++				int(live_a.defense) == int(lib.row(3, hero).values[31]) + 5 * level)
++
++	print("== panel LegacyHeroPower.value matches battle stats plus gear/soul/set exactly once ==")
++	for hero in range(0, 4):
++		var prow: Array = lib.row(3, hero).values
++		for level in [1, 10, 88]:
++			var pstate := _state_at(lib, hero, level)
++			var pclean := LegacyHeroPower.value(lib, pstate)
++			check("normal hero %d level %d clean panel equals base_value" % [hero, level],
++				pclean == int(LegacyHeroPower.base_value(prow, level)))
++			var pcombo := pstate.duplicate(true)
++			pcombo["equipment"] = [{"uid": 9001, "id": item_id, "quantity": 1, "stats": {"attack": 7, "defense": 3, "max_hp": 100}, "gems": [], "rare_attributes": []}]
++			pcombo["equipped"] = {"0": 9001}
++			pcombo["souls"] = {"0": 50}
++			pcombo["active_soul"] = 0
++			var base_power := LegacyHeroPower.base_value(prow, level)
++			var gear_power := 0
++			for item in pcombo["equipment"]:
++				gear_power += EquipmentRules.instance_power(lib, item)
++			var srow := SoulService.linked_row(lib, 0)
++			var sprops := SoulService.properties(srow, 50)
++			var sstats := {}
++			for prop in sprops:
++				sstats[EquipmentRules.STAT_KEYS[int(prop) - 13]] = sprops[prop]
++			var soul_power := EquipmentRules.fight_power(sstats)
++			var set_counts := {}
++			for item in pcombo["equipment"]:
++				var link: Array = lib.row(2, int(item.id)).values[30]
++				if int(link[0]) == 13 and int(link[1]) >= 0:
++					var sid := int(link[1])
++					set_counts[sid] = int(set_counts.get(sid, 0)) + 1
++			var set_power := 0
++			for sid in set_counts:
++				for tier in range(1, mini(4, int(set_counts[sid]))):
++					for effect in EquipmentRules.suit_effects(lib, int(sid), tier + 1):
++						set_power += int(lib.row(5, int(effect)).values[14]) * 10
++			var expected_panel := int(base_power + gear_power + soul_power + set_power)
++			check("normal hero %d level %d panel value equals battle stats + gear + soul + set once" % [hero, level],
++				LegacyHeroPower.value(lib, pcombo) == expected_panel and LegacyHeroPower.value(lib, pcombo) > int(base_power),
++				"panel=%d expected=%d base=%d gear=%d soul=%d set=%d" % [LegacyHeroPower.value(lib, pcombo), expected_panel, int(base_power), gear_power, soul_power, set_power])
++
+ 	print("NORMAL_HERO_LEVEL_STATS_UNIT passed=%d failed=%d" % [passed, failed])
+ 	quit(1 if failed > 0 else 0)
+\ No newline at end of file

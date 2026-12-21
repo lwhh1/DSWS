@@ -329,7 +329,7 @@ func _cell ( entry : Dictionary , point : Vector2 , parent : Control , widget : 
  var icon = item_icon ( int ( entry . table ) , int ( entry . item ) , cell . size * 0.5 , cell )
  icon . z_index = 1
  if not in_grid : icon . scale *= 1.25 if int ( entry . table ) == 2 else 0.75
- if quality in [ 4 , 5 , 6 ] : _badge ( 55 if quality == 4 else 56 , cell , true , 2 )
+ if quality in [ 4 , 5 , 6 , 7 ] : _badge ( 55 if quality == 4 else 56 , cell , true , 2 )
  if in_grid and int ( entry . table ) == 2 and equipment . is_equipped ( int ( entry . uid ) ) : _badge ( 59 , cell , false , 4 )
  if in_grid and int ( entry . quantity ) > 1 :
   var count = Label . new ( )
@@ -345,7 +345,7 @@ func _cell ( entry : Dictionary , point : Vector2 , parent : Control , widget : 
 func _badge ( id : int , cell : LegacyUIButton , animate : bool , layer : int ) -> void :
  var badge = LegacyUIButton . new ( )
  badge . configure ( library , inventory_widgets [ id ] , animate )
- if id == 56 and cell . normal_sequence == 6 : badge . art . material = LegacyInventory . PINK_GLOW
+ if id == 56 and cell . normal_sequence in [ 6 , 7 ] : badge . art . material = LegacyInventory . RED_GLOW if cell . normal_sequence == 7 else LegacyInventory . PINK_GLOW
  badge . position = Vector2 ( inventory_widgets [ id ] . x - inventory_widgets [ 54 ] . x , inventory_widgets [ id ] . y - inventory_widgets [ 54 ] . y )
  badge . feedback = false
  badge . mouse_filter = Control . MOUSE_FILTER_IGNORE

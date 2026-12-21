@@ -1,0 +1,674 @@
+== 44 套套装装备来源汇总 ==
+
+### set_id=0 name=北冥寒骨肩 件数=4
+  eq=650   北冥寒骨肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=651   北冥寒骨胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=652   北冥寒骨腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=653   北冥寒骨靴        q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=1 name=惊涛猎影肩 件数=4
+  eq=654   惊涛猎影肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=655   惊涛猎影胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=656   惊涛猎影腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=657   惊涛猎影         q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=2 name=铁面骷髅肩 件数=4
+  eq=658   铁面骷髅肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=659   铁面骷髅胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=660   铁面骷髅腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=661   铁面骷髅靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=3 name=越羽勾戈肩 件数=4
+  eq=662   越羽勾戈肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=663   越羽勾戈胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=664   越羽勾戈腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=665   越羽勾戈靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=4 name=破军瑶光肩 件数=4
+  eq=666   破军瑶光肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=667   破军瑶光胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=668   破军瑶光腰        q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=669   破军瑶光靴        q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=5 name=阴符帝君肩 件数=4
+  eq=670   阴符帝君肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=671   阴符帝君胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=672   阴符帝君腰        q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=673   阴符帝君靴        q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=6 name=龙战九霄肩 件数=4
+  eq=674   龙战九霄肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=675   龙战九霄胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=676   龙战九霄腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=677   龙战九霄靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=7 name=太极玉虚肩 件数=4
+  eq=678   太极玉虚肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=679   太极玉虚胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=680   太极玉虚腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=681   太极玉虚靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=8 name=紫环苍玄肩 件数=4
+  eq=682   紫环苍玄肩        q=5.0 | enemy_drop 池(行370)
+  eq=683   紫环苍玄胸        q=5.0 | enemy_drop 池(行367)
+  eq=684   紫环苍玄腰        q=5.0 | enemy_drop 池(行367)
+  eq=685   紫环苍玄靴        q=5.0 | enemy_drop 池(行370)
+
+### set_id=9 name=鬼契紫金肩 件数=4
+  eq=686   鬼契紫金肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=687   鬼契紫金胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=688   鬼契紫金腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=689   鬼契紫金靴        q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=10 name=血涯七殇肩 件数=4
+  eq=690   血涯七殇肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=691   血涯七殇胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=692   血涯七殇腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=693   血涯七殇靴        q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=11 name=狂冥阴煞肩 件数=4
+  eq=694   狂冥阴煞肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=695   狂冥阴煞胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=696   狂冥阴煞腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=697   狂冥阴煞靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=12 name=云龙渺尘肩 件数=4
+  eq=698   云龙渺尘肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=699   云龙渺尘胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=700   云龙渺尘腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=701   云龙渺尘靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行417); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=13 name=傲骨玄腾肩 件数=4
+  eq=702   傲骨玄腾肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=703   傲骨玄腾胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=704   傲骨玄腾腰        q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=705   傲骨玄腾靴        q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=14 name=法光尊者肩 件数=4
+  eq=706   法光尊者肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=707   法光尊者胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=708   法光尊者2腰       q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=709   法光尊者2靴       q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=15 name=啸天无双肩 件数=4
+  eq=710   啸天无双肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=711   啸天无双胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=712   啸天无双腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=713   啸天无双靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=16 name=乾坤回尘肩 件数=4
+  eq=714   乾坤回尘肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=715   乾坤回尘胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=716   乾坤回尘腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=717   乾坤回尘靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=17 name=大圣灭魔肩 件数=4
+  eq=718   大圣灭魔肩        q=5.0 | enemy_drop 池(行370)
+  eq=719   大圣灭魔胸        q=5.0 | enemy_drop 池(行367)
+  eq=720   大圣灭魔腰        q=5.0 | enemy_drop 池(行367)
+  eq=721   大圣灭魔靴        q=5.0 | enemy_drop 池(行370)
+
+### set_id=18 name=队长肩甲 件数=4
+  eq=732   队长肩甲         q=5.0 | firstPresent 首充/礼包(行0)
+  eq=733   队长胸甲         q=5.0 | firstPresent 首充/礼包(行0)
+  eq=734   队长腰带         q=5.0 | firstPresent 首充/礼包(行0)
+  eq=735   队长靴子         q=5.0 | firstPresent 首充/礼包(行0)
+
+### set_id=19 name=蜘蛛侠肩甲 件数=4
+  eq=740   蜘蛛侠肩甲        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=741   蜘蛛侠胸甲        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=742   蜘蛛侠腰带        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=743   蜘蛛侠靴子        q=5.0 | firstPresent 首充/礼包(行0)
+
+### set_id=20 name=极光惊鸿肩 件数=8
+  eq=736   极光惊鸿肩        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=737   极光惊鸿甲        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=738   极光惊鸿腰        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=739   极光惊鸿靴        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=750   八骑破阵肩        q=5.0 | 【无静态池】
+  eq=751   八骑破阵甲        q=5.0 | 【无静态池】
+  eq=752   八骑破阵束带       q=5.0 | 【无静态池】
+  eq=753   八骑破阵靴        q=5.0 | 【无静态池】
+
+### set_id=21 name=风雷御敌肩 件数=8
+  eq=744   风雷御敌肩        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=745   风雷御敌甲        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=746   风雷御敌腰        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=747   风雷御敌靴        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=754   九曲镇魔肩        q=5.0 | 【无静态池】
+  eq=755   九曲镇魔甲        q=5.0 | 【无静态池】
+  eq=756   九曲镇魔带        q=5.0 | 【无静态池】
+  eq=757   九曲镇魔靴        q=5.0 | 【无静态池】
+
+### set_id=22 name=暗影流波肩 件数=4
+  eq=1088  暗影流波肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1089  暗影流波胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1090  暗影流波腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1091  暗影流波靴        q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=23 name=龙吟凤鸣肩 件数=4
+  eq=1092  龙吟凤鸣肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1093  龙吟凤鸣胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1094  龙吟凤鸣腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1095  龙吟凤鸣靴        q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=24 name=寂灭无痕肩 件数=4
+  eq=1096  寂灭无痕肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1097  寂灭无痕胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1098  寂灭无痕腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1099  寂灭无痕靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=25 name=万法无极肩 件数=4
+  eq=1100  万法无极肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1101  万法无极胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1102  万法无极腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1103  万法无极靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=26 name=红绫天舞肩 件数=4
+  eq=1104  红绫天舞肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1105  红绫天舞胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1106  红绫天舞腰        q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1107  红绫天舞靴        q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=27 name=亡灵意愿肩 件数=4
+  eq=1108  亡灵意愿肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1109  亡灵意愿胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1110  亡灵意愿腰        q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1111  亡灵意愿靴        q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=28 name=怒雷麒麟肩 件数=4
+  eq=1112  怒雷麒麟肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1113  怒雷麒麟胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1114  怒雷麒麟腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1115  怒雷麒麟靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=29 name=无轩幻魄肩 件数=4
+  eq=1116  无轩幻魄肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1117  无轩幻魄胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1118  无轩幻魄腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1119  无轩幻魄靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=30 name=飞天裂日肩 件数=4
+  eq=1120  飞天裂日肩        q=5.0 | enemy_drop 池(行370)
+  eq=1121  飞天裂日胸        q=5.0 | enemy_drop 池(行367)
+  eq=1122  飞天裂日腰        q=5.0 | enemy_drop 池(行367)
+  eq=1123  飞天裂日靴        q=5.0 | enemy_drop 池(行370)
+
+### set_id=31 name=迷月炫羽肩 件数=4
+  eq=1129  迷月炫羽肩        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=1130  迷月炫羽胸        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=1131  迷月炫羽腰        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=1132  迷月炫羽靴        q=5.0 | firstPresent 首充/礼包(行0)
+
+### set_id=32 name=刹那轮回肩 件数=8
+  eq=1133  刹那轮回肩        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1134  刹那轮回胸        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1135  刹那轮回腰        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1136  刹那轮回靴        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1139  烈日幻影肩        q=3.0 | 【无静态池】
+  eq=1140  烈日幻影胸        q=3.0 | 【无静态池】
+  eq=1141  烈日幻影腰        q=3.0 | 【无静态池】
+  eq=1142  烈日幻影靴        q=3.0 | 【无静态池】
+
+### set_id=33 name=九幽魂殇肩 件数=4
+  eq=1468  九幽魂殇肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1469  九幽魂殇胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1470  九幽魂殇腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1471  九幽魂殇靴        q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=34 name=血之挽歌肩 件数=4
+  eq=1472  血之挽歌肩        q=5.0 | enemy_drop 池(行343); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1473  血之挽歌胸        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1474  血之挽歌腰        q=5.0 | enemy_drop 池(行340); enemy_drop 池(行376); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+  eq=1475  血之挽歌靴        q=5.0 | enemy_drop 池(行344); enemy_drop 池(行403); enemy_drop 池(行404); enemy_drop 池(行405); enemy_drop 池(行406); enemy_drop 池(行409); enemy_drop 池(行410); enemy_drop 池(行423); enemy_drop 池(行427); enemy_drop 池(行436); enemy_drop 池(行437)
+
+### set_id=35 name=流光星陨肩 件数=4
+  eq=1476  流光星陨肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1477  流光星陨胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1478  流光星陨腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1479  流光星陨靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=36 name=末日审判肩 件数=4
+  eq=1480  末日审判肩        q=5.0 | enemy_drop 池(行349); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1481  末日审判胸        q=5.0 | enemy_drop 池(行352); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1482  末日审判腰        q=5.0 | enemy_drop 池(行346); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+  eq=1483  末日审判靴        q=5.0 | enemy_drop 池(行347); enemy_drop 池(行407); enemy_drop 池(行408); enemy_drop 池(行411); enemy_drop 池(行412); enemy_drop 池(行413); enemy_drop 池(行414); enemy_drop 池(行415); enemy_drop 池(行416); enemy_drop 池(行425); enemy_drop 池(行429); enemy_drop 池(行431); enemy_drop 池(行438); enemy_drop 池(行439); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行463); enemy_drop 池(行464)
+
+### set_id=37 name=血舞旋月肩 件数=4
+  eq=1484  血舞旋月肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1485  血舞旋月胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行488); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1486  血舞旋月腰        q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1487  血舞旋月靴        q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行489); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=38 name=亘古不灭肩 件数=4
+  eq=1488  亘古不灭肩        q=5.0 | enemy_drop 池(行356); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1489  亘古不灭胸        q=5.0 | enemy_drop 池(行364); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1490  亘古不灭腰        q=5.0 | enemy_drop 池(行355); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+  eq=1491  亘古不灭靴        q=5.0 | enemy_drop 池(行359); enemy_drop 池(行459); enemy_drop 池(行460); enemy_drop 池(行461); enemy_drop 池(行462); enemy_drop 池(行545); enemy_drop 池(行549); enemy_drop 池(行551); enemy_drop 池(行553)
+
+### set_id=39 name=赤凰龙骨肩 件数=4
+  eq=1492  赤凰龙骨肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1493  赤凰龙骨胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1494  赤凰龙骨腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1495  赤凰龙骨靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=40 name=焱纹封魔肩 件数=4
+  eq=1496  焱纹封魔肩        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1497  焱纹封魔胸        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1498  焱纹封魔腰        q=5.0 | enemy_drop 池(行367); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+  eq=1499  焱纹封魔靴        q=5.0 | enemy_drop 池(行370); enemy_drop 池(行546); enemy_drop 池(行547); enemy_drop 池(行555); enemy_drop 池(行557); enemy_drop 池(行559)
+
+### set_id=41 name=阴阳轮回肩 件数=4
+  eq=1500  阴阳轮回肩        q=5.0 | enemy_drop 池(行370)
+  eq=1501  阴阳轮回胸        q=5.0 | enemy_drop 池(行367)
+  eq=1502  阴阳轮回腰        q=5.0 | enemy_drop 池(行367)
+  eq=1503  阴阳轮回靴        q=5.0 | enemy_drop 池(行370)
+
+### set_id=42 name=破空裂天肩 件数=4
+  eq=1509  破空裂天肩        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=1510  破空裂天胸        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=1511  破空裂天腰        q=5.0 | firstPresent 首充/礼包(行0)
+  eq=1512  破空裂天靴        q=5.0 | firstPresent 首充/礼包(行0)
+
+### set_id=43 name=血啸怒灵肩 件数=8
+  eq=1513  血啸怒灵肩        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1514  血啸怒灵胸        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1515  血啸怒灵腰        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1516  血啸怒灵靴        q=5.0 | firstPresent 首充/礼包(行1)
+  eq=1519  梦魇缚灵肩        q=3.0 | 【无静态池】
+  eq=1520  梦魇缚灵胸        q=3.0 | 【无静态池】
+  eq=1521  梦魇缚灵腰        q=3.0 | 【无静态池】
+  eq=1522  梦魇缚灵靴        q=3.0 | 【无静态池】
+
+== 表17 enemy_drop 各池引用装备 ==
+  pool_row=85   装备=[157, 158, 482, 483, 920, 921, 92, 93, 417, 418, 855, 856, 222, 223, 547, 548, 985, 986, 1300, 1301, 1235, 1236, 1365, 1366] 其它links=[]
+  pool_row=86   装备=[27, 28, 352, 353, 790, 791, 287, 288, 612, 613, 1050, 1051, 1170, 1171, 1430, 1431] 其它links=[]
+  pool_row=87   装备=[25, 26, 27, 28, 350, 351, 352, 353, 788, 789, 790, 791, 1168, 1169, 1170, 1171] 其它links=[]
+  pool_row=88   装备=[155, 156, 157, 158, 480, 481, 482, 483, 918, 919, 920, 921, 1298, 1299, 1300, 1301] 其它links=[]
+  pool_row=89   装备=[285, 286, 287, 288, 610, 611, 612, 613, 1048, 1049, 1050, 1051, 1428, 1429, 1430, 1431] 其它links=[]
+  pool_row=90   装备=[220, 221, 222, 223, 545, 546, 547, 548, 983, 984, 985, 986, 1363, 1364, 1365, 1366] 其它links=[]
+  pool_row=91   装备=[90, 91, 92, 93, 415, 416, 417, 418, 853, 854, 855, 856, 1233, 1234, 1235, 1236] 其它links=[]
+  pool_row=92   装备=[145, 146, 147, 148, 470, 471, 472, 473, 908, 909, 910, 911, 15, 16, 17, 18, 340, 341, 342, 343, 778, 779, 780, 781, 1288, 1289, 1290, 1291, 1158, 1159, 1160, 1161] 其它links=[]
+  pool_row=93   装备=[210, 211, 212, 213, 535, 536, 537, 538, 275, 276, 277, 278, 600, 601, 602, 603, 973, 974, 975, 976, 1038, 1039, 1040, 1041, 1353, 1354, 1355, 1356, 1418, 1419, 1420, 1421] 其它links=[]
+  pool_row=94   装备=[65, 66, 67, 68, 195, 196, 197, 198, 390, 391, 392, 393, 520, 521, 522, 523, 828, 829, 830, 831, 958, 959, 960, 961, 1208, 1209, 1210, 1211, 1338, 1339, 1340, 1341] 其它links=[]
+  pool_row=95   装备=[130, 131, 132, 133, 260, 261, 262, 263, 0, 1, 2, 3, 455, 456, 457, 458, 585, 586, 587, 588, 325, 326, 327, 328, 893, 894, 895, 896, 1023, 1024, 1025, 1026, 763, 764, 765, 766, 1273, 1274, 1275, 1276, 1403, 1404, 1405, 1406, 1143, 1144, 1145, 1146] 其它links=[]
+  pool_row=96   装备=[200, 201, 202, 203, 265, 266, 267, 268, 525, 526, 527, 528, 590, 591, 592, 593, 963, 964, 965, 966, 1028, 1029, 1030, 1031, 70, 395, 833, 71, 396, 834, 73, 398, 836, 135, 460, 898, 136, 461, 899, 138, 463, 901, 1343, 1344, 1345, 1346, 1408, 1409, 1410, 1411, 1278, 1279, 1281, 1213, 1214, 1216] 其它links=[]
+  pool_row=97   装备=[137, 138, 72, 73, 397, 398, 462, 463, 835, 836, 900, 901, 267, 592, 1030, 268, 593, 1031, 202, 527, 965, 203, 528, 966, 1215, 1216, 1280, 1281, 1410, 1411, 1345, 1346] 其它links=[]
+  pool_row=98   装备=[70, 71, 72, 78, 395, 396, 397, 398, 833, 834, 835, 836, 1213, 1214, 1215, 1216] 其它links=[]
+  pool_row=99   装备=[137, 462, 900, 138, 463, 901, 72, 397, 835, 73, 398, 836, 1215, 1216, 1280, 1281] 其它links=[]
+  pool_row=100  装备=[200, 201, 202, 203, 525, 526, 527, 528, 963, 964, 965, 966, 1343, 1344, 1345, 1346] 其它links=[]
+  pool_row=101  装备=[265, 266, 267, 268, 590, 591, 592, 593, 1028, 1029, 1030, 1031, 1408, 1409, 1410, 1411] 其它links=[]
+  pool_row=102  装备=[7, 332, 770, 8, 333, 771, 202, 527, 965, 203, 528, 966, 267, 592, 1030, 268, 593, 1031, 1150, 1151, 1345, 1346, 1410, 1411] 其它links=[]
+  pool_row=103  装备=[535, 536, 537, 538, 210, 211, 212, 213, 973, 974, 975, 976, 1353, 1354, 1355, 1356] 其它links=[]
+  pool_row=104  装备=[602, 603, 277, 278, 1040, 1041, 537, 538, 212, 213, 975, 976, 1355, 1356, 1420, 1421] 其它links=[]
+  pool_row=105  装备=[407, 408, 82, 83, 472, 473, 147, 148, 342, 343, 17, 18, 845, 846, 910, 911, 780, 781, 1225, 1226, 1290, 1291, 1160, 1161] 其它links=[]
+  pool_row=106  装备=[80, 81, 82, 83, 405, 406, 407, 408, 843, 844, 845, 846, 145, 146, 147, 148, 470, 471, 472, 473, 908, 909, 910, 911, 275, 276, 277, 278, 600, 601, 602, 603, 1038, 1039, 1040, 1041, 1223, 1224, 1225, 1226, 1288, 1289, 1290, 1291, 1418, 1419, 1420, 1421] 其它links=[]
+  pool_row=107  装备=[407, 408, 82, 83, 472, 473, 147, 148, 602, 603, 277, 278, 845, 846, 910, 911, 1040, 1041, 1225, 1226, 1290, 1291, 1420, 1421] 其它links=[]
+  pool_row=108  装备=[220, 221, 222, 223, 285, 286, 287, 288, 545, 546, 547, 548, 610, 611, 612, 613, 983, 984, 985, 986, 1048, 1049, 1050, 1051, 1363, 1364, 1365, 1366, 1428, 1429, 1430, 1431] 其它links=[]
+  pool_row=109  装备=[90, 91, 92, 93, 415, 416, 417, 418, 155, 156, 157, 158, 480, 481, 482, 483, 853, 854, 855, 856, 918, 919, 920, 921, 1233, 1234, 1235, 1236, 1298, 1299, 1300, 1301] 其它links=[]
+  pool_row=110  装备=[555, 556, 557, 558, 230, 231, 232, 233, 993, 994, 995, 996, 1373, 1374, 1375, 1376] 其它links=[]
+  pool_row=111  装备=[157, 158, 482, 483, 920, 921, 92, 93, 417, 418, 855, 856, 287, 288, 612, 613, 1050, 1051, 222, 223, 547, 548, 985, 986, 1365, 1366, 1235, 1236, 1430, 1431] 其它links=[]
+  pool_row=112  装备=[425, 426, 427, 428, 100, 101, 102, 103, 863, 864, 865, 866, 1243, 1244, 1245, 1246] 其它links=[]
+  pool_row=113  装备=[165, 166, 167, 168, 490, 491, 492, 493, 928, 929, 930, 931, 1308, 1309, 1310, 1311] 其它links=[]
+  pool_row=114  装备=[35, 36, 37, 38, 360, 361, 362, 363, 798, 799, 800, 801, 1178, 1179, 1180, 1181] 其它links=[]
+  pool_row=115  装备=[167, 168, 492, 493, 930, 931, 102, 103, 427, 428, 865, 866, 297, 298, 622, 623, 1060, 1061, 232, 233, 557, 558, 995, 996, 37, 38, 362, 363, 800, 801, 1180, 1181, 1310, 1311, 1375, 1376, 1245, 1246, 1440, 1441] 其它links=[]
+  pool_row=116  装备=[240, 241, 242, 243, 565, 566, 567, 568, 1003, 1004, 1005, 1006, 1383, 1384, 1385, 1386] 其它links=[]
+  pool_row=117  装备=[305, 306, 307, 308, 630, 631, 632, 633, 1068, 1069, 1070, 1071, 1448, 1449, 1450, 1451] 其它links=[]
+  pool_row=118  装备=[175, 176, 177, 178, 500, 501, 502, 503, 938, 939, 940, 941, 305, 306, 307, 308, 630, 631, 632, 633, 1068, 1069, 1070, 1071, 1448, 1449, 1450, 1451, 1318, 1319, 1320, 1321] 其它links=[]
+  pool_row=119  装备=[112, 113, 437, 438, 177, 178, 502, 503, 875, 876, 940, 941, 307, 308, 632, 633, 47, 48, 372, 373, 1070, 1071, 810, 811, 1255, 1256, 1320, 1321, 1450, 1451, 1190, 1191] 其它links=[]
+  pool_row=120  装备=[240, 241, 242, 243, 565, 566, 567, 568, 1003, 1004, 1005, 1006, 1383, 1384, 1385, 1386] 其它links=[]
+  pool_row=121  装备=[110, 111, 112, 113, 435, 436, 437, 438, 873, 874, 875, 876, 1253, 1254, 1255, 1256] 其它links=[]
+  pool_row=122  装备=[175, 176, 177, 178, 500, 501, 502, 503, 938, 939, 940, 941, 1318, 1319, 1320, 1321] 其它links=[]
+  pool_row=123  装备=[45, 46, 47, 48, 370, 371, 372, 373, 808, 809, 810, 811, 1188, 1189, 1190, 1191] 其它links=[]
+  pool_row=124  装备=[307, 308, 632, 633, 47, 48, 372, 373, 1070, 1071, 810, 811, 1450, 1451, 1190, 1191] 其它links=[]
+  pool_row=125  装备=[70, 395, 833, 71, 396, 834, 135, 460, 898, 136, 461, 899, 1213, 1214, 1278, 1279] 其它links=[]
+  pool_row=126  装备=[200, 525, 963, 201, 526, 964, 265, 590, 1028, 266, 591, 1029, 1343, 1344, 1408, 1409] 其它links=[]
+  pool_row=127  装备=[6, 331, 769, 6, 331, 769, 1148, 1149] 其它links=[]
+  pool_row=128  装备=[2, 3, 4, 327, 328, 329, 132, 133, 134, 457, 458, 459, 67, 68, 69, 392, 393, 394, 197, 198, 199, 522, 523, 524, 262, 263, 264, 587, 588, 589, 765, 766, 767, 895, 896, 897, 830, 831, 832, 960, 961, 962, 1025, 1026, 1027, 72, 73, 74, 397, 398, 399, 202, 203, 204, 527, 528, 529, 835, 836, 837, 965, 966, 967, 7, 332, 770, 8, 333, 771, 9, 334, 772, 137, 462, 900, 138, 463, 901, 139, 464, 902, 267, 592, 1030, 268, 593, 1031, 269, 594, 1032, 1145, 1146, 1147, 1275, 1276, 1277, 1210, 1211, 1212, 1340, 1341, 1342, 1405, 1406, 1407, 1410, 1411, 1412, 1215, 1216, 1217, 1280, 1281, 1282, 1345, 1346, 1347, 1150, 1151, 1152] 其它links=[[14.0, 0.0, 0.0, 0.0], [14.0, 8.0, 0.0, 0.0]]
+  pool_row=129  装备=[70, 395, 833, 71, 396, 834, 1213, 1214] 其它links=[]
+  pool_row=130  装备=[135, 460, 898, 136, 461, 899, 1278, 1279] 其它links=[]
+  pool_row=131  装备=[200, 525, 963, 201, 526, 964, 1343, 1344] 其它links=[]
+  pool_row=132  装备=[265, 590, 1028, 266, 591, 1029, 5, 330, 768, 6, 331, 769, 1408, 1409, 1148, 1149] 其它links=[]
+  pool_row=133  装备=[137, 138, 139, 462, 463, 464, 900, 901, 902, 267, 268, 269, 592, 593, 594, 1030, 1031, 1032, 1280, 1281, 1282, 1410, 1411, 1412] 其它links=[[14.0, 1.0, 0.0, 0.0]]
+  pool_row=134  装备=[70, 395, 833, 71, 396, 834, 1213, 1214] 其它links=[]
+  pool_row=135  装备=[135, 460, 898, 136, 461, 899, 1278, 1279] 其它links=[]
+  pool_row=136  装备=[200, 525, 963, 201, 526, 964, 1343, 1344] 其它links=[]
+  pool_row=137  装备=[265, 590, 1028, 266, 591, 1029, 5, 330, 768, 6, 331, 769, 1408, 1409, 1148, 1149] 其它links=[]
+  pool_row=138  装备=[7, 8, 9, 332, 333, 334, 267, 268, 269, 592, 593, 594, 770, 771, 772, 1030, 1031, 1032, 1150, 1151, 1152, 1410, 1411, 1412] 其它links=[[14.0, 2.0, 0.0, 0.0]]
+  pool_row=139  装备=[80, 405, 843, 81, 406, 844, 1223, 1224] 其它links=[]
+  pool_row=140  装备=[145, 470, 908, 146, 471, 909, 1288, 1289] 其它links=[]
+  pool_row=141  装备=[210, 535, 973, 211, 536, 974, 1353, 1354] 其它links=[]
+  pool_row=142  装备=[82, 83, 84, 407, 408, 409, 845, 846, 847, 1225, 1226, 1227] 其它links=[[14.0, 1.0, 0.0, 0.0]]
+  pool_row=143  装备=[212, 213, 214, 537, 538, 539, 975, 976, 977, 1355, 1356, 1357] 其它links=[[14.0, 2.0, 0.0, 0.0]]
+  pool_row=144  装备=[275, 600, 1038, 276, 601, 1039, 1418, 1419] 其它links=[]
+  pool_row=145  装备=[145, 470, 908, 146, 471, 909, 1288, 1289] 其它links=[]
+  pool_row=146  装备=[210, 535, 973, 211, 536, 974, 1353, 1354] 其它links=[]
+  pool_row=147  装备=[15, 340, 778, 16, 341, 779, 1158, 1159] 其它links=[]
+  pool_row=148  装备=[147, 148, 149, 472, 473, 474, 910, 911, 912, 17, 18, 19, 342, 343, 344, 780, 781, 782, 277, 278, 279, 602, 603, 604, 1040, 1041, 1042, 1290, 1291, 1292, 1160, 1161, 1162, 1420, 1421, 1422] 其它links=[[14.0, 4.0, 0.0, 0.0], [14.0, 10.0, 0.0, 0.0]]
+  pool_row=149  装备=[80, 405, 843, 81, 406, 844, 145, 470, 908, 146, 471, 909, 1223, 1224, 1288, 1289] 其它links=[]
+  pool_row=150  装备=[210, 535, 973, 211, 536, 974, 275, 600, 1038, 276, 601, 1039, 15, 340, 778, 16, 341, 779, 1353, 1354, 1418, 1419, 1158, 1159] 其它links=[]
+  pool_row=151  装备=[82, 83, 84, 407, 408, 409, 845, 846, 847, 17, 18, 19, 342, 343, 344, 780, 781, 782, 1225, 1226, 1227, 1160, 1161, 1162] 其它links=[]
+  pool_row=152  装备=[90, 415, 853, 91, 416, 854, 1233, 1234] 其它links=[]
+  pool_row=153  装备=[155, 480, 918, 156, 481, 919, 1298, 1299] 其它links=[]
+  pool_row=154  装备=[220, 545, 983, 221, 546, 984, 1363, 1364] 其它links=[]
+  pool_row=155  装备=[285, 610, 1048, 286, 611, 1049, 1428, 1429] 其它links=[]
+  pool_row=156  装备=[92, 93, 94, 417, 418, 419, 222, 223, 224, 547, 548, 549, 855, 985, 856, 986, 857, 987, 1235, 1236, 1237, 1365, 1366, 1367] 其它links=[]
+  pool_row=157  装备=[287, 288, 289, 612, 613, 614, 1050, 1051, 1052, 157, 158, 159, 482, 483, 484, 920, 921, 922, 1430, 1431, 1432, 1300, 1301, 1302] 其它links=[]
+  pool_row=158  装备=[25, 350, 788, 26, 351, 789, 1168, 1169] 其它links=[]
+  pool_row=159  装备=[90, 415, 853, 91, 416, 854, 155, 480, 918, 156, 481, 919, 1298, 1299, 1233, 1234] 其它links=[]
+  pool_row=160  装备=[220, 545, 983, 221, 546, 984, 285, 610, 1048, 286, 611, 1049, 1428, 1429, 1363, 1364] 其它links=[]
+  pool_row=161  装备=[25, 350, 788, 26, 351, 789, 155, 480, 918, 156, 481, 919, 1168, 1169, 1298, 1299] 其它links=[]
+  pool_row=162  装备=[287, 288, 289, 612, 613, 614, 1050, 1051, 1052, 157, 158, 159, 482, 483, 484, 920, 921, 922, 1430, 1431, 1432, 1300, 1301, 1302] 其它links=[[14.0, 6.0, 0.0, 0.0]]
+  pool_row=163  装备=[100, 425, 863, 101, 426, 864, 1243, 1244] 其它links=[]
+  pool_row=164  装备=[165, 490, 928, 166, 491, 929, 1308, 1309] 其它links=[]
+  pool_row=165  装备=[230, 555, 993, 231, 556, 994, 1373, 1374] 其它links=[]
+  pool_row=166  装备=[295, 620, 1059, 296, 621, 1059, 36, 361, 799, 36, 361, 799, 1438, 1439, 1178, 1179] 其它links=[]
+  pool_row=167  装备=[37, 38, 39, 362, 363, 364, 167, 168, 169, 492, 493, 494, 102, 103, 104, 427, 428, 429, 232, 233, 234, 557, 558, 559, 297, 298, 299, 622, 623, 624, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 1180, 1181, 1182, 1310, 1311, 1312, 1245, 1246, 1247, 1375, 1376, 1377, 1440, 1441, 1442] 其它links=[[14.0, 14.0, 0.0, 0.0]]
+  pool_row=168  装备=[110, 435, 873, 111, 436, 874, 1253, 1254] 其它links=[]
+  pool_row=169  装备=[175, 500, 938, 176, 501, 939, 1318, 1319] 其它links=[]
+  pool_row=170  装备=[240, 565, 1003, 241, 566, 1004, 1383, 1384] 其它links=[]
+  pool_row=171  装备=[305, 630, 1068, 306, 631, 1069, 1448, 1449] 其它links=[]
+  pool_row=172  装备=[47, 48, 49, 372, 373, 374, 177, 178, 179, 502, 503, 504, 112, 113, 114, 437, 438, 439, 242, 243, 244, 567, 568, 569, 307, 308, 309, 632, 633, 634, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1190, 1191, 1192, 1320, 1321, 1322, 1255, 1256, 1257, 1385, 1386, 1387, 1450, 1451, 1452] 其它links=[]
+  pool_row=173  装备=[110, 435, 873, 111, 436, 874, 1253, 1254] 其它links=[]
+  pool_row=174  装备=[45, 370, 808, 46, 371, 809, 1188, 1189] 其它links=[]
+  pool_row=175  装备=[175, 500, 938, 176, 501, 939, 1318, 1319] 其它links=[]
+  pool_row=176  装备=[240, 565, 1003, 241, 566, 1004, 1383, 1384] 其它links=[]
+  pool_row=177  装备=[305, 630, 1068, 306, 631, 1069, 1448, 1449] 其它links=[]
+  pool_row=178  装备=[47, 48, 49, 372, 373, 374, 177, 178, 179, 502, 503, 504, 112, 113, 114, 437, 438, 439, 242, 243, 244, 567, 568, 569, 307, 308, 309, 632, 633, 634, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1190, 1191, 1192, 1320, 1321, 1322, 1255, 1256, 1257, 1385, 1386, 1387, 1450, 1451, 1452] 其它links=[]
+  pool_row=179  装备=[260, 261, 585, 586, 1023, 1024, 1403, 1404] 其它links=[[1.0, 3.0, 10.0, 10.0]]
+  pool_row=180  装备=[262, 587, 1025, 1405] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=181  装备=[130, 131, 455, 456, 893, 894, 1273, 1274] 其它links=[[1.0, 3.0, 10.0, 10.0]]
+  pool_row=182  装备=[132, 457, 895, 1275] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=183  装备=[195, 196, 520, 521, 958, 959, 1338, 1339] 其它links=[[1.0, 3.0, 12.0, 12.0]]
+  pool_row=184  装备=[197, 522, 960, 1340] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=185  装备=[390, 391, 65, 66, 0, 1, 325, 326, 763, 764, 828, 829, 1143, 1144, 1208, 1209] 其它links=[[1.0, 3.0, 12.0, 12.0]]
+  pool_row=186  装备=[67, 2, 392, 327, 830, 765, 1210, 1145] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=191  装备=[265, 266, 590, 591, 200, 201, 525, 526, 1028, 1029, 963, 964, 1408, 1409, 1343, 1344] 其它links=[[1.0, 3.0, 14.0, 14.0]]
+  pool_row=192  装备=[267, 202, 592, 527, 1030, 965, 1410, 1345] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=193  装备=[70, 71, 395, 396, 5, 6, 330, 331, 135, 136, 460, 461, 833, 834, 768, 769, 898, 899, 1213, 1214, 1148, 1149, 1278, 1279] 其它links=[[1.0, 3.0, 14.0, 14.0]]
+  pool_row=194  装备=[72, 137, 7, 397, 462, 332, 835, 900, 770, 1215, 1280, 1150] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=195  装备=[200, 201, 525, 526, 963, 964, 1343, 1344] 其它links=[[1.0, 3.0, 16.0, 16.0]]
+  pool_row=196  装备=[202, 527, 965, 1345] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=197  装备=[70, 71, 395, 396, 833, 834, 1213, 1214] 其它links=[[1.0, 3.0, 16.0, 16.0]]
+  pool_row=198  装备=[72, 397, 835, 1215] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=199  装备=[265, 266, 590, 591, 1028, 1029, 1408, 1409] 其它links=[[1.0, 3.0, 18.0, 18.0]]
+  pool_row=200  装备=[267, 592, 1030, 1410] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=201  装备=[5, 6, 135, 136, 330, 331, 460, 461, 768, 769, 898, 899, 1148, 1149, 1278, 1279] 其它links=[[1.0, 3.0, 18.0, 18.0]]
+  pool_row=202  装备=[137, 7, 462, 332, 900, 770, 1280, 1150] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=203  装备=[210, 211, 535, 536, 973, 974, 1353, 1354] 其它links=[[1.0, 3.0, 20.0, 20.0]]
+  pool_row=204  装备=[212, 537, 975, 1355] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=205  装备=[80, 81, 405, 406, 843, 844, 1223, 1224] 其它links=[[1.0, 3.0, 20.0, 20.0]]
+  pool_row=206  装备=[82, 407, 845, 1225] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=207  装备=[275, 276, 600, 601, 1038, 1039, 1418, 1419] 其它links=[[1.0, 3.0, 20.0, 20.0]]
+  pool_row=208  装备=[277, 602, 1040, 1420] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=209  装备=[15, 16, 145, 146, 340, 341, 470, 471, 778, 779, 908, 909, 1158, 1159, 1288, 1289] 其它links=[[1.0, 3.0, 20.0, 20.0]]
+  pool_row=210  装备=[17, 147, 342, 472, 780, 910, 1160, 1290] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=211  装备=[80, 81, 405, 406, 843, 844, 1223, 1224] 其它links=[[1.0, 3.0, 22.0, 22.0]]
+  pool_row=212  装备=[82, 407, 845, 1225] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=213  装备=[210, 211, 535, 536, 973, 974, 1353, 1354] 其它links=[[1.0, 3.0, 22.0, 22.0]]
+  pool_row=214  装备=[212, 537, 975, 1355] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=215  装备=[275, 276, 600, 601, 1038, 1039, 1418, 1419] 其它links=[[1.0, 3.0, 22.0, 22.0]]
+  pool_row=216  装备=[277, 602, 1040, 1420] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=217  装备=[145, 146, 470, 471, 15, 16, 340, 341, 908, 909, 778, 779, 1288, 1289, 1158, 1159] 其它links=[[1.0, 3.0, 22.0, 22.0]]
+  pool_row=218  装备=[147, 17, 472, 342, 910, 780, 1290, 1160] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=219  装备=[285, 286, 610, 611, 1048, 1049, 1428, 1429] 其它links=[[1.0, 3.0, 24.0, 24.0]]
+  pool_row=220  装备=[287, 612, 1050, 1430] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=221  装备=[220, 221, 545, 546, 983, 984, 1363, 1364] 其它links=[[1.0, 3.0, 24.0, 24.0]]
+  pool_row=222  装备=[222, 547, 985, 1365] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=223  装备=[90, 91, 415, 416, 853, 854, 1233, 1234] 其它links=[[1.0, 3.0, 24.0, 24.0]]
+  pool_row=224  装备=[92, 417, 855, 1235] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=225  装备=[25, 26, 350, 351, 788, 789, 1168, 1169] 其它links=[[1.0, 3.0, 24.0, 24.0]]
+  pool_row=226  装备=[27, 352, 790, 1170] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=227  装备=[155, 156, 480, 481, 918, 919, 1298, 1299] 其它links=[[1.0, 3.0, 24.0, 24.0]]
+  pool_row=228  装备=[157, 482, 920, 1300] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=229  装备=[220, 221, 545, 546, 983, 984, 1363, 1364] 其它links=[[1.0, 3.0, 26.0, 26.0]]
+  pool_row=230  装备=[222, 547, 985, 1365] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=231  装备=[285, 286, 610, 611, 1048, 1049, 1428, 1429] 其它links=[[1.0, 3.0, 26.0, 26.0]]
+  pool_row=232  装备=[287, 612, 1050, 1430] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=233  装备=[90, 91, 415, 416, 853, 854, 1233, 1234] 其它links=[[1.0, 3.0, 26.0, 26.0]]
+  pool_row=234  装备=[92, 417, 855, 1235] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=235  装备=[155, 156, 480, 481, 918, 919, 1298, 1299] 其它links=[[1.0, 3.0, 26.0, 26.0]]
+  pool_row=236  装备=[157, 482, 920, 1300] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=237  装备=[25, 26, 350, 351, 788, 789, 1168, 1169] 其它links=[[1.0, 3.0, 26.0, 26.0]]
+  pool_row=238  装备=[27, 352, 790, 1170] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=239  装备=[285, 286, 610, 611, 90, 91, 415, 416, 220, 221, 545, 546, 25, 26, 350, 351, 155, 156, 480, 481, 1048, 1049, 853, 854, 983, 984, 788, 789, 918, 919, 1428, 1429, 1233, 1234, 1363, 1364, 1168, 1169, 1298, 1299] 其它links=[[1.0, 3.0, 26.0, 26.0]]
+  pool_row=240  装备=[27, 92, 157, 222, 287, 352, 417, 482, 547, 612, 790, 855, 920, 985, 1050, 1170, 1235, 1300, 1365, 1430] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=241  装备=[165, 166, 490, 491, 928, 929, 1308, 1309] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=242  装备=[167, 492, 930, 1310] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=243  装备=[295, 296, 620, 621, 230, 231, 555, 556, 1058, 1059, 993, 994, 1438, 1439, 1373, 1374] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=244  装备=[297, 622, 232, 557, 1060, 995, 1440, 1375] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=245  装备=[100, 101, 425, 426, 35, 36, 360, 361, 863, 864, 798, 799, 1243, 1244, 1178, 1179] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=246  装备=[102, 427, 37, 362, 865, 800, 1245, 1180] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=247  装备=[165, 166, 490, 491, 928, 929, 1308, 1309] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=248  装备=[167, 492, 930, 1310] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=249  装备=[295, 296, 620, 621, 230, 231, 555, 556, 1058, 1059, 993, 994, 1438, 1439, 1373, 1374] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=250  装备=[297, 622, 232, 557, 1060, 995, 1440, 1375] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=251  装备=[100, 101, 425, 426, 35, 36, 360, 361, 863, 864, 798, 799, 1243, 1244, 1178, 1179] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=252  装备=[102, 427, 37, 362, 865, 800, 1245, 1180] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=253  装备=[165, 166, 490, 491, 928, 929, 1308, 1309] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=254  装备=[167, 492, 930, 1310] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=255  装备=[295, 296, 620, 621, 230, 231, 555, 556, 1058, 1059, 993, 994, 1438, 1439, 1373, 1374] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=256  装备=[297, 622, 232, 557, 1060, 995, 1440, 1375] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=257  装备=[100, 101, 425, 426, 35, 36, 360, 361, 863, 864, 798, 799, 1243, 1244, 1178, 1179] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=258  装备=[102, 427, 37, 362, 865, 800, 1245, 1180] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=259  装备=[295, 296, 620, 621, 1058, 1059, 1438, 1439] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=260  装备=[297, 622, 1060, 1440] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=261  装备=[230, 231, 555, 556, 993, 994, 1373, 1374] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=262  装备=[232, 557, 995, 1375] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=263  装备=[100, 101, 425, 426, 863, 864, 1243, 1244, 35, 36, 360, 361, 798, 799, 1178, 1179] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=264  装备=[102, 427, 865, 1245, 37, 362, 800, 1180] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=265  装备=[305, 306, 630, 631, 1068, 1069, 1448, 1449] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=266  装备=[307, 632, 1070, 1450] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=267  装备=[240, 241, 565, 566, 1003, 1004, 1383, 1384] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=268  装备=[242, 567, 1005, 1385] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=269  装备=[110, 111, 435, 436, 873, 874, 1253, 1254] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=270  装备=[112, 437, 875, 1255] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=271  装备=[175, 176, 500, 501, 938, 939, 1318, 1319] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=272  装备=[177, 502, 940, 1320] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=273  装备=[45, 46, 370, 371, 808, 809, 1188, 1189, 175, 176, 500, 501, 938, 939, 1318, 1319] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=274  装备=[47, 372, 810, 1190, 177, 502, 940, 1320] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=275  装备=[45, 46, 370, 371, 808, 809, 1188, 1189, 305, 306, 630, 631, 1068, 1069, 1448, 1449] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=276  装备=[47, 372, 810, 1190, 307, 632, 1070, 1450] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=277  装备=[305, 306, 630, 631, 1068, 1069, 1448, 1449, 110, 111, 435, 436, 873, 874, 1253, 1254] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=278  装备=[307, 632, 1070, 1450, 112, 437, 875, 1255] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=279  装备=[240, 241, 565, 566, 1003, 1004, 1383, 1384, 175, 176, 500, 501, 938, 939, 1318, 1319] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=280  装备=[242, 567, 1005, 1385, 177, 502, 940, 1320] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=281  装备=[45, 46, 370, 371, 808, 809, 1188, 1189] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=282  装备=[47, 372, 810, 1190, 177, 502, 940, 1320] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=336  装备=[90, 91, 92, 93, 415, 416, 417, 418, 853, 854, 855, 856, 1233, 1234, 1235, 1236] 其它links=[]
+  pool_row=337  装备=[220, 221, 222, 223, 545, 546, 547, 548, 983, 984, 985, 986, 1363, 1364, 1365, 1366] 其它links=[]
+  pool_row=338  装备=[285, 286, 287, 288, 610, 611, 612, 613, 1048, 1049, 1050, 1051, 1428, 1429, 1430, 1431] 其它links=[]
+  pool_row=339  装备=[155, 156, 157, 158, 480, 481, 482, 483, 918, 919, 920, 921, 1298, 1299, 1300, 1301] 其它links=[]
+  pool_row=340  装备=[92, 93, 417, 418, 157, 158, 482, 483, 855, 856, 920, 921, 651, 687, 655, 691, 652, 688, 656, 692, 1089, 1090, 1093, 1094, 1235, 1236, 1300, 1301, 1469, 1470, 1473, 1474] 其它links=[[14.0, 0.0, 3.0, 3.0], [14.0, 8.0, 3.0, 3.0]]
+  pool_row=341  装备=[90, 91, 92, 93, 415, 416, 417, 418, 853, 854, 855, 856, 220, 221, 222, 223, 545, 546, 547, 548, 983, 984, 985, 986, 1233, 1234, 1235, 1236, 1363, 1364, 1365, 1366] 其它links=[]
+  pool_row=342  装备=[285, 286, 287, 288, 610, 611, 612, 613, 1048, 1049, 1050, 1051, 155, 156, 157, 158, 480, 481, 482, 483, 918, 919, 920, 921, 1428, 1429, 1430, 1431, 1298, 1299, 1300, 1301] 其它links=[]
+  pool_row=343  装备=[287, 288, 612, 613, 1050, 1051, 27, 28, 352, 353, 790, 791, 650, 686, 654, 690, 1088, 1092, 1430, 1431, 1170, 1171, 1468, 1472] 其它links=[[14.0, 2.0, 3.0, 3.0]]
+  pool_row=344  装备=[222, 223, 547, 548, 985, 986, 27, 28, 352, 353, 790, 791, 653, 689, 657, 693, 1091, 1095, 1365, 1366, 1170, 1171, 1471, 1475] 其它links=[[14.0, 1.0, 3.0, 3.0]]
+  pool_row=345  装备=[230, 231, 232, 233, 555, 556, 557, 558, 993, 994, 995, 996, 1373, 1374, 1375, 1376] 其它links=[]
+  pool_row=346  装备=[102, 103, 427, 428, 865, 866, 660, 696, 664, 700, 1098, 1102, 1245, 1246, 1478, 1482] 其它links=[[14.0, 1.0, 3.0, 3.0]]
+  pool_row=347  装备=[232, 233, 557, 558, 995, 996, 661, 697, 665, 701, 1099, 1103, 1375, 1376, 1479, 1483] 其它links=[[14.0, 2.0, 3.0, 3.0]]
+  pool_row=348  装备=[100, 101, 102, 103, 425, 426, 427, 428, 863, 864, 865, 866, 1243, 1244, 1245, 1246] 其它links=[]
+  pool_row=349  装备=[297, 298, 622, 623, 1060, 1061, 658, 694, 662, 698, 1096, 1100, 1440, 1441, 1476, 1480] 其它links=[[14.0, 4.0, 3.0, 3.0], [14.0, 10.0, 3.0, 3.0]]
+  pool_row=350  装备=[295, 296, 297, 298, 620, 621, 622, 623, 1058, 1059, 1060, 1061, 1438, 1439, 1440, 1441] 其它links=[]
+  pool_row=351  装备=[100, 101, 102, 103, 425, 426, 427, 428, 863, 864, 865, 866, 1243, 1244, 1245, 1246] 其它links=[]
+  pool_row=352  装备=[167, 168, 492, 493, 930, 931, 659, 695, 663, 699, 1097, 1101, 1310, 1311, 1477, 1481] 其它links=[]
+  pool_row=353  装备=[165, 166, 167, 168, 490, 491, 492, 493, 928, 929, 930, 931, 1308, 1309, 1310, 1311] 其它links=[]
+  pool_row=354  装备=[230, 231, 232, 233, 555, 556, 557, 558, 993, 994, 995, 996, 1373, 1374, 1375, 1376] 其它links=[]
+  pool_row=355  装备=[37, 38, 362, 363, 800, 801, 102, 103, 427, 428, 865, 866, 668, 704, 672, 708, 1106, 1110, 1180, 1181, 1245, 1246, 1486, 1490] 其它links=[]
+  pool_row=356  装备=[37, 38, 362, 363, 800, 801, 232, 233, 557, 558, 995, 996, 666, 702, 670, 706, 1104, 1108, 1180, 1181, 1375, 1376, 1484, 1488] 其它links=[]
+  pool_row=357  装备=[110, 111, 112, 113, 435, 436, 437, 438, 873, 874, 875, 876, 1253, 1254, 1255, 1256] 其它links=[]
+  pool_row=358  装备=[240, 241, 242, 243, 565, 566, 567, 568, 1003, 1004, 1005, 1006, 1383, 1384, 1385, 1386] 其它links=[]
+  pool_row=359  装备=[112, 113, 437, 438, 875, 876, 242, 243, 567, 568, 1005, 1006, 669, 705, 673, 709, 1107, 1111, 1255, 1256, 1385, 1386, 1487, 1491] 其它links=[[14.0, 6.0, 3.0, 3.0]]
+  pool_row=360  装备=[175, 176, 177, 178, 500, 501, 502, 503, 938, 939, 940, 941, 1318, 1319, 1320, 1321] 其它links=[]
+  pool_row=361  装备=[240, 241, 242, 243, 565, 566, 567, 568, 1003, 1004, 1005, 1006, 1383, 1384, 1385, 1386] 其它links=[]
+  pool_row=362  装备=[305, 306, 307, 308, 630, 631, 632, 633, 1068, 1069, 1070, 1071, 1448, 1449, 1450, 1451] 其它links=[]
+  pool_row=363  装备=[110, 111, 112, 113, 435, 436, 437, 438, 873, 874, 875, 876, 1253, 1254, 1255, 1256] 其它links=[]
+  pool_row=364  装备=[177, 178, 502, 503, 940, 941, 307, 308, 632, 633, 1070, 1071, 667, 703, 671, 707, 1105, 1109, 1320, 1321, 1450, 1451, 1485, 1489] 其它links=[[14.0, 14.0, 3.0, 3.0]]
+  pool_row=365  装备=[175, 176, 177, 178, 500, 501, 502, 503, 938, 939, 940, 941, 1318, 1319, 1320, 1321] 其它links=[]
+  pool_row=366  装备=[305, 306, 307, 308, 630, 631, 632, 633, 1068, 1069, 1070, 1071, 1448, 1449, 1450, 1451] 其它links=[]
+  pool_row=367  装备=[47, 48, 372, 373, 810, 811, 112, 113, 437, 438, 875, 876, 675, 711, 679, 715, 676, 712, 680, 716, 683, 719, 684, 720, 1113, 1117, 1121, 1114, 1118, 1122, 1190, 1191, 1255, 1256, 1493, 1497, 1501, 1494, 1498, 1502] 其它links=[]
+  pool_row=368  装备=[120, 121, 122, 123, 445, 446, 447, 448, 883, 884, 885, 886, 1263, 1264, 1265, 1266] 其它links=[]
+  pool_row=369  装备=[250, 251, 252, 253, 575, 576, 577, 578, 1013, 1014, 1015, 1016, 1393, 1394, 1395, 1396] 其它links=[]
+  pool_row=370  装备=[122, 123, 447, 448, 885, 886, 252, 253, 577, 578, 1015, 1016, 677, 713, 681, 717, 674, 710, 678, 714, 685, 721, 682, 718, 1265, 1266, 1395, 1396, 1115, 1495, 1119, 1499, 1112, 1492, 1116, 1496, 1123, 1503, 1120, 1500] 其它links=[[14.0, 14.0, 3.0, 3.0]]
+  pool_row=371  装备=[407, 408, 82, 83, 472, 473, 147, 148, 342, 343, 17, 18, 845, 846, 910, 911, 780, 781, 1225, 1226, 1290, 1291, 1160, 1161] 其它links=[]
+  pool_row=376  装备=[651, 687, 655, 691, 652, 688, 656, 692, 1089, 1093, 1090, 1094, 407, 408, 82, 83, 472, 473, 147, 148, 342, 343, 17, 18, 845, 846, 910, 911, 780, 781, 1469, 1473, 1470, 1474, 1225, 1226, 1290, 1291, 1160, 1161] 其它links=[[14.0, 0.0, 3.0, 3.0], [14.0, 8.0, 3.0, 3.0]]
+  pool_row=382  装备=[70, 71, 395, 396, 5, 6, 330, 331, 135, 136, 460, 461, 7, 332, 137, 462, 72, 397, 833, 834, 768, 769, 898, 899, 770, 900, 835, 1213, 1214, 1148, 1149, 1278, 1279, 1150, 1280, 1215] 其它links=[[1.0, 3.0, 14.0, 14.0]]
+  pool_row=383  装备=[7, 332, 137, 462, 72, 397, 202, 527, 267, 592, 8, 333, 138, 463, 73, 398, 203, 528, 268, 593, 9, 334, 139, 464, 74, 399, 204, 529, 269, 594, 770, 900, 835, 965, 1030, 771, 901, 836, 966, 1031, 772, 902, 837, 967, 1032, 1150, 1280, 1215, 1345, 1410, 1151, 1281, 1216, 1346, 1411, 1152, 1282, 1217, 1347, 1412] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=384  装备=[200, 201, 525, 526, 265, 266, 590, 591, 202, 527, 267, 592, 963, 964, 1028, 1029, 965, 1030, 1343, 1344, 1408, 1409, 1345, 1410] 其它links=[[1.0, 3.0, 16.0, 16.0]]
+  pool_row=385  装备=[202, 527, 267, 592, 203, 528, 268, 593, 204, 529, 269, 594, 965, 1030, 966, 1031, 967, 1032, 1345, 1410, 1346, 1411, 1347, 1412] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=386  装备=[70, 71, 135, 136, 395, 396, 460, 461, 72, 397, 137, 462, 833, 834, 898, 899, 835, 900, 1213, 1214, 1278, 1279, 1215, 1280] 其它links=[[1.0, 3.0, 18.0, 18.0]]
+  pool_row=387  装备=[7, 332, 137, 462, 72, 397, 202, 527, 267, 592, 8, 333, 138, 463, 73, 398, 203, 528, 268, 593, 9, 334, 139, 464, 74, 399, 204, 529, 269, 594, 770, 900, 835, 965, 1030, 771, 901, 836, 966, 1031, 772, 902, 837, 967, 1032, 1150, 1280, 1215, 1345, 1410, 1151, 1281, 1216, 1346, 1411, 1152, 1282, 1217, 1347, 1412] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=388  装备=[80, 81, 405, 406, 145, 146, 470, 471, 147, 472, 82, 407, 908, 909, 843, 844, 910, 845, 1288, 1289, 1223, 1224, 1290, 1225] 其它links=[[1.0, 3.0, 20.0, 20.0]]
+  pool_row=389  装备=[17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 19, 344, 149, 474, 84, 409, 214, 539, 279, 604, 780, 910, 845, 975, 1040, 781, 911, 846, 976, 1041, 782, 912, 847, 977, 1042] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=390  装备=[15, 16, 210, 211, 340, 341, 535, 536, 275, 276, 600, 601, 17, 342, 212, 537, 277, 602, 778, 779, 973, 974, 1038, 1039, 780, 975, 1040, 1158, 1159, 1353, 1354, 1418, 1419, 1160, 1355, 1420] 其它links=[[1.0, 3.0, 20.0, 20.0]]
+  pool_row=391  装备=[17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 19, 344, 149, 474, 84, 409, 214, 539, 279, 604, 780, 910, 845, 975, 1040, 781, 911, 846, 976, 1041, 782, 912, 847, 977, 1042, 1160, 1290, 1225, 1355, 1420, 1161, 1291, 1226, 1356, 1421, 1162, 1292, 1227, 1357, 1422] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=392  装备=[145, 146, 470, 471, 15, 16, 340, 341, 17, 342, 147, 472, 778, 779, 908, 909, 780, 910, 1158, 1159, 1288, 1289, 1160, 1290] 其它links=[[1.0, 3.0, 22.0, 22.0]]
+  pool_row=393  装备=[17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 19, 344, 149, 474, 84, 409, 214, 539, 279, 604, 780, 910, 845, 975, 1040, 781, 911, 846, 976, 1041, 782, 912, 847, 977, 1042, 1160, 1290, 1225, 1355, 1420, 1161, 1291, 1226, 1356, 1421, 1162, 1292, 1227, 1357, 1422] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=394  装备=[155, 156, 480, 481, 90, 91, 415, 416, 157, 482, 92, 417, 918, 919, 853, 854, 920, 855, 1298, 1299, 1233, 1234, 1300, 1235] 其它links=[[1.0, 3.0, 24.0, 24.0]]
+  pool_row=395  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=396  装备=[25, 26, 350, 351, 220, 221, 545, 546, 285, 286, 610, 611, 27, 352, 222, 547, 287, 612, 788, 789, 983, 984, 1048, 1049, 790, 985, 1050, 1168, 1169, 1363, 1364, 1428, 1429, 1170, 1365, 1430] 其它links=[[1.0, 3.0, 26.0, 26.0]]
+  pool_row=397  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=398  装备=[100, 101, 425, 426, 165, 166, 490, 491, 167, 492, 102, 427, 863, 864, 928, 929, 930, 865, 1243, 1244, 1308, 1309, 1310, 1245] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=399  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=400  装备=[17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 19, 344, 149, 474, 84, 409, 214, 539, 279, 604, 781, 911, 846, 976, 1041, 782, 912, 847, 977, 1042, 17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 780, 910, 845, 975, 1040, 1160, 1290, 1225, 1355, 1420, 780, 910, 845, 975, 1040, 1160, 1290, 1225, 1355, 1420, 1161, 1291, 1226, 1356, 1421, 1162, 1292, 1227, 1357, 1422] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0]]
+  pool_row=401  装备=[17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 19, 344, 149, 474, 84, 409, 214, 539, 279, 604, 781, 911, 846, 976, 1041, 782, 912, 847, 977, 1042, 17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 780, 910, 845, 975, 1040, 780, 910, 845, 975, 1040, 1160, 1290, 1225, 1355, 1420, 1160, 1290, 1225, 1355, 1420, 1161, 1291, 1226, 1356, 1421, 1162, 1292, 1227, 1357, 1422] 其它links=[[14.0, 1.0, 2.0, 2.0]]
+  pool_row=402  装备=[17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 19, 344, 149, 474, 84, 409, 214, 539, 279, 604, 781, 911, 846, 976, 1041, 782, 912, 847, 977, 1042, 17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 780, 910, 845, 975, 1040, 780, 910, 845, 975, 1040, 1160, 1290, 1225, 1355, 1420, 1160, 1290, 1225, 1355, 1420, 1161, 1291, 1226, 1356, 1421, 1162, 1292, 1227, 1357, 1422] 其它links=[[14.0, 2.0, 2.0, 2.0]]
+  pool_row=403  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[]
+  pool_row=404  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[]
+  pool_row=405  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0]]
+  pool_row=406  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 0.0, 2.0, 2.0]]
+  pool_row=407  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 6.0, 2.0, 2.0]]
+  pool_row=408  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 14.0, 2.0, 2.0]]
+  pool_row=409  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 1.0, 2.0, 2.0]]
+  pool_row=410  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 2.0, 2.0, 2.0]]
+  pool_row=411  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[]
+  pool_row=412  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[]
+  pool_row=413  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 2.0, 2.0, 2.0]]
+  pool_row=414  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 1.0, 2.0, 2.0]]
+  pool_row=415  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 0.0, 2.0, 2.0]]
+  pool_row=416  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0]]
+  pool_row=417  装备=[101, 426, 231, 556, 296, 621, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 35, 360, 165, 490, 100, 425, 230, 555, 295, 620] 其它links=[[14.0, 14.0, 2.0, 2.0]]
+  pool_row=420  装备=[16, 341, 146, 471, 81, 406, 211, 536, 276, 601, 17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 15, 340, 145, 470, 80, 405, 210, 535, 275, 600, 779, 909, 844, 974, 1039, 778, 908, 843, 973, 1038, 780, 910, 845, 975, 1040, 781, 911, 846, 976, 1041, 1159, 1289, 1224, 1354, 1419, 1158, 1288, 1223, 1353, 1418, 1160, 1290, 1225, 1355, 1420, 1161, 1291, 1226, 1356, 1421] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0]]
+  pool_row=421  装备=[16, 341, 146, 471, 81, 406, 211, 536, 276, 601, 17, 342, 147, 472, 82, 407, 212, 537, 277, 602, 18, 343, 148, 473, 83, 408, 213, 538, 278, 603, 19, 344, 149, 474, 84, 409, 214, 539, 279, 604, 779, 909, 844, 974, 1039, 780, 910, 845, 975, 1040, 781, 911, 846, 976, 1041, 782, 912, 847, 977, 1042, 1159, 1289, 1224, 1354, 1419, 1160, 1290, 1225, 1355, 1420, 1161, 1291, 1226, 1356, 1421, 1162, 1292, 1227, 1357, 1422] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0]]
+  pool_row=422  装备=[26, 351, 156, 481, 91, 416, 221, 546, 286, 611, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 25, 350, 155, 480, 90, 415, 220, 545, 285, 610, 789, 919, 854, 984, 1049, 788, 918, 853, 983, 1048, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 1169, 1299, 1234, 1364, 1429, 1168, 1298, 1233, 1363, 1428, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0], [14.0, 0.0, 2.0, 2.0], [14.0, 0.0, 2.0, 2.0]]
+  pool_row=423  装备=[26, 351, 156, 481, 91, 416, 221, 546, 286, 611, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 789, 919, 854, 984, 1049, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 1169, 1299, 1234, 1364, 1429, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0], [14.0, 0.0, 2.0, 2.0], [14.0, 0.0, 2.0, 2.0]]
+  pool_row=424  装备=[36, 361, 166, 491, 101, 426, 231, 556, 296, 621, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 35, 360, 165, 490, 100, 425, 230, 555, 295, 620, 798, 928, 863, 993, 1058, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 1178, 1308, 1243, 1373, 1438, 1179, 1309, 1244, 1374, 1439, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441] 其它links=[[14.0, 6.0, 2.0, 2.0], [14.0, 14.0, 2.0, 2.0]]
+  pool_row=425  装备=[36, 361, 166, 491, 101, 426, 231, 556, 296, 621, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 1179, 1309, 1244, 1374, 1439, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 6.0, 2.0, 2.0], [14.0, 14.0, 2.0, 2.0]]
+  pool_row=426  装备=[26, 351, 156, 481, 91, 416, 221, 546, 286, 611, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 25, 350, 155, 480, 90, 415, 220, 545, 285, 610, 789, 919, 854, 984, 1049, 788, 918, 853, 983, 1048, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 1169, 1299, 1234, 1364, 1429, 1168, 1298, 1233, 1363, 1428, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=427  装备=[26, 351, 156, 481, 91, 416, 221, 546, 286, 611, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 789, 919, 854, 984, 1049, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 1169, 1299, 1234, 1364, 1429, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=428  装备=[36, 361, 166, 491, 101, 426, 231, 556, 296, 621, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 35, 360, 165, 490, 100, 425, 230, 555, 295, 620, 798, 928, 863, 993, 1058, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 1178, 1308, 1243, 1373, 1438, 1179, 1309, 1244, 1374, 1439, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=429  装备=[36, 361, 166, 491, 101, 426, 231, 556, 296, 621, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=430  装备=[36, 361, 166, 491, 101, 426, 231, 556, 296, 621, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 35, 360, 165, 490, 100, 425, 230, 555, 295, 620, 798, 928, 863, 993, 1058, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 1178, 1308, 1243, 1373, 1438, 1179, 1309, 1244, 1374, 1439, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=431  装备=[36, 361, 166, 491, 101, 426, 231, 556, 296, 621, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 799, 929, 864, 994, 1059, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=432  装备=[67, 392, 830, 1210] 其它links=[]
+  pool_row=433  装备=[3, 328, 766, 1146] 其它links=[]
+  pool_row=434  装备=[138, 463, 901, 1281] 其它links=[]
+  pool_row=435  装备=[204, 529, 967, 1347] 其它links=[]
+  pool_row=436  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 4.0, 2.0, 2.0], [14.0, 10.0, 2.0, 2.0]]
+  pool_row=437  装备=[27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 28, 353, 158, 483, 93, 418, 223, 548, 288, 613, 29, 354, 159, 484, 94, 419, 224, 549, 289, 614, 27, 352, 157, 482, 92, 417, 222, 547, 287, 612, 790, 920, 855, 985, 1050, 790, 920, 855, 985, 1050, 791, 921, 856, 986, 1051, 792, 922, 857, 987, 1052, 651, 652, 653, 650, 655, 656, 657, 654, 687, 688, 689, 686, 691, 692, 693, 690, 1089, 1090, 1091, 1088, 1093, 1094, 1095, 1092, 1170, 1300, 1235, 1365, 1430, 1170, 1300, 1235, 1365, 1430, 1171, 1301, 1236, 1366, 1431, 1172, 1302, 1237, 1367, 1432, 1469, 1470, 1471, 1468, 1473, 1474, 1475, 1472] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 0.0, 2.0, 2.0]]
+  pool_row=438  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 6.0, 2.0, 2.0]]
+  pool_row=439  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[]
+  pool_row=440  装备=[2, 327, 765, 3, 328, 766, 132, 457, 895, 133, 458, 896, 67, 392, 830, 68, 393, 831, 197, 522, 960, 198, 523, 961, 262, 587, 1025, 263, 588, 1026, 1145, 1146, 1275, 1276, 1210, 1211, 1340, 1341, 1405, 1406] 其它links=[]
+  pool_row=445  装备=[111, 436, 874, 111, 436, 874, 1254, 1254] 其它links=[]
+  pool_row=446  装备=[176, 501, 939, 176, 501, 939, 1319, 1319] 其它links=[]
+  pool_row=447  装备=[241, 566, 1004, 241, 566, 1004, 1384, 1384] 其它links=[]
+  pool_row=448  装备=[306, 631, 1069, 306, 631, 1069, 1449, 1449] 其它links=[]
+  pool_row=449  装备=[111, 436, 874, 111, 436, 874, 176, 501, 939, 176, 501, 939, 1254, 1254, 1319, 1319] 其它links=[]
+  pool_row=450  装备=[241, 566, 1004, 241, 566, 1004, 306, 631, 1069, 306, 631, 1069, 1384, 1384, 1449, 1449] 其它links=[]
+  pool_row=451  装备=[101, 426, 864, 101, 426, 864, 166, 491, 929, 166, 491, 929, 1244, 1244, 1309, 1309] 其它links=[]
+  pool_row=452  装备=[231, 556, 994, 231, 556, 994, 296, 621, 1059, 296, 621, 1059, 1374, 1374, 1439, 1439] 其它links=[]
+  pool_row=453  装备=[36, 361, 799, 36, 361, 799, 296, 621, 1059, 296, 621, 1059, 1179, 1179, 1439, 1439] 其它links=[]
+  pool_row=454  装备=[166, 491, 929, 166, 491, 929, 231, 556, 994, 231, 556, 994, 1309, 1309, 1374, 1374] 其它links=[]
+  pool_row=455  装备=[37, 362, 800, 38, 363, 801, 167, 492, 930, 168, 493, 931, 102, 427, 865, 103, 428, 866, 232, 557, 995, 233, 558, 996, 297, 622, 1060, 298, 623, 1061, 1180, 1181, 1310, 1311, 1245, 1246, 1375, 1376, 1440, 1441] 其它links=[]
+  pool_row=456  装备=[112, 437, 875, 113, 438, 876, 242, 567, 1005, 243, 568, 1006, 307, 632, 1070, 308, 633, 1071, 1255, 1256, 1385, 1386, 1450, 1451] 其它links=[]
+  pool_row=457  装备=[37, 362, 800, 38, 363, 801, 39, 364, 802, 167, 492, 930, 168, 493, 931, 169, 494, 932, 102, 427, 865, 103, 428, 866, 104, 429, 867, 232, 557, 995, 233, 558, 996, 234, 559, 997, 297, 622, 1060, 298, 623, 1061, 299, 624, 1062, 1180, 1181, 1182, 1310, 1311, 1312, 1245, 1246, 1247, 1375, 1376, 1377, 1440, 1441, 1442] 其它links=[]
+  pool_row=458  装备=[112, 437, 875, 113, 438, 876, 114, 439, 877, 242, 567, 1005, 243, 568, 1006, 244, 569, 1007, 307, 632, 1070, 308, 633, 1071, 309, 634, 1072, 1255, 1256, 1257, 1385, 1386, 1387, 1450, 1451, 1452] 其它links=[[14.0, 15.0, 2.0, 2.0], [14.0, 15.0, 2.0, 2.0]]
+  pool_row=459  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 810, 940, 875, 1005, 1070, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480, 1190, 1320, 1255, 1385, 1450, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[]
+  pool_row=460  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 810, 940, 875, 1005, 1070, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480, 1190, 1320, 1255, 1385, 1450, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[]
+  pool_row=461  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 810, 940, 875, 1005, 1070, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480, 1190, 1320, 1255, 1385, 1450, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[[14.0, 15.0, 2.0, 2.0]]
+  pool_row=462  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 810, 940, 875, 1005, 1070, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480, 1190, 1320, 1255, 1385, 1450, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[[14.0, 6.0, 2.0, 2.0]]
+  pool_row=463  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[]
+  pool_row=464  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 800, 930, 865, 995, 1060, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 659, 660, 661, 658, 663, 664, 665, 662, 695, 696, 697, 694, 699, 700, 701, 698, 1097, 1098, 1099, 1096, 1101, 1102, 1103, 1100, 1180, 1310, 1245, 1375, 1440, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442, 1477, 1478, 1479, 1476, 1481, 1482, 1483, 1480] 其它links=[[14.0, 15.0, 2.0, 2.0]]
+  pool_row=473  装备=[230, 231, 232, 233, 555, 556, 557, 558, 993, 994, 995, 996, 1373, 1374, 1375, 1376] 其它links=[]
+  pool_row=474  装备=[295, 296, 297, 298, 620, 621, 622, 623, 100, 101, 102, 103, 425, 426, 427, 428, 1058, 1059, 1060, 1061, 863, 864, 865, 866, 1438, 1439, 1440, 1441, 1243, 1244, 1245, 1246] 其它links=[]
+  pool_row=475  装备=[165, 166, 167, 168, 490, 491, 492, 493, 928, 929, 930, 931, 1308, 1309, 1310, 1311] 其它links=[]
+  pool_row=476  装备=[110, 111, 112, 113, 435, 436, 437, 438, 873, 874, 875, 876, 1253, 1254, 1255, 1256] 其它links=[]
+  pool_row=477  装备=[240, 241, 242, 243, 565, 566, 567, 568, 1003, 1004, 1005, 1006, 1383, 1384, 1385, 1386] 其它links=[]
+  pool_row=488  装备=[177, 502, 112, 437, 940, 875, 178, 503, 113, 438, 876, 941, 667, 666, 703, 702, 1105, 1104, 1320, 1255, 1256, 1321, 1485, 1484] 其它links=[]
+  pool_row=489  装备=[307, 632, 242, 567, 1070, 1005, 308, 633, 243, 568, 1006, 1071, 668, 669, 704, 705, 1106, 1107, 1450, 1385, 1386, 1451, 1486, 1487] 其它links=[[14.0, 15.0, 2.0, 2.0], [14.0, 15.0, 2.0, 2.0]]
+  pool_row=490  装备=[35, 36, 230, 231, 360, 361, 555, 556, 295, 296, 620, 621, 37, 362, 232, 557, 297, 622, 798, 799, 993, 994, 1058, 1059, 800, 995, 1060, 1178, 1179, 1373, 1374, 1438, 1439, 1180, 1375, 1440] 其它links=[[1.0, 3.0, 18.0, 18.0]]
+  pool_row=491  装备=[37, 362, 167, 492, 102, 427, 232, 557, 297, 622, 38, 363, 168, 493, 103, 428, 233, 558, 298, 623, 39, 364, 169, 494, 104, 429, 234, 559, 299, 624, 800, 930, 865, 995, 1060, 801, 931, 866, 996, 1061, 802, 932, 867, 997, 1062, 1180, 1310, 1245, 1375, 1440, 1181, 1311, 1246, 1376, 1441, 1182, 1312, 1247, 1377, 1442] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=492  装备=[110, 111, 175, 176, 435, 436, 500, 501, 177, 502, 112, 437, 873, 874, 938, 939, 940, 875, 1253, 1254, 1318, 1319, 1320, 1255] 其它links=[[1.0, 3.0, 18.0, 18.0]]
+  pool_row=493  装备=[47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=504  装备=[175, 176, 177, 178, 500, 501, 502, 503, 938, 939, 940, 941, 1318, 1319, 1320, 1321] 其它links=[]
+  pool_row=505  装备=[45, 46, 47, 48, 370, 371, 372, 373, 808, 809, 810, 811, 1188, 1189, 1190, 1191] 其它links=[]
+  pool_row=506  装备=[250, 251, 252, 253, 575, 576, 577, 578, 1013, 1014, 1015, 1016, 1393, 1394, 1395, 1396] 其它links=[]
+  pool_row=507  装备=[120, 121, 122, 123, 445, 446, 447, 448, 883, 884, 885, 886, 1263, 1264, 1265, 1266] 其它links=[]
+  pool_row=508  装备=[187, 188, 512, 513, 950, 951, 122, 123, 447, 448, 885, 886, 252, 253, 577, 578, 1015, 1016, 1330, 1331, 1265, 1266, 1395, 1396] 其它links=[]
+  pool_row=509  装备=[315, 316, 317, 318, 640, 641, 642, 643, 1078, 1079, 1080, 1081, 185, 186, 187, 188, 510, 511, 512, 513, 948, 949, 950, 951, 1458, 1459, 1460, 1461, 1328, 1329, 1330, 1331] 其它links=[]
+  pool_row=510  装备=[120, 121, 122, 123, 445, 446, 447, 448, 883, 884, 885, 886, 55, 56, 57, 58, 380, 381, 382, 383, 818, 819, 820, 821, 1263, 1264, 1265, 1266, 1198, 1199, 1200, 1201] 其它links=[]
+  pool_row=511  装备=[317, 318, 642, 643, 1080, 1081, 252, 253, 577, 578, 1015, 1016, 57, 58, 382, 383, 820, 821, 1460, 1461, 1395, 1396, 1200, 1201] 其它links=[]
+  pool_row=512  装备=[121, 446, 884, 121, 446, 884, 1264, 1264] 其它links=[]
+  pool_row=513  装备=[186, 511, 949, 186, 511, 949, 1329, 1329] 其它links=[]
+  pool_row=514  装备=[251, 576, 1014, 251, 576, 1014, 1394, 1394] 其它links=[]
+  pool_row=515  装备=[316, 641, 1079, 316, 641, 1079, 1459, 1459] 其它links=[]
+  pool_row=516  装备=[56, 381, 819, 56, 381, 819, 1199, 1199] 其它links=[]
+  pool_row=517  装备=[122, 447, 885, 123, 448, 886, 124, 449, 887, 252, 577, 1015, 253, 578, 1016, 254, 579, 1017, 1265, 1266, 1267, 1395, 1396, 1397] 其它links=[]
+  pool_row=518  装备=[121, 446, 884, 121, 446, 884, 1264, 1264] 其它links=[]
+  pool_row=519  装备=[186, 511, 949, 186, 511, 949, 1329, 1329] 其它links=[]
+  pool_row=520  装备=[251, 576, 1014, 251, 576, 1014, 1394, 1394] 其它links=[]
+  pool_row=521  装备=[316, 641, 1079, 316, 641, 1079, 1459, 1459] 其它links=[]
+  pool_row=522  装备=[121, 446, 884, 121, 446, 884, 186, 511, 949, 186, 511, 949, 1264, 1264, 1329, 1329] 其它links=[]
+  pool_row=523  装备=[56, 381, 819, 56, 381, 819, 251, 576, 1014, 251, 576, 1014, 1199, 1199, 1394, 1394] 其它links=[]
+  pool_row=524  装备=[57, 382, 820, 58, 383, 821, 59, 384, 822, 187, 512, 950, 188, 513, 951, 189, 514, 952, 317, 642, 1080, 318, 643, 1081, 319, 644, 1082, 1200, 1201, 1202, 1330, 1331, 1332, 1460, 1461, 1462] 其它links=[[14.0, 13.0, 2.0, 2.0]]
+  pool_row=527  装备=[305, 306, 630, 631, 1068, 1069, 1448, 1449, 110, 111, 435, 436, 873, 874, 1253, 1254] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=528  装备=[307, 632, 1070, 1450, 112, 437, 875, 1255] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=529  装备=[240, 241, 565, 566, 1003, 1004, 1383, 1384, 175, 176, 500, 501, 938, 939, 1318, 1319] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=530  装备=[242, 567, 1005, 1385, 177, 502, 940, 1320] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=531  装备=[45, 46, 370, 371, 808, 809, 1188, 1189] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=532  装备=[47, 372, 810, 1190, 177, 502, 940, 1320] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=533  装备=[315, 316, 640, 641, 1078, 1079, 1458, 1459] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=534  装备=[317, 642, 1080, 1460] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=535  装备=[250, 251, 575, 576, 1013, 1014, 1393, 1394] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=536  装备=[252, 577, 1015, 1395] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=537  装备=[120, 121, 445, 446, 883, 884, 1263, 1264] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=538  装备=[122, 447, 885, 1265] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=539  装备=[185, 186, 510, 511, 948, 949, 1328, 1329] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=540  装备=[187, 512, 950, 1330] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=541  装备=[55, 56, 380, 381, 818, 819, 1198, 1199, 315, 316, 640, 641, 1078, 1079, 1458, 1459] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=542  装备=[57, 382, 820, 1200, 317, 642, 1080, 1460] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=543  装备=[55, 56, 380, 381, 818, 819, 1198, 1199, 185, 186, 510, 511, 948, 949, 1328, 1329] 其它links=[[1.0, 3.0, 28.0, 28.0], [1.0, 3.0, 28.0, 28.0]]
+  pool_row=544  装备=[57, 382, 820, 1200, 187, 512, 950, 1330] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=545  装备=[47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 810, 940, 875, 1005, 1070, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1190, 1320, 1255, 1385, 1450, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[[14.0, 7.0, 2.0, 2.0]]
+  pool_row=546  装备=[57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 59, 384, 189, 514, 124, 449, 254, 579, 319, 644, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 820, 950, 885, 1015, 1080, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 675, 676, 677, 674, 679, 680, 681, 678, 711, 712, 713, 710, 715, 716, 717, 714, 1113, 1114, 1115, 1112, 1117, 1118, 1119, 1116, 1200, 1330, 1265, 1395, 1460, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461, 1202, 1332, 1267, 1397, 1462, 1493, 1494, 1495, 1492, 1497, 1498, 1499, 1496] 其它links=[[14.0, 13.0, 2.0, 2.0]]
+  pool_row=547  装备=[57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 59, 384, 189, 514, 124, 449, 254, 579, 319, 644, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 820, 950, 885, 1015, 1080, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 675, 676, 677, 674, 679, 680, 681, 678, 711, 712, 713, 710, 715, 716, 717, 714, 1113, 1114, 1115, 1112, 1117, 1118, 1119, 1116, 1200, 1330, 1265, 1395, 1460, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461, 1202, 1332, 1267, 1397, 1462, 1493, 1494, 1495, 1492, 1497, 1498, 1499, 1496] 其它links=[[14.0, 13.0, 2.0, 2.0]]
+  pool_row=548  装备=[46, 371, 176, 501, 111, 436, 241, 566, 306, 631, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 45, 370, 175, 500, 110, 435, 240, 565, 305, 630, 808, 938, 873, 1003, 1068, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 1188, 1318, 1253, 1383, 1448, 1189, 1319, 1254, 1384, 1449, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451] 其它links=[[14.0, 15.0, 2.0, 2.0]]
+  pool_row=549  装备=[46, 371, 176, 501, 111, 436, 241, 566, 306, 631, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1189, 1319, 1254, 1384, 1449, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[[14.0, 15.0, 2.0, 2.0]]
+  pool_row=550  装备=[46, 371, 176, 501, 111, 436, 241, 566, 306, 631, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 45, 370, 175, 500, 110, 435, 240, 565, 305, 630, 808, 938, 873, 1003, 1068, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 1188, 1318, 1253, 1383, 1448, 1189, 1319, 1254, 1384, 1449, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=551  装备=[46, 371, 176, 501, 111, 436, 241, 566, 306, 631, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=552  装备=[46, 371, 176, 501, 111, 436, 241, 566, 306, 631, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 45, 370, 175, 500, 110, 435, 240, 565, 305, 630, 808, 938, 873, 1003, 1068, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 1188, 1318, 1253, 1383, 1448, 1189, 1319, 1254, 1384, 1449, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=553  装备=[46, 371, 176, 501, 111, 436, 241, 566, 306, 631, 47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 667, 668, 669, 666, 671, 672, 673, 670, 703, 704, 705, 702, 707, 708, 709, 706, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 809, 939, 874, 1004, 1069, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1105, 1106, 1107, 1104, 1109, 1110, 1111, 1108, 1485, 1486, 1487, 1484, 1489, 1490, 1491, 1488] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=554  装备=[56, 381, 186, 511, 121, 446, 251, 576, 316, 641, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 55, 380, 185, 510, 120, 445, 250, 575, 315, 640, 818, 948, 883, 1013, 1078, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 1198, 1328, 1263, 1393, 1458, 1199, 1329, 1264, 1394, 1459, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461] 其它links=[[14.0, 7.0, 2.0, 2.0], [14.0, 13.0, 2.0, 2.0]]
+  pool_row=555  装备=[56, 381, 186, 511, 121, 446, 251, 576, 316, 641, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 59, 384, 189, 514, 124, 449, 254, 579, 319, 644, 675, 676, 677, 674, 679, 680, 681, 678, 711, 712, 713, 710, 715, 716, 717, 714, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 1199, 1329, 1264, 1394, 1459, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461, 1202, 1332, 1267, 1397, 1462, 1113, 1114, 1115, 1112, 1117, 1118, 1119, 1116, 1493, 1494, 1495, 1492, 1497, 1498, 1499, 1496] 其它links=[[14.0, 7.0, 2.0, 2.0], [14.0, 13.0, 2.0, 2.0]]
+  pool_row=556  装备=[56, 381, 186, 511, 121, 446, 251, 576, 316, 641, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 55, 380, 185, 510, 120, 445, 250, 575, 315, 640, 818, 948, 883, 1013, 1078, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 1198, 1328, 1263, 1393, 1458, 1199, 1329, 1264, 1394, 1459, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=557  装备=[56, 381, 186, 511, 121, 446, 251, 576, 316, 641, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 59, 384, 189, 514, 124, 449, 254, 579, 319, 644, 675, 676, 677, 674, 679, 680, 681, 678, 711, 712, 713, 710, 715, 716, 717, 714, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 1113, 1114, 1115, 1112, 1117, 1118, 1119, 1116, 1493, 1494, 1495, 1492, 1497, 1498, 1499, 1496] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=558  装备=[56, 381, 186, 511, 121, 446, 251, 576, 316, 641, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 55, 380, 185, 510, 120, 445, 250, 575, 315, 640, 818, 948, 883, 1013, 1078, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 1198, 1328, 1263, 1393, 1458, 1199, 1329, 1264, 1394, 1459, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=559  装备=[56, 381, 186, 511, 121, 446, 251, 576, 316, 641, 57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 59, 384, 189, 514, 124, 449, 254, 579, 319, 644, 675, 676, 677, 674, 679, 680, 681, 678, 711, 712, 713, 710, 715, 716, 717, 714, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 819, 949, 884, 1014, 1079, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 1113, 1114, 1115, 1112, 1117, 1118, 1119, 1116, 1493, 1494, 1495, 1492, 1497, 1498, 1499, 1496] 其它links=[[14.0, 0.0, 2.0, 2.0], [14.0, 1.0, 2.0, 2.0], [14.0, 2.0, 2.0, 2.0], [14.0, 4.0, 2.0, 2.0], [14.0, 6.0, 2.0, 2.0], [14.0, 8.0, 2.0, 2.0]]
+  pool_row=560  装备=[110, 111, 435, 436, 175, 176, 500, 501, 177, 502, 112, 437, 873, 874, 938, 939, 940, 875, 1253, 1254, 1318, 1319, 1320, 1255] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=561  装备=[47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=562  装备=[45, 46, 240, 241, 370, 371, 565, 566, 305, 306, 630, 631, 47, 372, 242, 567, 307, 632, 808, 809, 1003, 1004, 1068, 1069, 810, 1005, 1070, 1188, 1189, 1383, 1384, 1448, 1449, 1190, 1385, 1450] 其它links=[[1.0, 3.0, 18.0, 18.0]]
+  pool_row=563  装备=[47, 372, 177, 502, 112, 437, 242, 567, 307, 632, 48, 373, 178, 503, 113, 438, 243, 568, 308, 633, 49, 374, 179, 504, 114, 439, 244, 569, 309, 634, 810, 940, 875, 1005, 1070, 811, 941, 876, 1006, 1071, 812, 942, 877, 1007, 1072, 1190, 1320, 1255, 1385, 1450, 1191, 1321, 1256, 1386, 1451, 1192, 1322, 1257, 1387, 1452] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=564  装备=[120, 121, 445, 446, 185, 186, 510, 511, 187, 512, 122, 447, 883, 884, 948, 949, 950, 885, 1263, 1264, 1328, 1329, 1330, 1265] 其它links=[[1.0, 3.0, 28.0, 28.0]]
+  pool_row=565  装备=[57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 59, 384, 189, 514, 124, 449, 254, 579, 319, 644, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461, 1202, 1332, 1267, 1397, 1462] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=566  装备=[55, 56, 250, 251, 380, 381, 575, 576, 315, 316, 640, 641, 57, 382, 252, 577, 317, 642, 818, 819, 1013, 1014, 1078, 1079, 820, 1015, 1080, 1198, 1199, 1393, 1394, 1458, 1459, 1200, 1395, 1460] 其它links=[[1.0, 3.0, 18.0, 18.0]]
+  pool_row=567  装备=[57, 382, 187, 512, 122, 447, 252, 577, 317, 642, 58, 383, 188, 513, 123, 448, 253, 578, 318, 643, 59, 384, 189, 514, 124, 449, 254, 579, 319, 644, 820, 950, 885, 1015, 1080, 821, 951, 886, 1016, 1081, 822, 952, 887, 1017, 1082, 1200, 1330, 1265, 1395, 1460, 1201, 1331, 1266, 1396, 1461, 1202, 1332, 1267, 1397, 1462] 其它links=[[1.0, 7.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0], [1.0, 12.0, 0.0, 0.0], [1.0, 11.0, 0.0, 0.0], [1.0, 10.0, 0.0, 0.0], [1.0, 13.0, 0.0, 0.0]]
+  pool_row=568  装备=[197, 522, 960, 1340] 其它links=[]
+  pool_row=569  装备=[132, 457, 895, 1275] 其它links=[]
+  pool_row=570  装备=[267, 592, 1030, 1410] 其它links=[]
+  pool_row=581  装备=[120, 121, 445, 446, 55, 56, 380, 381] 其它links=[]
+
+== 非套装装备来源统计 ==
+非套装装备行数: 1331 按来源条数分布: {2: 145, 5: 24, 8: 44, 9: 44, 6: 20, 11: 24, 14: 33, 10: 25, 0: 243, 1: 243, 12: 40, 25: 16, 21: 30, 15: 11, 35: 11, 23: 27, 17: 45, 19: 23, 58: 4, 38: 12, 31: 8, 16: 23, 28: 6, 3: 20, 13: 45, 7: 18, 22: 11, 27: 14, 60: 4, 42: 5, 30: 9, 39: 16, 32: 4, 20: 19, 26: 4, 18: 14, 29: 7, 57: 6, 40: 4, 24: 5, 46: 2, 37: 6, 43: 2, 33: 3, 45: 1, 59: 1, 61: 2, 44: 1, 41: 2, 34: 1, 55: 1, 54: 2, 36: 1}
+
+被引用装备总数: 1264 / 装备总行数: 1523
+未被任何表引用的装备数: 259

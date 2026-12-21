@@ -1,0 +1,40 @@
+{
+ "id": 50.0,
+ "name": "PKRoleAI",
+ "schema": [
+  {
+   "type": 6.0,
+   "reference_table": -1.0
+  },
+  {
+   "type": 2.0,
+   "reference_table": 3.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 894161.0,
+   "values": [
+    64.0,
+    [
+     3.0,
+     0.0
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": 1.0,
+   "source_offset": 894171.0,
+   "values": [
+    66.0,
+    [
+     3.0,
+     1.0
+    ]
+   ],
+   "links": []
+  }
+ ]
+}

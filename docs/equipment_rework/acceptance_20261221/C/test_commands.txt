@@ -1,0 +1,38 @@
+任务C 测试命令与通过数
+Godot：/home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64
+运行方式（headless，单脚本）：
+  timeout 180 <godot> --headless --path <副本目录> -s res://docs/spawn_rework/tests/<脚本>.gd --quit
+
+== 正常分支  accept/C/work_03_normal ==
+timeout 180 /home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path accept/C/work_03_normal \
+  -s res://docs/spawn_rework/tests/test_boss_rush_drop_acceptance.gd --quit
+  => BOSS_RUSH_ACCEPTANCE passed=36 failed=0
+
+timeout 180 /home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path accept/C/work_03_normal \
+  -s res://docs/spawn_rework/tests/test_equipment_expansion_unit.gd --quit
+  => EQUIPMENT_EXPANSION_UNIT passed=65 failed=0
+
+timeout 180 /home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path accept/C/work_03_normal \
+  -s res://docs/spawn_rework/tests/test_ground_lottery_drop_unit.gd --quit
+  => GROUND_LOTTERY_UNIT passed=15 failed=0
+
+== 低难度分支  accept/C/work_02_easy ==
+timeout 180 /home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path accept/C/work_02_easy \
+  -s res://docs/spawn_rework/tests/test_boss_rush_drop_acceptance.gd --quit
+  => BOSS_RUSH_ACCEPTANCE passed=36 failed=0
+
+timeout 180 /home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path accept/C/work_02_easy \
+  -s res://docs/spawn_rework/tests/test_equipment_expansion_unit.gd --quit
+  => EQUIPMENT_EXPANSION_UNIT passed=65 failed=0
+
+timeout 180 /home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path accept/C/work_02_easy \
+  -s res://docs/spawn_rework/tests/test_ground_lottery_drop_unit.gd --quit
+  => GROUND_LOTTERY_UNIT passed=15 failed=0
+
+== 合计 ==
+正常：36 + 65 + 15 = 116 断言，0 失败
+低难度：36 + 65 + 15 = 116 断言，0 失败
+
+== 说明 ==
+- 抽卡/地面测试运行时曾补最小场景 JSON（res://assets/legacy/scenes/100.json，flags=1）并切非编译读表，结束后已清理，不进入交付 diff；复核两个副本 assets/legacy 无临时遗留。
+- 预存在环境性失败（基线复现，非本轮引入）：arena_integration 门控2；soul_fragment_unit validator 2；level_uncap_unit 6；soul_upgrade_integration 1；soul_fragment_integration bind_scene 越界中止；easy boost_unit 10；easy boost_integration 退出码1。

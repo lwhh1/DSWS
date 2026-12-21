@@ -377,9 +377,9 @@ func _next_award ( ) -> void :
  var item_name = ProfilePageSkin . label ( panel , caption , Rect2 ( 411 , 433 , 458 , 43 ) , 23 , GOLD )
  item_name . horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
  var quality = _reward_popup . item_quality ( int ( good . table ) , int ( good . item ) )
- if quality == 6 :
-  item_name . add_theme_color_override ( "font_color" , PinkEquipmentRules . COLOR )
-  _reward_popup . image ( 5 , true ) . art . material = LegacyInventory . PINK_GLOW
+ if quality >= 6 :
+  item_name . add_theme_color_override ( "font_color" , RedEquipmentRules . COLOR if quality == 7 else PinkEquipmentRules . COLOR )
+  _reward_popup . image ( 5 , true ) . art . material = LegacyInventory . RED_GLOW if quality == 7 else LegacyInventory . PINK_GLOW
  if quality == 4 : _reward_popup . image ( 6 , true )
  elif quality == 5 : _reward_popup . image ( 5 , true )
  var card = _reward_popup . button ( 4 , _show_detail . bind ( good ) )

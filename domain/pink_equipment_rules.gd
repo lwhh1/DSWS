@@ -37,9 +37,10 @@ static func extend_tables ( tables : Array ) -> void :
      var effect : Dictionary = tables [ 5 ] . rows [ source ] . duplicate ( true )
      effect . id = tables [ 5 ] . rows . size ( )
      effect . values [ 0 ] = "粉·" + str ( effect . values [ 0 ] )
-     effect . values [ 5 ] = boost ( int ( effect . values [ 5 ] ) )
+     var old_value = int ( effect . values [ 5 ] )
+     effect . values [ 5 ] = boost ( old_value )
      effect . values [ 14 ] = boost ( int ( effect . values [ 14 ] ) )
-     effect . values [ 1 ] = number . sub ( str ( effect . values [ 1 ] ) , str ( effect . values [ 5 ] ) )
+     effect . values [ 1 ] = EquipmentExpansionRules . replace_number ( str ( effect . values [ 1 ] ) , old_value , int ( effect . values [ 5 ] ) )
      effects [ source ] = int ( effect . id )
      tables [ 5 ] . rows . append ( effect )
     link [ 1 ] = effects [ source ]

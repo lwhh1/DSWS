@@ -1,0 +1,113 @@
+Only in work_03_normal/diagnostics: startup_diagnostics.gd.uid
+Files work_03_normal/docs/spawn_rework/01_改动说明.md and work_02_easy/docs/spawn_rework/01_改动说明.md differ
+Files work_03_normal/docs/spawn_rework/02_测试报告.md and work_02_easy/docs/spawn_rework/02_测试报告.md differ
+Only in work_02_easy/docs/spawn_rework: 09_低难度分支说明_20261218.md
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.bucket.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.chapter.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.csv.import
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.en.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.name.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.nb.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.ncf.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.owner.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.ow.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.quest.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220: master_table.region.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.actor.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.box.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.child.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.csv.import
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.flag.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.group.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.ok.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.raw17.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.raw23.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.raw5.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.rec15.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.v23.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.x.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_cf_evidence.y.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.actor.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.box.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.csv.import
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.flag.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.group.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.inferred.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.kind.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.mode.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.parent.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.quest.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.raw15.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.raw17.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.raw22.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.raw23.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.region.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.runtime.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.stage.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.target.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.threshold.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.x.translation
+Only in work_03_normal/docs/spawn_rework/audit_20261220/r14: r14_enemy_evidence.y.translation
+Files work_03_normal/docs/spawn_rework/RESULT.md and work_02_easy/docs/spawn_rework/RESULT.md differ
+Files work_03_normal/docs/spawn_rework/tests/bulk_out.txt and work_02_easy/docs/spawn_rework/tests/bulk_out.txt differ
+Only in work_02_easy/docs/spawn_rework/tests: check_easy_ios_config.py
+Only in work_03_normal/docs/spawn_rework/tests: compile_spawn_runtime.gd.uid
+Only in work_02_easy/docs/spawn_rework/tests: easy_int_out.txt
+Only in work_02_easy/docs/spawn_rework/tests: easy_ios_config_out.txt
+Only in work_02_easy/docs/spawn_rework/tests: easy_unit_out.txt
+Only in work_02_easy/docs/spawn_rework/tests: hero_stats_int_out.txt
+Only in work_02_easy/docs/spawn_rework/tests: hero_stats_unit_out.txt
+Files work_03_normal/docs/spawn_rework/tests/int_out.txt and work_02_easy/docs/spawn_rework/tests/int_out.txt differ
+Files work_03_normal/docs/spawn_rework/tests/level_int_out.txt and work_02_easy/docs/spawn_rework/tests/level_int_out.txt differ
+Files work_03_normal/docs/spawn_rework/tests/level_unit_out.txt and work_02_easy/docs/spawn_rework/tests/level_unit_out.txt differ
+Only in work_03_normal/docs/spawn_rework/tests: probe_keyboard.gd.uid
+Files work_03_normal/docs/spawn_rework/tests/soul_hold_int_out.txt and work_02_easy/docs/spawn_rework/tests/soul_hold_int_out.txt differ
+Files work_03_normal/docs/spawn_rework/tests/soul_hold_unit_out.txt and work_02_easy/docs/spawn_rework/tests/soul_hold_unit_out.txt differ
+Files work_03_normal/docs/spawn_rework/tests/soul_int_out.txt and work_02_easy/docs/spawn_rework/tests/soul_int_out.txt differ
+Files work_03_normal/docs/spawn_rework/tests/soul_unit_out.txt and work_02_easy/docs/spawn_rework/tests/soul_unit_out.txt differ
+Files work_03_normal/docs/spawn_rework/tests/spawn_wave_chain_out.txt and work_02_easy/docs/spawn_rework/tests/spawn_wave_chain_out.txt differ
+Only in work_03_normal/docs/spawn_rework/tests: test_all_scenes_runtime.gd.uid
+Only in work_03_normal/docs/spawn_rework/tests: test_arena_integration.gd.uid
+Only in work_03_normal/docs/spawn_rework/tests: test_bulk_scenes.gd.uid
+Only in work_02_easy/docs/spawn_rework/tests: test_easy_boost_integration.gd
+Only in work_02_easy/docs/spawn_rework/tests: test_easy_boost_unit.gd
+Only in work_03_normal/docs/spawn_rework/tests: test_equipment_expansion_unit.gd.uid
+Only in work_03_normal/docs/spawn_rework/tests: test_gate_unit.gd.uid
+Only in work_02_easy/docs/spawn_rework/tests: test_hero_level_stats_integration.gd
+Only in work_02_easy/docs/spawn_rework/tests: test_hero_level_stats_unit.gd
+Files work_03_normal/docs/spawn_rework/tests/test_level_uncap_integration.gd and work_02_easy/docs/spawn_rework/tests/test_level_uncap_integration.gd differ
+Only in work_03_normal/docs/spawn_rework/tests: test_level_uncap_integration.gd.uid
+Files work_03_normal/docs/spawn_rework/tests/test_level_uncap_unit.gd and work_02_easy/docs/spawn_rework/tests/test_level_uncap_unit.gd differ
+Only in work_03_normal/docs/spawn_rework/tests: test_level_uncap_unit.gd.uid
+Only in work_03_normal/docs/spawn_rework/tests: test_normal_hero_level_stats_unit.gd
+Only in work_03_normal/docs/spawn_rework/tests: test_normal_hero_level_stats_unit.gd.uid
+Files work_03_normal/docs/spawn_rework/tests/test_soul_fragment_drop_integration.gd and work_02_easy/docs/spawn_rework/tests/test_soul_fragment_drop_integration.gd differ
+Only in work_03_normal/docs/spawn_rework/tests: test_soul_fragment_drop_integration.gd.uid
+Files work_03_normal/docs/spawn_rework/tests/test_soul_fragment_drop_unit.gd and work_02_easy/docs/spawn_rework/tests/test_soul_fragment_drop_unit.gd differ
+Only in work_03_normal/docs/spawn_rework/tests: test_soul_fragment_drop_unit.gd.uid
+Files work_03_normal/docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd and work_02_easy/docs/spawn_rework/tests/test_soul_upgrade_hold_integration.gd differ
+Only in work_03_normal/docs/spawn_rework/tests: test_soul_upgrade_hold_integration.gd.uid
+Files work_03_normal/docs/spawn_rework/tests/test_soul_upgrade_hold_unit.gd and work_02_easy/docs/spawn_rework/tests/test_soul_upgrade_hold_unit.gd differ
+Only in work_03_normal/docs/spawn_rework/tests: test_soul_upgrade_hold_unit.gd.uid
+Only in work_03_normal/docs/spawn_rework/tests: test_spawn_wave_chain_integration.gd.uid
+Files work_03_normal/domain/combat_rules.gd and work_02_easy/domain/combat_rules.gd differ
+Only in work_03_normal/domain: enemy_drop_rules.gd.uid
+Only in work_03_normal/domain: equipment_expansion_rules.gd.uid
+Files work_03_normal/domain/ground_loot_rules.gd and work_02_easy/domain/ground_loot_rules.gd differ
+Only in work_03_normal/domain: red_equipment_rules.gd.uid
+Only in work_02_easy/domain: reward_boost_rules.gd
+Only in work_02_easy/domain: reward_boost_rules.gd.uid
+Files work_03_normal/export_presets.cfg and work_02_easy/export_presets.cfg differ
+Files work_03_normal/.github/workflows/ios.yml and work_02_easy/.github/workflows/ios.yml differ
+Files work_03_normal/presentation/combat_arena.gd and work_02_easy/presentation/combat_arena.gd differ
+Files work_03_normal/presentation/combat_soul.gd and work_02_easy/presentation/combat_soul.gd differ
+Files work_03_normal/presentation/legacy_confirmation.gd and work_02_easy/presentation/legacy_confirmation.gd differ
+Files work_03_normal/presentation/legacy_hero_power.gd and work_02_easy/presentation/legacy_hero_power.gd differ
+Files work_03_normal/presentation/legacy_hud.gd and work_02_easy/presentation/legacy_hud.gd differ
+Files work_03_normal/presentation/legacy_souls.gd and work_02_easy/presentation/legacy_souls.gd differ
+Files work_03_normal/presentation/legacy_store.gd and work_02_easy/presentation/legacy_store.gd differ
+Files work_03_normal/presentation/main.gd and work_02_easy/presentation/main.gd differ
+Only in work_03_normal/presentation: red_equipment_glow.gdshader.uid
+Files work_03_normal/project.godot and work_02_easy/project.godot differ
+Files work_03_normal/services/purchase_service.gd and work_02_easy/services/purchase_service.gd differ
+Files work_03_normal/services/save_validator.gd and work_02_easy/services/save_validator.gd differ

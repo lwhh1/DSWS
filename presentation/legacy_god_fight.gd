@@ -109,8 +109,8 @@ func _challenge_poster ( parent : Control , mode : int , x : int ) -> Control :
  var rule = "其余属性与入场人物一致 · 挑战期间锁定装备"
  if mode == BossRushRules . GRAND_SLAM : rule = "全首领击败后结算 · 挑战期间锁定背包及装备"
  ImperialPageSkin . label ( poster , rule , Rect2 ( 24 , 397 , 516 , 25 ) , 17 , ImperialPageSkin . INK , true )
- var drops = "绿装15% · 粉装8% · 碎片36% · 金装20% · 橙装21%" if mode == 0 else "绿装15% · 粉装10% · 碎片35% · 金装20% · 橙装20%"
- ImperialPageSkin . label ( poster , drops , Rect2 ( 24 , 424 , 516 , 25 ) , 17 , PinkEquipmentRules . COLOR , true )
+ var drops = "绿装15% · 粉装8% · 碎片36% · 金装15% · 橙装21% · 红装5%" if mode == 0 else "绿装15% · 粉装10% · 碎片35% · 金装15% · 橙装20% · 红装5%"
+ ImperialPageSkin . label ( poster , drops , Rect2 ( 24 , 424 , 516 , 25 ) , 15 , RedEquipmentRules . COLOR , true )
  var enter = ImperialPageSkin . button ( poster , "%d元宝 · 进入挑战" % BossRushRules . entry_cost ( mode ) , Rect2 ( 40 , 453 , 484 , 45 ) , func ( ) : mode_chosen . emit ( mode + 3 ) , true )
  enter . name = "BossRushMode%d" % mode
  if mode == BossRushRules . GRAND_SLAM : grand_card = enter

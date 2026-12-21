@@ -1,0 +1,67 @@
+== 参照池（按等级段普通怪） ==
+  L1 ~5  参照 eid=2    pool=2    chance=20 base=50 | 5级持矛虾兵
+  L6 ~12 参照 eid=5    pool=5    chance=20 base=50 | 10级持矛虾兵
+  L13~17 参照 eid=14   pool=14   chance=20 base=100 | 15级地府小鬼
+  L18~23 参照 eid=21   pool=21   chance=20 base=100 | 20级地府小鬼
+  L24~27 参照 eid=27   pool=27   chance=20 base=150 | 25级骨蛛
+  L28~33 参照 eid=32   pool=32   chance=20 base=150 | 30级骨蛛
+  L34~39 参照 eid=38   pool=38   chance=20 base=200 | 35级护塔武僧
+  L40~44 参照 eid=50   pool=50   chance=20 base=250 | 43级昆仑猪妖
+  L45~50 参照 eid=56   pool=56   chance=20 base=250 | 47级玄火猪妖
+  L51~57 参照 eid=67   pool=67   chance=20 base=300 | 53级天兵守卫
+  L58~60 参照 eid=78   pool=78   chance=20 base=300 | 60级天兵弓手
+
+== 问题敌人补全参照 ==
+  eid=0    L=1   exp=200  类型=其他 参照 eid=299  pool=94   chance=20 base=50 | 虾兵测试
+  eid=1    L=1   exp=200  类型=其他 参照 eid=299  pool=94   chance=20 base=50 | 蟹将测试
+  eid=173  L=57  exp=1880 类型=其他 参照 eid=75   pool=75   chance=20 base=300 | 52级天兵守卫（挑战
+  eid=215  L=53  exp=1    类型=其他 参照 eid=67   pool=67   chance=20 base=300 | 53级1（镇妖塔）
+  eid=216  L=53  exp=1    类型=其他 参照 eid=67   pool=67   chance=20 base=300 | 53级2（镇妖塔）
+  eid=217  L=53  exp=1    类型=其他 参照 eid=67   pool=67   chance=20 base=300 | 53级3（镇妖塔）
+  eid=218  L=53  exp=1    类型=其他 参照 eid=67   pool=67   chance=20 base=300 | 53级4（镇妖塔）
+  eid=228  L=60  exp=1    类型=其他 参照 eid=78   pool=78   chance=20 base=300 | 60级1（镇妖塔）
+  eid=229  L=60  exp=1    类型=其他 参照 eid=78   pool=78   chance=20 base=300 | 60级2（镇妖塔）
+  eid=230  L=60  exp=1    类型=其他 参照 eid=78   pool=78   chance=20 base=300 | 60级3（镇妖塔）
+  eid=231  L=60  exp=1    类型=其他 参照 eid=78   pool=78   chance=20 base=300 | 60级4（镇妖塔）
+  eid=265  L=57  exp=1    类型=其他 参照 eid=75   pool=75   chance=20 base=300 | 57级仙鹤精锐（镇妖塔）
+  eid=273  L=1   exp=0    类型=场景道具/血球 参照 eid=299  pool=94   chance=20 base=50 | 陈塘村木桶
+  eid=274  L=5   exp=0    类型=场景道具/血球 参照 eid=2    pool=2    chance=20 base=50 | 龙宫贝壳
+  eid=275  L=10  exp=0    类型=场景道具/血球 参照 eid=5    pool=5    chance=20 base=50 | 地府木桶
+  eid=276  L=20  exp=0    类型=场景道具/血球 参照 eid=21   pool=21   chance=20 base=100 | 万妖洞酒坛
+  eid=277  L=30  exp=0    类型=场景道具/血球 参照 eid=32   pool=32   chance=20 base=150 | 金山寺香炉
+  eid=296  L=49  exp=1640 类型=其他 参照 eid=59   pool=59   chance=20 base=300 | 50级天兵守卫
+  eid=297  L=49  exp=1640 类型=其他 参照 eid=59   pool=59   chance=20 base=300 | 50级天兵弓手
+  eid=298  L=49  exp=1640 类型=其他 参照 eid=59   pool=59   chance=20 base=300 | 50级教学天兵守卫
+  eid=344  L=10  exp=0    类型=贪财鬼/金币关 参照 eid=5    pool=5    chance=20 base=50 | 10级贪财鬼
+  eid=345  L=20  exp=0    类型=贪财鬼/金币关 参照 eid=21   pool=21   chance=20 base=100 | 20级贪财鬼
+  eid=346  L=30  exp=0    类型=贪财鬼/金币关 参照 eid=32   pool=32   chance=20 base=150 | 30级贪财鬼
+  eid=347  L=40  exp=0    类型=贪财鬼/金币关 参照 eid=43   pool=43   chance=20 base=200 | 40级贪财鬼
+  eid=348  L=49  exp=0    类型=贪财鬼/金币关 参照 eid=59   pool=59   chance=20 base=300 | 50级贪财鬼
+  eid=349  L=10  exp=0    类型=贪财鬼/金币关 参照 eid=5    pool=5    chance=20 base=50 | 10级贪财鬼（聚宝）
+  eid=350  L=20  exp=0    类型=贪财鬼/金币关 参照 eid=21   pool=21   chance=20 base=100 | 20级贪财鬼（聚宝）
+  eid=351  L=30  exp=0    类型=贪财鬼/金币关 参照 eid=32   pool=32   chance=20 base=150 | 30级贪财鬼（聚宝）
+  eid=352  L=40  exp=0    类型=贪财鬼/金币关 参照 eid=43   pool=43   chance=20 base=200 | 40级贪财鬼（聚宝）
+  eid=353  L=49  exp=0    类型=贪财鬼/金币关 参照 eid=59   pool=59   chance=20 base=300 | 50级贪财鬼（聚宝）
+  eid=391  L=1   exp=0    类型=场景道具/血球 参照 eid=299  pool=94   chance=20 base=50 | 陈塘村木桶中血球
+  eid=392  L=5   exp=0    类型=场景道具/血球 参照 eid=2    pool=2    chance=20 base=50 | 龙宫贝壳中血球
+  eid=393  L=10  exp=0    类型=场景道具/血球 参照 eid=5    pool=5    chance=20 base=50 | 地府木桶中血球
+  eid=394  L=20  exp=0    类型=场景道具/血球 参照 eid=21   pool=21   chance=20 base=100 | 万妖洞酒坛中血球
+  eid=395  L=30  exp=0    类型=场景道具/血球 参照 eid=32   pool=32   chance=20 base=150 | 金山寺香炉中血球
+  eid=396  L=55  exp=1820 类型=其他 参照 eid=72   pool=72   chance=20 base=300 | 55级
+  eid=397  L=55  exp=1820 类型=其他 参照 eid=72   pool=72   chance=20 base=300 | 55级
+  eid=398  L=55  exp=1820 类型=其他 参照 eid=72   pool=72   chance=20 base=300 | 55级
+  eid=399  L=57  exp=1880 类型=其他 参照 eid=75   pool=75   chance=20 base=300 | 57级
+  eid=400  L=57  exp=1880 类型=其他 参照 eid=75   pool=75   chance=20 base=300 | 57级
+  eid=401  L=57  exp=1880 类型=其他 参照 eid=75   pool=75   chance=20 base=300 | 57级
+  eid=402  L=60  exp=1970 类型=其他 参照 eid=78   pool=78   chance=20 base=300 | 60级
+  eid=403  L=60  exp=1970 类型=其他 参照 eid=78   pool=78   chance=20 base=300 | 60级
+  eid=404  L=60  exp=1970 类型=其他 参照 eid=78   pool=78   chance=20 base=300 | 60级
+  eid=405  L=57  exp=627  类型=其他 参照 eid=75   pool=75   chance=20 base=300 | 57级天兵守卫
+  eid=406  L=57  exp=627  类型=其他 参照 eid=75   pool=75   chance=20 base=300 | 57级天王
+
+== 塔怪(exp==1) 数量与等级段 ==
+   {30: 22, 40: 38, 50: 33, 60: 4}
+  塔怪总数: 97
+
+== 塔怪同等级有效池参照 ==
+  L53~53 参照 eid=342  pool=488  chance=20 base=300 | 53级鲲鹏（镇妖塔）

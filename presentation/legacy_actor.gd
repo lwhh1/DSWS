@@ -208,10 +208,9 @@ func _frame_commands ( ) -> Array :
  return _suit_frames [ frame_id ]
 func show_sequence ( action_id : int , sequence : int ) -> void :
  if ui and animation_id == 10 and action_id == 19 :
-  material = preload ( "res://presentation/pink_equipment_glow.tres" ) if sequence == 6 else null
-  self_modulate = GemRules . COLORS [ 2 ] if sequence == 7 else Color . WHITE
-  if sequence == 6 : sequence = 5
-  elif sequence == 7 : sequence = 0
+  material = preload ( "res://presentation/red_equipment_glow.tres" ) if sequence == 7 else ( preload ( "res://presentation/pink_equipment_glow.tres" ) if sequence == 6 else null )
+  self_modulate = Color . WHITE
+  if sequence in [ 6 , 7 ] : sequence = 5
  if action_id < 0 or action_id >= record . action_lengths . size ( ) : return
  var length = int ( record . action_lengths [ action_id ] )
  if length == 0 : return

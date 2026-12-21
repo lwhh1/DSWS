@@ -1493,9 +1493,12 @@ func _drop_goods ( row_id : int , fighter : CombatFighter , attacker : CombatFig
   var boss = int ( profile . active_stage . rounds [ int ( profile . active_stage . round ) ] [ fighter . editor_id - 100 ] )
   row = BossRushRules . loot_pool ( content , profile . active_stage , row_id , -1 , boss )
  var count = GroundLootRules . draw_count ( row , random )
+ var boss_rush = BossRushRules . active ( profile )
+ var owned = BossRushRules . owned_item_ids ( profile ) if boss_rush else { }
  for i in count :
-  var item = BossRushRules . select_good ( content , profile . active_stage , row , int ( profile . hero ) , i > 0 , random ) if BossRushRules . active ( profile ) else GroundLootRules . select_good ( content , row , int ( profile . hero ) , i > 0 and not forced , random , forced )
+  var item = BossRushRules . select_good ( content , profile . active_stage , row , int ( profile . hero ) , i > 0 , random , owned ) if boss_rush else GroundLootRules . select_good ( content , row , int ( profile . hero ) , i > 0 and not forced , random , forced )
   if not item . is_empty ( ) :
+   if boss_rush and int ( item . table ) == 2 : owned [ int ( item . item ) ] = true
    _spawn_ground_drop ( item , fighter , attacker , height , was_airborne , row_id )
 func try_drop_blood ( fighter : CombatFighter , attacker : CombatFighter ) -> void :
  var enemy : Array = content . row ( 4 , fighter . data_id ) . values

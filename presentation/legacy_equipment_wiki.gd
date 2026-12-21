@@ -140,10 +140,18 @@ func _add_comparison ( library : LegacyLibrary , key : String , label : LegacyWi
  if key == "critical" : amount = ( "%.2f" % ( absf ( difference ) / 100.0 ) ) . trim_suffix ( "0" ) . trim_suffix ( "0" ) . trim_suffix ( "." )
  var value = _text ( attributes , "compare_" + key , amount , 20 , Color ( "0ed600" ) if difference > 0 else Color . RED , x + box . size . x )
  comparisons [ key ] = { "arrow" : arrow , "box" : box , "value" : value }
+static func _suit_quality ( library : LegacyLibrary , set_id : int ) -> int :
+ var values : Array = library . row ( 13 , set_id ) . values
+ if values . size ( ) <= 4 : return 5
+ var item_id = int ( values [ 4 ] [ 1 ] )
+ if item_id < 0 or item_id >= library . tables [ 2 ] . rows . size ( ) : return 5
+ return int ( library . row ( 2 , item_id ) . values [ 2 ] )
 func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary , strings : Dictionary ) -> void :
  if int ( link [ 0 ] ) != 13 or int ( link [ 1 ] ) < 0 : return
  var set_id = int ( link [ 1 ] )
- var suit_color = PinkEquipmentRules . COLOR if set_id >= PinkEquipmentRules . FIRST_SUIT else Color ( "0ed600" )
+ var suit_quality = _suit_quality ( library , set_id )
+ var suit_color = RedEquipmentRules . COLOR if suit_quality == 7 else ( PinkEquipmentRules . COLOR if suit_quality == 6 else Color ( "0ed600" ) )
+ var worn_color = Color ( "228b22" ) if suit_quality == 5 else suit_color
  var values : Array = library . row ( 13 , set_id ) . values
  var remaining : Array [ int ] = [ ]
  for member in values . slice ( 4 ) : remaining . append ( int ( member [ 1 ] ) )
@@ -163,7 +171,7 @@ func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary ,
  _text ( attributes , "suit_caption" , str ( values [ 0 ] ) , 24 , suit_color , 10 )
  var index = 0
  for member in worn + remaining :
-  var color = ( suit_color if set_id >= PinkEquipmentRules . FIRST_SUIT else Color ( "228b22" ) ) if index < worn . size ( ) else Color ( "555555" )
+  var color = worn_color if index < worn . size ( ) else Color ( "555555" )
   suit_labels . append ( _text ( attributes , "suit_piece_%d" % index , str ( library . row ( 2 , member ) . values [ 0 ] ) , 20 , color , 20 ) )
   index += 1
  for pieces in range ( 2 , 5 ) :

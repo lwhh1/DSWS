@@ -1,0 +1,5 @@
+NO_UID main.tscn
+NO_UID presentation/pink_equipment_glow.tres
+NO_UID presentation/red_equipment_glow.tres
+NO_UID presentation/startup/intro.tscn
+NO_UID presentation/startup/loading.tscn

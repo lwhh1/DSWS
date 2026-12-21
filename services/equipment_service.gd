@@ -1,7 +1,7 @@
 class_name EquipmentService
 extends RefCounted
 const SLOT_NAMES = [ "武器" , "胸甲" , "肩甲" , "腰带" , "鞋子" ]
-const RUNNING_LIGHT_COLORS = [ Color . WHITE , Color ( "0096ff" ) , Color ( "b272ea" ) , Color ( "f4a701" ) , Color ( "fcff00" ) , Color ( "fcff00" ) , Color ( "ff8dcc" ) ]
+const RUNNING_LIGHT_COLORS = [ Color . WHITE , Color ( "0096ff" ) , Color ( "b272ea" ) , Color ( "f4a701" ) , Color ( "fcff00" ) , Color ( "fcff00" ) , Color ( "ff8dcc" ) , Color ( "ff4848" ) ]
 var content : LegacyLibrary
 var saves : SaveStore
 static func appearance ( library : LegacyLibrary , state : Dictionary ) -> Dictionary :

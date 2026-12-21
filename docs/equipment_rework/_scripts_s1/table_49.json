@@ -1,0 +1,20 @@
+{
+ "id": 49.0,
+ "name": "PKMapData",
+ "schema": [
+  {
+   "type": 5.0,
+   "reference_table": -1.0
+  }
+ ],
+ "rows": [
+  {
+   "id": 0.0,
+   "source_offset": 894153.0,
+   "values": [
+    319.0
+   ],
+   "links": []
+  }
+ ]
+}
