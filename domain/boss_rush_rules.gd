@@ -138,14 +138,21 @@ static func spawn_point ( index : int , count : int ) -> Vector2 :
  if count == 2 : return Vector2 ( 700 + index * 430 , 570 + index * 40 )
  var columns = mini ( 5 , count )
  return Vector2 ( 600 + ( index % columns ) * 205 , 540 + ( index / columns ) * 45 )
-static func loot_pool ( library : LegacyLibrary , stage : Dictionary , source_pool : int , settlement_slot : int = -1 , boss : int = -1 ) -> Dictionary :
- var level = int ( stage . attributes . level )
- ## 目标档 = 等级向上取整到 10 级档（61→70，70→70，71→80，100→100，121→130，200→200），不再截断到 60 级档。
- var tier = ceili ( float ( level ) / 10.0 ) * 10
- ## 目标套装档：按 60 级周期归档，0=1-10，1=11-20，…，5=51-60；61-70 回到 0，71-80 回到 1，121-130 回到 0。
- var target_band = set_band_of_level ( level )
- ## 目标周期 = floor((level-1)/60)；高等级池只保留目标周期的生成副本，避免其它周期副本混入同档套装。
- var target_cycle = int ( floor ( float ( level - 1 ) / 60.0 ) )
+## BossRush 口径（用户 2026-12-22 更正）：连战 Boss 等级 = 角色/出战等级 stage.attributes.level（既有设计，
+## boss_stats 按 hero_stats(level=stage.attributes.level) 生成）。掉落目标以该等级 L 取下一 10 级档探针 L+10；
+## 不使用 BOSSES 所在场景 actor 的原始表等级，也不看玩家当前等级（stage.attributes.level 为入场快照）。
+## monster_level>0 仅供测试显式指定任意怪物等级；否则一律取 stage.attributes.level。
+static func loot_monster_level ( library : LegacyLibrary , stage : Dictionary , boss : int = - 1 , monster_level : int = - 1 ) -> int :
+ if int ( monster_level ) > 0 : return int ( monster_level )
+ var attrs : Dictionary = stage . get ( "attributes" , { } )
+ var level = int ( attrs . get ( "level" , 0 ) )
+ return level if level > 0 else 1
+static func loot_pool ( library : LegacyLibrary , stage : Dictionary , source_pool : int , settlement_slot : int = - 1 , boss : int = - 1 , monster_level : int = - 1 ) -> Dictionary :
+ var level = loot_monster_level ( library , stage , boss , monster_level )
+ var target = LootPoolRules . monster_drop_target ( level )
+ var tier = int ( target . tier )
+ var target_band = int ( target . band )
+ var target_cycle = int ( target . cycle )
  ## 高等级段(>60)：先确保核心模块已把目标档对应的周期生成行追加到表2。
  if tier > 60 :
   EquipmentLevelRules . ensure_for_level ( library , tier )
@@ -156,12 +163,11 @@ static func loot_pool ( library : LegacyLibrary , stage : Dictionary , source_po
   var v : Array = row . values
   var quality = int ( v [ 2 ] )
   if not quality in qualities : continue
-  ## 高等级段(>60)只保留核心模块周期生成行，基线旧行不进池，避免高等级 Boss 掉出 1/15/20 级旧装。
+  ## 高等级段(>60)只保留核心模块周期生成行，基线旧行/静态65行不进池。
   var is_generated = row . has ( "level_rule_source" )
   if tier > 60 and not is_generated : continue
-  if tier > 60 and int ( row . get ( "level_rule_cycle" , -1 ) ) != target_cycle : continue
+  if tier > 60 and int ( row . get ( "level_rule_cycle" , - 1 ) ) != target_cycle : continue
   var is_set_piece = int ( v [ 30 ] [ 0 ] ) == 13 and int ( v [ 30 ] [ 1 ] ) >= 0
-  ## 套装件只按套装档位过滤（不被等级窗口误杀）；武器/非套装装备按怪物等级 10 级窗口匹配。
   var include = false
   if is_set_piece :
    include = row_set_band ( library , row ) == target_band
@@ -241,7 +247,9 @@ static func row_set_band ( library : LegacyLibrary , row : Dictionary ) -> int :
  return LootPoolRules . row_set_band ( library , row )
 static func loot_enemy ( library : LegacyLibrary , stage : Dictionary , original : Array ) -> Array :
  var result = original . duplicate ( true )
- ## 档位不再截断到 6：≥51 级沿用最高档参考怪 388；怪物等级重写为玩家等级，装备等级匹配由 loot_pool 保证。
+ ## Boss 连战 Boss 等级 = 角色/出战等级（与原设计一致）：result[2] 重写为 stage.attributes.level；
+ ## 经验/金币参考字段沿用原设计（结算/经验规则按既有逻辑，Boss 无经验规则在 fighter_died 中已排除）。
+ ## 掉落装备等级不读 result[2]，由 loot_pool 以 stage.attributes.level +10 探针计算下一档。
  var tier = ceili ( float ( int ( stage . attributes . level ) ) / 10.0 )
  var reference : Array = library . row ( 4 , 291 if tier <= 4 else ( 387 if tier == 5 else 388 ) ) . values
  result [ 2 ] = int ( stage . attributes . level )

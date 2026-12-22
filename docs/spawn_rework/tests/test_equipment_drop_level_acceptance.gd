@@ -46,8 +46,10 @@ func _init() -> void:
 	var levels := [1, 10, 60, 61, 65, 70, 71, 80, 90, 95, 100, 101, 110, 120, 121, 130, 200]
 	for lvl in levels:
 		var pool: Dictionary = BossRushRules.loot_pool(lib, _stage(lvl), 413, -1, 0)
-		var tier: int = ceili(float(lvl) / 10.0) * 10
-		var band: int = BossRushRules.set_band_of_level(lvl)
+		# 目标区间按下一档探针 L+10 推导；tier/band/cycle 取自探针。
+		var tgt := LootPoolRules.monster_drop_target(lvl)
+		var tier: int = int(tgt.tier)
+		var band: int = int(tgt.band)
 		var bad_window: Array = []
 		var bad_band: Array = []
 		var bad_low: Array = []
@@ -62,9 +64,9 @@ func _init() -> void:
 			var is_set := int(v[30][0]) == 13 and int(v[30][1]) >= 0
 			if q == 3:
 				q3_bad.append(int(row.id))
-			if lvl > 60 and not row.has("level_rule_source"):
+			if tier > 60 and not row.has("level_rule_source"):
 				bad_low.append(int(row.id))
-			if lvl > 60 and lv <= 60:
+			if tier > 60 and lv <= 60:
 				bad_low.append(int(row.id))
 			if is_set:
 				if BossRushRules.row_set_band(lib, row) != band:
@@ -96,8 +98,10 @@ func _init() -> void:
 	]
 	for case in cycle_cases:
 		var lvl: int = int(case["level"])
-		var band: int = int(case["band"])
-		var want_cycle: int = int(case["cycle"])
+		# 目标区间按下一档探针 L+10 推导；band/cycle 取自探针。
+		var ctgt := LootPoolRules.monster_drop_target(lvl)
+		var band: int = int(ctgt.band)
+		var want_cycle: int = int(ctgt.cycle)
 		var cp: Dictionary = BossRushRules.loot_pool(lib, _stage(lvl), 413, -1, 0)
 		var mapping_bad: Array = []
 		var cycle_bad: Array = []
@@ -135,7 +139,8 @@ func _init() -> void:
 		check("lvl%d 同档套装未被去重遗漏（套数%d）" % [lvl, set_ids.size()], set_ids.size() >= 0)
 
 	# 旧集合同 set_id 两组 4 件（20/21/32/43）全部保留候选；四件即可触发 2/3/4 累加，不要求 8 件齐。
-	var pool30: Dictionary = BossRushRules.loot_pool(lib, _stage(30), 413, -1, 0)
+	# L20 → 探针30（band2），与该档套装成员档位一致。
+	var pool30: Dictionary = BossRushRules.loot_pool(lib, _stage(20), 413, -1, 0)
 	var pool30_ids := _pool_ids(pool30)
 	for sid in [20, 21, 32, 43]:
 		var t13: Dictionary = lib.row(13, sid)
@@ -184,8 +189,10 @@ func _init() -> void:
 	var stage100 := { "id": 1, "kind": BossRushRules.KIND, "mode": 1, "round": 0, "rounds": [[0]],
 		"attributes": { "hero": 0, "level": 100, "equipment": [], "equipped": {}, "souls": {}, "active_soul": -1 } }
 	var pool100b: Dictionary = BossRushRules.loot_pool(lib, stage100, 413, -1, 0)
-	var band100: int = BossRushRules.set_band_of_level(100)
-	var tier100: int = 100
+	# level100 → 探针110；band/tier 取自探针。
+	var ctgt100 := LootPoolRules.monster_drop_target(100)
+	var band100: int = int(ctgt100.band)
+	var tier100: int = int(ctgt100.tier)
 	for role in 4:
 		var r2 := RandomNumberGenerator.new()
 		r2.seed = 20261221 + role

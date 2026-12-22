@@ -283,8 +283,10 @@ func _init() -> void:
 	for lvl in rep_levels:
 		var stage := { "attributes": { "level": lvl }, "mode": 1 }
 		var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
-		var band := BossRushRules.set_band_of_level(lvl)
-		var tier := ceili(float(lvl) / 10.0) * 10
+		# 目标区间按下一档探针 L+10 推导。
+		var tgt := LootPoolRules.monster_drop_target(lvl)
+		var band := int(tgt.band)
+		var tier := int(tgt.tier)
 		for link in pool.links:
 			if int(link[0]) != 2:
 				continue

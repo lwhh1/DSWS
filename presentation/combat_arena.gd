@@ -1494,7 +1494,9 @@ func _drop_goods ( row_id : int , fighter : CombatFighter , attacker : CombatFig
   return
  var row = content . row ( 17 , row_id )
  if BossRushRules . active ( profile ) :
-  var boss = int ( profile . active_stage . rounds [ int ( profile . active_stage . round ) ] [ fighter . editor_id - 100 ] )
+  var round_bosses : Array = profile . active_stage . rounds [ int ( profile . active_stage . round ) ]
+  var boss = int ( round_bosses [ clampi ( fighter . editor_id - 100 , 0 , round_bosses . size ( ) - 1 ) ] )
+  ## Boss 连战 Boss 等级 = 角色/出战等级 stage.attributes.level；掉落按该等级下一档计算。
   row = BossRushRules . loot_pool ( content , profile . active_stage , row_id , -1 , boss )
  var count = GroundLootRules . draw_count ( row , random )
  var boss_rush = BossRushRules . active ( profile )

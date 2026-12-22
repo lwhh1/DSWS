@@ -75,8 +75,10 @@ func _init() -> void:
 			seen[k] = true
 			pool_ids[k] = true
 		check("level %d 池无重复表2行" % level, not dup)
-		var tier = ceili(float(level) / 10.0) * 10
-		var band = BossRushRules.set_band_of_level(level)
+		# 怪物掉落按下一档探针 L+10 取目标区间；tier/band/cycle 由探针推导。
+		var target := LootPoolRules.monster_drop_target(level)
+		var tier := int(target.tier)
+		var band := int(target.band)
 		var q3_bad: Array = []
 		var window_bad: Array = []
 		var band_bad: Array = []
