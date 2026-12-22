@@ -2,7 +2,7 @@ extends SceneTree
 ## 战力变化飘字 + 音效 单元/集成测试（双分支）。
 ## 覆盖：正负文本/颜色、时间轴常量与初始缩放/退出参数、delta=0 不建节点、多节点独立、
 ## HUD _last_power 初始化/rebuild 重置/上升下降 emit 与零差值跳过、main fx root 挂载层级与信号连接、
-## 锚点正逆变换、音效开关开/关与 Δ>0/Δ<0 调用断言、字体缺失安全降级。
+## 飘字固定画布正中心（与 HUD 锚点位置无关、含缩放/偏移）、正逆变换、音效开关开/关与 Δ>0/Δ<0 调用断言、字体缺失安全降级。
 
 var failed := 0
 var passed := 0
@@ -130,15 +130,30 @@ func _init() -> void:
 	# HUD rebuild 后 fx root 不被清除（在独立 HUD 实例上验证 rebuild 不触碰 main 的 fx root）
 	check("fx root still under ui_root after no-op", main_node._fight_fx_root != null and main_node._fight_fx_root.get_parent() == main_node.ui_root)
 
-	# 回调生成飘字（上升）：构造一个带尺寸的锚点 Label
+	# 回调生成飘字（上升）：不管 HUD 战力数字锚点在屏幕何处，飘字都固定 spawn 在 1280x720 容器正中心。
+	var center_local := Vector2(640, 360)
 	var anchor := Label.new()
 	anchor.size = Vector2(80, 24)
+	anchor.position = Vector2(-500, -300)
 	main_node._fight_fx_root.add_child(anchor)
 	main_node._on_power_changed(12, anchor)
 	var fx_children: Array = main_node._fight_fx_root.get_children().filter(func(n): return n is LegacyFightChangeNumber)
 	check("callback spawns one fx node", fx_children.size() == 1, str(fx_children.size()))
 	if fx_children.size() == 1:
 		check("fx text +12", str((fx_children[0] as LegacyFightChangeNumber)._label.text) == "+12")
+		check("fx spawned at canvas center (640,360) regardless of anchor position", (fx_children[0] as Control).position == center_local, str((fx_children[0] as Control).position))
+	# 锚点移动到屏幕另一位置 / 容器带偏移缩放：仍居中
+	anchor.position = Vector2(1800, 1200)
+	main_node._fight_fx_root.position = Vector2(37, -19)
+	main_node._fight_fx_root.scale = Vector2(0.75, 1.25)
+	main_node._on_power_changed(8, anchor)
+	var centered_nodes: Array = main_node._fight_fx_root.get_children().filter(func(n): return n is LegacyFightChangeNumber)
+	check("second fx node independent", centered_nodes.size() == 2, str(centered_nodes.size()))
+	if centered_nodes.size() == 2:
+		check("fx still centered under moved anchor/container transform", (centered_nodes[1] as Control).position.distance_to(center_local) < 0.01, str((centered_nodes[1] as Control).position))
+	# 恢复容器变换，供后续音效/开关断言使用（不影响独立性）
+	main_node._fight_fx_root.position = Vector2.ZERO
+	main_node._fight_fx_root.scale = Vector2.ONE
 
 	# 音效：默认 sound=true → 上升播 LEVEL_UP，下降播 IMPACT
 	var sound_enabled: bool = bool(main_node.saves.state.settings.get("sound", true))
@@ -159,9 +174,13 @@ func _init() -> void:
 	main_node._on_power_changed(6, anchor)
 	check("sound re-enabled: LEVEL_UP player exists", main_node.combat_effects.has(LegacyFeedback.LEVEL_UP) and main_node.combat_effects[LegacyFeedback.LEVEL_UP].stream != null)
 
-	# 锚点失效安全：anchor 无效直接 return，不崩
+	# 锚点无效不再阻止居中飘字（只有容器为空才 return）
+	var before_null: int = main_node._fight_fx_root.get_children().filter(func(n): return n is LegacyFightChangeNumber).size()
 	main_node._on_power_changed(9, null)
-	check("null anchor returns safely", true)
+	var after_null: Array = main_node._fight_fx_root.get_children().filter(func(n): return n is LegacyFightChangeNumber)
+	check("null anchor still spawns centered fx", after_null.size() == before_null + 1, str(after_null.size()))
+	if after_null.size() == before_null + 1:
+		check("null anchor fx at center", (after_null[after_null.size() - 1] as Control).position.distance_to(center_local) < 0.01, str((after_null[after_null.size() - 1] as Control).position))
 
 	root.queue_free()
 	hud.queue_free()

@@ -1,0 +1,33 @@
+test_acceptance_red_equipment.gd                        rc=0   passed=44   failed=0   
+test_all_scenes_runtime.gd                              rc=0   passed=11   failed=0   
+test_arena_integration.gd                               rc=0   passed=123  failed=0   
+test_battle_levelup_full_heal.gd                        rc=0   passed=49   failed=0   
+test_boss_rush_drop_acceptance.gd                       rc=0   passed=43   failed=0   
+test_bulk_scenes.gd                                     rc=0   passed=21   failed=0   
+test_easy_boost_integration.gd                          rc=0   passed=83   failed=0   
+test_easy_boost_unit.gd                                 rc=0   passed=90   failed=0   
+test_enemy_drop_exp_unit.gd                             rc=0   passed=83   failed=0   
+test_equipment_drop_level_acceptance.gd                 rc=0   passed=122  failed=0   
+test_equipment_expansion_unit.gd                        rc=0   passed=75   failed=0   
+test_equipment_level_progression_unit.gd                rc=0   passed=40   failed=0   
+test_equipment_suit_cycle_effects_unit.gd               rc=0   passed=40   failed=0   
+test_gate_unit.gd                                       rc=0   passed=217  failed=0   
+test_ground_lottery_drop_unit.gd                        rc=0   passed=15   failed=0   
+test_hero_level_stats_integration.gd                    rc=0   passed=26   failed=0   
+test_hero_level_stats_unit.gd                           rc=0   passed=217  failed=0   
+test_level_uncap_integration.gd                         rc=0   passed=25   failed=0   
+test_level_uncap_unit.gd                                rc=0   passed=53   failed=0   
+test_non_set_suit_rules_unit.gd                         rc=0   passed=1876 failed=0   
+test_periodic_percent_damage_unit.gd                    rc=0   passed=25   failed=0   
+test_poison_burn_percent_hp_integration.gd              rc=0   passed=21   failed=0   
+test_poison_burn_percent_hp_unit.gd                    SKIP  未在本轮 easy 复跑（批次超时中断）；normal 13/0
+test_round4_independent_cycle_effects.gd              rc=0   passed=27   failed=0   （本轮 easy 直跑通过）
+test_round4_independent_poison_burn.gd                rc=0   passed=25   failed=0   （本轮 easy 直跑通过）
+test_round4_independent_tier_and_legacy.gd             rc=0   passed=31   failed=0   （本轮 easy 直跑通过）
+test_soul_fragment_drop_integration.gd                SKIP  未在本轮 easy 复跑（批次超时中断）；normal 27/0
+test_soul_fragment_drop_unit.gd                       SKIP  未在本轮 easy 复跑（批次超时中断）；normal 46/0
+test_soul_upgrade_hold_integration.gd                SKIP  未在本轮 easy 复跑（批次超时中断）；normal 70/0
+test_soul_upgrade_hold_unit.gd                        SKIP  未在本轮 easy 复跑（批次超时中断）；normal 18/0
+test_spawn_wave_chain_integration.gd                  SKIP  未在本轮 easy 复跑（批次超时中断）；normal 54/0
+test_suit_tier_dynamic_acceptance.gd                  rc=0   passed=22   failed=0   （本轮 easy 直跑通过）
+test_weapon_special_effects_unit.gd                   SKIP  未在本轮 easy 复跑（批次超时中断）；normal 44/0

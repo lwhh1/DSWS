@@ -525,10 +525,11 @@ func _update_balance ( ) -> void :
  legacy_hud . refresh_activity_clock ( maxi ( world . money_ticks , world . god_fight_ticks ) )
  if is_instance_valid ( world_map_view ) : world_map_view . refresh_rewards ( saves . state )
 func _on_power_changed ( delta : int , anchor : Control ) -> void :
- if not is_instance_valid ( anchor ) or _fight_fx_root == null :
+ # 飘字固定生成在 1280x720 画布正中心（更醒目）；保留 anchor 参数仅为信号签名兼容，不再作为定位依据。
+ if _fight_fx_root == null :
   return
- var anchor_global : Vector2 = anchor . get_global_transform_with_canvas ( ) * ( anchor . size * 0.5 )
- LegacyFightChangeNumber . spawn ( _fight_fx_root , anchor_global , delta )
+ var center_global : Vector2 = _fight_fx_root . get_global_transform_with_canvas ( ) * ( _fight_fx_root . size * 0.5 )
+ LegacyFightChangeNumber . spawn ( _fight_fx_root , center_global , delta )
  # 音效：上升复用升级音 LEVEL_UP；下降复用打击音 IMPACT；_play_combat_sound 内部尊重 settings.sound 开关，复音 4 不卡声。
  if delta > 0 :
   _play_combat_sound ( LegacyFeedback . LEVEL_UP )
