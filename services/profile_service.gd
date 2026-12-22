@@ -32,8 +32,9 @@ static func prepare ( library : LegacyLibrary , store : SaveStore ) -> bool :
  var next = store . state . duplicate ( true )
  return store . commit ( next ) if complete ( library , next ) else true
 static func complete ( library : LegacyLibrary , next : Dictionary ) -> bool :
+ # 旧 v2 动态 id 必须先重映射，避免后续 complete_instance 按错位武器行补特效。
+ var changed = EquipmentLevelMigrationRules . remap_state ( library , next )
  EquipmentLevelRules . ensure_for_state ( library , next )
- var changed = false
  if not next . get ( "intro_received" , false ) and not next . has ( "hero_name" ) :
   var script_scene = { 0 : 0 , 1 : 1 } . get ( int ( next . hero ) , -1 )
   var script_index = { 0 : 4 , 1 : 3 } . get ( int ( next . hero ) , -1 )
@@ -56,4 +57,5 @@ static func complete ( library : LegacyLibrary , next : Dictionary ) -> bool :
   changed = EquipmentRules . complete_instance ( library , item ) or changed
  for field in [ "storage_equipment" , "pouch_equipment" ] :
   for item in next . get ( field , [ ] ) : changed = EquipmentRules . complete_instance ( library , item ) or changed
+ changed = EquipmentLevelMigrationRules . migrate_state ( library , next ) or changed
  return changed

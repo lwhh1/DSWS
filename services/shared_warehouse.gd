@@ -108,6 +108,7 @@ func _merge_legacy ( snapshot : Dictionary , profile : Dictionary , deduplicate 
  for item in equipment :
   if CombatRules . has_id ( loans , int ( item . uid ) ) : continue
   var complete : Dictionary = item . duplicate ( true )
+  EquipmentLevelMigrationRules . remap_legacy_row_id ( library , complete )
   EquipmentRules . complete_instance ( library , complete )
   add_equipment ( snapshot , complete , "waiting_equipment" )
  for key in items :
@@ -119,6 +120,7 @@ func _merge_legacy ( snapshot : Dictionary , profile : Dictionary , deduplicate 
   if current > initial and capacity > initial : combined = current + capacity - initial
  snapshot . bag_unlocked [ "2" ] = mini ( InventoryService . MAX_CELLS , maxi ( cells ( snapshot ) + waiting_cells ( snapshot ) , combined ) )
  snapshot . established = true
+ EquipmentLevelMigrationRules . migrate_warehouse ( library , snapshot )
  _fill_waiting ( snapshot )
  return true
 func _read_record ( path : String ) -> Dictionary :
@@ -164,6 +166,7 @@ func open ( ) -> bool :
   state = best . state
   revision = int ( best . revision )
  if not _recover_pending ( ) : return false
+ EquipmentLevelMigrationRules . migrate_warehouse ( library , state )
  if revision > 0 : return true
  var migrated = _empty ( )
  var directory = DirAccess . open ( base )
@@ -206,6 +209,7 @@ func writable ( ) -> bool :
  return true
 func commit ( snapshot : Dictionary ) -> bool :
  if not writable ( ) : return false
+ EquipmentLevelMigrationRules . migrate_warehouse ( library , snapshot )
  _fill_waiting ( snapshot )
  if not _write_record ( _record_path ( revision + 1 ) , snapshot , revision + 1 ) :
   return _fail ( "公用仓库保存失败，原仓库已保留。" )
@@ -221,6 +225,7 @@ func commit_with_profile ( store : SaveStore , next : Dictionary , snapshot : Di
  if not on_disk . open ( false ) or on_disk . revision != store . revision :
   return _fail ( "当前角色存档已变化，请重新打开仓库。" )
  snapshot . established = true
+ EquipmentLevelMigrationRules . migrate_warehouse ( library , snapshot )
  _fill_waiting ( snapshot )
  var token = Crypto . new ( ) . generate_random_bytes ( 16 ) . hex_encode ( )
  var path = base . path_join ( PENDING_FILE )

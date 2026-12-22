@@ -99,6 +99,8 @@ func _init() -> void:
 	var negative := false
 	var boost_ok := true
 	var identity_ok := true
+	var range_ok := true
+	var linear_ok := true
 	for row in gen_rows:
 		var info: Dictionary = EquipmentLevelRules.generated_info(lib_b, int(row.id))
 		var source_id := int(info.get("source", -1))
@@ -119,14 +121,24 @@ func _init() -> void:
 			identity_ok = false
 		# 武器不挂防具套装链接；非套装保持无套装链接
 		if int(v[11]) == 0 and int(v[30][1]) >= 0: identity_ok = false
+		for stat_index in range(9):
+			var lo := 12 + stat_index * 2
+			var hi := lo + 1
+			if int(v[lo]) > int(v[hi]): range_ok = false
 		for col in range(12, 30):
 			var base_v := int(sv[col])
 			var new_v := int(v[col])
 			if base_v == 0:
 				if new_v != 0: zero_kept = false
 			else:
-				if new_v < base_v: stat_ok = false
+				if new_v <= base_v: stat_ok = false
 			if new_v < 0: negative = true
+			# 非 boost 链直接外推行：new == base + slope*steps（线性 exact）
+			if int(v[2]) not in [6, 7] and base_v != 0:
+				var slope := _slope_for(lib_b, sv, int(v[2]), col)
+				var steps := cycle * (EquipmentLevelRules.CYCLE_LEVEL / 5)
+				var expect := maxi(0, base_v + slope * steps)
+				if new_v != expect: linear_ok = false
 		# 粉/红 boost 关系
 		var quality := int(v[2])
 		if quality == 6:
@@ -149,9 +161,11 @@ func _init() -> void:
 
 	check("target level = base level + 60*cycle", cycle_ok)
 	check("target band maps back to base band modulo 6 cycles", band_ok)
-	check("positive stats do not decrease vs source", stat_ok)
+	check("positive stats grow strictly vs source", stat_ok)
 	check("zero columns stay zero", zero_kept)
 	check("no negative generated stats", not negative)
+	check("generated rows keep min<=max for every stat pair", range_ok)
+	check("direct extrapolation matches base + slope*steps exactly", linear_ok)
 	check("pink/red keep x1.15 boost over green/gold counterpart", boost_ok)
 	check("quality/role/slot/set link preserved; weapon keeps no armor set link", identity_ok)
 
@@ -261,6 +275,17 @@ func _init() -> void:
 
 	print("EQUIPMENT_LEVEL_PROGRESSION_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(1 if failed > 0 else 0)
+
+func _slope_for(library: LegacyLibrary, source_values: Array, quality: int, col: int) -> int:
+	var state: Dictionary = library.get_meta("equipment_level_rules_state")
+	var gs: Dictionary = state.get("gold_slope", {})
+	var os: Dictionary = state.get("own_slope", {})
+	var role := int(source_values[8])
+	var slot := int(source_values[11])
+	var set_id := int(source_values[30][1])
+	if set_id < 0:
+		return int(os.get([quality, role, slot, col], gs.get([role, slot, col], 0)))
+	return int(gs.get([role, slot, col], 0))
 
 func _generated_by(library: LegacyLibrary, source_id: int, cycle: int) -> Dictionary:
 	if source_id < 0: return {}

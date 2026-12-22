@@ -114,6 +114,14 @@ static func generated_ids(library: LegacyLibrary) -> Array:
 static func generated_info(library: LegacyLibrary, generated_id: int) -> Dictionary:
 	return state_generated(library).get(generated_id, {})
 
+## 只读 helper：按模板 source_id 与周期查找当前动态行 id；找不到返回 -1。
+static func generated_id_for(library: LegacyLibrary, source_id: int, cycle: int) -> int:
+	for gid in state_generated(library):
+		var info: Dictionary = state_generated(library)[gid]
+		if int(info.get("source", -1)) == source_id and int(info.get("cycle", -1)) == cycle:
+			return int(gid)
+	return -1
+
 static func _ensure_cycles(library: LegacyLibrary, max_cycle: int) -> void:
 	if max_cycle <= 0: return
 	var state := _state(library)
@@ -201,6 +209,14 @@ static func _build_generated(library: LegacyLibrary, source_row: Dictionary, cyc
 				for col in range(STAT_COL_START, STAT_COL_END):
 					var gold_high: int = _extrapolate_from_source(library, gold_row, col, cycle, gold_slope)
 					values[col] = boost(gold_high)
+	# 逐属性保证 min<=max：外推/boost 逐列单调，极端斜率差异下防上下限反转。
+	for stat_index in range(9):
+		var lo := STAT_COL_START + stat_index * 2
+		var hi := lo + 1
+		if int(values[lo]) > int(values[hi]):
+			var swap := int(values[lo])
+			values[lo] = int(values[hi])
+			values[hi] = swap
 	copy["level_rule_source"] = int(source_row.id)
 	copy["level_rule_cycle"] = cycle
 	return copy
@@ -261,7 +277,10 @@ static func _own_slope(library: LegacyLibrary) -> Dictionary:
 	state["own_slope"] = table
 	return table
 
-## 测量指定品质非套装件每 5 级步长斜率；use_gold_key=true 时键为 (role,slot,col)，否则 (quality,role,slot,col)。
+## 测量指定品质件每 5 级步长斜率；use_gold_key=true 时键为 (role,slot,col)，否则 (quality,role,slot,col)。
+## gold 表（use_gold_key=true）纳入全部 q4 行（含已挂 set 链接的原 q4 非套/金套件）；
+## own_slope（use_gold_key=false）保持原语义：只测无套装链接行。
+## 同一 (role,slot,level) 存在多行时取该层样本中位数，避免被随机覆盖。
 static func _build_slope_table(library: LegacyLibrary, quality: int, use_gold_key: bool) -> Dictionary:
 	var groups: Dictionary = {}
 	var baseline := _baseline_size(library)
@@ -269,27 +288,32 @@ static func _build_slope_table(library: LegacyLibrary, quality: int, use_gold_ke
 		var row: Dictionary = library.tables[TABLE].rows[row_index]
 		var v: Array = row.values
 		if int(v[2]) != quality: continue
-		if int(v[30][1]) >= 0: continue
+		if not use_gold_key and int(v[30][1]) >= 0: continue
 		var role := int(v[8])
 		var slot := int(v[11])
+		var level := int(v[5])
 		for col in range(STAT_COL_START, STAT_COL_END):
 			var key := [role, slot, col] if use_gold_key else [quality, role, slot, col]
 			if not groups.has(key): groups[key] = {}
-			groups[key][int(v[5])] = int(v[col])
+			if not groups[key].has(level): groups[key][level] = []
+			groups[key][level].append(int(v[col]))
 	var result: Dictionary = {}
 	for key in groups:
 		var levels: Array = groups[key].keys()
 		levels.sort()
 		if levels.size() < 2: continue
+		var level_value: Dictionary = {}
+		for level in levels:
+			var samples: Array = groups[key][level].duplicate()
+			samples.sort()
+			level_value[level] = int(samples[samples.size() / 2])
 		var deltas: Array = []
 		for i in range(levels.size() - 1):
 			var level_a := int(levels[i])
 			var level_b := int(levels[i + 1])
 			if level_b <= level_a: continue
-			var value_a := int(groups[key][level_a])
-			var value_b := int(groups[key][level_b])
 			var step := (level_b - level_a) / 5.0
-			deltas.append((value_b - value_a) / step)
+			deltas.append((level_value[level_b] - level_value[level_a]) / step)
 		if deltas.is_empty(): continue
 		deltas.sort()
 		var median: float = deltas[deltas.size() / 2]

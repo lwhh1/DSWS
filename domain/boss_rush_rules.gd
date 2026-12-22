@@ -73,7 +73,6 @@ static func entry_plan ( library : LegacyLibrary , state : Dictionary , town : i
  next . active_stage = { "kind" : KIND , "id" : int ( GodFightRules . offer ( library , int ( state . level ) , 2 ) . id ) ,
   "name" : NAMES [ mode ] , "mode" : mode , "entry_scene" : SCENE , "return_scene" : town , "map_row" : 9 ,
   "rounds" : route ( mode , random ) , "round" : 0 , "attributes" : attribute_source ( state ) }
- next . pending_xp = 0
  next . erase ( "settlement" )
  next . erase ( "revive_count" )
  return { "ok" : true , "state" : next }
