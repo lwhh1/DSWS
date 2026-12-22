@@ -1,0 +1,14 @@
+=== test_non_set_suit_rules_unit ===
+NON_SET_SUIT_RULES_UNIT passed=1876 failed=0
+=== test_equipment_expansion_unit ===
+EQUIPMENT_EXPANSION_UNIT passed=75 failed=0
+=== test_acceptance_red_equipment ===
+ACCEPTANCE_RED_EQUIPMENT passed=44 failed=0
+=== test_equipment_level_progression_unit ===
+EQUIPMENT_LEVEL_PROGRESSION_UNIT passed=40 failed=0
+=== test_boss_rush_drop_acceptance ===
+BOSS_RUSH_ACCEPTANCE passed=43 failed=0
+=== test_equipment_drop_level_acceptance ===
+EQUIP_DROP_LEVEL_ACCEPTANCE passed=122 failed=0
+=== test_suit_tier_dynamic_acceptance ===
+SUIT_TIER_DYNAMIC_ACCEPTANCE passed=22 failed=0

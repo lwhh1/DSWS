@@ -94,6 +94,7 @@ var _crowd_critical_pending : bool = false
 var playing_music : int = -1
 var navigation_target = Vector2 ( -1 , -1 )
 var legacy_hud = LegacyHUD . new ( )
+var _fight_fx_root : Control
 var world_map_view : LegacyWorldMap
 var save_page : LegacySavePage
 var trial_return_store : SaveStore
@@ -291,6 +292,12 @@ func _label ( text : String , size : int = 22 ) -> Label :
 func _build_hud ( ) -> void :
  legacy_hud . configure ( content )
  ui_root . add_child ( legacy_hud )
+ _fight_fx_root = Control . new ( )
+ _fight_fx_root . size = Vector2 ( 1280 , 720 )
+ _fight_fx_root . mouse_filter = Control . MOUSE_FILTER_IGNORE
+ _fight_fx_root . z_index = 200
+ ui_root . add_child ( _fight_fx_root )
+ legacy_hud . power_changed . connect ( _on_power_changed )
  legacy_hud . action_requested . connect ( _on_hud_action )
  legacy_hud . combat_key . connect ( func ( key : int ) :
   if not menu_open and not _preparing_room : world . press_key ( key ) )
@@ -516,6 +523,16 @@ func _update_balance ( ) -> void :
  legacy_hud . refresh ( saves . state , hero . stats , int ( world . scene . flags ) != 4 )
  legacy_hud . refresh_activity_clock ( maxi ( world . money_ticks , world . god_fight_ticks ) )
  if is_instance_valid ( world_map_view ) : world_map_view . refresh_rewards ( saves . state )
+func _on_power_changed ( delta : int , anchor : Control ) -> void :
+ if not is_instance_valid ( anchor ) or _fight_fx_root == null :
+  return
+ var anchor_global : Vector2 = anchor . get_global_transform_with_canvas ( ) * ( anchor . size * 0.5 )
+ LegacyFightChangeNumber . spawn ( _fight_fx_root , anchor_global , delta )
+ # 音效：上升复用升级音 LEVEL_UP；下降复用打击音 IMPACT；_play_combat_sound 内部尊重 settings.sound 开关，复音 4 不卡声。
+ if delta > 0 :
+  _play_combat_sound ( LegacyFeedback . LEVEL_UP )
+ elif delta < 0 :
+  _play_combat_sound ( LegacyFeedback . IMPACT )
 func _notice ( message : String ) -> void :
  _quest_notice_before = { }
  notice_label . text = message

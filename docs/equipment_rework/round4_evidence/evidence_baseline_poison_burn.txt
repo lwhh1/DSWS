@@ -1,0 +1,57 @@
+# 列映射更正（代码取证 equipment_rules.gd merge_effects / combat_control_rules.configure_stats）：
+# v3=概率 chance；v5=numbers.y（毒/灼未用）；v6=持续时间 tick（中毒400=10s，灼烧600=15s）；
+# v7=旧每跳固定伤害（基线数值，已被口径废弃）；v8=间隔 tick（毒40=1s，灼120=3s）；v9=叠加方式；v14=战力share。
+# 注意：本文件探测脚本初版标签把 v6/v7 写反了，以上面映射为准；数值本身未变。
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TABLE5_ROWS=864
+ROW id=22 type=21 name=毒属性buff1级 desc=攻击时有概率使敌人陷入中毒状态,持续10秒，每秒造成30点伤害
+   v3(chance)=3.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=30.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=20.0
+ROW id=25 type=24 name=火属性buff1级 desc=攻击时有概率使敌人陷入灼烧状态，持续15秒，每3秒造成60点伤害
+   v3(chance)=3.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=60.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=20.0
+ROW id=64 type=21 name=毒属性buff2级 desc=攻击时有一定几率使敌人陷入中毒状态,持续10秒，每秒造成72点伤害
+   v3(chance)=3.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=72.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=30.0
+ROW id=67 type=24 name=火属性buff2级 desc=攻击时有一定几率使敌人陷入灼烧状态，持续15秒，每3秒造成288点伤害
+   v3(chance)=3.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=288.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=30.0
+ROW id=106 type=21 name=毒属性buff3级 desc=攻击时有较高概率使敌人陷入中毒状态，持续10秒，每秒造成200点伤害
+   v3(chance)=4.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=200.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=40.0
+ROW id=109 type=24 name=火属性buff3级 desc=攻击时有较高概率使敌人陷入灼烧状态，状态持续15秒，每3秒造成400点伤害
+   v3(chance)=4.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=400.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=40.0
+ROW id=148 type=21 name=毒属性buff4级 desc=攻击时有很高概率使敌人陷入中毒状态，持续10秒，每秒造成400点伤害
+   v3(chance)=5.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=400.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=50.0
+ROW id=151 type=24 name=火属性buff4级 desc=攻击时有很高概率使敌人陷入灼烧状态，持续15秒，每3秒造成800点伤害
+   v3(chance)=5.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=800.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=50.0
+ROW id=190 type=21 name=毒属性buff5级 desc=攻击时有极大概率使敌人陷入中毒状态,持续10秒，每秒造成500点伤害
+   v3(chance)=7.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=500.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=60.0
+ROW id=193 type=24 name=火属性buff5级 desc=攻击时有极大概率使敌人陷入灼烧状态，持续15秒，每3秒造成1000点伤害
+   v3(chance)=7.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=1000.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=60.0
+ROW id=332 type=21 name=敌人毒属性buff1级 desc=攻击时有一定概率使敌人陷入中毒状态,持续10秒，每秒造成30点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=30.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=20.0
+ROW id=335 type=24 name=敌人火属性buff1级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每3秒造成60点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=60.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=20.0
+ROW id=341 type=21 name=敌人毒属性buff2级 desc=攻击时有一定概率使敌人陷入中毒状态，持续10秒，每秒造成72点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=72.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=30.0
+ROW id=344 type=24 name=敌人火属性buff2级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每3秒造成288点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=288.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=30.0
+ROW id=350 type=21 name=敌人毒属性buff3级 desc=攻击时有一定概率使敌人陷入中毒状态,持续10秒，每秒造成200点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=200.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=40.0
+ROW id=353 type=24 name=敌人火属性buff3级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每3秒造成400点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=400.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=40.0
+ROW id=359 type=21 name=敌人毒属性buff4级 desc=攻击时有一定概率使敌人陷入中毒状态，持续10秒，每秒造成400点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=400.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=50.0
+ROW id=362 type=24 name=敌人火属性buff4级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每3秒造成800点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=800.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=50.0
+ROW id=368 type=21 name=敌人毒属性buff5级 desc=攻击时有一定概率使敌人陷入中毒状态,持续10秒，每秒造成500点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=400.0 v7(duration)=500.0 v8(interval)=40.0 v9(stack)=0.0 v14(share)=60.0
+ROW id=371 type=24 name=敌人火属性buff5级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每3秒造成1000点伤害
+   v3(chance)=10.0 v5=0.0 v6(strength/旧固定伤害)=600.0 v7(duration)=1000.0 v8(interval)=120.0 v9(stack)=0.0 v14(share)=60.0
+ROW id=834 type=21 name=毒龙吐雾 desc=攻击时有7%概率使敌人中毒，持续10秒，每秒造成500点伤害。
+   v3(chance)=7 v5=0 v6(strength/旧固定伤害)=400 v7(duration)=500 v8(interval)=40 v9(stack)=0 v14(share)=20.0
+ROW id=835 type=21 name=蝎毒攻心 desc=攻击时有5%概率使敌人中毒，持续10秒，每秒造成400点伤害。
+   v3(chance)=5 v5=0 v6(strength/旧固定伤害)=400 v7(duration)=400 v8(interval)=40 v9(stack)=0 v14(share)=20.0
+ROW id=840 type=24 name=三昧真火 desc=攻击时有7%概率使敌人灼烧，持续15秒，每3秒造成1000点伤害。
+   v3(chance)=7 v5=0 v6(strength/旧固定伤害)=600 v7(duration)=1000 v8(interval)=120 v9(stack)=0 v14(share)=20.0
+ROW id=841 type=24 name=燎原烈焰 desc=攻击时有5%概率使敌人灼烧，持续15秒，每3秒造成800点伤害。
+   v3(chance)=5 v5=0 v6(strength/旧固定伤害)=600 v7(duration)=800 v8(interval)=120 v9(stack)=0 v14(share)=20.0
+ROW id=861 type=21 name=缠毒索命 desc=攻击时有4%概率使敌人中毒，持续10秒，每秒造成200点伤害。
+   v3(chance)=4 v5=0 v6(strength/旧固定伤害)=400 v7(duration)=200 v8(interval)=40 v9(stack)=0 v14(share)=20.0

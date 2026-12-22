@@ -1331,6 +1331,8 @@ func _apply_hit_controls ( effects : Array , target : CombatFighter , source : C
     control_proc_counts [ effect . x ] = int ( control_proc_counts . get ( effect . x , 0 ) ) + 1
     if target . loot_type == 2 : boss_control_proc_count += 1
 func apply_control_pulse ( target : CombatFighter , type : int , amount : int , source_id : int ) -> void :
+ if type == CombatControlRules . POISON or type == CombatControlRules . BURN :
+  amount = CombatControlRules . periodic_damage ( type , int ( target . stats . max_hp ) )
  if amount <= 0 : return
  match type :
   CombatControlRules . HEAL : _restore_hp ( target , amount , false )

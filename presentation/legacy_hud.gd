@@ -7,6 +7,7 @@ signal action_requested ( action : String )
 signal combat_key ( key : int )
 signal combat_key_released ( key : int )
 signal combat_key_cancelled ( key : int )
+signal power_changed ( delta : int , anchor : Control )
 var combat_buttons : Array [ LegacyUIButton ] = [ ]
 var combat_enabled : bool = true :
  set ( value ) :
@@ -23,6 +24,7 @@ var power_label : Label
 var xp_label : Label
 var _displayed_xp = Vector2i ( -1 , -1 )
 var _power_profile : Dictionary = { }
+var _last_power : int = -1
 var hp_bar : TextureProgressBar
 var xp_bar : TextureProgressBar
 var resource_bar : TextureProgressBar
@@ -172,6 +174,7 @@ func rebuild ( is_town : bool , profile : Dictionary , load_tree : SceneTree = n
  xp_label = null
  _displayed_xp = Vector2i ( -1 , -1 )
  _power_profile = { }
+ _last_power = -1
  form = LegacyForm . new ( )
  form . configure ( content , 31 if town else 14 )
  add_child ( form )
@@ -227,7 +230,8 @@ func _build_town ( profile : Dictionary ) -> void :
  ingot_label = form . bitmap_label ( 55 , str ( int ( profile . ingots ) ) )
  ingot_label . horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
  ingot_label . position . x += 36
- power_label = form . bitmap_label ( 63 , str ( HeroPowerDisplay . value ( content , profile ) ) )
+ _last_power = HeroPowerDisplay . value ( content , profile )
+ power_label = form . bitmap_label ( 63 , str ( _last_power ) )
  _power_profile = profile
  xp_bar = _bar ( form , 45 , "heroXP.png" )
  xp_bar . tint_progress = Color8 ( 252 , 255 , 0 )
@@ -312,7 +316,8 @@ func _build_battle_status ( profile : Dictionary ) -> void :
  form . image ( 50 )
  form . label ( 35 , "等级" , int ( form . widgets [ 35 ] . bs ) , HORIZONTAL_ALIGNMENT_CENTER ) . add_theme_color_override ( "font_color" , Color8 ( 252 , 255 , 0 ) )
  level_label = form . bitmap_label ( 39 , str ( int ( profile . level ) ) )
- power_label = form . bitmap_label ( 43 , str ( HeroPowerDisplay . value ( content , profile ) ) )
+ _last_power = HeroPowerDisplay . value ( content , profile )
+ power_label = form . bitmap_label ( 43 , str ( _last_power ) )
  _power_profile = profile
  coin_label = null
  ingot_label = null
@@ -460,8 +465,14 @@ func refresh ( profile : Dictionary , stats : Dictionary , is_town : bool ) -> v
  if coin_label != null : coin_label . text = str ( int ( profile . coins ) )
  if ingot_label != null : ingot_label . text = str ( int ( profile . ingots ) )
  if power_label != null and not is_same ( _power_profile , profile ) :
-  power_label . text = str ( HeroPowerDisplay . value ( content , profile ) )
+  var new_power : int = HeroPowerDisplay . value ( content , profile )
+  power_label . text = str ( new_power )
   _power_profile = profile
+  if _last_power >= 0 :
+   var delta : int = new_power - _last_power
+   if delta != 0 :
+    power_changed . emit ( delta , power_label )
+  _last_power = new_power
  var xp = Progression . bar ( content , profile )
  xp_bar . value = float ( xp . x ) / xp . y * 100.0
  if xp_label != null and xp != _displayed_xp :

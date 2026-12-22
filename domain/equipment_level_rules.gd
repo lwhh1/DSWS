@@ -17,6 +17,14 @@ const STAT_COL_END := 30
 const CYCLE_LEVEL := 60
 const MAX_BASE_LEVEL := 60
 const BASELINE_META := "equipment_level_rules_state"
+const STEPS_PER_CYCLE := CYCLE_LEVEL / 5
+const STEPS_PER_SECOND := 40
+## 属性数值类套装效果（表5 types 1-9）：每周期按 1-60 基线档位实测斜率线性外推。
+const ATTR_TYPES := [ 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 ]
+## 持续型对敌减益/控制（表5 types 21-28、39）：只延长 v[6] 持续时间（tick，40/秒），不改概率/强度/间隔。
+const DURATION_TYPES := [ 21 , 22 , 23 , 24 , 25 , 26 , 27 , 28 , 39 ]
+## 每 60 级周期持续时间 +1 秒。
+const DURATION_STEP_PER_CYCLE := STEPS_PER_SECOND
 
 ## 粉/红相对上一级品质的放大系数，与 EquipmentExpansionRules.boost 保持一致。
 static func boost(value: int) -> int:
@@ -53,6 +61,38 @@ static func ensure_for_state(library: LegacyLibrary, state: Dictionary) -> void:
 ## 掉落线程口径：等级所属的循环周期（cycle = floor((level-1)/60)）；1..60 → 0，61..120 → 1，依此类推。
 static func cycle_for_level(level: int) -> int:
 	return int(floor((maxi(1, level) - 1) / float(CYCLE_LEVEL)))
+
+## 高周期套装效果入口：确保指定周期的装备行与效果行已生成（只读补生，幂等）。
+static func ensure_for_cycle(library: LegacyLibrary, cycle: int) -> void:
+	if library == null or cycle <= 0: return
+	_ensure_cycles(library, cycle)
+
+## 测试/排查辅助：返回指定套装/件数在指定周期下生效的表5效果 id 列表；cycle<=0 返回空（调用方回退基线表）。
+static func suit_effect_ids_for_cycle(library: LegacyLibrary, set_id: int, pieces: int, cycle: int) -> Array[int]:
+	var result: Array[int] = [ ]
+	if library == null or cycle <= 0 or pieces < 2 or pieces > 4: return result
+	_ensure_cycles(library, cycle)
+	var states: Dictionary = _state(library).get("effect_cycle_map", {})
+	var key := _cycle_key(cycle, set_id, pieces)
+	if not states.has(key): return result
+	for effect_id in states[key]:
+		result.append(int(effect_id))
+	return result
+
+## 测试/排查辅助：返回动态生成的表5效果行信息（source/cycle/kind/type）。
+static func effect_generated_info(library: LegacyLibrary, effect_id: int) -> Dictionary:
+	var info: Dictionary = _state(library).get("generated_effects", {})
+	return info.get(effect_id, { })
+
+## 装备行所属周期：只认动态生成标记，1-60 静态行（含静态 65 级行）恒为 0。
+static func row_cycle(library: LegacyLibrary, row_id: int) -> int:
+	var row := _row(library, row_id)
+	if row.is_empty(): return 0
+	return int(row.get("level_rule_cycle", 0))
+
+## 测试/排查辅助：返回表5属性数值外推斜率（type -> 每 5 级步长增量）。
+static func effect_slopes(library: LegacyLibrary) -> Dictionary:
+	return _effect_slopes(library)
 
 ## 掉落线程口径：等级所属的 10 级基础档位（0..5 循环）；1-10→0，…，51-60→5，61-70→0。
 static func band_for_level(level: int) -> int:
@@ -100,6 +140,7 @@ static func _ensure_cycles(library: LegacyLibrary, max_cycle: int) -> void:
 		state["generated_by_source"] = generated_by_source
 		state["cycle_done"] = cycle
 	state["cycle_done"] = maxi(done, max_cycle)
+	_ensure_cycle_effects(library, max_cycle)
 
 static func _build_generated(library: LegacyLibrary, source_row: Dictionary, cycle: int,
 		gold_slope: Dictionary, own_slope: Dictionary, cycle_map: Dictionary) -> Dictionary:
@@ -289,3 +330,173 @@ static func _state(library: LegacyLibrary) -> Dictionary:
 	if not library.has_meta(BASELINE_META):
 		library.set_meta(BASELINE_META, {})
 	return library.get_meta(BASELINE_META)
+
+static func _cycle_key(cycle: int, set_id: int, pieces: int) -> String:
+	return "%d:%d:%d" % [cycle, set_id, pieces]
+
+static func _effect_baseline_size(library: LegacyLibrary) -> int:
+	var state := _state(library)
+	if state.has("effect_baseline"): return int(state["effect_baseline"])
+	state["effect_baseline"] = library.tables[5].rows.size()
+	return int(state["effect_baseline"])
+
+## 每个周期按基线表13套装 2/3/4 档组生成“周期效果 id 表”；
+## 属性类复制新表5行并外推 v[5]（v[14] 战力同比放大），持续类复制新行并延长 v[6]，其余直接复用原 id。
+static func _ensure_cycle_effects(library: LegacyLibrary, max_cycle: int) -> void:
+	var state := _state(library)
+	var done := int(state.get("effect_cycle_done", 0))
+	if max_cycle <= done: return
+	var baseline := _effect_baseline_size(library)
+	var slopes := _effect_slopes(library)
+	var maps: Dictionary = state.get("effect_cycle_map", {})
+	var cache: Dictionary = state.get("effect_copy_cache", {})
+	var info: Dictionary = state.get("generated_effects", {})
+	var sets: Array = library.tables[13].rows
+	for cycle in range(done + 1, max_cycle + 1):
+		for set_index in range(sets.size()):
+			var set_row: Dictionary = sets[set_index]
+			var set_id := int(set_row.id)
+			var quality_kind := _set_quality_kind(library, set_row)
+			for pieces in range(2, 5):
+				var key := _cycle_key(cycle, set_id, pieces)
+				if maps.has(key): continue
+				var base_ids := _baseline_effect_ids(library, set_row, pieces)
+				if base_ids.is_empty(): continue
+				var cycle_ids: Array = []
+				for source_id in base_ids:
+					cycle_ids.append(_cycle_effect_id(library, int(source_id), cycle, slopes, cache, info, baseline, quality_kind))
+				maps[key] = cycle_ids
+		state["effect_cycle_map"] = maps
+		state["effect_copy_cache"] = cache
+		state["generated_effects"] = info
+		state["effect_cycle_done"] = cycle
+
+static func _baseline_effect_ids(library: LegacyLibrary, set_row: Dictionary, pieces: int) -> Array:
+	var result: Array = []
+	if pieces < 2 or pieces > 4: return result
+	var link: Array = set_row.values[pieces - 1]
+	if int(link[0]) != 21 or int(link[1]) < 0: return result
+	var group_id := int(link[1])
+	if group_id < 0 or group_id >= library.tables[21].rows.size(): return result
+	for group_link in library.tables[21].rows[group_id].links:
+		if int(group_link[0]) == 5 and int(group_link[1]) >= 0:
+			result.append(int(group_link[1]))
+	return result
+
+static func _set_quality_kind(library: LegacyLibrary, set_row: Dictionary) -> int:
+	for member in set_row.values.slice(4):
+		if int(member[0]) != 2: continue
+		var member_row: Dictionary = library.row(2, int(member[1]))
+		if member_row.is_empty(): continue
+		var quality := int(member_row.values[2])
+		return quality if quality == 6 or quality == 7 else 5
+	return 5
+
+static func _quality_factor(quality_kind: int) -> float:
+	if quality_kind == 6: return 1.15
+	if quality_kind == 7: return 1.15 * 1.15
+	return 1.0
+
+static func _cycle_effect_id(library: LegacyLibrary, source_id: int, cycle: int, slopes: Dictionary,
+		cache: Dictionary, info: Dictionary, baseline: int, quality_kind: int) -> int:
+	if source_id < 0 or source_id >= baseline: return source_id
+	var cache_key := "%d:%d:%d" % [cycle, source_id, quality_kind]
+	if cache.has(cache_key): return int(cache[cache_key])
+	var source_row: Dictionary = library.tables[5].rows[source_id]
+	var ev: Array = source_row.values
+	var effect_type := int(ev[4])
+	var new_id := source_id
+	if effect_type in ATTR_TYPES and int(ev[5]) > 0:
+		var base_value := int(ev[5])
+		var slope := maxi(1, roundi(float(int(slopes.get(effect_type, 1))) * _quality_factor(quality_kind)))
+		var new_value := base_value + slope * cycle * STEPS_PER_CYCLE
+		new_id = _append_effect_copy(library, source_row, cycle, "attribute")
+		var attr_row: Dictionary = library.tables[5].rows[new_id]
+		attr_row.values[5] = new_value
+		attr_row.values[1] = EquipmentExpansionRules.replace_number(str(ev[1]), base_value, new_value)
+		if int(ev[14]) > 0:
+			attr_row.values[14] = maxi(int(ev[14]) + 1, roundi(float(ev[14]) * float(new_value) / float(base_value)))
+		info[new_id] = { "source" : source_id, "cycle" : cycle, "kind" : "attribute", "type" : effect_type }
+	elif effect_type in DURATION_TYPES and int(ev[6]) > 0:
+		var base_duration := int(ev[6])
+		var new_duration := base_duration + DURATION_STEP_PER_CYCLE * cycle
+		var cap := int(CombatControlRules.MAX_DURATION.get(effect_type, new_duration))
+		new_duration = mini(new_duration, cap)
+		if new_duration > base_duration:
+			new_id = _append_effect_copy(library, source_row, cycle, "duration")
+			var duration_row: Dictionary = library.tables[5].rows[new_id]
+			duration_row.values[6] = new_duration
+			duration_row.values[1] = _replace_duration_text(str(ev[1]), base_duration, new_duration)
+			info[new_id] = { "source" : source_id, "cycle" : cycle, "kind" : "duration", "type" : effect_type }
+	cache[cache_key] = new_id
+	return new_id
+
+static func _append_effect_copy(library: LegacyLibrary, source_row: Dictionary, cycle: int, kind: String) -> int:
+	var copy: Dictionary = source_row.duplicate(true)
+	copy.id = library.tables[5].rows.size()
+	copy["level_rule_source"] = int(source_row.id)
+	copy["level_rule_cycle"] = cycle
+	copy["level_rule_kind"] = kind
+	library.tables[5].rows.append(copy)
+	return int(copy.id)
+
+static func _replace_duration_text(text: String, old_steps: int, new_steps: int) -> String:
+	if old_steps <= 0 or new_steps <= 0 or old_steps == new_steps: return text
+	if old_steps % STEPS_PER_SECOND != 0 or new_steps % STEPS_PER_SECOND != 0: return text
+	var old_text := "持续%d秒" % (old_steps / STEPS_PER_SECOND)
+	var new_text := "持续%d秒" % (new_steps / STEPS_PER_SECOND)
+	if text.find(old_text) >= 0:
+		return text.replace(old_text, new_text)
+	return text
+
+## 测量 1-60 绿色（q5）套装属性类效果在每个 10 级档位上的最大值，再取相邻档位每 5 级增量中位数，
+## 与装备属性外推同样的“5 级步长线性外推”口径；无样本类型最低保底斜率 1（每周期 +12）。
+static func _effect_slopes(library: LegacyLibrary) -> Dictionary:
+	var state := _state(library)
+	if state.has("effect_slopes"): return state["effect_slopes"]
+	var band_max: Dictionary = {}
+	var sets: Array = library.tables[13].rows
+	for set_row in sets:
+		var max_level := 0
+		var quality := -1
+		for member in set_row.values.slice(4):
+			if int(member[0]) != 2: continue
+			var item: Dictionary = library.row(2, int(member[1]))
+			if item.is_empty(): continue
+			max_level = maxi(max_level, int(item.values[5]))
+			quality = int(item.values[2])
+		if quality != 5 or max_level <= 0 or max_level > MAX_BASE_LEVEL: continue
+		var band := int((max_level - 1) / 10)
+		for slot in range(1, 4):
+			var link: Array = set_row.values[slot]
+			if int(link[0]) != 21 or int(link[1]) < 0: continue
+			var group: Dictionary = library.tables[21].rows[int(link[1])]
+			for group_link in group.links:
+				if int(group_link[0]) != 5: continue
+				var ev: Array = library.tables[5].rows[int(group_link[1])].values
+				var effect_type := int(ev[4])
+				if effect_type not in ATTR_TYPES: continue
+				var value := int(ev[5])
+				if value <= 0: continue
+				var type_bands: Dictionary = band_max.get(effect_type, {})
+				type_bands[band] = maxi(int(type_bands.get(band, 0)), value)
+				band_max[effect_type] = type_bands
+	var slopes: Dictionary = {}
+	for effect_type in band_max:
+		var bands: Array = band_max[effect_type].keys()
+		bands.sort()
+		var deltas: Array = []
+		for index in range(bands.size() - 1):
+			var band_a := int(bands[index])
+			var band_b := int(bands[index + 1])
+			var value_a := int(band_max[effect_type][band_a])
+			var value_b := int(band_max[effect_type][band_b])
+			# 相邻 10 级档位相差 2 个 5 级步长。
+			deltas.append((value_b - value_a) / float((band_b - band_a) * 2))
+		var slope := 1
+		if not deltas.is_empty():
+			deltas.sort()
+			slope = roundi(float(deltas[int(deltas.size() / 2)]))
+		slopes[effect_type] = maxi(1, slope)
+	state["effect_slopes"] = slopes
+	return slopes

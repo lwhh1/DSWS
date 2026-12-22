@@ -27,11 +27,11 @@ func _init() -> void:
 
 	# ---------- A. 结构与计数 ----------
 	print("== A. 结构与计数 ==")
-	check("table2 row count 2218", items.size() == 2218, str(items.size()))
+	check("table2 row count 2634", items.size() == 2634, str(items.size()))
 	var qc := {0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0}
 	for row in items:
 		qc[int(row.values[2])] += 1
-	check("quality distribution", qc == {0:260,1:280,2:260,3:268,4:263,5:208,6:208,7:471}, str(qc))
+	check("quality distribution", qc == {0:260,1:280,2:260,3:268,4:263,5:416,6:416,7:471}, str(qc))
 
 	var red_set := 0
 	var red_nonset := 0
@@ -63,12 +63,12 @@ func _init() -> void:
 	check("gold armor 208", gold_armor == 208, str(gold_armor))
 	check("gold non-set total 263", gold_by_id.size() == 263, str(gold_by_id.size()))
 
-	check("table13 set count 248", sets.size() == 248, str(sets.size()))
+	check("table13 set count 352", sets.size() == 352, str(sets.size()))
 	var set_qc := {4:0,5:0,6:0,7:0}
 	for s in sets:
 		var first = items[int(s.values[4][1])]
 		set_qc[int(first.values[2])] += 1
-	check("set quality 52 gold / 48 green / 48 pink / 100 red", set_qc == {4:52,5:48,6:48,7:100}, str(set_qc))
+	check("set quality 52 gold / 100 green / 100 pink / 100 red", set_qc == {4:52,5:100,6:100,7:100}, str(set_qc))
 
 	# ---------- B. 红非套装 ----------
 	print("== B. 红非套装 ==")
@@ -132,7 +132,7 @@ func _init() -> void:
 	for s in sets:
 		var first = items[int(s.values[4][1])]
 		if int(first.values[2]) == 5: green_sets.append(s)
-	check("green sets 48", green_sets.size() == 48)
+	check("green sets 100 (48 old family + 52 companions)", green_sets.size() == 100)
 
 	var chain_bad := []
 	var mono_bad := []
@@ -141,6 +141,8 @@ func _init() -> void:
 	var prefix_bad2 := []
 	var total_red_set := 0
 	for gs in green_sets:
+		# 仅旧家族（0..43 / 132..135）走 id 偏移反查；新增绿/粉配套在新验收测试中核验。
+		if int(gs.id) >= 44 and not (int(gs.id) >= 132 and int(gs.id) <= 135): continue
 		var role_index := -1
 		var pink_set_id: int
 		var red_set_id: int

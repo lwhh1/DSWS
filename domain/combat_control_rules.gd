@@ -20,10 +20,34 @@ const EFFECT_ANIMATION = 94
 const ACTIONS = { POISON : 7 , STUN : 8 , FREEZE : 4 , BURN : 2 , WEAK_DEFENSE : 9 , WEAK_ATTACK : 11 , SLOW : 13 , HEAL : 19 , RESTORE_RESOURCE : 19 , ROOT : 12 , CRITICAL_DAMAGE : 18 }
 const SOUNDS = { STUN : 5016 , FREEZE : 5017 , POISON : 5018 , BURN : 5019 }
 const HEAL_SOUND = 5020
-const MAX_DURATION = { POISON : 400 , STUN : 280 , FREEZE : 280 , BURN : 600 , WEAK_DEFENSE : 800 , WEAK_ATTACK : 800 ,
- SLOW : 640 , CONFUSION : 400 , HEAL : 24000 , RESTORE_RESOURCE : 24000 , ROOT : 400 , SUPER_ARMOR : 880 , CRITICAL_DAMAGE : 1200 , ICE_SHIELD : 900 }
+const SUIT_CYCLE_DURATION_STEP = 40
+const SUIT_CYCLE_DURATION_MAX_CYCLES = 100
+const SUIT_CYCLE_DURATION_HEADROOM = SUIT_CYCLE_DURATION_STEP * SUIT_CYCLE_DURATION_MAX_CYCLES
+const MAX_DURATION = { POISON : 400 + SUIT_CYCLE_DURATION_HEADROOM , STUN : 280 + SUIT_CYCLE_DURATION_HEADROOM , FREEZE : 280 + SUIT_CYCLE_DURATION_HEADROOM , BURN : 600 + SUIT_CYCLE_DURATION_HEADROOM , WEAK_DEFENSE : 800 + SUIT_CYCLE_DURATION_HEADROOM , WEAK_ATTACK : 800 + SUIT_CYCLE_DURATION_HEADROOM ,
+ SLOW : 640 + SUIT_CYCLE_DURATION_HEADROOM , CONFUSION : 400 + SUIT_CYCLE_DURATION_HEADROOM , HEAL : 24000 , RESTORE_RESOURCE : 24000 , ROOT : 400 + SUIT_CYCLE_DURATION_HEADROOM , SUPER_ARMOR : 880 , CRITICAL_DAMAGE : 1200 , ICE_SHIELD : 900 }
 const MAX_STRENGTH = { POISON : 500 , BURN : 1000 , WEAK_DEFENSE : 55 , WEAK_ATTACK : 55 , SLOW : 50 , HEAL : 2000 , RESTORE_RESOURCE : 40 , CRITICAL_DAMAGE : 50 }
-const PULSE_INTERVALS = { POISON : [ 40 ] , BURN : [ 120 ] , HEAL : [ 80 , 120 , 160 , 200 ] , RESTORE_RESOURCE : [ 80 , 120 , 160 , 200 ] }
+const PULSE_INTERVALS = { POISON : [ 40 ] , BURN : [ 40 , 120 ] , HEAL : [ 80 , 120 , 160 , 200 ] , RESTORE_RESOURCE : [ 80 , 120 , 160 , 200 ] }
+## 中毒/灼烧统一按目标最大生命值每秒扣 1%（向下取整，最少 1 点），不再读取表5旧固定跳伤数值。
+const PERIODIC_MAX_HP_PERCENT = 1
+const PERIODIC_INTERVAL = 40
+const PERIODIC_DESCRIPTION = "每秒损失1%最大生命值"
+static func periodic_damage ( type : int , max_hp : int ) -> int :
+ if type != POISON and type != BURN : return 0
+ return maxi ( 1 , int ( max_hp ) * PERIODIC_MAX_HP_PERCENT / 100 )
+## 加载表5后统一清洗所有中毒/灼烧行（含基底套装/粉红/红/武器特效行）：
+## 清空旧固定跳伤数值、灼烧改为每秒跳、文案改为真实百分比口径；不改概率/持续时间/其他类型。
+static func normalize_periodic_effects ( rows : Array ) -> void :
+ var regex := RegEx . new ( )
+ regex . compile ( "，每[0-9]*秒造成[0-9]+点伤害|,每[0-9]*秒造成[0-9]+点伤害" )
+ for row in rows :
+  var values : Array = row . values
+  var type := int ( values [ 4 ] )
+  if type != POISON and type != BURN : continue
+  values [ 7 ] = 0
+  values [ 8 ] = PERIODIC_INTERVAL
+  var desc := str ( values [ 1 ] )
+  var updated := regex . sub ( desc , "，" + PERIODIC_DESCRIPTION , true )
+  values [ 1 ] = updated
 static func art_reference ( library : LegacyLibrary , type : int ) -> Vector2i :
  if type == ICE_SHIELD :
   var source : Array = library . row ( 5 , ICE_SHIELD_ROW ) . values [ 10 ]
