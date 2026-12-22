@@ -1,0 +1,135 @@
+== thread_d poison/burn percent-HP acceptance snapshot 2026-12-22 09:03:42 ==
+--- [normal] test_poison_burn_percent_hp_unit.gd
+PASS table5 poison/burn rows present (baseline 25) rows=25
+PASS all poison/burn descriptions say 1%最大生命值 
+PASS old fixed damage wording removed from all poison/burn descriptions 
+PASS legacy fixed strength v7 cleared; interval v8=40 (1s) on all poison/burn rows 
+PASS probability v3 and stack mode v9 preserved 
+PASS poison duration 400 ticks / burn duration 600 ticks preserved 
+PASS periodic_damage = max(1, floor(maxHP*1%)) poison==burn 
+PASS non poison/burn type returns 0 from periodic_damage 
+PASS percent constant = 1, interval constant = 40 ticks 
+PASS only poison/burn carry percent wording; stun/freeze/slow/weak/recovery untouched 
+PASS weapon special specs poison/burn: percent desc, iv=40, no fixed str specs=5 
+PASS validator accepts burn interval 40 (PULSE_INTERVALS BURN contains 40) 
+PASS poison interval 40 remains valid 
+POISON_BURN_PERCENT_HP_UNIT passed=13 failed=0
+--- [normal] test_poison_burn_percent_hp_integration.gd
+PASS arena loaded hero + enemy enemies=5
+PASS enemy poison pulse: 1% own maxHP (100000->1000), old 500 ignored hp=99000
+PASS enemy burn pulse: 1% own maxHP (100000->1000), old 1000 ignored hp=99000
+PASS hero poison pulse: 1% own maxHP (5000->50) hp=4950
+PASS hero burn pulse: 1% own maxHP (5000->50) hp=4950
+PASS maxHP 999 -> floor 9 hp=990
+PASS maxHP 199 -> floor 1 (>=1) hp=198
+PASS maxHP 99 floor->0 clamped to 1 hp=49
+PASS enemy poison multi-tick: every tick 1% maxHP drops=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS enemy poison cumulative = ticks*1000 hp=90000
+PASS enemy burn multi-tick: every tick 1% maxHP, 1s interval drops=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS enemy burn cumulative = ticks*1000 hp=85000
+PASS hero burn multi-tick: every tick 1% own maxHP drops=[50, 50, 50]
+PASS poison+burn coexist: cumulative 8 ticks x1000 dropped=8000 hp=92000
+PASS stun pulse still uses passed fixed amount 50 (not 1% maxHP) hp=99950
+PASS high-cycle set0 generated 4 pieces cycle1/cycle2 c1=4 c2=4
+PASS cycle1/cycle2 poison effects resolved 
+PASS high-cycle poison desc keeps percent wording 攻击时有一定概率使敌人陷入中毒状态,持续11秒，每秒损失1%最大生命值 | 攻击时有一定概率使敌人陷入中毒状态,持续12秒，每秒损失1%最大生命值
+PASS high-cycle poison rows also clear fixed strength v7 and keep interval 40 r1 v7=0 v8=40; r2 v7=0 v8=40
+PASS high-cycle extended poison ticks remain 1% maxHP each c1=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000] c2=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS cycle2 longer duration yields more ticks than cycle1 c1=11 c2=12
+POISON_BURN_PERCENT_HP_INTEGRATION passed=21 failed=0
+--- [normal] test_periodic_percent_damage_unit.gd
+PASS all table5 poison/burn rows (set+weapon) normalized rows=25
+PASS all poison/burn descriptions say 每秒损失1%最大生命值 
+PASS old fixed damage wording removed from all poison/burn descriptions 
+PASS legacy fixed strength cleared and burn interval=40 (1s) on all poison/burn rows 
+PASS weapon special specs poison/burn descriptions+interval updated specs=5
+PASS other control types untouched 
+PASS periodic_damage = max(1, floor(maxHP*1%)) for poison and burn 
+PASS non poison/burn type returns 0 from periodic_damage 
+PASS CombatArena loaded hero+enemy enemies=5
+PASS enemy poison single pulse: 1% of enemy maxHP (100000->1000), old 500 ignored hp=99000
+PASS enemy burn single pulse: 1% of enemy maxHP (100000->1000), old 1000 ignored hp=99000
+PASS enemy low maxHP 99 floor->0 clamped to 1 hp=49
+PASS scaled maxHP 150000 uses actual maxHP -> 1500 hp=148500
+PASS hero poison single pulse: 1% of hero maxHP (5000->50) hp=4950
+PASS hero burn single pulse: 1% of hero maxHP (5000->50) hp=4950
+PASS enemy poison multi-tick: every tick is 1% maxHP drops=[1000, 1000, 1000, 1000, 1000]
+PASS enemy poison multi-tick cumulative equals ticks*1000 ticks=5 hp=95000
+PASS hero burn multi-tick: every tick is 1% maxHP drops=[50, 50, 50]
+PASS poison+burn coexist independently: cumulative equals sum of both tick streams hp=92000 poison_ticks=5 burn_ticks=3
+PASS high-cycle set0 has generated 4 armor pieces in cycle1/2 
+PASS cycle1/cycle2 poison effects resolved 
+PASS high-cycle poison descriptions keep percent wording and extended duration 攻击时有一定概率使敌人陷入中毒状态,持续11秒，每秒损失1%最大生命值 | 攻击时有一定概率使敌人陷入中毒状态,持续12秒，每秒损失1%最大生命值
+PASS high-cycle poison duration extended 440->480 ticks 
+PASS cycle1/cycle2 extended poison ticks remain 1% maxHP each c1=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000] c2=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS cycle2 longer duration yields more total ticks than cycle1 c1=11 c2=12
+PERIODIC_PERCENT_DAMAGE_UNIT passed=25 failed=0
+--- [easy] test_poison_burn_percent_hp_unit.gd
+PASS table5 poison/burn rows present (baseline 25) rows=25
+PASS all poison/burn descriptions say 1%最大生命值 
+PASS old fixed damage wording removed from all poison/burn descriptions 
+PASS legacy fixed strength v7 cleared; interval v8=40 (1s) on all poison/burn rows 
+PASS probability v3 and stack mode v9 preserved 
+PASS poison duration 400 ticks / burn duration 600 ticks preserved 
+PASS periodic_damage = max(1, floor(maxHP*1%)) poison==burn 
+PASS non poison/burn type returns 0 from periodic_damage 
+PASS percent constant = 1, interval constant = 40 ticks 
+PASS only poison/burn carry percent wording; stun/freeze/slow/weak/recovery untouched 
+PASS weapon special specs poison/burn: percent desc, iv=40, no fixed str specs=5 
+PASS validator accepts burn interval 40 (PULSE_INTERVALS BURN contains 40) 
+PASS poison interval 40 remains valid 
+POISON_BURN_PERCENT_HP_UNIT passed=13 failed=0
+--- [easy] test_poison_burn_percent_hp_integration.gd
+PASS arena loaded hero + enemy enemies=5
+PASS enemy poison pulse: 1% own maxHP (100000->1000), old 500 ignored hp=99000
+PASS enemy burn pulse: 1% own maxHP (100000->1000), old 1000 ignored hp=99000
+PASS hero poison pulse: 1% own maxHP (5000->50) hp=4950
+PASS hero burn pulse: 1% own maxHP (5000->50) hp=4950
+PASS maxHP 999 -> floor 9 hp=990
+PASS maxHP 199 -> floor 1 (>=1) hp=198
+PASS maxHP 99 floor->0 clamped to 1 hp=49
+PASS enemy poison multi-tick: every tick 1% maxHP drops=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS enemy poison cumulative = ticks*1000 hp=90000
+PASS enemy burn multi-tick: every tick 1% maxHP, 1s interval drops=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS enemy burn cumulative = ticks*1000 hp=85000
+PASS hero burn multi-tick: every tick 1% own maxHP drops=[50, 50, 50]
+PASS poison+burn coexist: cumulative 8 ticks x1000 dropped=8000 hp=92000
+PASS stun pulse still uses passed fixed amount 50 (not 1% maxHP) hp=99950
+PASS high-cycle set0 generated 4 pieces cycle1/cycle2 c1=4 c2=4
+PASS cycle1/cycle2 poison effects resolved 
+PASS high-cycle poison desc keeps percent wording 攻击时有一定概率使敌人陷入中毒状态,持续11秒，每秒损失1%最大生命值 | 攻击时有一定概率使敌人陷入中毒状态,持续12秒，每秒损失1%最大生命值
+PASS high-cycle poison rows also clear fixed strength v7 and keep interval 40 r1 v7=0 v8=40; r2 v7=0 v8=40
+PASS high-cycle extended poison ticks remain 1% maxHP each c1=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000] c2=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS cycle2 longer duration yields more ticks than cycle1 c1=11 c2=12
+POISON_BURN_PERCENT_HP_INTEGRATION passed=21 failed=0
+--- [easy] test_periodic_percent_damage_unit.gd
+PASS all table5 poison/burn rows (set+weapon) normalized rows=25
+PASS all poison/burn descriptions say 每秒损失1%最大生命值 
+PASS old fixed damage wording removed from all poison/burn descriptions 
+PASS legacy fixed strength cleared and burn interval=40 (1s) on all poison/burn rows 
+PASS weapon special specs poison/burn descriptions+interval updated specs=5
+PASS other control types untouched 
+PASS periodic_damage = max(1, floor(maxHP*1%)) for poison and burn 
+PASS non poison/burn type returns 0 from periodic_damage 
+PASS CombatArena loaded hero+enemy enemies=5
+PASS enemy poison single pulse: 1% of enemy maxHP (100000->1000), old 500 ignored hp=99000
+PASS enemy burn single pulse: 1% of enemy maxHP (100000->1000), old 1000 ignored hp=99000
+PASS enemy low maxHP 99 floor->0 clamped to 1 hp=49
+PASS scaled maxHP 150000 uses actual maxHP -> 1500 hp=148500
+PASS hero poison single pulse: 1% of hero maxHP (5000->50) hp=4950
+PASS hero burn single pulse: 1% of hero maxHP (5000->50) hp=4950
+PASS enemy poison multi-tick: every tick is 1% maxHP drops=[1000, 1000, 1000, 1000, 1000]
+PASS enemy poison multi-tick cumulative equals ticks*1000 ticks=5 hp=95000
+PASS hero burn multi-tick: every tick is 1% maxHP drops=[50, 50, 50]
+PASS poison+burn coexist independently: cumulative equals sum of both tick streams hp=92000 poison_ticks=5 burn_ticks=3
+PASS high-cycle set0 has generated 4 armor pieces in cycle1/2 
+PASS cycle1/cycle2 poison effects resolved 
+PASS high-cycle poison descriptions keep percent wording and extended duration 攻击时有一定概率使敌人陷入中毒状态,持续11秒，每秒损失1%最大生命值 | 攻击时有一定概率使敌人陷入中毒状态,持续12秒，每秒损失1%最大生命值
+PASS high-cycle poison duration extended 440->480 ticks 
+PASS cycle1/cycle2 extended poison ticks remain 1% maxHP each c1=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000] c2=[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+PASS cycle2 longer duration yields more total ticks than cycle1 c1=11 c2=12
+PERIODIC_PERCENT_DAMAGE_UNIT passed=25 failed=0
+--- [normal] baseline sanity test_equipment_expansion_unit.gd
+EQUIPMENT_EXPANSION_UNIT passed=75 failed=0
+--- [easy] baseline sanity test_equipment_expansion_unit.gd
+EQUIPMENT_EXPANSION_UNIT passed=75 failed=0

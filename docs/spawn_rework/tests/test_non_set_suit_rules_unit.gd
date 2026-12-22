@@ -77,6 +77,7 @@ func _section_baseline_invariance ( ) -> void :
 	for row in raw [ 2 ] . rows :
 		snap_links [ int ( row . id ) ] = ( row . values [ 30 ] as Array ) . duplicate ( true )
 	NonSetSuitRules . extend_tables ( raw )
+	SuitRedistributionRules . extend_tables ( raw )
 
 	check ( "pipeline final set count matches load_tables" , raw [ 13 ] . rows . size ( ) == sets . size ( ) , str ( sets . size ( ) ) )
 	check ( "pipeline final item count matches load_tables" , raw [ 2 ] . rows . size ( ) == items . size ( ) , str ( items . size ( ) ) )
@@ -167,8 +168,8 @@ func _section_new_structure ( ) -> void :
 		if int ( row . values [ 30 ] [ 1 ] ) < 0 : continue
 		if q == 5 : q5_linked += 1
 		elif q == 6 : q6_linked += 1
-	check ( "q5 set pieces still 208" , q5_linked == 208 , str ( q5_linked ) )
-	check ( "q6 set pieces still 208" , q6_linked == 208 , str ( q6_linked ) )
+	check ( "q5 set pieces 416 (208 old + 208 companion)" , q5_linked == 416 , str ( q5_linked ) )
+	check ( "q6 set pieces 416 (208 old + 208 companion)" , q6_linked == 416 , str ( q6_linked ) )
 
 	# q4 非套防具全部归入新金套；q7 原始非套防具（带 gold_source）全部归入新红套，旧红套装件不动
 	var new_member_ids: Dictionary = { }

@@ -144,8 +144,11 @@ static func mounted_stats ( library : LegacyLibrary , item : Dictionary ) -> Dic
   var values : Array = library . row ( 1 , int ( id ) ) . values
   for key in GEM_COLUMNS : result [ key ] = int ( result . get ( key , 0 ) ) + int ( values [ GEM_COLUMNS [ key ] ] )
  return result
-static func suit_effects ( library : LegacyLibrary , set_id : int , pieces : int ) -> Array [ int ] :
+static func suit_effects ( library : LegacyLibrary , set_id : int , pieces : int , cycle : int = 0 ) -> Array [ int ] :
  var effects : Array [ int ] = [ ]
+ if cycle > 0 :
+  var cyclic : Array [ int ] = EquipmentLevelRules . suit_effect_ids_for_cycle ( library , set_id , pieces , cycle )
+  if not cyclic . is_empty ( ) : return cyclic
  var link : Array = library . row ( 13 , set_id ) . values [ pieces - 1 ]
  if int ( link [ 0 ] ) != 21 or int ( link [ 1 ] ) < 0 : return effects
  for effect in library . row ( 21 , int ( link [ 1 ] ) ) . links :
@@ -153,6 +156,7 @@ static func suit_effects ( library : LegacyLibrary , set_id : int , pieces : int
  return effects
 static func active_suit_effects ( library : LegacyLibrary , equipped_items : Array ) -> Array [ int ] :
  var piece_counts : Dictionary = { }
+ var set_cycles : Dictionary = { }
  var seen : Dictionary = { }
  for item in equipped_items :
   if not item . has ( "id" ) : continue
@@ -166,12 +170,14 @@ static func active_suit_effects ( library : LegacyLibrary , equipped_items : Arr
   if seen [ set_id ] . has ( piece_key ) : continue
   seen [ set_id ] [ piece_key ] = true
   piece_counts [ set_id ] = int ( piece_counts . get ( set_id , 0 ) ) + 1
+  set_cycles [ set_id ] = maxi ( int ( set_cycles . get ( set_id , 0 ) ) , EquipmentLevelRules . row_cycle ( library , int ( item . id ) ) )
  var result : Array [ int ] = [ ]
  var sets = piece_counts . keys ( )
  sets . sort ( )
  for set_id in sets :
+  var cycle = int ( set_cycles . get ( set_id , 0 ) )
   for pieces in range ( 2 , mini ( 4 , piece_counts [ set_id ] ) + 1 ) :
-   result . append_array ( suit_effects ( library , set_id , pieces ) )
+   result . append_array ( suit_effects ( library , set_id , pieces , cycle ) )
  return result
 static func equipped_effects ( library : LegacyLibrary , equipped_items : Array ) -> Dictionary :
  var ids : Array = [ ]

@@ -16,6 +16,7 @@ static func base_value ( row : Array , level : int ) -> float :
 static func value ( library : LegacyLibrary , profile : Dictionary ) -> int :
  var power = base_value ( library . row ( 3 , int ( profile . hero ) ) . values , int ( profile . level ) )
  var set_counts : Dictionary = { }
+ var set_cycles : Dictionary = { }
  var slots : Array = profile . equipped . keys ( )
  slots . sort_custom ( func ( a , b ) : return int ( a ) < int ( b ) )
  for slot in slots :
@@ -26,6 +27,7 @@ static func value ( library : LegacyLibrary , profile : Dictionary ) -> int :
    if int ( link [ 0 ] ) == 13 and int ( link [ 1 ] ) >= 0 :
     var id = int ( link [ 1 ] )
     set_counts [ id ] = int ( set_counts . get ( id , 0 ) ) + 1
+    set_cycles [ id ] = maxi ( int ( set_cycles . get ( id , 0 ) ) , EquipmentLevelRules . row_cycle ( library , int ( item . id ) ) )
    break
  var fragment = int ( profile . get ( "active_soul" , -1 ) )
  var level = SoulService . level ( profile , fragment )
@@ -37,7 +39,8 @@ static func value ( library : LegacyLibrary , profile : Dictionary ) -> int :
    for property in properties : stats [ EquipmentRules . STAT_KEYS [ int ( property ) - 13 ] ] = properties [ property ]
    power = f32 ( power + f32 ( EquipmentRules . fight_power ( stats ) ) )
  for set_id in set_counts :
+  var cycle = int ( set_cycles . get ( set_id , 0 ) )
   for tier in range ( 1 , mini ( 4 , int ( set_counts [ set_id ] ) ) ) :
-   for effect in EquipmentRules . suit_effects ( library , int ( set_id ) , tier + 1 ) :
+   for effect in EquipmentRules . suit_effects ( library , int ( set_id ) , tier + 1 , cycle ) :
     power = f32 ( power + f32 ( f32 ( int ( library . row ( 5 , effect ) . values [ 14 ] ) ) * 10.0 ) )
  return int ( power )

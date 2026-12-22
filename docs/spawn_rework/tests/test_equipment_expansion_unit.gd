@@ -18,16 +18,16 @@ func _init() -> void:
 	var sets: Array = tables[13].rows
 
 	print("== table row baselines ==")
-	check("static/pink/red row ids keep append-only baseline", items.size() == 2218, "size=%d" % items.size())
+	check("static/pink/red row ids keep append-only baseline", items.size() == 2634, "size=%d" % items.size())
 	check("first pink item id1523 keeps old row", int(items[1523].values[2]) == 6 and str(items[1523].values[0]).begins_with("粉·"))
 	check("last old pink item id1706 keeps old row", int(items[1706].values[2]) == 6 and str(items[1706].values[0]).begins_with("粉·"))
 	check("first red set copy id1707", int(items[1707].values[2]) == 7 and str(items[1707].values[0]).begins_with("红·"))
 	check("last old pink set red copy id1890", int(items[1890].values[2]) == 7 and str(items[1890].values[0]).begins_with("红·"))
 	check("first red non-set copy starts at1891", int(items[1891].values[2]) == 7 and int(items[1891].values[11]) == 0, str(items[1891].values[0]))
-	check("248 sets after 104 new suit covers (144 old + 104 new)", sets.size() == 248, "sets=%d" % sets.size())
+	check("352 sets (144 old + 52 gold/red + 52 green/red companions)", sets.size() == 352, "sets=%d" % sets.size())
 	var quality_counts := { 0 : 0 , 1 : 0 , 2 : 0 , 3 : 0 , 4 : 0 , 5 : 0 , 6 : 0 , 7 : 0 }
 	for row in items: quality_counts[int(row.values[2])] += 1
-	check("green set items = pink = red = 208", int(quality_counts[5]) == 208 and int(quality_counts[6]) == 208 and int(quality_counts[7]) == 471, str(quality_counts))
+	check("green set items = pink = 416; red = 471", int(quality_counts[5]) == 416 and int(quality_counts[6]) == 416 and int(quality_counts[7]) == 471, str(quality_counts))
 	check("gold non-set items 263 all have red copies", int(quality_counts[4]) == 263)
 
 	print("== red weapons and non-set gear ==")
@@ -88,7 +88,7 @@ func _init() -> void:
 			var cid = int(controls[0])
 			var ok_tier = (q == 4 and cid >= 332 and cid <= 340) or (q == 5 and cid >= 332 and cid <= 340) or (q == 6 and cid >= 350 and cid <= 358) or (q == 7 and cid >= 368 and cid <= 376)
 			if not ok_tier: control_tier_bad += 1
-	check("set families = 52 gold / 48 green / 48 pink / 100 red", int(set_quality_counts[4]) == 52 and int(set_quality_counts[5]) == 48 and int(set_quality_counts[6]) == 48 and int(set_quality_counts[7]) == 100, str(set_quality_counts))
+	check("set families = 52 gold / 100 green / 100 pink / 100 red", int(set_quality_counts[4]) == 52 and int(set_quality_counts[5]) == 100 and int(set_quality_counts[6]) == 100 and int(set_quality_counts[7]) == 100, str(set_quality_counts))
 	check("every green/pink/red set 2pc group has exactly one control special skill", missing_control == 0, str(missing_control))
 	check("control tiers gold/green1 / pink3 / red5", control_tier_bad == 0, str(control_tier_bad))
 	var expected_60 = { 0 : [ 6 , 7 , 8 , 132 ] , 1 : [ 15 , 16 , 17 , 133 ] , 2 : [ 28 , 29 , 30 , 134 ] , 3 : [ 39 , 40 , 41 , 135 ] }
@@ -101,14 +101,14 @@ func _init() -> void:
 			var first = items[int(row.values[4][1])]
 			if int(first.values[2]) == 5 and int(first.values[8]) == role:
 				green_count += 1
-		if green_count != 12: roster_ok = false
+		if green_count != 25: roster_ok = false
 		for index in 4:
 			var set_id = int(expected_60[role][index])
 			var row = sets[set_id]
 			var first = items[int(row.values[4][1])]
 			if int(first.values[2]) != 5 or int(first.values[8]) != role: roster_ok = false
 			if index == 3 and str(row.values[0]) != new_names[role]: roster_ok = false
-	check("each role has 12 green sets; 60-level has 4 sets with new 4th names", roster_ok)
+	check("each role has 25 green sets; 60-level has 4 sets with new 4th names", roster_ok)
 	var stat_copy_ok := true
 	for profile in EquipmentExpansionRules.NEW_SET_SPECS:
 		var source_id = int(profile.source_set)

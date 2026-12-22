@@ -1,0 +1,25 @@
+thread_b 品阶套装档位核对 — 测试结果记录
+==========================================
+说明：本轮为只读取证阶段，未修改任何生产代码。下列为基线（修复前）headless 回归结果。
+命令模板：
+  cd <branch> && XDG_DATA_HOME=$PWD/.xdg timeout 150 /home/user/XYDS_work/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://docs/spawn_rework/tests/<test>.gd --quit
+
+[normal 基线]
+test_non_set_suit_rules_unit.gd            passed=1876 failed=0
+test_equipment_level_progression_unit.gd  passed=38   failed=0
+test_equipment_expansion_unit.gd          passed=75   failed=0
+test_acceptance_red_equipment.gd          passed=44   failed=0
+test_boss_rush_drop_acceptance.gd         passed=43   failed=0
+test_equipment_drop_level_acceptance.gd   passed=122  failed=0
+
+[easy 基线]
+test_non_set_suit_rules_unit.gd            passed=1876 failed=0
+test_equipment_level_progression_unit.gd  passed=38   failed=0
+test_equipment_expansion_unit.gd          passed=75   failed=0
+test_acceptance_red_equipment.gd          passed=44   failed=0
+test_boss_rush_drop_acceptance.gd         passed=43   failed=0
+test_equipment_drop_level_acceptance.gd   passed=122  failed=0
+
+[新增口径独立测试]
+test_suit_tier_correspondence_acceptance.gd — 待口径决策后编写（见 evidence_report.md §6/§9）。
+当前数据按新口径：q7 超限 8 格（band2×4=5 套/角色，band5×4=6 套/角色）；q5/q6/q7 不一致 24 格。

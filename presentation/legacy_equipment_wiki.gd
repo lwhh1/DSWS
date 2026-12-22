@@ -122,7 +122,7 @@ func configure ( library : LegacyLibrary , item : Dictionary , profile : Diction
  if int ( values [ 11 ] ) == 0 :
   _add_weapon_special ( library , item , strings )
  else :
-  _add_suit ( library , values [ 30 ] , profile , strings )
+  _add_suit ( library , values [ 30 ] , profile , strings , EquipmentLevelRules . row_cycle ( library , int ( item . id ) ) )
  footer . mouse_filter = Control . MOUSE_FILTER_IGNORE
  add_child ( footer )
  separators . append ( _image ( footer , "xian.png" ) )
@@ -150,7 +150,7 @@ static func _suit_quality ( library : LegacyLibrary , set_id : int ) -> int :
  var item_id = int ( values [ 4 ] [ 1 ] )
  if item_id < 0 or item_id >= library . tables [ 2 ] . rows . size ( ) : return 5
  return int ( library . row ( 2 , item_id ) . values [ 2 ] )
-func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary , strings : Dictionary ) -> void :
+func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary , strings : Dictionary , cycle : int = 0 ) -> void :
  if int ( link [ 0 ] ) != 13 or int ( link [ 1 ] ) < 0 : return
  var set_id = int ( link [ 1 ] )
  var suit_quality = _suit_quality ( library , set_id )
@@ -161,6 +161,7 @@ func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary ,
  for member in values . slice ( 4 ) : remaining . append ( int ( member [ 1 ] ) )
  var worn : Array [ int ] = [ ]
  var count = 0
+ var active_cycle = cycle
  var equipped : Dictionary = profile . get ( "equipped" , { } )
  for slot in 5 :
   if slot == 0 : continue
@@ -168,7 +169,9 @@ func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary ,
   for entry in profile . get ( "equipment" , [ ] ) :
    if int ( entry . uid ) != uid : continue
    var entry_link : Array = library . row ( 2 , int ( entry . id ) ) . values [ 30 ]
-   if entry_link == link : count += 1
+   if entry_link == link :
+    count += 1
+    active_cycle = maxi ( active_cycle , EquipmentLevelRules . row_cycle ( library , int ( entry . id ) ) )
    if remaining . has ( int ( entry . id ) ) :
     worn . append ( int ( entry . id ) )
     remaining . erase ( int ( entry . id ) )
@@ -180,7 +183,7 @@ func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary ,
   suit_labels . append ( _text ( attributes , "suit_piece_%d" % index , str ( library . row ( 2 , member ) . values [ 0 ] ) , 20 , color , 20 ) )
   index += 1
  for pieces in range ( 2 , 5 ) :
-  var effects = EquipmentRules . suit_effects ( library , set_id , pieces )
+  var effects = EquipmentRules . suit_effects ( library , set_id , pieces , active_cycle )
   if effects . is_empty ( ) : continue
   var active = count >= pieces
   suit_labels . append ( _text ( attributes , "suit_tier_%d" % pieces , strings [ "GT_CRITRATEUP%d" % pieces ] , 20 ,

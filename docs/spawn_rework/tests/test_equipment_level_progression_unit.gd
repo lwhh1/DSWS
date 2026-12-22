@@ -29,19 +29,31 @@ func _init() -> void:
 	var effects_before: int = lib.tables[5].rows.size()
 
 	# ---- 幂等：重复 ensure 不重复追加 ----
+	var effects_snapshot: Array = []
+	for effect_row in lib.tables[5].rows:
+		effects_snapshot.append(effect_row.duplicate(true))
 	EquipmentLevelRules.ensure_for_level(lib, 200)
 	var size_after_first := items.size()
+	var effects_after_first: int = lib.tables[5].rows.size()
 	EquipmentLevelRules.ensure_for_level(lib, 70)
 	EquipmentLevelRules.ensure_for_level(lib, 130)
 	EquipmentLevelRules.ensure_for_level(lib, 200)
 	check("idempotent: repeated ensure does not append rows", items.size() == size_after_first,
 		"size=%d baseline=%d" % [items.size(), baseline])
-	check("table13/21/5 rows untouched by level generation",
+	check("idempotent: repeated ensure does not append table5 effect rows", lib.tables[5].rows.size() == effects_after_first,
+		"effects=%d after_first=%d" % [lib.tables[5].rows.size(), effects_after_first])
+	check("table13/21 rows untouched by level generation; table5 baseline rows unchanged + cycle copies appended",
 		lib.tables[13].rows.size() == sets_before and lib.tables[21].rows.size() == groups_before \
-		and lib.tables[5].rows.size() == effects_before,
+		and lib.tables[5].rows.size() >= effects_before,
 		"sets=%d/%d groups=%d/%d effects=%d/%d" % [
 			lib.tables[13].rows.size(), sets_before, lib.tables[21].rows.size(), groups_before,
 			lib.tables[5].rows.size(), effects_before])
+	var effect_baseline_unchanged := true
+	for index in range(effects_before):
+		if lib.tables[5].rows[index].values != effects_snapshot[index].values:
+			effect_baseline_unchanged = false
+			break
+	check("baseline table5 rows unchanged after ensure", effect_baseline_unchanged)
 
 	# ---- 确定性：不同调用顺序得到相同的动态行 id 与内容 ----
 	var lib_a := LegacyLibrary.new()

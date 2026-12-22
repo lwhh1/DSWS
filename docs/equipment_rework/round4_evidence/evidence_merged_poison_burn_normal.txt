@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TABLE5_ROWS=864
+ROW id=22 type=21 name=毒属性buff1级 desc=攻击时有概率使敌人陷入中毒状态,持续10秒，每秒损失1%最大生命值
+   v3(chance)=3.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=20.0
+ROW id=25 type=24 name=火属性buff1级 desc=攻击时有概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=3.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=20.0
+ROW id=64 type=21 name=毒属性buff2级 desc=攻击时有一定几率使敌人陷入中毒状态,持续10秒，每秒损失1%最大生命值
+   v3(chance)=3.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=30.0
+ROW id=67 type=24 name=火属性buff2级 desc=攻击时有一定几率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=3.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=30.0
+ROW id=106 type=21 name=毒属性buff3级 desc=攻击时有较高概率使敌人陷入中毒状态，持续10秒，每秒损失1%最大生命值
+   v3(chance)=4.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=40.0
+ROW id=109 type=24 name=火属性buff3级 desc=攻击时有较高概率使敌人陷入灼烧状态，状态持续15秒，每秒损失1%最大生命值
+   v3(chance)=4.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=40.0
+ROW id=148 type=21 name=毒属性buff4级 desc=攻击时有很高概率使敌人陷入中毒状态，持续10秒，每秒损失1%最大生命值
+   v3(chance)=5.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=50.0
+ROW id=151 type=24 name=火属性buff4级 desc=攻击时有很高概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=5.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=50.0
+ROW id=190 type=21 name=毒属性buff5级 desc=攻击时有极大概率使敌人陷入中毒状态,持续10秒，每秒损失1%最大生命值
+   v3(chance)=7.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=60.0
+ROW id=193 type=24 name=火属性buff5级 desc=攻击时有极大概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=7.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=60.0
+ROW id=332 type=21 name=敌人毒属性buff1级 desc=攻击时有一定概率使敌人陷入中毒状态,持续10秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=20.0
+ROW id=335 type=24 name=敌人火属性buff1级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=20.0
+ROW id=341 type=21 name=敌人毒属性buff2级 desc=攻击时有一定概率使敌人陷入中毒状态，持续10秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=30.0
+ROW id=344 type=24 name=敌人火属性buff2级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=30.0
+ROW id=350 type=21 name=敌人毒属性buff3级 desc=攻击时有一定概率使敌人陷入中毒状态,持续10秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=40.0
+ROW id=353 type=24 name=敌人火属性buff3级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=40.0
+ROW id=359 type=21 name=敌人毒属性buff4级 desc=攻击时有一定概率使敌人陷入中毒状态，持续10秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=50.0
+ROW id=362 type=24 name=敌人火属性buff4级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=50.0
+ROW id=368 type=21 name=敌人毒属性buff5级 desc=攻击时有一定概率使敌人陷入中毒状态,持续10秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=400.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=60.0
+ROW id=371 type=24 name=敌人火属性buff5级 desc=攻击时有一定概率使敌人陷入灼烧状态，持续15秒，每秒损失1%最大生命值
+   v3(chance)=10.0 v5=0.0 v6(duration_ticks)=600.0 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0.0 v14(share)=60.0
+ROW id=834 type=21 name=毒龙吐雾 desc=攻击时有7%概率使敌人中毒，持续10秒，每秒损失1%最大生命值。
+   v3(chance)=7 v5=0 v6(duration_ticks)=400 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0 v14(share)=20.0
+ROW id=835 type=21 name=蝎毒攻心 desc=攻击时有5%概率使敌人中毒，持续10秒，每秒损失1%最大生命值。
+   v3(chance)=5 v5=0 v6(duration_ticks)=400 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0 v14(share)=20.0
+ROW id=840 type=24 name=三昧真火 desc=攻击时有7%概率使敌人灼烧，持续15秒，每秒损失1%最大生命值。
+   v3(chance)=7 v5=0 v6(duration_ticks)=600 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0 v14(share)=20.0
+ROW id=841 type=24 name=燎原烈焰 desc=攻击时有5%概率使敌人灼烧，持续15秒，每秒损失1%最大生命值。
+   v3(chance)=5 v5=0 v6(duration_ticks)=600 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0 v14(share)=20.0
+ROW id=861 type=21 name=缠毒索命 desc=攻击时有4%概率使敌人中毒，持续10秒，每秒损失1%最大生命值。
+   v3(chance)=4 v5=0 v6(duration_ticks)=400 v7(old_fixed_damage)=0 v8(interval_ticks)=40 v9(stack)=0 v14(share)=20.0
