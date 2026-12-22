@@ -244,7 +244,8 @@ func _init() -> void:
 	print("== F. 掉落池 ==")
 	var stage := { "attributes": { "level": 60 }, "mode": 1 }
 	var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
-	var band60 := BossRushRules.set_band_of_level(60)
+	# level60 → 探针70（band0 cycle1），套装档位按探针推导。
+	var band_tgt := int(LootPoolRules.monster_drop_target(60).band)
 	var pool_red := 0
 	var pool_gp_set := 0
 	var pool_q3 := 0
@@ -259,12 +260,12 @@ func _init() -> void:
 			pool_red += 1
 		elif pq in [5, 6] and int(prow.values[30][0]) == 13 and int(prow.values[30][1]) >= 0:
 			pool_gp_set += 1
-			if BossRushRules.row_set_band(lib, prow) != band60:
+			if BossRushRules.row_set_band(lib, prow) != band_tgt:
 				pool_band_bad += 1
 	check("pool keeps red items (count>0)", pool_red > 0, str(pool_red))
 	check("pool keeps green/pink set items (count>0)", pool_gp_set > 0, str(pool_gp_set))
 	check("pool has no orange q3 link", pool_q3 == 0, str(pool_q3))
-	check("pool set pieces all band5", pool_band_bad == 0, str(pool_band_bad))
+	check("pool set pieces all matching band", pool_band_bad == 0, str(pool_band_bad))
 
 	# ---------- G. 效果描述数字替换 ----------
 	print("== G. 效果描述替换 ==")
@@ -276,6 +277,8 @@ func _init() -> void:
 	for eff in tables[5].rows:
 		if int(eff.id) < 510: continue
 		if bool(eff.get("weapon_special", false)): continue
+		# 高周期动态生成的效果副本（level_rule_source）沿用源行命名，不参与基线前缀判定。
+		if eff.has("level_rule_source"): continue
 		eff_count += 1
 		var name = str(eff.values[0])
 		if name.begins_with("粉·") or name.begins_with("红·"):

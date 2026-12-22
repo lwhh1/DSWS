@@ -55,7 +55,7 @@ func _init() -> void:
 	check("table13 total 352 sets", sets.size() == 352, "sets=%d" % sets.size())
 	check("quality split q4=52 q5=100 q6=100 q7=100",
 		quality_sets == { 4: 52, 5: 100, 6: 100, 7: 100 }, str(quality_sets))
-	check("table2 total 2634 items", items.size() == 2634, "items=%d" % items.size())
+	check("table2 total 2744 items", items.size() == 2744, "items=%d" % items.size())
 
 	# ---------- 2. 矩阵：每角色每档 q5=q6=q7=[4,4,4,4,4,5] ----------
 	var TARGET := [4, 4, 4, 4, 4, 5]
@@ -256,7 +256,8 @@ func _init() -> void:
 						pool_bad += 1
 						pool_detail += "set-band lv=%d; " % lv
 				else:
-					var lv0 := int(template.values[5])
+					# 非套装窗口按候选行自身等级（高周期动态副本 values[5] 已映射到本周期等级）比对。
+					var lv0 := int(row.values[5])
 					if not (lv0 > tier - 10 and lv0 <= tier):
 						pool_bad += 1
 						pool_detail += "nonset-window lv=%d lv0=%d; " % [lv, lv0]

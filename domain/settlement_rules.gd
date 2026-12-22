@@ -56,6 +56,7 @@ static func price ( library : LegacyLibrary , record : Dictionary ) -> int :
  return int ( library . row ( 19 , int ( record . stage ) ) . values [ 12 ] )
 static func pool ( library : LegacyLibrary , record : Dictionary , slot : int ) -> Dictionary :
  if record . get ( "kind" ) == BossRushRules . KIND :
+  ## 结算奖励池：BossRush 的 Boss 等级 = 角色/出战等级 stage.attributes.level，掉落按该等级下一档（L+10探针）。
   return BossRushRules . loot_pool ( library , record . origin_stage , 431 if slot == SPECIAL else -1 , slot )
  if record . get ( "kind" ) == MoneyStageRules . KIND :
   var money_reference : Array = library . row ( 45 , int ( record . stage ) ) . values [ 8 if slot == SPECIAL else 7 ]

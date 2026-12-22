@@ -19,26 +19,70 @@ static func collect_room_art ( content : LegacyLibrary , paths : Dictionary , ro
   warm_frames : bool = false ) -> void :
  var pools : Dictionary = { }
  var items : Dictionary = { }
- var forced = int ( state . get ( "system_vars" , { } ) . get ( "80" , -1 ) )
- if forced >= 0 and not BossRushRules . active ( state ) : pools [ forced ] = true
+ var forced = int ( state . get ( "system_vars" , { } ) . get ( "80" , - 1 ) )
+ if forced >= 0 and not BossRushRules . active ( state ) : pools [ forced ] = [ ]
  var types : Array = content . read_json ( "scenes/config.json" ) . object_types
- for actor in room . actors :
-  var v : Array = actor . values
-  if int ( types [ int ( v [ 0 ] ) ] [ 4 ] ) != 4 or int ( v [ 14 ] ) < 0 : continue
-  var enemy : Array = content . row ( 4 , int ( v [ 14 ] ) ) . values
-  if int ( enemy [ 19 ] [ 0 ] ) == 17 and int ( enemy [ 19 ] [ 1 ] ) >= 0 : pools [ int ( enemy [ 19 ] [ 1 ] ) ] = true
-  if int ( enemy [ 30 ] [ 0 ] ) == 1 and int ( enemy [ 30 ] [ 1 ] ) >= 0 : items [ Vector2i ( 1 , int ( enemy [ 30 ] [ 1 ] ) ) ] = true
+ var room_max_level = 0
+ if BossRushRules . active ( state ) :
+  ## 斗神连战：Boss 等级 = 角色/出战等级 stage.attributes.level；预览按该等级下一档（L+10探针）与击杀/结算一致。
+  var stage : Dictionary = state . get ( "active_stage" , { } )
+  var boss_stage_level = int ( stage . get ( "attributes" , { } ) . get ( "level" , 0 ) )
+  var preview_rounds = stage . get ( "rounds" , [ ] )
+  var preview_bosses : Array = [ ]
+  if preview_rounds is Array and not preview_rounds . is_empty ( ) :
+   var preview_index = clampi ( int ( stage . get ( "round" , 0 ) ) , 0 , preview_rounds . size ( ) - 1 )
+   if preview_rounds [ preview_index ] is Array : preview_bosses = preview_rounds [ preview_index ]
+  for boss_index in preview_bosses :
+   var source_boss : Array = BossRushRules . BOSSES [ int ( boss_index ) ] if int ( boss_index ) >= 0 and int ( boss_index ) < BossRushRules . BOSSES . size ( ) else [ ]
+   if source_boss . is_empty ( ) : continue
+   var scene_room : Dictionary = content . read_json ( "scenes/%d.json" % int ( source_boss [ 0 ] ) )
+   var enemy_id = - 1
+   for room_actor in scene_room . get ( "actors" , [ ] ) :
+    if int ( room_actor . id ) == int ( source_boss [ 1 ] ) :
+     enemy_id = int ( room_actor . values [ 14 ] )
+     break
+   if enemy_id < 0 : continue
+   var boss_enemy : Dictionary = content . row ( 4 , enemy_id )
+   if boss_enemy . is_empty ( ) : continue
+   var ev : Array = boss_enemy . values
+   if int ( ev [ 19 ] [ 0 ] ) == 17 and int ( ev [ 19 ] [ 1 ] ) >= 0 :
+    var bid = int ( ev [ 19 ] [ 1 ] )
+    if not pools . has ( bid ) : pools [ bid ] = [ ]
+    pools [ bid ] . append ( boss_stage_level )
+   if int ( ev [ 30 ] [ 0 ] ) == 1 and int ( ev [ 30 ] [ 1 ] ) >= 0 : items [ Vector2i ( 1 , int ( ev [ 30 ] [ 1 ] ) ) ] = true
+ else :
+  for actor in room . get ( "actors" , [ ] ) :
+   var v : Array = actor . values
+   if int ( types [ int ( v [ 0 ] ) ] [ 4 ] ) != 4 or int ( v [ 14 ] ) < 0 : continue
+   var enemy : Array = content . row ( 4 , int ( v [ 14 ] ) ) . values
+   var monster_level = int ( enemy [ 2 ] )
+   room_max_level = maxi ( room_max_level , monster_level )
+   if int ( enemy [ 19 ] [ 0 ] ) == 17 and int ( enemy [ 19 ] [ 1 ] ) >= 0 :
+    var pid = int ( enemy [ 19 ] [ 1 ] )
+    if not pools . has ( pid ) : pools [ pid ] = [ ]
+    pools [ pid ] . append ( monster_level )
+   if int ( enemy [ 30 ] [ 0 ] ) == 1 and int ( enemy [ 30 ] [ 1 ] ) >= 0 : items [ Vector2i ( 1 , int ( enemy [ 30 ] [ 1 ] ) ) ] = true
  for pool in pools :
-  if int ( pool ) >= content . tables [ 17 ] . rows . size ( ) : continue
-  var row = BossRushRules . loot_pool ( content , state . active_stage , int ( pool ) ) if BossRushRules . active ( state ) else LootPoolRules . filter_pool_for_level ( content , content . row ( 17 , int ( pool ) ) , _preview_level ( state ) )
-  for link in row . links :
-   if int ( link [ 0 ] ) in [ 1 , 2 , 14 ] and int ( link [ 1 ] ) >= 0 : items [ Vector2i ( int ( link [ 0 ] ) , int ( link [ 1 ] ) ) ] = true
+  if int ( pool ) < 0 or int ( pool ) >= content . tables [ 17 ] . rows . size ( ) : continue
+  var levels : Array = pools [ pool ]
+  if levels . is_empty ( ) :
+   var fallback = room_max_level if room_max_level > 0 else _preview_level ( state )
+   if fallback > 0 : levels = [ fallback ]
+  var seen_levels : Dictionary = { }
+  for raw_level in levels :
+   var monster_level = int ( raw_level )
+   if monster_level <= 0 or seen_levels . has ( monster_level ) : continue
+   seen_levels [ monster_level ] = true
+   var row : Dictionary
+   if BossRushRules . active ( state ) :
+    row = BossRushRules . loot_pool ( content , state . active_stage , int ( pool ) )
+   else :
+    row = LootPoolRules . filter_pool_for_monster_drop ( content , content . row ( 17 , int ( pool ) ) , monster_level )
+   for link in row . links :
+    if int ( link [ 0 ] ) in [ 1 , 2 , 14 ] and int ( link [ 1 ] ) >= 0 : items [ Vector2i ( int ( link [ 0 ] ) , int ( link [ 1 ] ) ) ] = true
  if BossRushRules . active ( state ) :
   for boss in state . active_stage . rounds [ int ( state . active_stage . round ) ] :
    for fragment in BossRushRules . FRAGMENTS [ int ( boss ) ] : items [ Vector2i ( 14 , int ( fragment ) ) ] = true
- for item : Vector2i in items :
-  var icon : Array = content . row ( item . x , item . y ) . values [ { 1 : 4 , 2 : 7 , 14 : 2 } [ item . x ] ]
-  _collect_icon ( content , paths , icon , warm_frames )
  var common : Array = content . row ( 0 , 0 ) . values
  for column in [ 2 , 4 , 5 , 6 , 7 ] :
   var icon : Array = common [ column ]

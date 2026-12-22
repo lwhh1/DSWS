@@ -44,11 +44,12 @@ static func draw_count ( row : Dictionary , random : RandomNumberGenerator ) -> 
  var minimum = maxi ( 1 , int ( row . values [ 1 ] ) )
  var width = maxi ( 1 , int ( row . values [ 0 ] ) ) - minimum + 1
  return maxi ( 0 , roll ( random , width , minimum ) ) if width != 0 else 0
+## level：被击杀怪物自身等级（0=不过滤）；装备按“下一 10 级阶段”过滤（L+10 探针），不看玩家等级。
 static func select_good ( library : LegacyLibrary , row : Dictionary , role : int , later : bool ,
   random : RandomNumberGenerator , forced : bool = false , level : int = 0 ) -> Dictionary :
  var source = row
  if level > 0 :
-  source = LootPoolRules . filter_pool_for_level ( library , row , level )
+  source = LootPoolRules . filter_pool_for_monster_drop ( library , row , level )
  var non_equip : Array = [ ]
  var non_equip_total = 0
  var equip_by_role : Dictionary = { }
