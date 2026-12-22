@@ -78,6 +78,7 @@ func _section_baseline_invariance ( ) -> void :
 		snap_links [ int ( row . id ) ] = ( row . values [ 30 ] as Array ) . duplicate ( true )
 	NonSetSuitRules . extend_tables ( raw )
 	SuitRedistributionRules . extend_tables ( raw )
+	WeaponQualityRules . extend_tables ( raw )
 
 	check ( "pipeline final set count matches load_tables" , raw [ 13 ] . rows . size ( ) == sets . size ( ) , str ( sets . size ( ) ) )
 	check ( "pipeline final item count matches load_tables" , raw [ 2 ] . rows . size ( ) == items . size ( ) , str ( items . size ( ) ) )

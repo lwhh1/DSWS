@@ -68,7 +68,6 @@ func _harness(lib: LegacyLibrary, state: Dictionary) -> Node2D:
 	main.active_stage = state.active_stage.duplicate(true)
 	main.current_scene = 4
 	main.current_map = 0
-	main.pending_xp = 0
 	main.legacy_hud = StubHud.new()
 	main.notice_label = Label.new()
 	return main
@@ -126,7 +125,7 @@ func _run_room_cleared(lib: LegacyLibrary, level: int, xp: int, pending_xp: int,
 	var injured := _injure(hero, 10)
 	if dead:
 		hero.dead = true
-	main.pending_xp = pending_xp
+	main._on_experience_earned(pending_xp)
 	main._on_room_cleared()
 	return {"main": main, "hero": hero, "injured": injured}
 
@@ -177,7 +176,7 @@ func _init() -> void:
 	var injured_gear := _injure(hero_gear, 10)
 	var base_gear := _build_state(lib, 2, 0)
 	var expected_base := _expected_max(lib, base_gear)
-	main_gear.pending_xp = Progression.threshold(lib, hero_id, 2) + 1
+	main_gear._on_experience_earned(Progression.threshold(lib, hero_id, 2) + 1)
 	main_gear._on_room_cleared()
 	var saves_gear: SaveStore = main_gear.saves
 	var expected_gear := _expected_max(lib, saves_gear.state)

@@ -83,11 +83,14 @@ static func create ( library : LegacyLibrary , id : int , uid : int , random : R
  var row = library . row ( 2 , id )
  var base = roll_base ( row . values , random )
  var socket_count = fixed_sockets if fixed_sockets > 0 else roll_value ( 0 , int ( row . values [ 35 ] ) , random )
- return { "uid" : uid , "id" : id , "level" : 0 , "refine" : 0 , "stats" : base . duplicate ( ) , "base_stats" : base ,
+ var item := { "uid" : uid , "id" : id , "level" : 0 , "refine" : 0 , "stats" : base . duplicate ( ) , "base_stats" : base ,
   "socket_count" : socket_count , "gems" : [ -1 , -1 , -1 , -1 ] , "rare_attributes" : roll_rare ( library , row , random , fixed_rare ) ,
-  "strengthen_qualities" : [ ] , "generation_version" : 1 }
+  "strengthen_qualities" : [ ] , "generation_version" : 1 , "equip_row_layout" : 3 }
+ item [ "weapon_special_effects" ] = WeaponSpecialEffectRules . roll_for_item ( library , id , uid )
+ item [ "weapon_special_version" ] = WeaponSpecialEffectRules . EFFECT_VERSION
+ return item
 static func complete_instance ( library : LegacyLibrary , item : Dictionary ) -> bool :
- if item . has_all ( [ "stats" , "base_stats" , "socket_count" , "rare_attributes" , "strengthen_qualities" , "generation_version" ] ) and item . get ( "gems" , [ ] ) . size ( ) >= 4 :
+ if item . has_all ( [ "stats" , "base_stats" , "socket_count" , "rare_attributes" , "strengthen_qualities" , "generation_version" ] ) and item . get ( "gems" , [ ] ) . size ( ) >= 4 and item . has ( "weapon_special_effects" ) :
   return false
  var changed = false
  var random = RandomNumberGenerator . new ( )
@@ -105,6 +108,9 @@ static func complete_instance ( library : LegacyLibrary , item : Dictionary ) ->
   gems = gems . duplicate ( )
   while gems . size ( ) < 4 : gems . append ( -1 )
   item . gems = gems
+  changed = true
+ if not item . has ( "weapon_special_effects" ) :
+  WeaponSpecialEffectRules . ensure_instance ( library , item )
   changed = true
  return changed
 static func strengthen_config ( library : LegacyLibrary , item : Dictionary ) -> Array :
@@ -183,9 +189,7 @@ static func equipped_effects ( library : LegacyLibrary , equipped_items : Array 
  var ids : Array = [ ]
  for item in equipped_items :
   ids . append_array ( item . get ( "rare_attributes" , [ ] ) )
-  var weapon_effect = WeaponSpecialEffectRules . effect_id_for_item ( library , int ( item . get ( "id" , -1 ) ) )
-  if weapon_effect >= 0 :
-   ids . append ( weapon_effect )
+  ids . append_array ( item . get ( "weapon_special_effects" , [ ] ) )
  ids . append_array ( active_suit_effects ( library , equipped_items ) )
  return merge_effects ( library , ids )
 static func merge_effects ( library : LegacyLibrary , ids : Array ) -> Dictionary :

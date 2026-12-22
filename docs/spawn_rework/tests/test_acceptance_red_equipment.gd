@@ -27,11 +27,12 @@ func _init() -> void:
 
 	# ---------- A. 结构与计数 ----------
 	print("== A. 结构与计数 ==")
-	check("table2 row count 2634", items.size() == 2634, str(items.size()))
+	# v2 基线 2634 件；v3 武器品质扩展为每把 q4 金武追加 1 条 q5 绿武 + 1 条 q6 粉武（+110），新基线 2744。
+	check("table2 row count 2744 (v2 baseline 2634 + 110 weapon quality rows)", items.size() == 2744, str(items.size()))
 	var qc := {0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0}
 	for row in items:
 		qc[int(row.values[2])] += 1
-	check("quality distribution", qc == {0:260,1:280,2:260,3:268,4:263,5:416,6:416,7:471}, str(qc))
+	check("quality distribution", qc == {0:260,1:280,2:260,3:268,4:263,5:471,6:471,7:471}, str(qc))
 
 	var red_set := 0
 	var red_nonset := 0

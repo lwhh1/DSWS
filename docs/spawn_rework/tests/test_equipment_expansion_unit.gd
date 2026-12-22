@@ -18,7 +18,8 @@ func _init() -> void:
 	var sets: Array = tables[13].rows
 
 	print("== table row baselines ==")
-	check("static/pink/red row ids keep append-only baseline", items.size() == 2634, "size=%d" % items.size())
+	# v2 基线 2634；v3 追加 110 条 q5/q6 武器行后基线 2744（追加在表尾，旧行 id/内容不变）。
+	check("static/pink/red row ids keep append-only baseline", items.size() == 2744, "size=%d" % items.size())
 	check("first pink item id1523 keeps old row", int(items[1523].values[2]) == 6 and str(items[1523].values[0]).begins_with("粉·"))
 	check("last old pink item id1706 keeps old row", int(items[1706].values[2]) == 6 and str(items[1706].values[0]).begins_with("粉·"))
 	check("first red set copy id1707", int(items[1707].values[2]) == 7 and str(items[1707].values[0]).begins_with("红·"))
@@ -27,7 +28,8 @@ func _init() -> void:
 	check("352 sets (144 old + 52 gold/red + 52 green/red companions)", sets.size() == 352, "sets=%d" % sets.size())
 	var quality_counts := { 0 : 0 , 1 : 0 , 2 : 0 , 3 : 0 , 4 : 0 , 5 : 0 , 6 : 0 , 7 : 0 }
 	for row in items: quality_counts[int(row.values[2])] += 1
-	check("green set items = pink = 416; red = 471", int(quality_counts[5]) == 416 and int(quality_counts[6]) == 416 and int(quality_counts[7]) == 471, str(quality_counts))
+	# v3 新增 55 条 q5 绿武 + 55 条 q6 粉武：q5=471、q6=471；红装 q7 仍为 471。
+	check("green/pink/red counts after v3 weapon quality expansion", int(quality_counts[5]) == 471 and int(quality_counts[6]) == 471 and int(quality_counts[7]) == 471, str(quality_counts))
 	check("gold non-set items 263 all have red copies", int(quality_counts[4]) == 263)
 
 	print("== red weapons and non-set gear ==")

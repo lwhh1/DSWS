@@ -33,7 +33,6 @@ static func entry_plan ( library : LegacyLibrary , state : Dictionary , town : i
  next [ currency ] = int ( state [ currency ] ) - price
  next . active_stage = { "kind" : KIND , "id" : int ( row . id ) , "name" : NAMES [ mode ] , "entry_scene" : int ( map . values [ 0 ] ) ,
   "return_scene" : town , "map_row" : int ( map . id ) }
- next . pending_xp = 0
  next . erase ( "settlement" )
  next . erase ( "revive_count" )
  return { "ok" : true , "state" : next }

@@ -328,6 +328,7 @@ func load_tables ( ) -> void :
  EquipmentExpansionRules . extend_tables ( tables )
  NonSetSuitRules . extend_tables ( tables )
  SuitRedistributionRules . extend_tables ( tables )
+ WeaponQualityRules . extend_tables ( tables )
  WeaponSpecialEffectRules . extend_tables ( tables )
  CombatControlRules . normalize_periodic_effects ( tables [ 5 ] . rows )
  EnemyDropRules . extend_tables ( tables )

@@ -192,14 +192,17 @@ func _add_suit ( library : LegacyLibrary , link : Array , profile : Dictionary ,
    suit_labels . append ( _text ( attributes , "suit_effect_%d_%d" % [ pieces , effect ] , str ( library . row ( 5 , effect ) . values [ 1 ] ) , 20 ,
     suit_color if active else Color ( "555555" ) , 20 ) )
 func _add_weapon_special ( library : LegacyLibrary , item : Dictionary , _strings : Dictionary ) -> void :
- var entry = WeaponSpecialEffectRules . effect_entry ( library , int ( item . get ( "id" , -1 ) ) )
- if entry . is_empty ( ) : return
+ var effect_ids : Array = item . get ( "weapon_special_effects" , [ ] )
+ if effect_ids . is_empty ( ) : return
  var row_values : Array = library . row ( 2 , int ( item . id ) ) . values
- var fx_color = RedEquipmentRules . COLOR if int ( row_values [ 2 ] ) == 7 else Color ( "f4a701" )
+ var quality := int ( row_values [ 2 ] )
+ var fx_color = RedEquipmentRules . COLOR if quality == 7 else ( PinkEquipmentRules . COLOR if quality == 6 else Color ( "0ed600" ) )
  _text ( attributes , "weapon_special_caption" , "武器特殊效果：" , 24 , BROWN , 10 )
- var name_label = _text ( attributes , "weapon_special_name" , str ( entry . name ) , 24 , fx_color , 20 )
- special_labels . append ( name_label )
- special_labels . append ( _text ( attributes , "weapon_special_desc" , str ( entry . description ) , 20 , Color . WHITE , 20 ) )
+ for index in effect_ids . size ( ) :
+  var effect_id := int ( effect_ids [ index ] )
+  var effect_row : Array = library . row ( 5 , effect_id ) . values
+  special_labels . append ( _text ( attributes , "weapon_special_name_%d" % index , str ( effect_row [ 0 ] ) , 24 , fx_color , 20 ) )
+  special_labels . append ( _text ( attributes , "weapon_special_desc_%d" % index , str ( effect_row [ 1 ] ) , 20 , Color . WHITE , 20 ) )
 func _ready ( ) -> void :
  _layout . call_deferred ( )
 func _layout ( ) -> void :

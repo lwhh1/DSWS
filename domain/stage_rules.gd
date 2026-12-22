@@ -47,7 +47,6 @@ static func entry_plan ( library : LegacyLibrary , state : Dictionary , stage : 
  QuestRules . prepare_stage_selection ( library , next )
  next . system_vars [ "1" ] = int ( stage . selection )
  next . active_stage = stage . duplicate ( true )
- next . pending_xp = 0
  next . erase ( "settlement" )
  next . erase ( "revive_count" )
  return { "ok" : true , "state" : next , "message" : str ( stage . name ) }
@@ -116,6 +115,10 @@ static func enemy_machine ( library : LegacyLibrary , definition : Array , row :
  return library . ai_machine ( ai_id )
 static func boss_actor ( actor : Array , enemy : Array ) -> bool :
  return int ( actor [ 22 ] ) == 2 or int ( enemy [ 3 ] [ 0 ] ) >= 0
+static func is_boss_xp_target ( fighter , enemy : Array ) -> bool :
+ var name := str ( enemy [ 0 ] ) if enemy . size ( ) > 0 else ""
+ var flagged_boss : bool = bool ( fighter . boss_actor ) or int ( fighter . loot_type ) == 2
+ return flagged_boss and name . find ( "精英" ) < 0
 static func regular_enemy ( machine : Dictionary , loot_type : int ) -> bool :
  return loot_type in [ 0 , 1 ] and str ( machine . get ( "name" , "" ) ) . begins_with ( "e" )
 static func spawn_slots ( library : LegacyLibrary , stage : Dictionary , room : Dictionary , scene : int ) -> Dictionary :

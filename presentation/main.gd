@@ -71,7 +71,8 @@ var menu_open : bool = false :
 var health_label : Label
 var current_scene : int = 1
 var active_stage : Dictionary = { }
-var pending_xp : int = 0
+var _hud_ready : bool = false
+var _migrate_leveled : bool = false
 var hud_tick : int = 0
 var script_service : ScriptService
 var purchase_popup : LegacyPopup
@@ -172,8 +173,8 @@ func _ready ( ) -> void :
  if dense_restore : await restore_tree . process_frame
  world . load_room ( content , current_scene , saves . state , Vector2 ( saves . state . position [ 0 ] , saves . state . position [ 1 ] ) , startup_art )
  active_stage = saves . state . get ( "active_stage" , { } )
- pending_xp = int ( saves . state . get ( "pending_xp" , 0 ) )
  hero = world . hero
+ _migrate_legacy_pending_xp ( )
  world . set_camera_view ( GameDisplay . view_rect ( get_viewport ( ) ) . size , Vector2 . ONE * _screen_zoom ( ) )
  var restore_started = Time . get_ticks_usec ( )
  if dense_restore :
@@ -188,7 +189,7 @@ func _ready ( ) -> void :
  _update_victory_view ( )
  _startup_stage ( "room_ms" )
  current_map = world . map_id
- world . experience_earned . connect ( func ( amount : int ) : pending_xp += amount )
+ world . experience_earned . connect ( _on_experience_earned )
  world . claim_ground_drops = _claim_ground_drops
  world . death_drop_pool = script_service . death_drop_pool
  world . hero_defeated . connect ( func ( ) : _on_defeat . call_deferred ( ) )
@@ -229,6 +230,8 @@ func _ready ( ) -> void :
   legacy_hud . combat_enabled = false
   await legacy_hud . rebuild ( false , saves . state , restore_tree )
  _update_balance ( )
+ _hud_ready = true
+ _flush_migration_refresh ( )
  _update_primary_view ( )
  _restore_prologue ( )
  _startup_stage ( "hud_ms" )
@@ -1061,13 +1064,13 @@ func _apply_profile ( store : SaveStore , keep_page : bool ) -> void :
  current_scene = int ( saves . state . get ( "scene_id" , 1 ) )
  current_map = int ( saves . state . map_id )
  active_stage = saves . state . get ( "active_stage" , { } )
- pending_xp = int ( saves . state . get ( "pending_xp" , 0 ) )
  script_service . bind_scene ( current_scene )
  world . load_room ( content , current_scene , saves . state , Vector2 ( saves . state . position [ 0 ] , saves . state . position [ 1 ] ) )
  world . set_camera_view ( GameDisplay . view_rect ( get_viewport ( ) ) . size , Vector2 . ONE * _screen_zoom ( ) )
  world . restore ( saves . state . get ( "combat" , { } ) )
  world . batched_control_art = OS . has_feature ( "android" )
  hero = world . hero
+ _migrate_legacy_pending_xp ( )
  navigation_target = Vector2 ( -1 , -1 )
  _place_room_camera ( )
  _update_victory_view ( )
@@ -1079,6 +1082,8 @@ func _apply_profile ( store : SaveStore , keep_page : bool ) -> void :
  controls . fixed_joystick = bool ( saves . state . settings . get ( "fixed_joystick" , true ) )
  controls . apply_layout ( saves . state . settings . get ( "control_layout" , { } ) )
  _update_balance ( )
+ _hud_ready = true
+ _flush_migration_refresh ( )
  _update_primary_view ( )
  _restore_prologue ( )
  _play_scene_music ( )
@@ -1096,7 +1101,6 @@ func _position_checkpoint ( next_state : Dictionary , excluded_drops : Array = [
  next_state . scene_id = current_scene
  next_state . position = [ hero . position . x , hero . position . y ]
  next_state . active_stage = active_stage
- next_state . pending_xp = pending_xp
  next_state . combat = world . snapshot ( excluded_drops , hero_hp )
  return next_state
 func _patch_combat_hero_hp ( combat : Dictionary , hp : int ) -> void :
@@ -1184,6 +1188,31 @@ func _refresh_hero_stats ( keep_current_hp : bool = false , full_heal : bool = f
  hero . refresh_gear_recovery ( previous_recovery )
  if not world . soul_active ( ) : hero . apply_equipment ( saves . state )
  world . profile = saves . state
+## 击杀经验即时入账：信号触发即把该次经验并入角色状态、结算跨级/技能点，并立刻刷新 HUD 经验条/等级/战力与血量。
+func _on_experience_earned ( amount : int ) -> void :
+ if amount <= 0 or saves . state . is_empty ( ) : return
+ var result = XpFlowRules . apply_earned ( content , saves . state , amount )
+ world . profile = saves . state
+ var leveled : bool = int ( result . levels ) > 0
+ var full_heal = leveled and not hero . dead
+ _refresh_hero_stats ( false , full_heal )
+ _update_balance ( )
+ if leveled : _play_combat_sound ( LegacyFeedback . LEVEL_UP )
+## 旧存档遗留 pending_xp 一次性幂等迁移：并入后清除键并落盘；重复加载/二次调用不会重复加经验。
+func _migrate_legacy_pending_xp ( ) -> void :
+ if saves is TrialSaveStore : return
+ if not saves . state . has ( "pending_xp" ) : return
+ var result = XpFlowRules . migrate_pending_xp ( content , saves . state )
+ _migrate_leveled = int ( result . levels ) > 0
+ if _hud_ready and is_instance_valid ( hero ) :
+  _flush_migration_refresh ( )
+ saves . commit ( saves . state . duplicate ( true ) )
+## HUD 就绪后补做迁移升级带来的 hero.stats / 血量 / HUD 刷新；未就绪则等就绪回调再刷。
+func _flush_migration_refresh ( ) -> void :
+ if not _hud_ready or not is_instance_valid ( hero ) : return
+ _refresh_hero_stats ( false , _migrate_leveled and not hero . dead )
+ _update_balance ( )
+ _migrate_leveled = false
 func _show_world_map ( ) -> void :
  if current_scene == 2 :
   _close_panel ( )
@@ -1217,7 +1246,6 @@ func _choose_world_region ( region : Dictionary ) -> void :
   1 :
    var next = saves . state . duplicate ( true )
    next . active_stage = { }
-   next . pending_xp = 0
    var entry : Dictionary = region . entry
    if _open_room ( int ( entry . scene ) , Vector2 ( entry . tile [ 0 ] * 32 , entry . tile [ 1 ] * 32 ) , next ) :
     hero . scale . x = 1 if int ( entry . facing ) == 1 else -1
@@ -1635,7 +1663,6 @@ func _open_room ( id : int , entry : Vector2 = Vector2 ( -1 , -1 ) , prepared : 
  var next = ( saves . state if prepared . is_empty ( ) else prepared ) . duplicate ( true )
  if prepared . is_empty ( ) :
   next . active_stage = active_stage
-  next . pending_xp = pending_xp
  if id != previous_scene or not prepared . is_empty ( ) :
   if not next . get ( "settlement" , { } ) . get ( "departed" , false ) or next . settlement . closed :
    next . erase ( "settlement" )
@@ -1679,7 +1706,6 @@ func _open_room ( id : int , entry : Vector2 = Vector2 ( -1 , -1 ) , prepared : 
  hero = world . hero
  current_map = world . map_id
  active_stage = next . active_stage
- pending_xp = int ( next . pending_xp )
  navigation_target = Vector2 ( -1 , -1 )
  _place_room_camera ( )
  _update_victory_view ( )
@@ -1717,7 +1743,6 @@ func _return_to_town ( from_defeat : bool = false , from_portal : bool = false )
  var next = saves . state . duplicate ( true )
  if from_portal : _prepare_exit_settlement ( next )
  next . active_stage = { }
- next . pending_xp = 0
  next . erase ( "revive_count" )
  if _open_room ( destination , Vector2 ( -1 , -1 ) , next ) : _maybe_show_settlement ( )
 func _on_room_cleared ( ) -> void :
@@ -1725,23 +1750,15 @@ func _on_room_cleared ( ) -> void :
   return
  var next = saves . state . duplicate ( true )
  _checkpoint_daily ( next )
- Progression . add_xp ( next , pending_xp )
- var levels = Progression . settle ( content , next )
  next . scene_id = current_scene
  next . map_id = current_map
  next . position = [ hero . position . x , hero . position . y ]
  next . active_stage = active_stage
- next . pending_xp = 0
- var full_heal = levels > 0 and not hero . dead
- var snapshot_hp = -1
- if full_heal :
-  snapshot_hp = int ( CombatRules . hero_stats ( content , next ) . max_hp )
- next . combat = world . snapshot ( [ ] , snapshot_hp )
+ # 经验已在击杀瞬间即时入账并结算升级；此处仅持久化清房检查点，不再重复加经验。
+ next . combat = world . snapshot ( )
  if saves . commit ( next ) :
-  pending_xp = 0
   _update_balance ( )
-  _refresh_hero_stats ( false , full_heal )
-  if levels > 0 : _play_combat_sound ( LegacyFeedback . LEVEL_UP )
+  _refresh_hero_stats ( )
   if world . victory_ticks < 0 : _notice ( "敌人已清除，前往传送阵" )
  else :
   _notice ( saves . last_error )
@@ -1854,7 +1871,6 @@ func _commit_script_result ( result : Dictionary ) -> bool :
  if fill_soul and world . soul . phase in [ CombatSoul . Phase . CHARGING , CombatSoul . Phase . IGNITING , CombatSoul . Phase . READY , CombatSoul . Phase . RETURNING ] :
   next . combat . soul . charge = world . soul . capacity
  next . position = [ hero . position . x , hero . position . y ]
- next . pending_xp = pending_xp
  if not saves . commit ( next ) :
   _notice ( saves . last_error )
   return false
@@ -1886,9 +1902,7 @@ func _commit_script_result ( result : Dictionary ) -> bool :
 func _prepare_exit_settlement ( next : Dictionary ) -> void :
  _checkpoint_daily ( next )
  if not next . get ( "settlement" , { } ) . is_empty ( ) or not world . exits_available ( ) or world . victory_ticks != 0 or not SettlementRules . available ( content , active_stage ) : return
- Progression . add_xp ( next , pending_xp )
- Progression . settle ( content , next )
- next . pending_xp = 0
+ # 经验已在击杀瞬间即时入账；离开/传送结算不再补加经验。
  next . settlement = SettlementRules . begin ( int ( active_stage . id ) , current_scene , int ( hero . stats . hp ) , int ( hero . stats . max_hp ) ,
   world . max_combo , world . hits_received , world . random . state , str ( active_stage . get ( "kind" , "" ) ) )
  next . settlement . departed = true
@@ -2095,7 +2109,6 @@ func _resume_story ( ) -> void :
    if active_stage . get ( "kind" ) != GodFightRules . KIND and not CombatRules . has_id ( prepared . completed_stages , int ( active_stage . id ) ) :
     prepared . completed_stages . append ( int ( active_stage . id ) )
    prepared . active_stage = { }
-   prepared . pending_xp = 0
    if world . cleared and not saves is TrialSaveStore :
     if active_stage . get ( "kind" ) == "tower" :
      var tower : Dictionary = content . read_json ( "logic/stages.json" ) . tower
@@ -2565,7 +2578,6 @@ func _travel_quest ( id : int ) -> void :
   return
  if current_scene != destination :
   active_stage = { }
-  pending_xp = 0
   _open_room ( destination )
  else :
   _close_panel ( )
