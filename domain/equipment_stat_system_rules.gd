@@ -1,17 +1,18 @@
 extends RefCounted
-## 统一 1–60 级装备属性/战力系统（2026-12-23，equipment_stat_system_version=6）。
+## 统一 1–60 级装备属性/战力系统（2026-12-23 v6 修订，equipment_stat_system_version=7）。
+## v6 口径：品质基准改为 q2 紫=1.00（每档 ×1.15），anchor 仍用原 q4/Lv5 基准数值作为 S=1、Q(q2)=1 的基础值。
 ##
 ## 公式（所有 Lv1–60 静态装备行的 values[12..29]，按 role×slot 的 q4/Lv5 anchor 统一重算）：
 ##   S(L) = 1.08 ^ ((L - 5) / 5)
-##   Q(q) = 1.15 ^ (q - 4)   （q0..q7）
+##   Q(q) = 1.15 ^ (q - 2)   （q0..q7；q2 紫=1.00，q4 金=1.3225）
 ##   lower = round(anchor.lower * S(L) * Q(q))（>0 保底 1）
 ##   fixed anchor pair (anchor.lower == anchor.upper): upper = lower
 ##   variable anchor pair: upper = floor(lower * 1.05)
 ## 原行该列对为 0 的仍保持 0；其余字段（id/名称/品质/等级/职业/槽位/词条/套装链接/售价/描述）不改。
 ## 统一迁移：旧档所有 Lv1–60 静态装、q5/q6/q7 武器、>60 动态装按新表行确定性重掷 base_stats，
-## 保留强化差值/精炼/宝石/稀有词条/武器特效/uid/等级；标记 equipment_stat_system_version=6，幂等。
+## 保留强化差值/精炼/宝石/稀有词条/武器特效/uid/等级；标记 equipment_stat_system_version=7，幂等；兼容 version=6(v5)→7 一次性迁移。
 
-const STAT_VERSION := 6
+const STAT_VERSION := 7
 const VERSION_KEY := "equipment_stat_system_version"
 const ANCHOR_META := "equip_stat_system_anchors"
 const BASE_LEVEL := 5
@@ -24,7 +25,7 @@ static func level_scale ( level : int ) -> float :
 	return pow ( LEVEL_GROWTH , float ( level - BASE_LEVEL ) / 5.0 )
 
 static func quality_factor ( quality : int ) -> float :
-	return pow ( QUALITY_STEP , float ( quality - 4 ) )
+	return pow ( QUALITY_STEP , float ( quality - 2 ) )
 
 static func level_stats_for ( anchor_lower : int , anchor_upper : int , level : int , quality : int ) -> Vector2i :
 	if anchor_lower <= 0 and anchor_upper <= 0 :

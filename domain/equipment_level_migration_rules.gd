@@ -132,7 +132,7 @@ static func migrate_item(library: LegacyLibrary, item: Dictionary) -> bool:
 	remap_legacy_row_id(library, item)
 
 	# v5/v6 统一装备属性系统迁移：Lv1-60 静态装 / q5-q7 武器 / >60 动态装按新表重算 base_stats/stats
-	# （独立幂等标记 equipment_stat_system_version=6，与旧 level_stat_version 兼容）。
+	# （独立幂等标记 equipment_stat_system_version=7，与旧 level_stat_version 兼容）。
 	var system_changed := EquipmentStatSystemRules.migrate_instance(library, item)
 
 	if int(item.get(VERSION_KEY, 0)) >= STAT_VERSION: return system_changed
