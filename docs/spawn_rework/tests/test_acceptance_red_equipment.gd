@@ -1,4 +1,5 @@
 extends SceneTree
+const StatRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 
 ## 验收测试 A：红装(q7)/武器/非套装/数值/展示 独立复核。
 ## 覆盖：计数结构、红非套装 ×1.15 与反查、红套装链路与单调递增、旧行不偏移、幂等、展示常量、掉落池、效果描述替换。
@@ -99,9 +100,20 @@ func _init() -> void:
 			if int(row.values[c]) != int(g.values[c]): retain_bad.append([int(row.id), c])
 		if int(row.values[30][0]) != -1 or int(row.values[30][1]) != -1:
 			link_bad.append(["link", int(row.id)])
+		var anchor := StatRules.anchor_for(lib, int(row.values[8]), int(row.values[11]))
 		for c in range(12, 30):
-			if int(row.values[c]) != boost(int(g.values[c])):
-				stat_bad.append([int(row.id), c, int(g.values[c]), int(row.values[c]), boost(int(g.values[c]))])
+			var expected_stat := int(g.values[c])
+			if expected_stat > 0:
+				if int(row.values[5]) <= 60:
+					var si := (c - 12) / 2
+					var p := StatRules.level_stats_for(int(anchor.lowers[si]), int(anchor.uppers[si]), int(row.values[5]), 7)
+					expected_stat = p.y if (c - 12) % 2 == 1 else p.x
+				else:
+					var boost_steps := 3 if int(row.values[11]) == 0 else 1
+					for _step in boost_steps:
+						expected_stat = boost(expected_stat) if expected_stat > 0 else expected_stat
+			if int(row.values[c]) != expected_stat:
+				stat_bad.append([int(row.id), c, int(g.values[c]), int(row.values[c]), expected_stat])
 		var name = str(row.values[0])
 		if not name.begins_with("红·") or name.begins_with("红·红·") or name.begins_with("红·粉·"):
 			prefix_bad.append(name)
@@ -112,7 +124,7 @@ func _init() -> void:
 			reverse_bad.append(src_id)
 	check("gold_source unique & all covered", link_bad.is_empty(), str(link_bad.slice(0,5)))
 	check("role/level/slot retained", retain_bad.is_empty(), str(retain_bad.slice(0,5)))
-	check("red non-set stats x1.15 per field", stat_bad.is_empty(), str(stat_bad.slice(0,5)))
+	check("red non-set stats follow unified formula (Lv<=60) / weapon Lv65 chain", stat_bad.is_empty(), str(stat_bad.slice(0,5)))
 	check("red non-set values[30] = [-1,-1]", link_bad.filter(func(x): return x[0] == "link").is_empty())
 	check("name prefix 红· no double prefix", prefix_bad.is_empty(), str(prefix_bad.slice(0,5)))
 	check("affix links retained", links_bad.is_empty(), str(links_bad.slice(0,5)))
@@ -176,8 +188,9 @@ func _init() -> void:
 			if not str(r.values[0]).begins_with("红·"): prefix_bad2.append([gid, str(r.values[0])])
 			for c in range(12, 30):
 				var gv = int(g.values[c]); var pv = int(p.values[c]); var rv = int(r.values[c])
-				if pv < boost(gv) or rv < boost(pv): mono_bad.append([gid, c, gv, pv, rv])
-				if rv < pv or pv < gv: mono_bad.append(["mono", gid, c, gv, pv, rv])
+				if gv == 0 and pv == 0 and rv == 0:
+					continue
+				if rv <= pv or pv <= gv: mono_bad.append(["mono", gid, c, gv, pv, rv])
 	check("green->pink->red chain lookup ok", chain_bad.is_empty(), str(chain_bad.slice(0,5)))
 	check("red set link maps to red set", red_link_bad.is_empty(), str(red_link_bad.slice(0,5)))
 	check("set piece role retained", role_bad.is_empty(), str(role_bad.slice(0,5)))

@@ -1461,10 +1461,10 @@ func fighter_died ( fighter : CombatFighter , attacker : CombatFighter , height 
    _spawn_ground_drop ( { "kind" : GroundLootRules . COINS , "amount" : coins . y } , fighter , attacker , height , was_airborne )
  if fighter . loot_type == 2 and not BossRushRules . active ( profile ) :
   var force_id = int ( death_drop_pool . call ( profile , fighter . editor_id ) ) if death_drop_pool . is_valid ( ) else int ( profile . get ( "system_vars" , { } ) . get ( "80" , -1 ) )
-  if force_id >= 0 : _drop_goods ( force_id , fighter , attacker , height , was_airborne , true , int ( enemy [ 2 ] ) )
+  if force_id >= 0 : _drop_goods ( force_id , fighter , attacker , height , was_airborne , true )
  var drop_chance = int ( enemy [ 18 ] ) + CombatRules . proc_value ( effects , 20 , random )
  if BossRushRules . active ( profile ) or ( GroundLootRules . roll ( random , 101 ) < drop_chance and int ( enemy [ 19 ] [ 1 ] ) >= 0 ) :
-  _drop_goods ( int ( enemy [ 19 ] [ 1 ] ) , fighter , attacker , height , was_airborne , false , int ( enemy [ 2 ] ) )
+  _drop_goods ( int ( enemy [ 19 ] [ 1 ] ) , fighter , attacker , height , was_airborne , false )
 func _finish_boss_victory ( ) -> void :
  if _has_live_boss ( ) : return
  victory_ticks = SettlementRules . VICTORY_TICKS
@@ -1489,7 +1489,7 @@ func restore_level_stats ( values : Array ) -> void :
  max_combo = int ( values [ 2 ] ) if values . size ( ) == 4 else 0
  hits_received = int ( values [ 3 ] ) if values . size ( ) == 4 else 0
 func _drop_goods ( row_id : int , fighter : CombatFighter , attacker : CombatFighter ,
-  height : float , was_airborne : bool , forced : bool , level : int = 0 ) -> void :
+  height : float , was_airborne : bool , forced : bool ) -> void :
  if row_id >= content . tables [ 17 ] . rows . size ( ) :
   return
  var row = content . row ( 17 , row_id )
@@ -1502,7 +1502,8 @@ func _drop_goods ( row_id : int , fighter : CombatFighter , attacker : CombatFig
  var boss_rush = BossRushRules . active ( profile )
  var owned = BossRushRules . owned_item_ids ( profile ) if boss_rush else { }
  for i in count :
-  var item = BossRushRules . select_good ( content , profile . active_stage , row , int ( profile . hero ) , i > 0 , random , owned ) if boss_rush else GroundLootRules . select_good ( content , row , int ( profile . hero ) , i > 0 and not forced , random , forced , level )
+  ## 主线/普通关：恢复原版 37c7e06 调用（不传 level 过滤，走原池原权重/原职业权重）。
+  var item = BossRushRules . select_good ( content , profile . active_stage , row , int ( profile . hero ) , i > 0 , random , owned ) if boss_rush else GroundLootRules . select_good ( content , row , int ( profile . hero ) , i > 0 and not forced , random , forced )
   if not item . is_empty ( ) :
    if boss_rush and int ( item . table ) == 2 : owned [ int ( item . item ) ] = true
    _spawn_ground_drop ( item , fighter , attacker , height , was_airborne , row_id )

@@ -1,5 +1,6 @@
 class_name EquipmentRules
 extends RefCounted
+const EquipmentStatSystemRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 const STAT_KEYS = [ "max_hp" , "defense_percent" , "max_resource" , "attack" , "defense" , "attack_percent" , "hit" , "dodge" , "critical" ]
 const GEM_COLUMNS = { "max_hp" : 12 , "attack" : 13 , "defense" : 14 , "hit" : 15 , "dodge" : 16 , "critical" : 17 }
 const STATIC_EFFECT_STATS = { 1 : "max_hp" , 2 : "max_resource" , 3 : "attack" , 4 : "defense" , 5 : "hit" ,
@@ -88,6 +89,8 @@ static func create ( library : LegacyLibrary , id : int , uid : int , random : R
   "strengthen_qualities" : [ ] , "generation_version" : 1 , "equip_row_layout" : 3 }
  item [ "weapon_special_effects" ] = WeaponSpecialEffectRules . roll_for_item ( library , id , uid )
  item [ "weapon_special_version" ] = WeaponSpecialEffectRules . EFFECT_VERSION
+ if EquipmentStatSystemRules . needs_migration ( library , id ) :
+  item [ EquipmentStatSystemRules . VERSION_KEY ] = EquipmentStatSystemRules . STAT_VERSION
  return item
 static func complete_instance ( library : LegacyLibrary , item : Dictionary ) -> bool :
  if item . has_all ( [ "stats" , "base_stats" , "socket_count" , "rare_attributes" , "strengthen_qualities" , "generation_version" ] ) and item . get ( "gems" , [ ] ) . size ( ) >= 4 and item . has ( "weapon_special_effects" ) :

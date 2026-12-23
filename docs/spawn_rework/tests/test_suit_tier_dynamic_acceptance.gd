@@ -1,4 +1,5 @@
 extends SceneTree
+const StatRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 ## 套装档位动态重分配 + 绿/粉配套补齐 验收测试。
 ## 口径：不合并/不删除/不裁撤任何红补套；保留全部 52 金 + 52 红；补 52 绿 + 52 粉。
 ## 每角色每品阶：band0..5 = [4,4,4,4,4,5]，q5=q6=q7 同档一致；旧套 0..143 成员/ID/表2旧行不变。
@@ -199,12 +200,21 @@ func _init() -> void:
 		for gi in range(green_set.values.slice(4).size()):
 			var g_row: Dictionary = items[int(green_set.values.slice(4)[gi][1])]
 			var p_row: Dictionary = items[int(pink_set.values.slice(4)[gi][1])]
+			var anchor := StatRules.anchor_for(lib, int(g_row.values[8]), int(g_row.values[11]))
 			for col in range(12, 30):
 				var gv := int(g_row.values[col])
 				var pv := int(p_row.values[col])
-				if gv == 0:
-					if pv != 0: companion_bad += 1
-				elif pv != EquipmentExpansionRules.boost(gv):
+				var si := (col - 12) / 2
+				var exp_g := 0
+				var exp_p := 0
+				if gv > 0:
+					var pg := StatRules.level_stats_for(int(anchor.lowers[si]), int(anchor.uppers[si]), int(g_row.values[5]), 5)
+					var pp := StatRules.level_stats_for(int(anchor.lowers[si]), int(anchor.uppers[si]), int(g_row.values[5]), 6)
+					var odd := (col - 12) % 2 == 1
+					exp_g = pg.y if odd else pg.x
+					exp_p = pp.y if odd else pp.x
+					if gv > pv or pv <= gv: companion_bad += 1
+				if gv != exp_g or pv != exp_p:
 					companion_bad += 1
 		# 名称无双前缀；粉名以“粉·”起、绿名以“绿·”起
 		if not str(green_set.values[0]).begins_with("绿·") or str(green_set.values[0]).begins_with("绿·绿·"):

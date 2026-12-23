@@ -256,8 +256,7 @@ func _init() -> void:
 						pool_bad += 1
 						pool_detail += "set-band lv=%d; " % lv
 				else:
-					# 非套装窗口按候选行自身等级（高周期动态副本 values[5] 已映射到本周期等级）比对。
-					var lv0 := int(row.values[5])
+					var lv0 := int(template.values[5])
 					if not (lv0 > tier - 10 and lv0 <= tier):
 						pool_bad += 1
 						pool_detail += "nonset-window lv=%d lv0=%d; " % [lv, lv0]

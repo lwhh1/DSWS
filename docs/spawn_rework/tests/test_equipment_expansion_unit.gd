@@ -1,4 +1,5 @@
 extends SceneTree
+const StatRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 
 var failed := 0
 var passed := 0
@@ -60,11 +61,22 @@ func _init() -> void:
 			weapon_ok = false
 		for col in range(12, 30):
 			var base = int(gold.values[col])
-			var expected = RedEquipmentRules.boost(base) if base > 0 else base
+			var expected = base
+			if base > 0:
+				if int(gold.values[5]) <= 60:
+					var anchor := StatRules.anchor_for(lib, int(gold.values[8]), 0)
+					var si := (col - 12) / 2
+					var pair := StatRules.level_stats_for(int(anchor.lowers[si]), int(anchor.uppers[si]), int(gold.values[5]), 7)
+					expected = pair.x if (col - 12) % 2 == 0 else pair.y
+				else:
+					for _step in 3:
+						expected = RedEquipmentRules.boost(expected) if expected > 0 else expected
 			if int(red.values[col]) != expected:
 				weapon_ok = false
 				break
-	check("every gold weapon has red copy with role/level/stat x1.15 and no set link", weapon_ok)
+		if int(red.get("pink_source", -1)) < 0 or int(red.get("green_source", -1)) < 0:
+			weapon_ok = false
+	check("every gold weapon has red copy with role/level/stat unified formula (q4<q5<q6<q7) and no set link", weapon_ok)
 	check("red weapons cover all 4 roles", weapon_roles[0] > 0 and weapon_roles[1] > 0 and weapon_roles[2] > 0 and weapon_roles[3] > 0, str(weapon_roles))
 	var red_nonset_armor := 0
 	for row in items:
@@ -141,12 +153,21 @@ func _init() -> void:
 		var green = items[int(sample_green)]
 		var pink = items[pink_id]
 		var red = items[red_id]
+		var anchor := StatRules.anchor_for(lib, int(green.values[8]), int(green.values[11]))
 		for col in range(12, 30):
-			var gv = int(green.values[col])
-			if int(pink.values[col]) != (EquipmentExpansionRules.boost(gv) if gv > 0 else gv): red_stats_ok = false
-			var pv = int(pink.values[col])
-			if int(red.values[col]) != (RedEquipmentRules.boost(pv) if pv > 0 else pv): red_stats_ok = false
-	check("green -> pink -> red item stats increase by x1.15 each step", red_stats_ok)
+			var gv = int(green.values[1])
+			var si := (col - 12) / 2
+			var odd := (col - 12) % 2 == 1
+			for pair_item in [[green, 5], [pink, 6], [red, 7]]:
+				var row_i: Dictionary = pair_item[0]
+				var q_i: int = pair_item[1]
+				var expected := 0
+				if int(green.values[col]) > 0:
+					var p := StatRules.level_stats_for(int(anchor.lowers[si]), int(anchor.uppers[si]), int(green.values[5]), q_i)
+					expected = p.y if odd else p.x
+				if int(row_i.values[col]) != expected:
+					red_stats_ok = false
+	check("green/pink/red set item stats follow unified formula q5<q6<q7", red_stats_ok)
 	var new_family_ok := true
 	for role in 4:
 		var new_set_id = int(expected_60[role][3])
@@ -284,35 +305,15 @@ func _init() -> void:
 	var owned_sample = BossRushRules.owned_item_ids(synthetic_profile)
 	check("owned_item_ids includes bag and storage equipment", owned_sample.has(650) and owned_sample.has(651))
 
-	print("== enemy drops and exp ==")
-	var bad_pool := 0
-	var bad_chance := 0
-	var bad_coin := 0
-	var bad_weight := 0
+	print("== enemy drops and exp (v5: 只保留经验字段归一) ==")
 	var exp_field_bad := 0
 	for row in tables[4].rows:
 		var v: Array = row.values
-		if int(v[18]) <= 0: bad_chance += 1
-		if int(v[20]) <= 0 or int(v[21]) <= 0: bad_coin += 1
 		if int(v[22]) != int(v[2]) * 20: exp_field_bad += 1
-		var pool_id = int(v[19][1]) if int(v[19][0]) == 17 else - 1
-		if pool_id < 0 or pool_id >= tables[17].rows.size() or tables[17].rows[pool_id].links.is_empty():
-			bad_pool += 1
-			continue
-		var has_good := false
-		for link in tables[17].rows[pool_id].links:
-			var table_id = int(link[0])
-			var item_id = int(link[1])
-			if not table_id in [ 1 , 2 , 14 ]: continue
-			if item_id < 0 or item_id >= tables[table_id].rows.size(): continue
-			var weight = int(tables[table_id].rows[item_id].values[8 if table_id == 14 else 3])
-			if weight > 0: has_good = true
-		if not has_good: bad_weight += 1
-	check("all 408 enemies have item drop chance > 0", bad_chance == 0, str(bad_chance))
-	check("all enemies have coin chance/base > 0", bad_coin == 0, str(bad_coin))
-	check("all enemies have valid non-empty drop pool", bad_pool == 0, str(bad_pool))
-	check("all enemy pools contain at least one positive-weight drop", bad_weight == 0, str(bad_weight))
 	check("all enemy exp fields normalized to 20*level", exp_field_bad == 0, str(exp_field_bad))
+	# v5：不再要求/允许 EnemyDropRules 修池、补 8% 掉率；这些保持原版表数据。
+	var ed_src := FileAccess.get_file_as_string("res://domain/enemy_drop_rules.gd")
+	check("v5 EnemyDropRules only keeps exp logic", not ed_src.contains("EMPTY_POOL_TEMPLATE") and not ed_src.contains("DEFAULT_ITEM_DROP_CHANCE") and not ed_src.contains("SPECIAL_NO_POOL_FALLBACK "))
 	var t20: Array = []
 	t20.resize(23)
 	t20[2] = 20
@@ -323,12 +324,6 @@ func _init() -> void:
 	check("exp level1 = 20", EnemyDropRules.experience_base(1) == 20)
 	check("exp level100 = 2000", EnemyDropRules.experience_base(100) == 2000)
 	check("exp level0 = 0", EnemyDropRules.experience_base(0) == 0)
-	var greed_rows = [ 344 , 345 , 346 , 347 , 348 , 349 , 350 , 351 , 352 , 353 ]
-	var greed_ok := true
-	for id in greed_rows:
-		var v: Array = tables[4].rows[id].values
-		if int(v[18]) != 8 or int(v[19][0]) != 17 or tables[17].rows[int(v[19][1])].links.is_empty(): greed_ok = false
-	check("贪财鬼 10 rows got 8% item chance and level-mapped pool", greed_ok)
 
 	print("== idempotence ==")
 	var size_before = items.size()
