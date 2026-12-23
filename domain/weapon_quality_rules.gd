@@ -10,7 +10,7 @@ extends RefCounted
 ##   q7 红 = boost(q6 粉)（相对金 ×1.5209）。
 ## 溯源元信息：q5 行记 weapon_source_gold=q4_id；q6 行记 green_source=q5_id、weapon_source_gold=q4_id；
 ## q7 红武行补 green_source=q5_id、pink_source=q6_id（保留 gold_source=q4_id），供高周期外推沿链计算。
-## 旧存档统一迁移见 EquipmentStatSystemRules（equipment_stat_system_version=6）。
+## 旧存档统一迁移见 EquipmentStatSystemRules（equipment_stat_system_version=7）。
 
 const WEAPON_SLOT := 0
 const GOLD_QUALITY := 4
