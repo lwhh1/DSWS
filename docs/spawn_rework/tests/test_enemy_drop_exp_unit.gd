@@ -36,79 +36,48 @@ func _init() -> void:
 
 	check("enemy table has 408 rows", enemies.size() == 408, "size=%d" % enemies.size())
 
-	# ---------- A. 全表不变量 ----------
-	var bad_chance: Array = []
-	var bad_coin: Array = []
-	var bad_pool: Array = []
-	var bad_weight: Array = []
+	# ---------- A. 全表经验字段归一化（只保留经验改动） ----------
 	var bad_exp: Array = []
 	for row in enemies:
 		var v: Array = row.values
 		var eid: int = int(row.id)
-		if int(v[18]) <= 0:
-			bad_chance.append(eid)
-		if int(v[20]) <= 0 or int(v[21]) <= 0:
-			bad_coin.append(eid)
-		var pid := -1
-		var link: Variant = v[19]
-		if link is Array and link.size() >= 2 and int(link[0]) == 17:
-			pid = int(link[1])
-		if pid < 0 or pid >= pools.size() or pools[pid].links.is_empty():
-			bad_pool.append(eid)
-			continue
-		if _candidates(pools[pid], tables).is_empty():
-			bad_weight.append(eid)
 		var level: int = int(v[2])
 		if int(v[22]) != maxi(0, level) * 20:
 			bad_exp.append([eid, level, int(v[22])])
-
-	check("all enemies item chance v[18]>0", bad_chance.is_empty(), str(bad_chance))
-	check("all enemies coin chance/base v[20]/v[21]>0", bad_coin.is_empty(), str(bad_coin))
-	check("all enemies pool link valid & non-empty", bad_pool.is_empty(), str(bad_pool))
-	check("all pools have >=1 positive-weight drop", bad_weight.is_empty(), str(bad_weight))
 	check("all exp v[22]==20*max(0,level)", bad_exp.is_empty(), str(bad_exp))
 
-	# ---------- B. 三类修复名单精确集合 ----------
-	var empty_pool_expected := [0, 1, 215, 216, 217, 218, 228, 229, 230, 231, 273, 274, 275, 276, 277, 296, 297, 298, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404]
-	var special_expected := [173, 265, 405, 406]
-	var greed_expected := [344, 345, 346, 347, 348, 349, 350, 351, 352, 353]
-	var by_id := {}
-	for row in enemies:
-		by_id[int(row.id)] = row.values
-
-	# B1 空池补池名单：运行时这些 id 的池均已有效且非空
-	for eid in empty_pool_expected:
-		var v: Array = by_id[eid]
-		var pid := int(v[19][1]) if int(v[19][0]) == 17 else -1
-		check("empty-pool repaired eid=%d valid pool" % eid, pid >= 0 and pid < pools.size() and not pools[pid].links.is_empty() and not _candidates(pools[pid], tables).is_empty())
-
-	# B2 4 只无池特殊怪 -> 池 75
-	for eid in special_expected:
-		var v: Array = by_id[eid]
-		var pid := int(v[19][1]) if int(v[19][0]) == 17 else -1
-		check("special eid=%d -> pool 75" % eid, pid == 75, "pid=%d" % pid)
-
-	# B3 10 只贪财鬼：物品掉率 0 -> 8%；池按等级映射到有效池
-	var level_pools := [2, 5, 14, 21, 27, 32, 38, 50, 56, 67, 78]
-	for eid in greed_expected:
-		var v: Array = by_id[eid]
-		var pid := int(v[19][1]) if int(v[19][0]) == 17 else -1
-		check("greed eid=%d chance==8" % eid, int(v[18]) == 8, "chance=%d" % int(v[18]))
-		check("greed eid=%d level-mapped valid pool" % eid, pid in level_pools and not pools[pid].links.is_empty(), "pid=%d" % pid)
-
-	# B4 修复名单并集 = 原 46 只无掉落怪
-	var repaired_union: Array = empty_pool_expected.duplicate()
-	repaired_union.append_array(special_expected)
-	repaired_union.append_array(greed_expected)
-	check("repair union size == 46", repaired_union.size() == 46, "size=%d" % repaired_union.size())
-	var union_set := {}
-	for e in repaired_union:
-		union_set[e] = int(union_set.get(e, 0)) + 1
-	var dupes: Array = []
-	for k in union_set.keys():
-		if union_set[k] > 1:
-			dupes.append(k)
-	check("repair union has no duplicate", dupes.is_empty(), str(dupes))
+	# ---------- B. v5：extend_tables 只写经验，不改主线掉落字段 ----------
+	# 构造空池/0掉率/0金币/无池行，调用后仅 values[22] 改变，其余掉落字段原样。
+	var dummy_rows: Array = []
+	for li in 4:
+		var vals: Array = []
+		vals.resize(23)
+		var lv: int = [0, 1, 20, 65][li]
+		vals[2] = lv
+		vals[18] = 0
+		vals[19] = [-1, -1] if li != 2 else [17, 0]
+		vals[20] = 0
+		vals[21] = 0
+		vals[22] = 0
+		dummy_rows.append({ "id": li, "values": vals })
+	var dummy_tables: Array = [ {}, {}, {}, {}, { "rows": dummy_rows } ]
+	EnemyDropRules.extend_tables(dummy_tables)
+	var drop_untouched := true
+	var dummy_exp_ok := true
+	for row in dummy_rows:
+		var dv: Array = row.values
+		if int(dv[18]) != 0 or int(dv[20]) != 0 or int(dv[21]) != 0 or int(dv[19][1]) != (0 if int(row.id) == 2 else -1):
+			drop_untouched = false
+		if int(dv[22]) != maxi(0, int(dv[2])) * 20:
+			dummy_exp_ok = false
+	check("extend_tables only writes exp: empty pool/0 chance/0 coin untouched", drop_untouched)
+	check("extend_tables writes exp=20*level", dummy_exp_ok)
+	check("extend_tables sets applied flag", int(dummy_tables[4].get("enemy_drop_rule_applied", 0)) == 1)
+	check("extend_tables idempotent on drop fields", (func() -> bool:
+		for row in dummy_rows:
+			row.values[18] = 0
+		EnemyDropRules.extend_tables(dummy_tables)
+		return int(dummy_rows[0].values[18]) == 0).call())
 
 	# ---------- C. 经验公式入口 ----------
 	var gl := GroundLootRules.new()

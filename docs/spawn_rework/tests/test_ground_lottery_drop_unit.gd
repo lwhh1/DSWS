@@ -1,8 +1,8 @@
 extends SceneTree
 
-## 任务C 追加验收：普通地面掉落 / 抽卡池 职业条件概率口径。
-## 口径修正：原“只掉本职业” → 条件于装备掉落时 本职业 1/2、其余三职业各 1/6；
-## 职业权重只作用于装备职业选择，不改变品质/类别掉率、装备总掉率与装备 vs 非装备总概率。
+## 普通地面掉落 / 抽卡池职业概率验收（v5：主线掉落恢复原版 37c7e06）。
+## 主线 GroundLootRules.select_good 原逻辑：单轮权重抽取，装备本职业权重×3（非forced）、forced 仅本职业，
+## 非装备与装备同池按原权重；抽卡 LotteryRules 保持原有独立逻辑不变。
 
 var failed := 0
 var passed := 0
@@ -80,7 +80,7 @@ func _init ( ) -> void :
 			nf_dist_ok = false
 	check ( "地面非forced 条件职业分布 本职业~1/2 其余~1/6" , nf_dist_ok , "own=%.2f n=%d" % [ nf_own_share , nf_equip ] )
 
-	# forced：不再只出本职业；装备总概率仍保持原 Wown 口径。
+	# forced（原版 37c7e06）：只出本职业；装备总概率仍保持原 Wown 口径。
 	var equip_total_f := Wown
 	var share_f = float ( equip_total_f ) / float ( equip_total_f + non_total )
 	rng . seed = 55124
@@ -97,7 +97,7 @@ func _init ( ) -> void :
 			if int ( lib . row ( 2 , int ( item . item ) ) . values [ 8 ] ) != role :
 				f_other += 1
 	var f_share = float ( f_equip ) / float ( f_total ) if f_total > 0 else 0.0
-	check ( "地面forced 不再只出本职业（样本%d 跨职业>0）" % f_other , f_other > 0 )
+	check ( "地面forced 仅出本职业（原版 37c7e06，样本%d 跨职业=%d）" % [ f_equip , f_other ] , f_other == 0 and f_equip > 0 )
 	check ( "地面forced 装备总概率保持原 Wown 口径（容差3%）" , absf ( f_share - share_f ) <= 0.03 ,
 		"expect=%.3f actual=%.3f" % [ share_f , f_share ] )
 

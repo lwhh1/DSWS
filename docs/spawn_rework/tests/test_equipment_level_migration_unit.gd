@@ -55,13 +55,16 @@ func _init() -> void:
 	EquipmentLevelMigrationRules.migrate_item(lib, b)
 	check("deterministic: same seed yields same base/stats", a.base_stats == b.base_stats and a.stats == b.stats)
 
-	# ---- 4) 基线 1-60 物品：不处理、不改值、不写标记 ----
+	# ---- 4) 基线 1-60 物品：v6 统一迁移重掷到新公式区间并写 version6，保留强化差值 ----
 	var base_item := _old_item(lib, base_id, 3001, [1, 1, 1, 1, 1, 1, 1, 1, 1])
-	var base_base_before: Dictionary = base_item.base_stats.duplicate(true)
-	var base_stats_before: Dictionary = base_item.stats.duplicate(true)
 	var base_migrated := EquipmentLevelMigrationRules.migrate_item(lib, base_item)
-	check("baseline item untouched", not base_migrated and not base_item.has("level_stat_version")
-		and base_item.base_stats == base_base_before and base_item.stats == base_stats_before)
+	var base_delta_ok := true
+	for key in EquipmentRules.STAT_KEYS:
+		if int(base_item.stats.get(key, 0)) != int(base_item.base_stats.get(key, 0)) + 1:
+			base_delta_ok = false
+	check("baseline item migrated by v6 unified system", base_migrated
+		and int(base_item.get("equipment_stat_system_version", 0)) == 6
+		and _base_in_range(lib, base_id, base_item.base_stats) and base_delta_ok)
 
 	# ---- 5) migrate_state 覆盖五个容器 ----
 	var state := {

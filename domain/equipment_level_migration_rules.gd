@@ -1,5 +1,6 @@
 class_name EquipmentLevelMigrationRules
 extends RefCounted
+const EquipmentStatSystemRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 ## 旧存档高等级（高周期）装备实例迁移规则。
 ##
 ## 两层处理：
@@ -130,9 +131,13 @@ static func migrate_item(library: LegacyLibrary, item: Dictionary) -> bool:
 	# 兜底先重映射旧 v2 id（已是 v3 / 非旧动态物品时返回 false，不改动）。
 	remap_legacy_row_id(library, item)
 
-	if int(item.get(VERSION_KEY, 0)) >= STAT_VERSION: return false
+	# v5/v6 统一装备属性系统迁移：Lv1-60 静态装 / q5-q7 武器 / >60 动态装按新表重算 base_stats/stats
+	# （独立幂等标记 equipment_stat_system_version=6，与旧 level_stat_version 兼容）。
+	var system_changed := EquipmentStatSystemRules.migrate_instance(library, item)
+
+	if int(item.get(VERSION_KEY, 0)) >= STAT_VERSION: return system_changed
 	var row_id := int(item.id)
-	if EquipmentLevelRules.row_cycle(library, row_id) <= 0: return false
+	if EquipmentLevelRules.row_cycle(library, row_id) <= 0: return system_changed
 
 	# 兜底补全：旧档可能缺 base_stats/stats 等字段；complete_instance 只补缺键，不改已有值。
 	EquipmentRules.complete_instance(library, item)

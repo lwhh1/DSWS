@@ -283,16 +283,28 @@ func _slope_for(library: LegacyLibrary, source_values: Array, quality: int, col:
 	var role := int(source_values[8])
 	var slot := int(source_values[11])
 	var set_id := int(source_values[30][1])
-	if set_id < 0:
-		return int(os.get([quality, role, slot, col], gs.get([role, slot, col], 0)))
-	return int(gs.get([role, slot, col], 0))
+	var own_key := [quality, role, slot, col]
+	var slope := 0
+	if set_id < 0 and os.has(own_key):
+		slope = int(os[own_key])
+	else:
+		var gold_s := int(gs.get([role, slot, col], 0))
+		slope = roundi(float(gold_s) * pow(1.15, float(quality - 4))) if quality >= 5 else gold_s
+	return slope
+
+var _gen_lookup := {}
+var _gen_lookup_ready := false
 
 func _generated_by(library: LegacyLibrary, source_id: int, cycle: int) -> Dictionary:
 	if source_id < 0: return {}
-	for gid in EquipmentLevelRules.generated_ids(library):
-		var info: Dictionary = EquipmentLevelRules.generated_info(library, gid)
-		if int(info.get("source", -1)) == source_id and int(info.get("cycle", -1)) == cycle:
-			return library.tables[2].rows[gid]
+	if not _gen_lookup_ready:
+		_gen_lookup_ready = true
+		for gid in EquipmentLevelRules.generated_ids(library):
+			var info: Dictionary = EquipmentLevelRules.generated_info(library, gid)
+			_gen_lookup[[int(info.get("source", -1)), int(info.get("cycle", -1))]] = gid
+	var key := [source_id, cycle]
+	if _gen_lookup.has(key):
+		return library.tables[2].rows[int(_gen_lookup[key])]
 	return {}
 
 func _band_source_ok(library: LegacyLibrary, gen_rows: Array, target_band: int, expect_source_band: int,

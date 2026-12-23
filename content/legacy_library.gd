@@ -1,5 +1,6 @@
 class_name LegacyLibrary
 extends RefCounted
+const EquipmentStatSystemRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 static func action_frame_count ( record : Dictionary , action : int , allow_empty : bool = false ) -> int :
  if action < 0 or action >= record . action_lengths . size ( ) : return 0
  var count = int ( record . action_lengths [ action ] )
@@ -330,6 +331,7 @@ func load_tables ( ) -> void :
  SuitRedistributionRules . extend_tables ( tables )
  WeaponQualityRules . extend_tables ( tables )
  WeaponSpecialEffectRules . extend_tables ( tables )
+ EquipmentStatSystemRules . rebuild_tables ( self )
  CombatControlRules . normalize_periodic_effects ( tables [ 5 ] . rows )
  EnemyDropRules . extend_tables ( tables )
 func row ( table_id : int , row_id : int ) -> Dictionary :

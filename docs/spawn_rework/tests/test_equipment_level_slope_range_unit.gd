@@ -28,11 +28,11 @@ func _init() -> void:
 	print("== gold slope size ==", gs.size())
 	check("gold slope table non-empty", gs.size() > 0, "size=%d" % gs.size())
 
-	# 防具 r1s3 关键列斜率：max_hp col12 +50/步；defense min col20 ≈+109；attack_percent min col22 ≈+43；critical col28 +40
-	check("r1s3 max_hp slope = 50", int(gs.get([1, 3, 12], -999)) == 50, "v=%d" % int(gs.get([1, 3, 12], -999)))
+	# 防具 r1s3 关键列斜率（新 1-60 表每 5 级 ×1.08 重建后）：max_hp col12 +11/步；critical col28 +5/步（旧 50/40 已废弃）
+	check("r1s3 max_hp slope = 11 (new 8%/5-level curve)", int(gs.get([1, 3, 12], -999)) == 11, "v=%d" % int(gs.get([1, 3, 12], -999)))
 	check("r1s3 defense min slope > 0", int(gs.get([1, 3, 20], -999)) > 0, "v=%d" % int(gs.get([1, 3, 20], -999)))
 	check("r1s3 attack_percent min slope > 0", int(gs.get([1, 3, 22], -999)) > 0, "v=%d" % int(gs.get([1, 3, 22], -999)))
-	check("r1s3 critical slope = 40", int(gs.get([1, 3, 28], -999)) == 40, "v=%d" % int(gs.get([1, 3, 28], -999)))
+	check("r1s3 critical slope = 5 (new 8%/5-level curve)", int(gs.get([1, 3, 28], -999)) == 5, "v=%d" % int(gs.get([1, 3, 28], -999)))
 	check("weapon slot0 slope present", gs.has([1, 0, 12]) or gs.has([0, 0, 12]))
 
 	# r1s3 q4 基线 5..65 级数值打印核对

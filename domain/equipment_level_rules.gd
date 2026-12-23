@@ -166,10 +166,13 @@ static func _build_generated(library: LegacyLibrary, source_row: Dictionary, cyc
 			values[col] = 0
 			continue
 		var slope: int = 0
-		if set_id < 0:
-			slope = int(own_slope.get([quality, role, slot, col], gold_slope.get([role, slot, col], 0)))
+		var own_key := [quality, role, slot, col]
+		if set_id < 0 and own_slope.has(own_key):
+			slope = int(own_slope[own_key])
 		else:
-			slope = int(gold_slope.get([role, slot, col], 0))
+			var gold_s := int(gold_slope.get([role, slot, col], 0))
+			# 新 1-60 表按每 5 级 ×1.08 重建；q5+ 无自身样本时按品质系数缩放金装斜率。
+			slope = roundi(float(gold_s) * pow(1.15, float(quality - 4))) if quality >= 5 else gold_s
 		var steps: int = cycle * (CYCLE_LEVEL / 5)
 		var result: int = base + slope * steps
 		values[col] = maxi(0, result)
@@ -225,9 +228,18 @@ static func _extrapolate_from_source(library: LegacyLibrary, source_row: Diction
 		cycle: int, gold_slope: Dictionary) -> int:
 	var base := int(source_row.values[col])
 	if base == 0: return 0
+	var quality := int(source_row.values[2])
 	var role := int(source_row.values[8])
 	var slot := int(source_row.values[11])
-	var slope := int(gold_slope.get([role, slot, col], 0))
+	var set_id := int(source_row.values[30][1])
+	var own := _own_slope(library)
+	var own_key := [quality, role, slot, col]
+	var slope := 0
+	if set_id < 0 and own.has(own_key):
+		slope = int(own[own_key])
+	else:
+		var gold_s := int(gold_slope.get([role, slot, col], 0))
+		slope = roundi(float(gold_s) * pow(1.15, float(quality - 4))) if quality >= 5 else gold_s
 	var steps := cycle * (CYCLE_LEVEL / 5)
 	return maxi(0, base + slope * steps)
 
@@ -270,7 +282,7 @@ static func _own_slope(library: LegacyLibrary) -> Dictionary:
 	var state := _state(library)
 	if state.has("own_slope"): return state["own_slope"]
 	var table := {}
-	for quality in range(0, 5):
+	for quality in range(0, 9):
 		var part := _build_slope_table(library, quality, false)
 		for key in part:
 			table[[quality, key[0], key[1], key[2]]] = part[key]

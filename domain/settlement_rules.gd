@@ -56,7 +56,6 @@ static func price ( library : LegacyLibrary , record : Dictionary ) -> int :
  return int ( library . row ( 19 , int ( record . stage ) ) . values [ 12 ] )
 static func pool ( library : LegacyLibrary , record : Dictionary , slot : int ) -> Dictionary :
  if record . get ( "kind" ) == BossRushRules . KIND :
-  ## 结算奖励池：BossRush 的 Boss 等级 = 角色/出战等级 stage.attributes.level，掉落按该等级下一档（L+10探针）。
   return BossRushRules . loot_pool ( library , record . origin_stage , 431 if slot == SPECIAL else -1 , slot )
  if record . get ( "kind" ) == MoneyStageRules . KIND :
   var money_reference : Array = library . row ( 45 , int ( record . stage ) ) . values [ 8 if slot == SPECIAL else 7 ]
@@ -64,16 +63,7 @@ static func pool ( library : LegacyLibrary , record : Dictionary , slot : int ) 
  var god_fight = record . get ( "kind" ) == GodFightRules . KIND
  var small_column = 7 if god_fight else 5
  var reference : Array = library . row ( 33 if god_fight else 19 , int ( record . stage ) ) . values [ small_column + int ( slot == SPECIAL ) ]
- var pool_row = library . row ( 17 , int ( reference [ 1 ] ) )
- var level = 0
- if god_fight :
-  var origin : Dictionary = record . get ( "origin_stage" , { } )
-  level = int ( origin . get ( "attributes" , { } ) . get ( "level" , 0 ) )
- elif record . has ( "origin_stage" ) and record . origin_stage . has ( "attributes" ) :
-  level = int ( record . origin_stage . attributes . get ( "level" , 0 ) )
- else :
-  level = int ( library . row ( 19 , int ( record . stage ) ) . values [ 1 ] )
- return LootPoolRules . filter_pool_for_level ( library , pool_row , level )
+ return library . row ( 17 , int ( reference [ 1 ] ) )
 static func free_small_left ( record : Dictionary ) -> int :
  if bool ( record . paid ) : return 0
  var spent = 0

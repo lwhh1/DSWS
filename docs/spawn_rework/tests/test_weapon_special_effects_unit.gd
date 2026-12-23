@@ -1,4 +1,5 @@
 extends SceneTree
+const StatRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 
 ## 武器特殊效果 v3 单元测试：
 ## 池完整性 / q5-q6 武器行扩展 / 按品质多效果抽取（区间、id 与类型双唯一、确定性、持久化不重 roll）/
@@ -123,9 +124,22 @@ func _init ( ) -> void :
 			var gv = int ( gold.values [ col ] )
 			var lv = int ( green.values [ col ] )
 			var pv = int ( pink.values [ col ] )
-			if lv != WeaponQualityRules.inverse_boost ( gv ) : chain_bad.append ( [ "inverse", gid, col, gv, lv ] )
-			if pv != WeaponQualityRules.boost ( lv ) : chain_bad.append ( [ "boost", gid, col, lv, pv ] )
-			if lv > pv : chain_bad.append ( [ "mono", gid, col, lv, pv ] )
+			var anchor := StatRules . anchor_for ( lib, int ( gold.values [ 8 ] ) , 0 )
+			var si := ( col - 12 ) / 2
+			var expected_g := 0
+			var expected_p := 0
+			if gv > 0 :
+				if int ( gold.values [ 5 ] ) <= 60 :
+					var exp_green := StatRules . level_stats_for ( int ( anchor.lowers [ si ] ) , int ( anchor.uppers [ si ] ) , int ( gold.values [ 5 ] ) , 5 )
+					var exp_pink := StatRules . level_stats_for ( int ( anchor.lowers [ si ] ) , int ( anchor.uppers [ si ] ) , int ( gold.values [ 5 ] ) , 6 )
+					expected_g = exp_green.x if ( col - 12 ) % 2 == 0 else exp_green.y
+					expected_p = exp_pink.x if ( col - 12 ) % 2 == 0 else exp_pink.y
+				else :
+					expected_g = EquipmentLevelRules . boost ( gv )
+					expected_p = EquipmentLevelRules . boost ( expected_g )
+			if lv != expected_g : chain_bad.append ( [ "green_formula", gid, col, gv, lv, expected_g ] )
+			if pv != expected_p : chain_bad.append ( [ "pink_formula", gid, col, lv, pv, expected_p ] )
+			if gv > lv or lv > pv : chain_bad.append ( [ "mono", gid, col, gv, lv, pv ] )
 	check ( "每把金武恰好 1 绿 1 粉、链路/职业/等级/套装位正确", field_bad.is_empty ( ), str ( field_bad.slice ( 0, 5 ) ) )
 	check ( "倍率链路：绿=逆推金、粉=boost(绿)、单调不减", chain_bad.is_empty ( ), str ( chain_bad.slice ( 0, 5 ) ) )
 	var offset_bad := 0

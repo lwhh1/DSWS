@@ -1,14 +1,16 @@
 extends SceneTree
 
-## v4 怪物掉落等级验收矩阵（正常版 / 低难度版同内容）。
-## 口径（2026-12-22 用户更正）：
-##   - BossRush 的 Boss 等级 = 角色/出战等级 stage.attributes.level；掉落目标按下一档探针 L+10 推导
-##     （tier/band/cycle 取探针），不读 BOSSES 场景 actor 的原始表等级，也不看玩家当前等级。
-##   - 普通怪地面掉落：装备按被击杀怪物自身等级 L 的探针 L+10 过滤。
+## v5 BossRush 专项验收矩阵 + 主线/普通怪掉落回归（正常版 / 低难度版同内容）。
+## 口径（2026-12-23 用户更正，v5）：
+##   - 只有 BossRush（斗神连战/大满贯等全部连战模式）：Boss 等级 = 角色/出战等级 stage.attributes.level；
+##     掉落目标按下一档探针 L+10 推导（tier/band/cycle 取探针），不读 BOSSES 场景 actor 原始表等级。
+##   - 主线关卡/普通怪/普通关 Boss/精英/结算/预览：恢复原版基线 37c7e06 掉落逻辑（GroundLootRules.select_good
+##     原实现：无 level 过滤、原池原权重、原职业权重、later 跳过品质≥3）；不套 L+10、不重建 q4-q7、不改怪物等级。
+##     仅保留经验新逻辑（20×怪物等级/即时入账/Boss 0 经验/精英给经验）。
 ##   - loot_enemy 保留 result[2]=stage.attributes.level，经验 result[22]=20×该等级；
 ##     Boss 无经验 / 精英给经验由 test_xp_immediate 维持，本用例不重复覆盖。
 ## 覆盖：探针矩阵、逐 Boss 索引独立性、单/多人连战/大满贯结算池、BossRush 预览一致性、
-##       普通怪地面池、loot_enemy 等级与经验。
+##       主线地面池 v3 回归、loot_enemy 等级与经验。
 
 var failed := 0
 var passed := 0
@@ -33,6 +35,36 @@ func _equip_rows(lib: LegacyLibrary, pool: Dictionary) -> Array:
 		if int(link[0]) == 2:
 			out.append(lib.row(2, int(link[1])))
 	return out
+
+## 原版基线 37c7e06 的 GroundLootRules.select_good 参考实现（仅测试内用于逐次比对）。
+func _orig_select_good(library: LegacyLibrary, row: Dictionary, role: int, later: bool,
+	random: RandomNumberGenerator, forced: bool = false) -> Dictionary:
+	var candidates: Array = []
+	var total = 0
+	for link in row.links:
+		var table = int(link[0])
+		if not table in [1, 2, 14]:
+			continue
+		var item = int(link[1])
+		var values: Array = library.row(table, item).values
+		var weight = int(values[8 if table == 14 else 3])
+		if table == 2:
+			if (forced and int(values[8]) != role) or (later and int(values[2]) >= 3):
+				continue
+			if not forced and int(values[8]) == role:
+				weight *= 3
+		if weight <= 0:
+			continue
+		total += weight
+		candidates.append([table, item, total])
+	if total == 0:
+		return {}
+	var ticket = GroundLootRules.roll(random, total)
+	for candidate in candidates:
+		if ticket < int(candidate[2]):
+			var seed = random.randi() if int(candidate[0]) == 2 else 0
+			return { "kind": GroundLootRules.GOOD, "table": int(candidate[0]), "item": int(candidate[1]), "seed": seed }
+	return {}
 
 ## 校验池中全部装备命中目标探针区间：套装按 band，非套装按 (tier-10,tier]；无 q3；高周期只含生成行。
 func _assert_pool_target(lib: LegacyLibrary, pool: Dictionary, target: Dictionary, tag: String) -> void:
@@ -167,47 +199,94 @@ func _init() -> void:
 	var preview_pool := BossRushRules.loot_pool(lib, preview_state.active_stage, 413)
 	_assert_pool_target(lib, preview_pool, tgt65, "level65 预览池")
 
-	print("== 5. 普通怪地面池：怪物自身等级 L → 探针 L+10 ==")
+	print("== 5. 主线/普通怪回归：恢复原版 37c7e06 掉落逻辑（无 level 过滤/原池原权重/原职业权重）==")
+	var gl_src := FileAccess.get_file_as_string("res://domain/ground_loot_rules.gd")
+	var lgd_src := FileAccess.get_file_as_string("res://presentation/legacy_ground_drop.gd")
+	var ca_src := FileAccess.get_file_as_string("res://presentation/combat_arena.gd")
+	var st_src := FileAccess.get_file_as_string("res://domain/settlement_rules.gd")
+	var ed_src := FileAccess.get_file_as_string("res://domain/enemy_drop_rules.gd")
+	check("GroundLootRules select_good 无 level 参数/无 filter_pool 调用",
+		not gl_src.contains("filter_pool_for_level") and not gl_src.contains("filter_pool_for_monster_drop") and not gl_src.contains("level : int = 0"))
+	# 同一 pool + 同一 seed：与 37c7e06 原版逐次完全一致（含 seed 字段）。
+	for pool_id in [97, 413, 430, 431]:
+		var prow: Dictionary = lib.row(17, pool_id)
+		var mismatch := 0
+		var draws := 0
+		for role in 4:
+			for later in [false, true]:
+				for forced in [false, true]:
+					for sv in range(1, 41):
+						var ra := RandomNumberGenerator.new()
+						ra.seed = pool_id * 100000 + role * 10000 + (1000 if later else 0) + (100 if forced else 0) + sv
+						var rb := RandomNumberGenerator.new()
+						rb.seed = ra.seed
+						var got := GroundLootRules.select_good(lib, prow, role, later, ra, forced)
+						var ref := _orig_select_good(lib, prow, role, later, rb, forced)
+						if got != ref:
+							mismatch += 1
+						draws += 1
+		check("地面池%d 与 37c7e06 select_good 逐次一致" % pool_id, mismatch == 0, "%d/%d" % [mismatch, draws])
+	# 主线 Lv9 普通怪（pool97）仍原池原品质：只出 lv10 q2/q3，不套 L+10、不全局金色以上。
 	var ground_pool_row := lib.row(17, 97)
-	var ground_cases := [9, 51, 60, 65]
-	for L in ground_cases:
-		var target := LootPoolRules.monster_drop_target(L)
-		var tgt_tier := int(target.tier)
-		var tgt_band := int(target.band)
-		var sampled_equip := 0
-		var band_bad := 0
-		var window_bad := 0
-		for seed_value in range(1, 401):
-			var rng := RandomNumberGenerator.new()
-			rng.seed = seed_value
-			var item := GroundLootRules.select_good(lib, ground_pool_row, 0, false, rng, false, L)
-			if item.is_empty() or int(item.table) != 2:
-				continue
-			sampled_equip += 1
-			var row := lib.row(2, int(item.item))
-			var v: Array = row.values
-			var is_set := int(v[30][0]) == 13 and int(v[30][1]) >= 0
-			if is_set:
-				if BossRushRules.row_set_band(lib, row) != tgt_band:
-					band_bad += 1
-			else:
-				var lv := int(v[5])
-				if not (lv > tgt_tier - 10 and lv <= tgt_tier):
-					window_bad += 1
-		check("普通怪 L%d 抽样出装备" % L, sampled_equip > 0, "n=%d" % sampled_equip)
-		check("普通怪 L%d 套装档位 band%d" % [L, tgt_band], band_bad == 0, str(band_bad))
-		check("普通怪 L%d 非套装窗口(%d,%d]" % [L, tgt_tier - 10, tgt_tier], window_bad == 0, str(window_bad))
-	# 直接过滤接口：filter_pool_for_monster_drop 同样按探针重建装备候选。
-	for L in [9, 65]:
-		var filtered := LootPoolRules.filter_pool_for_monster_drop(lib, ground_pool_row, L)
-		var ft := LootPoolRules.monster_drop_target(L)
-		var f_window := 0
-		for row in _equip_rows(lib, filtered):
-			var lv := int(row.values[5])
-			var is_set := int(row.values[30][0]) == 13 and int(row.values[30][1]) >= 0
-			if not is_set and not (lv > int(ft.tier) - 10 and lv <= int(ft.tier)):
-				f_window += 1
-		check("filter_pool_for_monster_drop L%d 非套窗口匹配" % L, f_window == 0, str(f_window))
+	var sampled_equip := 0
+	var sample_bad_lv := 0
+	var sample_bad_q := 0
+	var sample_q := {}
+	for sv in range(1, 401):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = sv
+		var item := GroundLootRules.select_good(lib, ground_pool_row, 0, false, rng, false)
+		if item.is_empty() or int(item.table) != 2:
+			continue
+		sampled_equip += 1
+		var row := lib.row(2, int(item.item))
+		var q := int(row.values[2])
+		sample_q[q] = int(sample_q.get(q, 0)) + 1
+		if int(row.values[5]) > 10:
+			sample_bad_lv += 1
+		if q >= 4:
+			sample_bad_q += 1
+	check("主线普通怪 Lv9 抽样出装备", sampled_equip > 0, "n=%d" % sampled_equip)
+	check("主线普通怪 Lv9 仍原池原等级<=10（不套下一档15/20）", sample_bad_lv == 0, str(sample_bad_lv))
+	check("主线普通怪 Lv9 原品质白/蓝/紫保留（无金色以上）", sample_bad_q == 0 and sample_q.has(2) and sample_q.has(3), str(sample_q))
+	# 池430（40级原池）同样保持原全品质，不重建为 q4-q7。
+	var p430 := lib.row(17, 430)
+	var low_q430 := 0
+	var high_q430 := 0
+	var high_lv430 := 0
+	for sv in range(1, 401):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = sv + 5000
+		var item := GroundLootRules.select_good(lib, p430, 0, false, rng, false)
+		if item.is_empty() or int(item.table) != 2:
+			continue
+		var row := lib.row(2, int(item.item))
+		if int(row.values[2]) <= 3: low_q430 += 1
+		if int(row.values[2]) >= 4: high_q430 += 1
+		if int(row.values[5]) > 40: high_lv430 += 1
+	check("主线 40 级原池保留低品质 q0-q3", low_q430 > 0, str(low_q430))
+	check("主线 40 级原池无 >40 级装备（不套下一档）", high_lv430 == 0, str(high_lv430))
+	# 主线怪物等级原样：fighter_died 仅 BossRush 重写 enemy；主线 _drop_goods 不传 level。
+	check("战斗主线不重写怪物等级（仅 BossRush 调 loot_enemy）",
+		ca_src.contains("if BossRushRules . active ( profile ) : enemy = BossRushRules . loot_enemy ( content , profile . active_stage , enemy )"))
+	check("CombatArena 主线 _drop_goods 恢复原版调用（不传 level）",
+		ca_src.contains("GroundLootRules . select_good ( content , row , int ( profile . hero ) , i > 0 and not forced , random , forced )") and not ca_src.contains("random , forced , level )"))
+	# 主线结算池原样返回原池（不调用 filter_pool_for_level）。
+	var normal_record := { "stage": 1, "hp_percent": 100 }
+	var sres := SettlementRules.pool(lib, normal_record, 0)
+	var sref: Array = lib.row(19, 1).values[5]
+	var raw_pool: Dictionary = lib.row(17, int(sref[1]))
+	check("主线结算池直接返回原池 links", sres.links == raw_pool.links)
+	check("SettlementRules 非 BossRush 不调用 filter_pool_for_level",
+		not st_src.contains("LootPoolRules . filter_pool_for_level") and st_src.contains("return library . row ( 17 , int ( reference [ 1 ] ) )"))
+	# 主线预览直接读原池 links；仅 BossRush 走 loot_pool 新预览。
+	check("LegacyGroundDrop 主线预览直接读原池",
+		lgd_src.contains("content . row ( 17 , int ( pool ) )") and not lgd_src.contains("filter_pool_for_level") and not lgd_src.contains("filter_pool_for_monster_drop"))
+	check("LegacyGroundDrop BossRush 预览仍用 loot_pool(stage attrs)",
+		lgd_src.contains("BossRushRules . loot_pool ( content , state . active_stage , int ( pool ) )"))
+	# EnemyDropRules 只改经验：无空池补全/8%补丁/无池兜底。
+	check("EnemyDropRules 仅保留经验基础值逻辑",
+		not ed_src.contains("EMPTY_POOL_TEMPLATE") and not ed_src.contains("DEFAULT_ITEM_DROP_CHANCE") and not ed_src.contains("SPECIAL_NO_POOL_FALLBACK") and ed_src.contains("values [ 22 ] = experience_base"))
 
 	print("== 6. loot_enemy：保留出战等级，经验=20×出战等级 ==")
 	var enemy_ref: Array = lib.row(4, 291).values.duplicate(true)
@@ -217,5 +296,5 @@ func _init() -> void:
 	check("loot_enemy 经验=20×30=600", int(enemy_out[22]) == 600, "got=%d" % int(enemy_out[22]))
 	check("loot_enemy 掉落参考字段保留", int(enemy_out[18]) >= 0 and int(enemy_out[20]) >= 0 and int(enemy_out[21]) >= 0)
 
-	print("V4_MONSTER_DROP_STAGE passed=%d failed=%d" % [passed, failed])
+	print("V5_BOSS_RUSH_DROP_STAGE passed=%d failed=%d" % [passed, failed])
 	quit(1 if failed > 0 else 0)
