@@ -1,4 +1,5 @@
 extends SceneTree
+const PoolRef = preload ( "res://docs/spawn_rework/tests/boss_rush_pool_reference.gd" )
 const StatRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 ## 套装档位动态重分配 + 绿/粉配套补齐 验收测试。
 ## 口径：不合并/不删除/不裁撤任何红补套；保留全部 52 金 + 52 红；补 52 绿 + 52 粉。
@@ -293,10 +294,7 @@ func _init() -> void:
 	for lvl in rep_levels:
 		var stage := { "attributes": { "level": lvl }, "mode": 1 }
 		var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
-		# 目标区间按下一档探针 L+10 推导。
-		var tgt := LootPoolRules.monster_drop_target(lvl)
-		var band := int(tgt.band)
-		var tier := int(tgt.tier)
+		# v7：池 = 本阶段(>=L 窗口) ∪ 下一阶段(probe L+10 窗口)，按独立参考精确校验阶段 band/窗口。
 		for link in pool.links:
 			if int(link[0]) != 2:
 				continue
@@ -304,16 +302,14 @@ func _init() -> void:
 			var v: Array = row.values
 			if int(v[2]) == 3:
 				pool_q3 += 1
+			var st := PoolRef.row_stage(lib, row, lvl)
+			if st == 0:
+				pool_window_bad += 1
 			var is_set := int(v[30][0]) == 13 and int(v[30][1]) >= 0
-			if is_set:
-				if BossRushRules.row_set_band(lib, row) != band:
-					pool_band_bad += 1
-			else:
-				var lv := int(v[5])
-				if not (lv > tier - 10 and lv <= tier):
-					pool_window_bad += 1
-	check("pool set pieces all in matching band", pool_band_bad == 0, str(pool_band_bad))
-	check("pool non-set pieces within level window", pool_window_bad == 0, str(pool_window_bad))
+			if is_set and st == 0:
+				pool_band_bad += 1
+	check("pool set pieces all in matching band (v7 two-stage union)", pool_band_bad == 0, str(pool_band_bad))
+	check("pool all pieces within own stage window (v7 two-stage union)", pool_window_bad == 0, str(pool_window_bad))
 	check("pool has no q3 orange links", pool_q3 == 0, str(pool_q3))
 
 	# ---------- G. 跨 60 周期同档正确；成员完整 ----------

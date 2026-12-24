@@ -149,32 +149,12 @@ static func loot_monster_level ( library : LegacyLibrary , stage : Dictionary , 
  return level if level > 0 else 1
 static func loot_pool ( library : LegacyLibrary , stage : Dictionary , source_pool : int , settlement_slot : int = - 1 , boss : int = - 1 , monster_level : int = - 1 ) -> Dictionary :
  var level = loot_monster_level ( library , stage , boss , monster_level )
- var target = LootPoolRules . monster_drop_target ( level )
- var tier = int ( target . tier )
- var target_band = int ( target . band )
- var target_cycle = int ( target . cycle )
- ## 高等级段(>60)：先确保核心模块已把目标档对应的周期生成行追加到表2。
- if tier > 60 :
-  EquipmentLevelRules . ensure_for_level ( library , tier )
+ ## v7：当前阶段（required level >= L 且本阶段窗口内）+ 下一阶段（probe L+10）并集，
+ ## 两阶段均由 LootPoolRules.monster_drop_equipment_links 统一生成/去重，保证预览/结算/测试同一口径。
  var base = library . row ( 17 , 413 if settlement_slot < 0 else ( 430 if settlement_slot < 4 else 431 ) )
  var result : Dictionary = { "values" : base . values . duplicate ( ) , "links" : [ ] }
- var qualities = [ 4 , 5 , 6 , 7 ]
- for row in library . tables [ 2 ] . rows :
-  var v : Array = row . values
-  var quality = int ( v [ 2 ] )
-  if not quality in qualities : continue
-  ## 高等级段(>60)只保留核心模块周期生成行，基线旧行/静态65行不进池。
-  var is_generated = row . has ( "level_rule_source" )
-  if tier > 60 and not is_generated : continue
-  if tier > 60 and int ( row . get ( "level_rule_cycle" , - 1 ) ) != target_cycle : continue
-  var is_set_piece = int ( v [ 30 ] [ 0 ] ) == 13 and int ( v [ 30 ] [ 1 ] ) >= 0
-  var include = false
-  if is_set_piece :
-   include = row_set_band ( library , row ) == target_band
-  else :
-   include = int ( v [ 5 ] ) > tier - 10 and int ( v [ 5 ] ) <= tier
-  if include :
-   result . links . append ( [ 2 , int ( row . id ) , 0 , 0 ] )
+ for link in LootPoolRules . monster_drop_equipment_links ( library , int ( level ) ) :
+  result . links . append ( link )
  if boss >= 0 :
   for fragment in FRAGMENTS [ boss ] : result . links . append ( [ 14 , fragment , 0 , 0 ] )
  else :

@@ -1,4 +1,5 @@
 extends SceneTree
+const PoolRef = preload ( "res://docs/spawn_rework/tests/boss_rush_pool_reference.gd" )
 const StatRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 
 var failed := 0
@@ -226,7 +227,7 @@ func _init() -> void:
 	check("category never returns orange q3", BossRushRules.category(199, 1) != 3 and BossRushRules.category(199, 0) != 3)
 	var stage := { "attributes" : { "level" : 60 } , "mode" : 1 }
 	var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
-	# level60 → 探针70（band0 cycle1），套装档位按探针推导。
+	# v7：L60 池 = 本阶段(静态 band5 req60) ∪ 下一阶段(探针70 band0 cycle1 生成 61/65/70)；套装按所属阶段校验。
 	var band_tgt := int(LootPoolRules.monster_drop_target(60).band)
 	for role in 4:
 		var rng := RandomNumberGenerator.new()
@@ -265,7 +266,7 @@ func _init() -> void:
 			for id in seen[q]:
 				var srow: Dictionary = items[id]
 				if int(srow.values[30][0]) == 13 and int(srow.values[30][1]) >= 0:
-					if BossRushRules.row_set_band(lib, srow) != band_tgt:
+					if PoolRef.row_stage(lib, srow, 60) == 0:
 						band_bad += 1
 			# 未集齐前本职业件不得重复；集齐后回退重复属预期，只比对前 N（池内本职业该品质件数）件。
 			var first_part: Array = own_order[q].slice(0, mini(pool_by_q[q], own_order[q].size()))
@@ -273,7 +274,7 @@ func _init() -> void:
 			for id in first_part:
 				if first_set.has(id): distinct_ok = false
 				first_set[id] = true
-		check("boss rush role %d sampled set pieces all band%d" % [role, band_tgt], band_bad == 0, str(band_bad))
+		check("boss rush role %d sampled set pieces all in own stage band (v7 union)" % role, band_bad == 0, str(band_bad))
 		check("boss rush role %d own-role drops distinct before completion" % role, distinct_ok)
 	# 池内结构：红装/绿粉套装件各 >0，无橙装(q3)，套装件均属 band5。
 	var pool_red_count := 0
@@ -290,12 +291,17 @@ func _init() -> void:
 			pool_red_count += 1
 		elif pq in [ 5 , 6 ] and int(prow.values[30][0]) == 13 and int(prow.values[30][1]) >= 0:
 			pool_green_pink_sets += 1
-			if BossRushRules.row_set_band(lib, prow) != band_tgt:
+			if PoolRef.row_stage(lib, prow, 60) == 0:
 				pool_band_bad += 1
 	check("boss rush pool keeps red items (count>0)", pool_red_count > 0, str(pool_red_count))
 	check("boss rush pool keeps green/pink set items (count>0)", pool_green_pink_sets > 0, str(pool_green_pink_sets))
 	check("boss rush pool has no orange q3 link", pool_q3 == 0, str(pool_q3))
-	check("boss rush pool set pieces all matching band", pool_band_bad == 0, str(pool_band_bad))
+	check("boss rush pool set pieces all in own stage band (v7 union)", pool_band_bad == 0, str(pool_band_bad))
+	var pool_union_bad := 0
+	for link in pool.links:
+		if int(link[0]) == 2 and PoolRef.row_stage(lib, items[int(link[1])], 60) == 0:
+			pool_union_bad += 1
+	check("boss rush pool all equipment in two-stage union", pool_union_bad == 0, str(pool_union_bad))
 	var has_red_weapon := false
 	for link in pool.links:
 		if int(link[0]) == 2 and int(items[int(link[1])].values[2]) == 7 and int(items[int(link[1])].values[11]) == 0:

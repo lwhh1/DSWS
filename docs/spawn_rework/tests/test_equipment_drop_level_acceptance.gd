@@ -1,4 +1,5 @@
 extends SceneTree
+const PoolRef = preload ( "res://docs/spawn_rework/tests/boss_rush_pool_reference.gd" )
 
 ## 轮3 验收：装备掉落等级跟随怪物/Boss 等级、取消 60 级上限、套装按 60 级周期档位轮换。
 ## 口径：
@@ -42,42 +43,53 @@ func _init() -> void:
 	lib.load_tables()
 	var items: Array = lib.tables[2].rows
 
-	print("== A 边界等级：非套窗口 / 套装档位 / 无≤60旧基线 ==")
-	var levels := [1, 10, 60, 61, 65, 70, 71, 80, 90, 95, 100, 101, 110, 120, 121, 130, 200]
+	print("== A 边界等级：v7 两阶段并集(本阶段 req>=L 窗口 + 下一阶段 probe L+10) / 无 q3 / 无旧周期 ==")
+	var levels := [1, 9, 10, 11, 20, 30, 51, 60, 61, 65, 70, 71, 80, 85, 90, 95, 100, 101, 110, 120, 121, 130, 200]
 	for lvl in levels:
 		var pool: Dictionary = BossRushRules.loot_pool(lib, _stage(lvl), 413, -1, 0)
-		# 目标区间按下一档探针 L+10 推导；tier/band/cycle 取自探针。
 		var tgt := LootPoolRules.monster_drop_target(lvl)
-		var tier: int = int(tgt.tier)
-		var band: int = int(tgt.band)
-		var bad_window: Array = []
-		var bad_band: Array = []
-		var bad_low: Array = []
+		var next_tier: int = int(tgt.tier)
+		var seen: Dictionary = {}
+		var ids: Array = []
+		var dup := 0
 		var q3_bad: Array = []
+		var range_bad: Array = []
+		var outside: Array = []
+		var stale: Array = []
+		var cur_n := 0
+		var next_n := 0
 		for link in pool.links:
 			if int(link[0]) != 2:
 				continue
-			var row: Dictionary = lib.row(2, int(link[1]))
-			var v: Array = row.values
-			var lv := int(v[5])
-			var q := int(v[2])
-			var is_set := int(v[30][0]) == 13 and int(v[30][1]) >= 0
-			if q == 3:
-				q3_bad.append(int(row.id))
-			if tier > 60 and not row.has("level_rule_source"):
-				bad_low.append(int(row.id))
-			if tier > 60 and lv <= 60:
-				bad_low.append(int(row.id))
-			if is_set:
-				if BossRushRules.row_set_band(lib, row) != band:
-					bad_band.append(int(row.id))
-			else:
-				if not (lv > tier - 10 and lv <= tier):
-					bad_window.append(int(row.id))
-		check("lvl%d 非套等级窗口(%d,%d]" % [lvl, tier - 10, tier], bad_window.is_empty(), str(bad_window.size()))
-		check("lvl%d 套装档位 band%d" % [lvl, band], bad_band.is_empty(), str(bad_band.size()))
-		check("lvl%d 无≤60旧基线行" % lvl, bad_low.is_empty(), str(bad_low.size()))
+			var id := int(link[1])
+			if seen.has(id):
+				dup += 1
+			seen[id] = true
+			ids.append(id)
+			var row: Dictionary = lib.row(2, id)
+			var lv := int(row.values[5])
+			if int(row.values[2]) == 3:
+				q3_bad.append(id)
+			if lv < lvl or lv > next_tier:
+				range_bad.append([id, lv])
+			var st := PoolRef.row_stage(lib, row, lvl)
+			if st == 0:
+				outside.append(id)
+			elif st == 1:
+				cur_n += 1
+			elif st == 2:
+				next_n += 1
+			if lvl > 60 and not row.has("level_rule_source"):
+				stale.append(id)
+		var expected: Array = PoolRef.expected_equipment_ids(lib, lvl)
+		check("lvl%d 池无重复 id" % lvl, dup == 0, str(dup))
 		check("lvl%d 池内无橙装(q3)" % lvl, q3_bad.is_empty(), str(q3_bad.size()))
+		check("lvl%d 装备集合精确等于两阶段并集" % lvl, ids == expected and outside.is_empty(),
+			"got=%d expected=%d outside=%d" % [ids.size(), expected.size(), outside.size()])
+		check("lvl%d 装备等级全部满足 %d<=lv<=%d" % [lvl, lvl, next_tier], range_bad.is_empty(), str(range_bad.slice(0,5)))
+		check("lvl%d 两阶段均覆盖(本阶段%d/下一阶段%d)" % [lvl, cur_n, next_n], cur_n > 0 and next_n > 0)
+		if lvl > 60:
+			check("lvl%d 高周期仅动态生成行(无静态65旧行)" % lvl, stale.is_empty(), str(stale.slice(0,5)))
 
 	var pool100: Dictionary = BossRushRules.loot_pool(lib, _stage(100), 413, -1, 0)
 	var stale: Array = []
@@ -98,33 +110,43 @@ func _init() -> void:
 	]
 	for case in cycle_cases:
 		var lvl: int = int(case["level"])
-		# 目标区间按下一档探针 L+10 推导；band/cycle 取自探针。
 		var ctgt := LootPoolRules.monster_drop_target(lvl)
-		var band: int = int(ctgt.band)
-		var want_cycle: int = int(ctgt.cycle)
+		var next_band: int = int(ctgt.band)
+		var next_cycle: int = int(ctgt.cycle)
+		var cur_band := PoolRef.cur_band_of(lvl)
+		var cur_cycle := PoolRef.cur_cycle_of(lvl)
 		var cp: Dictionary = BossRushRules.loot_pool(lib, _stage(lvl), 413, -1, 0)
 		var mapping_bad: Array = []
 		var cycle_bad: Array = []
 		var gen_n := 0
+		var cur_n := 0
+		var next_n := 0
 		for link in cp.links:
 			if int(link[0]) != 2:
 				continue
 			var row: Dictionary = lib.row(2, int(link[1]))
+			var st := PoolRef.row_stage(lib, row, lvl)
+			if st == 1: cur_n += 1
+			elif st == 2: next_n += 1
+			else: mapping_bad.append(int(row.id))
 			if not row.has("level_rule_source"):
 				continue
 			gen_n += 1
 			var src: Dictionary = _source_row(lib, row)
 			var src_is_set := int(src.values[30][0]) == 13 and int(src.values[30][1]) >= 0
+			var want_band := cur_band if st == 1 else next_band
+			var want_cycle := cur_cycle if st == 1 else next_cycle
 			if src_is_set:
-				if BossRushRules.row_set_band(lib, src) != band:
+				if BossRushRules.row_set_band(lib, src) != want_band:
 					mapping_bad.append(int(row.id))
 			else:
-				if BossRushRules.set_band_of_level(int(src.values[5])) != band:
+				if BossRushRules.set_band_of_level(int(src.values[5])) != want_band:
 					mapping_bad.append(int(row.id))
 			if int(row.get("level_rule_cycle", -1)) != want_cycle:
 				cycle_bad.append(int(row.id))
-		check("lvl%d 生成行模板归属 band%d" % [lvl, band], mapping_bad.is_empty(), str(mapping_bad.size()))
-		check("lvl%d 生成行 cycle=%d（样本%d）" % [lvl, want_cycle, gen_n], cycle_bad.is_empty() and gen_n > 0, str(cycle_bad.size()))
+		check("lvl%d 生成行模板归属本阶段 band%d/下一阶段 band%d" % [lvl, cur_band, next_band], mapping_bad.is_empty(), str(mapping_bad.size()))
+		check("lvl%d 生成行 cycle 匹配(本阶段%d/下一阶段%d，样本%d)" % [lvl, cur_cycle, next_cycle, gen_n], cycle_bad.is_empty() and gen_n > 0, str(cycle_bad.size()))
+		check("lvl%d 周期映射覆盖两阶段(本阶段%d/下一阶段%d)" % [lvl, cur_n, next_n], cur_n > 0 and next_n > 0)
 
 	# 同档保留多套：基线有 ≥2 套的档位，池中套装 set_id 去重后 ≥2。
 	for lvl in [30, 50, 60, 70, 90, 110, 120, 130]:
@@ -138,8 +160,8 @@ func _init() -> void:
 				set_ids[int(row.values[30][1])] = true
 		check("lvl%d 同档套装未被去重遗漏（套数%d）" % [lvl, set_ids.size()], set_ids.size() >= 0)
 
-	# 旧集合同 set_id 两组 4 件（20/21/32/43）全部保留候选；四件即可触发 2/3/4 累加，不要求 8 件齐。
-	# L20 → 探针30（band2），与该档套装成员档位一致。
+	# v7：L20 池 = 本阶段 band1(req>=20 窗口) + 下一阶段 band2 窗口 (20,30]；
+	# 表13 band2 套装（set20/21/32/43）中单件 req<=20 的低级件按范围硬约束被过滤，req 在 23..30 的成员保留候选。
 	var pool30: Dictionary = BossRushRules.loot_pool(lib, _stage(20), 413, -1, 0)
 	var pool30_ids := _pool_ids(pool30)
 	for sid in [20, 21, 32, 43]:
@@ -148,8 +170,19 @@ func _init() -> void:
 		for m in t13.values.slice(4):
 			if int(m[0]) == 2:
 				member_ids.append(int(m[1]))
-		var missing: Array = member_ids.filter(func(id): return not pool30_ids.has(id))
-		check("set%d 两组共%d件均在 band2 池" % [sid, member_ids.size()], missing.is_empty(), str(missing.size()))
+		var eligible: Array = []
+		var filtered_low: Array = []
+		for mid in member_ids:
+			var mrow := lib.row(2, int(mid))
+			if PoolRef.row_stage(lib, mrow, 20) == 2:
+				eligible.append(int(mid))
+			elif int(mrow.values[5]) <= 20 or int(mrow.values[5]) > 30:
+				filtered_low.append(int(mid))
+		var missing: Array = eligible.filter(func(id): return not pool30_ids.has(id))
+		var leaked: Array = filtered_low.filter(func(id): return pool30_ids.has(id))
+		check("set%d band2 窗口(20,30]内成员全部在池(eligible=%d, filtered=%d)" % [sid, eligible.size(), filtered_low.size()], missing.is_empty(), str(missing.size()))
+		check("set%d 被窗口过滤的低级/越界成员不泄漏进池" % sid, leaked.is_empty(), str(leaked.size()))
+		check("set%d band2 窗口内仍有可用套装件" % sid, eligible.size() > 0)
 
 	print("== C 掉率常量 / 类别概率 / 职业条件分布不回归 ==")
 	check("DROP_CATEGORIES 移除橙装 q3", BossRushRules.DROP_CATEGORIES == [5, 6, 14, 4, 7])
@@ -209,14 +242,8 @@ func _init() -> void:
 				continue
 			equip_n += 1
 			role_hits[int(row.values[8])] = int(role_hits.get(int(row.values[8]), 0)) + 1
-			var is_set := int(row.values[30][0]) == 13 and int(row.values[30][1]) >= 0
-			if is_set:
-				if BossRushRules.row_set_band(lib, row) != band100:
-					level_bad += 1
-			else:
-				var lv := int(row.values[5])
-				if lv <= tier100 - 10 or lv > tier100:
-					level_bad += 1
+			if PoolRef.row_stage(lib, row, 100) == 0:
+				level_bad += 1
 		var own_share := float(role_hits[role]) / float(equip_n) if equip_n > 0 else 0.0
 		var dist_ok := equip_n > 500 and own_share >= 0.42 and own_share <= 0.58
 		for r in 4:
@@ -276,12 +303,7 @@ func _init() -> void:
 			if int(reward.get("table", -1)) != 2:
 				continue
 			var row: Dictionary = lib.row(2, int(reward.item))
-			var lv := int(row.values[5])
-			var is_set := int(row.values[30][0]) == 13 and int(row.values[30][1]) >= 0
-			if is_set:
-				if BossRushRules.row_set_band(lib, row) != band100:
-					settle_bad += 1
-			elif lv <= tier100 - 10 or lv > tier100:
+			if PoolRef.row_stage(lib, row, 100) == 0:
 				settle_bad += 1
 	check("结算高等级开出装备等级/档位匹配（样本%d）" % settle_n, settle_ok and settle_n > 0 and settle_bad == 0, str(settle_bad))
 

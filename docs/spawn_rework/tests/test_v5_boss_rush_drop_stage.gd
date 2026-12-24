@@ -1,4 +1,5 @@
 extends SceneTree
+const PoolRef = preload ( "res://docs/spawn_rework/tests/boss_rush_pool_reference.gd" )
 
 ## v5 BossRush 专项验收矩阵 + 主线/普通怪掉落回归（正常版 / 低难度版同内容）。
 ## 口径（2026-12-23 用户更正，v5）：
@@ -66,33 +67,47 @@ func _orig_select_good(library: LegacyLibrary, row: Dictionary, role: int, later
 			return { "kind": GroundLootRules.GOOD, "table": int(candidate[0]), "item": int(candidate[1]), "seed": seed }
 	return {}
 
-## 校验池中全部装备命中目标探针区间：套装按 band，非套装按 (tier-10,tier]；无 q3；高周期只含生成行。
+## 校验池中装备精确等于 v7 两阶段并集：本阶段(req>=L 且窗口内) ∪ 下一阶段(probe L+10)；无重复 id/null q3。
 func _assert_pool_target(lib: LegacyLibrary, pool: Dictionary, target: Dictionary, tag: String) -> void:
-	var tgt_tier := int(target.tier)
-	var tgt_band := int(target.band)
+	var level := int(target.probe) - 10
+	var seen: Dictionary = {}
+	var dup := 0
 	var q3_bad := 0
-	var band_bad := 0
-	var window_bad := 0
-	var stale_low := 0
-	for row in _equip_rows(lib, pool):
-		var v: Array = row.values
-		if int(v[2]) == 3:
+	var ids: Array = []
+	for link in pool.links:
+		if int(link[0]) != 2:
+			continue
+		var id := int(link[1])
+		if seen.has(id):
+			dup += 1
+		seen[id] = true
+		ids.append(id)
+		var row := lib.row(2, id)
+		if int(row.values[2]) == 3:
 			q3_bad += 1
-		if tgt_tier > 60 and not row.has("level_rule_source"):
-			stale_low += 1
-		var is_set := int(v[30][0]) == 13 and int(v[30][1]) >= 0
-		if is_set:
-			if BossRushRules.row_set_band(lib, row) != tgt_band:
-				band_bad += 1
+	var expected: Array = PoolRef.expected_equipment_ids(lib, level)
+	var cur_n := 0
+	var next_n := 0
+	var outside := 0
+	var stale_low := 0
+	for id in ids:
+		var row := lib.row(2, id)
+		var stage := PoolRef.row_stage(lib, row, level)
+		if stage == 1:
+			cur_n += 1
+		elif stage == 2:
+			next_n += 1
 		else:
-			var lv := int(v[5])
-			if not (lv > tgt_tier - 10 and lv <= tgt_tier):
-				window_bad += 1
+			outside += 1
+		if level > 60 and not row.has("level_rule_source"):
+			stale_low += 1
+	check(tag + " 池内无重复 id", dup == 0, str(dup))
 	check(tag + " 池内无橙装(q3)", q3_bad == 0, str(q3_bad))
-	check(tag + " 套装件命中目标 band%d" % tgt_band, band_bad == 0, str(band_bad))
-	check(tag + " 非套装件命中窗口(%d,%d]" % [tgt_tier - 10, tgt_tier], window_bad == 0, str(window_bad))
-	if tgt_tier > 60:
-		check(tag + " 高周期仅含动态生成行", stale_low == 0, str(stale_low))
+	check(tag + " 装备集合精确等于两阶段并集(L=%d)" % level, ids == expected and outside == 0,
+		"got=%d expected=%d outside=%d" % [ids.size(), expected.size(), outside])
+	check(tag + " 两阶段均覆盖（本阶段%d件 / 下一阶段%d件）" % [cur_n, next_n], cur_n > 0 and next_n > 0)
+	if level > 60:
+		check(tag + " 高周期仅动态生成行（无静态65旧行）", stale_low == 0, str(stale_low))
 
 func _init() -> void:
 	var lib := LegacyLibrary.new()
@@ -115,7 +130,7 @@ func _init() -> void:
 		var pool := BossRushRules.loot_pool(lib, stage, 413, -1, 0)
 		_assert_pool_target(lib, pool, target, "L%d BossRush池" % L)
 
-	print("== 2. 逐 Boss 索引独立：level65 任意 Boss/轮次 → 71-80 band1 cycle1，禁止 61-70/65 级 ==")
+	print("== 2. 逐 Boss 索引独立：level65 任意 Boss/轮次 → 本阶段65-70 + 下一阶段71-80 并集，禁 <=64/>80/静态65旧行 ==")
 	var stage65 := _stage(65, 1, [[0]])
 	var tgt65 := LootPoolRules.monster_drop_target(65)
 	for boss_i in range(BossRushRules.BOSSES.size()):
@@ -127,14 +142,18 @@ func _init() -> void:
 			if int(link[0]) == 14:
 				frags.append(int(link[1]))
 		check("boss%d 碎片链接匹配 FRAGMENTS" % boss_i, frags == BossRushRules.FRAGMENTS[boss_i], str(frags))
-	# 显式禁止：level65 池不得出现 61-70 或 65 级装备。
+	# 显式边界：level65 池每件装备等级 65<=lv<=80，且全部为 cycle1 动态生成行（静态65旧行不进）。
 	var stage65_pool := BossRushRules.loot_pool(lib, stage65, 413, -1, 0)
 	var forbidden_lv: Array = []
+	var stale65_static: Array = []
 	for row in _equip_rows(lib, stage65_pool):
 		var lv := int(row.values[5])
-		if (lv > 60 and lv <= 70) or lv == 65:
-			forbidden_lv.append(int(row.id))
-	check("level65 池无 61-70/65 级装备", forbidden_lv.is_empty(), str(forbidden_lv.size()))
+		if lv < 65 or lv > 80:
+			forbidden_lv.append([int(row.id), lv])
+		if not row.has("level_rule_source"):
+			stale65_static.append(int(row.id))
+	check("level65 池等级范围严格 65<=lv<=80（无<=64 无>80）", forbidden_lv.is_empty(), str(forbidden_lv.slice(0,5)))
+	check("level65 池无静态65旧行", stale65_static.is_empty(), str(stale65_static.slice(0,5)))
 
 	print("== 3. 结算池：取 origin_stage.attributes.level，最终轮不改变等级口径 ==")
 	var base_state := ProfileService.new_hero(lib, 0, "测试")
@@ -164,10 +183,8 @@ func _init() -> void:
 		var result := SettlementRules.plan(lib, state, "all")
 		var ok := bool(result.get("ok", false))
 		check(sc.tag + " 结算可开出", ok, str(result.get("message", "")))
-		var tgt_tier := int(target.tier)
-		var tgt_band := int(target.band)
-		var bad_band := 0
-		var bad_window := 0
+		var bad_union := 0
+		var bad_q3 := 0
 		var equip_n := 0
 		for awarded in result.get("awarded", []):
 			var reward: Dictionary = awarded.get("reward", {})
@@ -175,17 +192,12 @@ func _init() -> void:
 				continue
 			equip_n += 1
 			var row := lib.row(2, int(reward.item))
-			var v: Array = row.values
-			var is_set := int(v[30][0]) == 13 and int(v[30][1]) >= 0
-			if is_set:
-				if BossRushRules.row_set_band(lib, row) != tgt_band:
-					bad_band += 1
-			else:
-				var lv := int(v[5])
-				if not (lv > tgt_tier - 10 and lv <= tgt_tier):
-					bad_window += 1
-		check(sc.tag + " 结算套装档位匹配 band%d" % tgt_band, bad_band == 0, str(bad_band))
-		check(sc.tag + " 结算非套装窗口(%d,%d]" % [tgt_tier - 10, tgt_tier], bad_window == 0, str(bad_window))
+			if int(row.values[2]) == 3:
+				bad_q3 += 1
+			if PoolRef.row_stage(lib, row, L) == 0:
+				bad_union += 1
+		check(sc.tag + " 结算装备全部命中两阶段并集", bad_union == 0, str(bad_union))
+		check(sc.tag + " 结算无橙装(q3)", bad_q3 == 0, str(bad_q3))
 
 	print("== 4. 地面预览缓存：BossRush active_stage 与击杀掉落同池同口径 ==")
 	var preview_state := base_state.duplicate(true)

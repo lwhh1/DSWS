@@ -1,4 +1,5 @@
 extends SceneTree
+const PoolRef = preload ( "res://docs/spawn_rework/tests/boss_rush_pool_reference.gd" )
 const StatRules = preload ( "res://domain/equipment_stat_system_rules.gd" )
 
 ## 验收测试 A：红装(q7)/武器/非套装/数值/展示 独立复核。
@@ -258,7 +259,6 @@ func _init() -> void:
 	var stage := { "attributes": { "level": 60 }, "mode": 1 }
 	var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
 	# level60 → 探针70（band0 cycle1），套装档位按探针推导。
-	var band_tgt := int(LootPoolRules.monster_drop_target(60).band)
 	var pool_red := 0
 	var pool_gp_set := 0
 	var pool_q3 := 0
@@ -273,12 +273,18 @@ func _init() -> void:
 			pool_red += 1
 		elif pq in [5, 6] and int(prow.values[30][0]) == 13 and int(prow.values[30][1]) >= 0:
 			pool_gp_set += 1
-			if BossRushRules.row_set_band(lib, prow) != band_tgt:
+			if PoolRef.row_stage(lib, prow, 60) == 0:
 				pool_band_bad += 1
 	check("pool keeps red items (count>0)", pool_red > 0, str(pool_red))
 	check("pool keeps green/pink set items (count>0)", pool_gp_set > 0, str(pool_gp_set))
 	check("pool has no orange q3 link", pool_q3 == 0, str(pool_q3))
-	check("pool set pieces all matching band", pool_band_bad == 0, str(pool_band_bad))
+	check("pool set pieces all matching band (v7 two-stage union)", pool_band_bad == 0, str(pool_band_bad))
+	var pool_union_bad := 0
+	for link in pool.links:
+		if int(link[0]) != 2: continue
+		if PoolRef.row_stage(lib, items[int(link[1])], 60) == 0:
+			pool_union_bad += 1
+	check("pool all equipment in two-stage union", pool_union_bad == 0, str(pool_union_bad))
 
 	# ---------- G. 效果描述数字替换 ----------
 	print("== G. 效果描述替换 ==")
