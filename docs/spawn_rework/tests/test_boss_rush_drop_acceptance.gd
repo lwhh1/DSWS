@@ -1,4 +1,5 @@
 extends SceneTree
+const PoolRef = preload ( "res://docs/spawn_rework/tests/boss_rush_pool_reference.gd" )
 
 ## 任务C 验收：斗神连战掉落 / 职业权重过滤 / 未拥有优先 / 掉率文案 / 全路径 owned 传递。
 ## 口径修正说明：本测试对应的实现已从“只掉本职业”改为“条件于装备掉落时，
@@ -59,13 +60,14 @@ func _init() -> void:
 	check("单人类别频率与权重一致（容差2%）", sdrift)
 	check("单人采样橙装(q3)命中为0", cat_s.get(3, 0) == 0)
 
-	print("== B 池构成/去重/等级窗口/无橙装 ==")
+	print("== B 池构成/去重/两阶段并集(本阶段>=L + 下一阶段)/无橙装 ==")
 	for level in [10, 30, 60]:
 		var stage := { "attributes": { "level": level }, "mode": 1 }
 		var pool: Dictionary = BossRushRules.loot_pool(lib, stage, 413, -1, 0)
 		var seen := { }
+		var ids: Array = []
 		var dup := false
-		var pool_ids := { }
+		var q3_bad: Array = []
 		for link in pool.links:
 			if int(link[0]) != 2:
 				continue
@@ -73,33 +75,21 @@ func _init() -> void:
 			if seen.has(k):
 				dup = true
 			seen[k] = true
-			pool_ids[k] = true
+			ids.append(k)
+			if int(items[k].values[2]) == 3:
+				q3_bad.append(k)
+		var expected: Array = PoolRef.expected_equipment_ids(lib, level)
+		var cur_n := 0
+		var next_n := 0
+		for id in ids:
+			var st := PoolRef.row_stage(lib, lib.row(2, int(id)), level)
+			if st == 1: cur_n += 1
+			elif st == 2: next_n += 1
 		check("level %d 池无重复表2行" % level, not dup)
-		# 怪物掉落按下一档探针 L+10 取目标区间；tier/band/cycle 由探针推导。
-		var target := LootPoolRules.monster_drop_target(level)
-		var tier := int(target.tier)
-		var band := int(target.band)
-		var q3_bad: Array = []
-		var window_bad: Array = []
-		var band_bad: Array = []
-		for row in items:
-			if not pool_ids.has(int(row.id)):
-				continue
-			var v: Array = row.values
-			var q = int(v[2])
-			var lvl = int(v[5])
-			var is_set = int(v[30][0]) == 13 and int(v[30][1]) >= 0
-			if q == 3:
-				q3_bad.append(int(row.id))
-			elif is_set:
-				if BossRushRules.row_set_band(lib, row) != band:
-					band_bad.append(int(row.id))
-			elif q == 4:
-				if not (lvl > tier - 10 and lvl <= tier):
-					window_bad.append(int(row.id))
 		check("level %d 池内无橙装(q3)" % level, q3_bad.is_empty(), str(q3_bad.size()))
-		check("level %d 套装件档位 band%d" % [level, band], band_bad.is_empty(), str(band_bad.size()))
-		check("level %d 金装散件按等级窗口裁切" % level, window_bad.is_empty(), str(window_bad.size()))
+		check("level %d 装备集合精确等于两阶段并集" % level, ids == expected,
+			"got=%d expected=%d" % [ids.size(), expected.size()])
+		check("level %d 两阶段均覆盖(本阶段%d/下一阶段%d)" % [level, cur_n, next_n], cur_n > 0 and next_n > 0)
 
 	print("== C 装备职业条件分布 1/2 + 1/6×3 ==")
 	var stage60 := { "id": 1, "kind": BossRushRules.KIND, "mode": 1, "round": 0, "rounds": [[0]],
