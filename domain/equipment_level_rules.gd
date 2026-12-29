@@ -116,11 +116,16 @@ static func generated_info(library: LegacyLibrary, generated_id: int) -> Diction
 
 ## 只读 helper：按模板 source_id 与周期查找当前动态行 id；找不到返回 -1。
 static func generated_id_for(library: LegacyLibrary, source_id: int, cycle: int) -> int:
-	for gid in state_generated(library):
-		var info: Dictionary = state_generated(library)[gid]
-		if int(info.get("source", -1)) == source_id and int(info.get("cycle", -1)) == cycle:
-			return int(gid)
-	return -1
+	var key := "%d:%d" % [int(source_id), int(cycle)]
+	var lookup: Dictionary = _generated_lookup(library)
+	if lookup.has(key): return int(lookup[key])
+	# 兼容测试/旧状态直接写入 state_generated 的情况：首次未命中时重建一次索引。
+	var generated: Dictionary = state_generated(library)
+	for gid in generated:
+		var info: Dictionary = generated[gid]
+		var k := "%d:%d" % [int(info.get("source", -1)), int(info.get("cycle", -1))]
+		if not lookup.has(k): lookup[k] = int(gid)
+	return int(lookup.get(key, -1))
 
 static func _ensure_cycles(library: LegacyLibrary, max_cycle: int) -> void:
 	if max_cycle <= 0: return
@@ -144,6 +149,7 @@ static func _ensure_cycles(library: LegacyLibrary, max_cycle: int) -> void:
 			library.tables[TABLE].rows.append(new_row)
 			cycle_map[source_id] = new_id
 			state_generated(library)[new_id] = { "source" : int(source_id), "cycle" : cycle }
+			_generated_lookup(library)["%d:%d" % [int(source_id), cycle]] = new_id
 		generated_by_source[cycle] = cycle_map
 		state["generated_by_source"] = generated_by_source
 		state["cycle_done"] = cycle
@@ -152,30 +158,31 @@ static func _ensure_cycles(library: LegacyLibrary, max_cycle: int) -> void:
 
 static func _build_generated(library: LegacyLibrary, source_row: Dictionary, cycle: int,
 		gold_slope: Dictionary, own_slope: Dictionary, cycle_map: Dictionary) -> Dictionary:
-	var copy: Dictionary = source_row.duplicate(true)
-	var values: Array = copy.values
+	# 只深拷贝会被修改的 values 标量与 3 个嵌套小数组（7/30/33）；links 内容只读，仅复制外层避免整行递归深拷贝开销。
+	var copy: Dictionary = source_row.duplicate(false)
+	var src_values: Array = source_row.values
+	var values: Array = src_values.duplicate(false)
+	for nested_idx in [ 7 , 30 , 33 ]:
+		if int(nested_idx) < values.size() and values[nested_idx] is Array:
+			values[nested_idx] = values[nested_idx].duplicate(false)
+	copy.values = values
+	if source_row.get("links") is Array:
+		copy.links = source_row.links.duplicate(false)
 	var quality: int = int(values[2])
 	var role: int = int(values[8])
 	var slot: int = int(values[11])
 	var set_id: int = int(values[30][1])
 	var target_level: int = int(values[5]) + CYCLE_LEVEL * cycle
 	values[5] = target_level
+	var steps: int = cycle * (CYCLE_LEVEL / 5)
+	var base_values: Array = source_row.values
+	var slopes: Array = _row_slope_vector(library, source_row, own_slope, gold_slope)
 	for col in range(STAT_COL_START, STAT_COL_END):
-		var base: int = int(values[col])
+		var base: int = int(base_values[col])
 		if base == 0:
 			values[col] = 0
 			continue
-		var slope: int = 0
-		var own_key := [quality, role, slot, col]
-		if set_id < 0 and own_slope.has(own_key):
-			slope = int(own_slope[own_key])
-		else:
-			var gold_s := int(gold_slope.get([role, slot, col], 0))
-			# 新 1-60 表按每 5 级 ×1.08 重建；q5+ 无自身样本时按品质系数缩放金装斜率。
-			slope = roundi(float(gold_s) * pow(1.15, float(quality - 4))) if quality >= 5 else gold_s
-		var steps: int = cycle * (CYCLE_LEVEL / 5)
-		var result: int = base + slope * steps
-		values[col] = maxi(0, result)
+		values[col] = maxi(0, base + int(slopes[col - STAT_COL_START]) * steps)
 	# 粉/红相对上一级品质保持 boost(×1.15)，并把来源指针指向同周期的高等级对应件。
 	if quality == 6:
 		var green_id: int = int(source_row.get("green_source", -1))
@@ -183,8 +190,9 @@ static func _build_generated(library: LegacyLibrary, source_row: Dictionary, cyc
 			copy.green_source = int(cycle_map[green_id])
 		var green_row: Dictionary = _row(library, green_id)
 		if not green_row.is_empty():
+			var green_slopes: Array = _row_slope_vector(library, green_row, own_slope, gold_slope)
 			for col in range(STAT_COL_START, STAT_COL_END):
-				var high: int = _extrapolate_from_source(library, green_row, col, cycle, gold_slope)
+				var high: int = _extrapolate_with_slopes(green_row, col, cycle, green_slopes)
 				values[col] = boost(high)
 	elif quality == 7:
 		var pink_id: int = int(source_row.get("pink_source", -1))
@@ -201,16 +209,18 @@ static func _build_generated(library: LegacyLibrary, source_row: Dictionary, cyc
 			if green_id >= 0 and cycle_map.has(green_id):
 				copy.green_source = int(cycle_map[green_id])
 			if not green_row.is_empty():
+				var green_slopes: Array = _row_slope_vector(library, green_row, own_slope, gold_slope)
 				for col in range(STAT_COL_START, STAT_COL_END):
-					var green_high: int = _extrapolate_from_source(library, green_row, col, cycle, gold_slope)
+					var green_high: int = _extrapolate_with_slopes(green_row, col, cycle, green_slopes)
 					var pink_high: int = boost(green_high)
 					values[col] = boost(pink_high)
 		else:
 			# 非套装红色副本：来源金色件挂在 gold_source 上，红 = boost(外推金装)。
 			var gold_row: Dictionary = _row(library, gold_id)
 			if not gold_row.is_empty():
+				var gold_slopes: Array = _row_slope_vector(library, gold_row, own_slope, gold_slope)
 				for col in range(STAT_COL_START, STAT_COL_END):
-					var gold_high: int = _extrapolate_from_source(library, gold_row, col, cycle, gold_slope)
+					var gold_high: int = _extrapolate_with_slopes(gold_row, col, cycle, gold_slopes)
 					values[col] = boost(gold_high)
 	# 逐属性保证 min<=max：外推/boost 逐列单调，极端斜率差异下防上下限反转。
 	for stat_index in range(9):
@@ -224,39 +234,65 @@ static func _build_generated(library: LegacyLibrary, source_row: Dictionary, cyc
 	copy["level_rule_cycle"] = cycle
 	return copy
 
-static func _extrapolate_from_source(library: LegacyLibrary, source_row: Dictionary, col: int,
-		cycle: int, gold_slope: Dictionary) -> int:
-	var base := int(source_row.values[col])
-	if base == 0: return 0
+## 每个模板源行的 18 列每周期步长斜率向量（与周期无关，一次计算缓存复用）。
+## 键为源行 id；同一源行被 q6/q7 链引用时也直接复用。
+static func _row_slope_vector(library: LegacyLibrary, source_row: Dictionary, own_slope: Dictionary, gold_slope: Dictionary) -> Array:
+	var state := _state(library)
+	var cache: Dictionary = state.get("source_slope_vectors", {})
+	var sid := int(source_row.id)
+	if cache.has(sid): return cache[sid]
 	var quality := int(source_row.values[2])
 	var role := int(source_row.values[8])
 	var slot := int(source_row.values[11])
 	var set_id := int(source_row.values[30][1])
-	var own := _own_slope(library)
-	var own_key := [quality, role, slot, col]
-	var slope := 0
-	if set_id < 0 and own.has(own_key):
-		slope = int(own[own_key])
-	else:
-		var gold_s := int(gold_slope.get([role, slot, col], 0))
-		slope = roundi(float(gold_s) * pow(1.15, float(quality - 4))) if quality >= 5 else gold_s
-	var steps := cycle * (CYCLE_LEVEL / 5)
-	return maxi(0, base + slope * steps)
+	var vectors: Array = []
+	for col in range(STAT_COL_START, STAT_COL_END):
+		var slope: int = 0
+		var own_key := [quality, role, slot, col]
+		if set_id < 0 and own_slope.has(own_key):
+			slope = int(own_slope[own_key])
+		else:
+			var gold_s := int(gold_slope.get([role, slot, col], 0))
+			# 新 1-60 表按每 5 级 ×1.08 重建；q5+ 无自身样本时按品质系数缩放金装斜率。
+			slope = roundi(float(gold_s) * pow(1.15, float(quality - 4))) if quality >= 5 else gold_s
+		vectors.append(slope)
+	cache[sid] = vectors
+	state["source_slope_vectors"] = cache
+	return vectors
+
+static func _extrapolate_with_slopes(source_row: Dictionary, col: int, cycle: int, slopes: Array) -> int:
+	var base := int(source_row.values[col])
+	if base == 0: return 0
+	var steps: int = cycle * (CYCLE_LEVEL / 5)
+	return maxi(0, base + int(slopes[col - STAT_COL_START]) * steps)
+
+static func _identity_key(level: int, quality: int, role: int, slot: int, set_id: int) -> String:
+	return "%d:%d:%d:%d:%d" % [level, quality, role, slot, set_id]
+
+## 基线身份哈希索引（level, quality, role, slot, set_id）一次构建 O(baseline)，之后 O(1) 查重。
+## 基线表只包含静态行（含静态 65 行），动态生成只追加在 baseline 之后，因此索引稳定不变。
+static func _baseline_identity_index(library: LegacyLibrary) -> Dictionary:
+	var state := _state(library)
+	if state.has("baseline_identity_index"): return state["baseline_identity_index"]
+	var index: Dictionary = {}
+	var baseline := _baseline_size(library)
+	for row_index in range(baseline):
+		var v: Array = library.tables[TABLE].rows[row_index].values
+		index[_identity_key(int(v[5]), int(v[2]), int(v[8]), int(v[11]), int(v[30][1]))] = true
+	state["baseline_identity_index"] = index
+	return index
+
+static func _generated_lookup(library: LegacyLibrary) -> Dictionary:
+	var state := _state(library)
+	if not state.has("generated_lookup"): state["generated_lookup"] = {}
+	return state["generated_lookup"]
 
 static func _identity_exists(library: LegacyLibrary, source_row: Dictionary, target_level: int) -> bool:
 	var quality := int(source_row.values[2])
 	var role := int(source_row.values[8])
 	var slot := int(source_row.values[11])
 	var set_link: Array = source_row.values[30]
-	var baseline := _baseline_size(library)
-	for row_index in range(baseline):
-		var row: Dictionary = library.tables[TABLE].rows[row_index]
-		var v: Array = row.values
-		if int(v[5]) != target_level: continue
-		if int(v[2]) != quality or int(v[8]) != role or int(v[11]) != slot: continue
-		if int(v[30][1]) != int(set_link[1]): continue
-		return true
-	return false
+	return _baseline_identity_index(library).has(_identity_key(target_level, quality, role, slot, int(set_link[1])))
 
 static func _templates(library: LegacyLibrary) -> Array:
 	var state := _state(library)
@@ -468,7 +504,17 @@ static func _cycle_effect_id(library: LegacyLibrary, source_id: int, cycle: int,
 	return new_id
 
 static func _append_effect_copy(library: LegacyLibrary, source_row: Dictionary, cycle: int, kind: String) -> int:
-	var copy: Dictionary = source_row.duplicate(true)
+	var copy: Dictionary = source_row.duplicate(false)
+	var src_values: Array = source_row.values
+	var values: Array = src_values.duplicate(false)
+	for nested_idx in range(values.size()):
+		if values[nested_idx] is Array:
+			values[nested_idx] = values[nested_idx].duplicate(false)
+		elif values[nested_idx] is Dictionary:
+			values[nested_idx] = values[nested_idx].duplicate(false)
+	copy.values = values
+	if source_row.get("links") is Array:
+		copy.links = source_row.links.duplicate(false)
 	copy.id = library.tables[5].rows.size()
 	copy["level_rule_source"] = int(source_row.id)
 	copy["level_rule_cycle"] = cycle

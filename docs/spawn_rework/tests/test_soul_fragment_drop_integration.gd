@@ -51,7 +51,7 @@ func _init() -> void:
 	var base_state = ProfileService.new_hero(lib, 2, "测试")
 	base_state.erase("active_stage")
 	var hero = int(base_state.hero)
-	var mult := 5
+	var mult := 50
 
 	print("== ordinary boss ground drop path ==")
 	var pool_id := 133
@@ -63,19 +63,19 @@ func _init() -> void:
 	check("picked ground drop is soul fragment table 14 without quantity field", not picked.is_empty() and int(picked.table) == 14 and not picked.has("quantity"), str(picked))
 	var frag_item := int(picked.item)
 	var reward_one = QuestRules.reward(lib, 14, frag_item)
-	check("ordinary boss fragment drop 1 -> 5", int(reward_one.quantity) == mult, str(reward_one))
+	check("ordinary boss fragment drop 1 -> 50", int(reward_one.quantity) == mult, str(reward_one))
 	var ground_state = base_state.duplicate(true)
 	InventoryService.migrate(lib, ground_state)
 	check("scaled fragment passes bag capacity check", InventoryService.can_pick_up(lib, ground_state, reward_one))
 	PurchaseService.grant(ground_state, [reward_one], lib, 1)
-	check("ordinary boss pickup adds 5 to inventory", int(ground_state.inventory.get("14:%d" % frag_item, 0)) == 5)
+	check("ordinary boss pickup adds 50 to inventory", int(ground_state.inventory.get("14:%d" % frag_item, 0)) == 50)
 	var two_drops_state = ground_state.duplicate(true)
 	PurchaseService.grant(two_drops_state, [QuestRules.reward(lib, 14, frag_item)], lib, 2)
-	check("two ordinary boss fragment drops 1 + 1 -> 10 total pieces", int(two_drops_state.inventory.get("14:%d" % frag_item, 0)) == 10, str(two_drops_state.inventory.get("14:%d" % frag_item, 0)))
+	check("two ordinary boss fragment drops 1 + 1 -> 100 total pieces", int(two_drops_state.inventory.get("14:%d" % frag_item, 0)) == 100, str(two_drops_state.inventory.get("14:%d" % frag_item, 0)))
 	var two_piece_reward = QuestRules.reward(lib, 14, frag_item, 2)
-	check("base 2 fragment stack -> 10 pieces", int(two_piece_reward.quantity) == 10)
+	check("base 2 fragment stack -> 100 pieces", int(two_piece_reward.quantity) == 100)
 	var entries = InventoryService.item_entries(lib, two_drops_state, "bag")
-	check("bag entry aggregate quantity shows 10", entries.size() == 1 and int(entries[0].quantity) == 10 and int(entries[0].aggregate_quantity) == 10, str(entries))
+	check("bag entry aggregate quantity shows 100", entries.size() == 1 and int(entries[0].quantity) == 100 and int(entries[0].aggregate_quantity) == 100, str(entries))
 	check("ground_drop count logic still draws 2..3 items for pool 133", GroundLootRules.draw_count(lib.row(17, 133), rng) in [2, 3])
 	# Non-fragment drops from same pool remain single/no quantity multiplier.
 	var equipment_reward = QuestRules.reward(lib, 2, 966)
@@ -98,11 +98,11 @@ func _init() -> void:
 			rush_frag_links.append(int(link[1]))
 	check("boss rush ground pool contains boss fragment links", not rush_frag_links.is_empty(), str(rush_frag_links))
 	var rush_reward = QuestRules.reward(lib, 14, rush_frag_links[0])
-	check("boss rush ground fragment 1 -> 5", int(rush_reward.quantity) == mult, str(rush_reward))
+	check("boss rush ground fragment 1 -> 50", int(rush_reward.quantity) == mult, str(rush_reward))
 	var rush_state = base_state.duplicate(true)
 	InventoryService.migrate(lib, rush_state)
 	PurchaseService.grant(rush_state, [rush_reward], lib, 4)
-	check("boss rush ground fragment pickup adds 5", int(rush_state.inventory.get("14:%d" % rush_frag_links[0], 0)) == 5)
+	check("boss rush ground fragment pickup adds 50", int(rush_state.inventory.get("14:%d" % rush_frag_links[0], 0)) == 50)
 	var chest_frag_seed := _find_boss_rush_chest_seed(lib, base_state, origin_stage, 14)
 	check("boss rush settlement chest can deterministically open a fragment", chest_frag_seed > 0, "seed=%d" % chest_frag_seed)
 	var chest_state = base_state.duplicate(true)
@@ -116,7 +116,7 @@ func _init() -> void:
 	var chest_reward: Dictionary = {}
 	if bool(chest_result.get("ok", false)) and not chest_result.get("awarded", []).is_empty():
 		chest_reward = chest_result.awarded[0].reward
-	check("boss rush chest fragment reward 1 -> 5", int(chest_reward.get("table", -1)) == 14 and int(chest_reward.get("quantity", 0)) == mult, str(chest_reward))
+	check("boss rush chest fragment reward 1 -> 50", int(chest_reward.get("table", -1)) == 14 and int(chest_reward.get("quantity", 0)) == mult, str(chest_reward))
 	check("boss rush chest grant adds scaled quantity to inventory", int(chest_result.get("state", {}).get("inventory", {}).get("14:%d" % int(chest_reward.get("item", -1)), 0)) == mult, str(chest_result.get("state", {}).get("inventory", {})))
 	var chest_equip_seed := _find_boss_rush_chest_seed(lib, base_state, origin_stage, 2)
 	check("boss rush settlement chest can open non-fragment equipment", chest_equip_seed > 0, "seed=%d" % chest_equip_seed)
@@ -142,19 +142,19 @@ func _init() -> void:
 	for reward in script_result.get("rewards", []):
 		if int(reward.get("table", -1)) == 14:
 			script_frag = reward
-	check("script opcode 39 table 14 base 10 -> 50", int(script_frag.get("quantity", 0)) == 50, str(script_frag))
-	check("script grant adds 50 fragments to inventory", int(script_result.get("state", {}).get("inventory", {}).get("14:0", 0)) == 50, str(script_result.get("state", {}).get("inventory", {})))
+	check("script opcode 39 table 14 base 10 -> 500", int(script_frag.get("quantity", 0)) == 500, str(script_frag))
+	check("script grant adds 500 fragments to inventory", int(script_result.get("state", {}).get("inventory", {}).get("14:0", 0)) == 500, str(script_result.get("state", {}).get("inventory", {})))
 
 	print("== first-kill quest and signin paths ==")
 	var quest_state = base_state.duplicate(true)
 	quest_state["quests"]["98"] = 100
 	quest_state["pending_side_rewards"] = {"98": 1}
 	var claimed = QuestRules.claim_side_reward(lib, quest_state, 98)
-	check("first-kill side quest 98 claims scaled fragments", claimed and int(quest_state.inventory.get("14:0", 0)) == 25 and int(quest_state.inventory.get("14:8", 0)) == 25, str(quest_state.inventory))
+	check("first-kill side quest 98 claims scaled fragments", claimed and int(quest_state.inventory.get("14:0", 0)) == 250 and int(quest_state.inventory.get("14:8", 0)) == 250, str(quest_state.inventory))
 	var signin_state = base_state.duplicate(true)
 	signin_state["signin"] = {"claimed": 4, "last_day": 0}
 	var signin_result = SigninRules.plan_claim(lib, signin_state, 4, 19700105, 77)
-	check("signin row 4 scales fragment rewards to 25 each and leaves coins unchanged", not signin_result.is_empty() and int(signin_result.state.inventory.get("14:0", 0)) == 25 and int(signin_result.state.inventory.get("14:1", 0)) == 25 and int(signin_result.rewards[2].quantity) == 8000, str(signin_result.get("rewards", [])))
+	check("signin row 4 scales fragment rewards to 250 each and leaves coins unchanged", not signin_result.is_empty() and int(signin_result.state.inventory.get("14:0", 0)) == 250 and int(signin_result.state.inventory.get("14:1", 0)) == 250 and int(signin_result.rewards[2].quantity) == 8000, str(signin_result.get("rewards", [])))
 
 	print("== save/load roundtrip with scaled fragments ==")
 	var tmp_dir := "user://soul_fragment_drop_%d" % Time.get_ticks_usec()
@@ -166,9 +166,9 @@ func _init() -> void:
 	check("scaled fragment inventory save commits through validator", opened and committed and validator.validate(saves.state) == "", saves.last_error)
 	var reloaded := SaveStore.new(tmp_dir)
 	var reopened := reloaded.open(false)
-	check("scaled fragment inventory reloads with quantity 10", reopened and int(reloaded.state.inventory.get("14:%d" % frag_item, 0)) == 10 and validator.validate(reloaded.state) == "", reloaded.last_error)
+	check("scaled fragment inventory reloads with quantity 100", reopened and int(reloaded.state.inventory.get("14:%d" % frag_item, 0)) == 100 and validator.validate(reloaded.state) == "", reloaded.last_error)
 	var reloaded_entries = InventoryService.item_entries(lib, reloaded.state, "bag")
-	check("reloaded bag entry still shows aggregate quantity 10", reloaded_entries.size() == 1 and int(reloaded_entries[0].aggregate_quantity) == 10, str(reloaded_entries))
+	check("reloaded bag entry still shows aggregate quantity 100", reloaded_entries.size() == 1 and int(reloaded_entries[0].aggregate_quantity) == 100, str(reloaded_entries))
 	_cleanup_dir(tmp_dir)
 
 	print("SOUL_FRAGMENT_INTEGRATION passed=%d failed=%d" % [passed, failed])

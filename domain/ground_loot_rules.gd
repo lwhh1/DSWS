@@ -6,8 +6,8 @@ const HEAL = "heal"
 const MAX_CHECKPOINT_DROPS = 1024
 const SOUL_FRAGMENT_TABLE = 14
 ## 斗魂碎片掉落物数量倍率：仅作用于斗魂碎片（表 14），不改掉率、不改其它道具。
-## 正常分支 = 2；改 1 恢复原版。
-const SOUL_FRAGMENT_DROP_MULTIPLIER = 5
+## normal 分支 = 2；easy 分支 = 50（在旧 easy=5 基础上再 ×10）；改 1 恢复原版。
+const SOUL_FRAGMENT_DROP_MULTIPLIER = 50
 const SOUL_FRAGMENT_SAFE_CAP = 9007199254740990
 static func is_soul_fragment_table ( table : int ) -> bool :
  return table == SOUL_FRAGMENT_TABLE
