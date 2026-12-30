@@ -588,6 +588,7 @@ func _item_icon ( parent : Node , table : int , item : int , point : Vector2 ) -
  var icon = LegacyActor . new ( )
  icon . configure ( content , int ( reference [ 0 ] ) )
  icon . show_sequence ( int ( reference [ 1 ] ) , 0 )
+ EquipmentIconStyle . apply ( icon , content , table , item )
  icon . position = point
  icon . z_index = 20
  parent . add_child ( icon )

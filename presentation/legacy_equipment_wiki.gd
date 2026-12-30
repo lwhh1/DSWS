@@ -37,6 +37,7 @@ func configure ( library : LegacyLibrary , item : Dictionary , profile : Diction
  icon = LegacyActor . new ( )
  icon . configure ( library , int ( values [ 7 ] [ 0 ] ) )
  icon . show_sequence ( int ( values [ 7 ] [ 1 ] ) , 0 )
+ EquipmentIconStyle . apply ( icon , library , 2 , int ( item . id ) )
  var box : Array = icon . record . body_boxes [ int ( icon . record . frame_box_indices [ icon . frame_id ] [ 0 ] ) ]
  _icon_size = Vector2 ( float ( box [ 2 ] ) - float ( box [ 0 ] ) , float ( box [ 3 ] ) - float ( box [ 1 ] ) )
  icon . z_index = 1

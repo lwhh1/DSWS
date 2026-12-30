@@ -108,6 +108,8 @@ func setup ( content : LegacyLibrary , item : Dictionary , delay_art : bool = fa
  defer_frame_art = delay_art
  allow_empty_action_frame = true
  configure ( content , int ( icon [ 0 ] ) , false , int ( icon [ 1 ] ) )
+ if str ( drop . kind ) == GroundLootRules . GOOD and int ( drop . get ( "table" , - 1 ) ) == 2 :
+  EquipmentIconStyle . apply ( self , content , 2 , int ( drop . item ) )
  var box : Array = record . body_boxes [ int ( record . frame_box_indices [ frame_id ] [ 0 ] ) ] if frame_id >= 0 else [ 0 , 0 , 0 , 0 ]
  var half_height = absf ( float ( box [ 3 ] ) - float ( box [ 1 ] ) ) * 0.5
  rest_height = - half_height if str ( drop . kind ) != GroundLootRules . HEAL else 0.0
