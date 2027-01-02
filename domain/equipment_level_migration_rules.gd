@@ -4,9 +4,9 @@ const EquipmentStatSystemRules = preload ( "res://domain/equipment_stat_system_r
 ## 旧存档高等级（高周期）装备实例迁移规则。
 ##
 ## 两层处理：
-## 1) 旧 v2 动态行 ID 重映射：thread4 在表2末尾追加 q5/q6 静态武器 110 行后，基线由 v2
-##    2634 变为 2744，旧 v2 动态物品 id（>=2634）会落到新静态武器行或错位动态行。先按旧模板
-##    顺序反推 source/cycle，重映射到当前表的新动态行 id，并写 equip_row_layout=3。
+## 1) 旧动态行 ID 重映射：v2（2634 基线，q5/q6 静态武器追加前）与 v3（2744 基线，神将变体武器
+##    追加前）两代旧布局的旧动态物品 id，按各代模板顺序反推 source/cycle，重映射到当前表的新
+##    动态行 id，并写 equip_row_layout=4（当前 ROW_LAYOUT_VERSION）。
 ## 2) 高周期实例数值重落点：在修正后的动态行区间内确定性 roll_base 重建 base_stats，
 ##    保留强化差值（旧 stats - 旧 base）；宝石 / 词条 / 精炼 / 强化品质 / 等级 / 版本号等不动。
 ##
@@ -32,7 +32,20 @@ const V2_C1_SKIPPED := [0, 1, 2, 3, 4, 65, 66, 67, 68, 130, 131, 132, 133, 195, 
 	1147, 1208, 1209, 1210, 1211, 1273, 1274, 1275, 1276, 1338, 1339, 1340, 1341, 1403, 1404,
 	1405, 1406, 1891, 1956, 2024, 2089]
 const ROW_LAYOUT_KEY := "equip_row_layout"
-const ROW_LAYOUT_VERSION := 3
+const ROW_LAYOUT_VERSION := 4
+
+## 旧 v3 基线（神将变体武器追加 72 行之前）：基线 2744 行 / 模板 2632 / cycle1 实生成 2536 / 最大 id 221103。
+const V3_BASELINE := 2744
+const V3_TEMPLATE_COUNT := 2632
+const V3_C1_COUNT := 2536
+const V3_MAX_ID := 221103
+## v3 cycle1 被跳过的模板 id（v2 的 88 个 + v3 静态 lv5 q5/q6 武器行撞静态 65 的 8 个 = 96 个）。
+const V3_C1_SKIPPED := [0, 1, 2, 3, 4, 65, 66, 67, 68, 130, 131, 132, 133, 195, 196, 197, 198,
+	260, 261, 262, 263, 325, 326, 327, 328, 329, 390, 391, 392, 393, 455, 456, 457, 458,
+	520, 521, 522, 523, 585, 586, 587, 588, 763, 764, 765, 766, 767, 828, 829, 830, 831,
+	893, 894, 895, 896, 958, 959, 960, 961, 1023, 1024, 1025, 1026, 1143, 1144, 1145, 1146,
+	1147, 1208, 1209, 1210, 1211, 1273, 1274, 1275, 1276, 1338, 1339, 1340, 1341, 1403, 1404,
+	1405, 1406, 1891, 1956, 2024, 2089, 2634, 2635, 2660, 2661, 2692, 2693, 2718, 2719]
 
 ## 旧 v2 模板（公开只读）：id < 2634 且 level 1..60，按 id 升序排列。
 static func legacy_templates(library: LegacyLibrary) -> Array:
@@ -55,16 +68,45 @@ static func _legacy_c1_sources(library: LegacyLibrary) -> Array:
 		if not V2_C1_SKIPPED.has(src): result.append(src)
 	return result
 
-## 重映射单个旧 v2 动态物品；返回 true 表示 id 被改写。
-## 仅当物品缺 v3 布局标记、且 old_id 落在旧 v2 布局 [2634, 17725] 内时认定旧 v2 动态物品；
+## v3 模板（公开只读）：id < 2744 且 level 1..60，按 id 升序排列。
+static func v3_templates(library: LegacyLibrary) -> Array:
+	return _v3_templates(library)
+
+static func _v3_templates(library: LegacyLibrary) -> Array:
+	var result: Array = []
+	var rows: Array = library.tables[2].rows
+	for i in range(mini(V3_BASELINE, rows.size())):
+		var v: Array = rows[i].values
+		var lv := int(v[5])
+		if lv >= 1 and lv <= 60: result.append(i)
+	result.sort()
+	return result
+
+## v3 cycle1 实际生成的模板顺序（模板序减去跳过的 96 个）。
+static func _v3_c1_sources(library: LegacyLibrary) -> Array:
+	var result: Array = []
+	for src in _v3_templates(library):
+		if not V3_C1_SKIPPED.has(src): result.append(src)
+	return result
+
+## 重映射单个旧布局动态物品（v2 / v3）；返回 true 表示 id 被改写并写当前布局标记。
+## v2：缺 mark 且 id∈[2634,17725] → 走 v2 反推；
+## v3：mark==3 且 id∈[2744,221103] → 按 v3 布局反推 → 当前动态行；
 ## 越界 / 找不到对应新动态行时不修改、不猜测，返回 false。
 static func remap_legacy_row_id(library: LegacyLibrary, item: Dictionary) -> bool:
 	if library == null or not item is Dictionary: return false
 	if not item.has("id") or not item.has("uid"): return false
-	if int(item.get(ROW_LAYOUT_KEY, 0)) >= ROW_LAYOUT_VERSION: return false
+	var layout := int(item.get(ROW_LAYOUT_KEY, 0))
+	if layout >= ROW_LAYOUT_VERSION: return false
 	var old_id := int(item.id)
-	if old_id < V2_BASELINE or old_id > V2_MAX_ID: return false
+	if layout < 3 and old_id >= V2_BASELINE and old_id <= V2_MAX_ID:
+		return _remap_v2_row(library, item, old_id)
+	if old_id >= V3_BASELINE and old_id <= V3_MAX_ID:
+		return _remap_v3_row(library, item, old_id)
+	return false
 
+## 旧 v2 动态 id 反推并改写（layout<3 时才调用）。
+static func _remap_v2_row(library: LegacyLibrary, item: Dictionary, old_id: int) -> bool:
 	var c1_end := V2_BASELINE + V2_C1_COUNT
 	var source_id := -1
 	var cycle := 0
@@ -81,6 +123,34 @@ static func remap_legacy_row_id(library: LegacyLibrary, item: Dictionary) -> boo
 		cycle = offset / V2_TEMPLATE_COUNT + 2
 		var t := offset % V2_TEMPLATE_COUNT
 		var templates: Array = _legacy_templates(library)
+		if t < 0 or t >= templates.size(): return false
+		source_id = int(templates[t])
+
+	EquipmentLevelRules.ensure_for_cycle(library, cycle)
+	var new_id := EquipmentLevelRules.generated_id_for(library, source_id, cycle)
+	if new_id < 0: return false
+	if EquipmentLevelRules.row_cycle(library, new_id) <= 0: return false
+
+	item.id = new_id
+	item[ROW_LAYOUT_KEY] = ROW_LAYOUT_VERSION
+	return true
+
+## 旧 v3 动态 id 反推并改写到当前动态行。
+static func _remap_v3_row(library: LegacyLibrary, item: Dictionary, old_id: int) -> bool:
+	var c1_end := V3_BASELINE + V3_C1_COUNT
+	var source_id := -1
+	var cycle := 0
+	if old_id < c1_end:
+		var c1: Array = _v3_c1_sources(library)
+		var t := old_id - V3_BASELINE
+		if t < 0 or t >= c1.size(): return false
+		source_id = int(c1[t])
+		cycle = 1
+	else:
+		var offset := old_id - c1_end
+		cycle = offset / V3_TEMPLATE_COUNT + 2
+		var t := offset % V3_TEMPLATE_COUNT
+		var templates: Array = _v3_templates(library)
 		if t < 0 or t >= templates.size(): return false
 		source_id = int(templates[t])
 
@@ -128,7 +198,7 @@ static func migrate_item(library: LegacyLibrary, item: Dictionary) -> bool:
 	if library == null or not item is Dictionary: return false
 	if not item.has("id") or not item.has("uid"): return false
 
-	# 兜底先重映射旧 v2 id（已是 v3 / 非旧动态物品时返回 false，不改动）。
+	# 兜底先重映射旧布局 id（已是当前布局 / 非旧动态物品时返回 false，不改动）。
 	remap_legacy_row_id(library, item)
 
 	# v5/v6 统一装备属性系统迁移：Lv1-60 静态装 / q5-q7 武器 / >60 动态装按新表重算 base_stats/stats

@@ -131,7 +131,7 @@ func _init() -> void:
 	EquipmentLevelMigrationRules.migrate_item(lib, weapon_item)
 	check("v3 static weapon id unchanged", int(weapon_item.id) == weapon_id_before)
 	check("v3 static weapon effects preserved", weapon_item.weapon_special_effects == weapon_effects)
-	check("v3 static weapon layout=3", int(weapon_item.get("equip_row_layout", 0)) == 3)
+	check("current layout=4", int(weapon_item.get("equip_row_layout", 0)) == 4)
 
 	# 9e ProfileService.complete 路径：旧 v2 动态 id 先重映射再补缺/迁移（红腰 c6 old 16845）
 	var remap_state := {
@@ -145,12 +145,42 @@ func _init() -> void:
 	var remap_info: Dictionary = EquipmentLevelRules.generated_info(lib, int(remapped_item.id))
 	check("complete remap: source/cycle match", int(remap_info.get("source", -1)) == 1749
 		and int(remap_info.get("cycle", -1)) == 6, "id=%d" % int(remapped_item.id))
-	check("complete remap: layout=3 and stat marked",
-		int(remapped_item.get("equip_row_layout", 0)) == 3
+	check("complete remap: layout=4 and stat marked",
+		int(remapped_item.get("equip_row_layout", 0)) == 4
 		and int(remapped_item.get("level_stat_version", 0)) == 3)
 
 	# 9f 共享仓库回路：旧 v2 动态物品 commit → reopen 后已是新动态行
 	_warehouse_remap_round_trip(lib, 16845, 1749, 6)
+
+	# 9g v3→v4 布局重映射：v3 动态 id（layout=3, 2744..221103）→ 当前动态行，写 layout=4；幂等；静态/当前布局不动
+	check("v3 template count = 2632", EquipmentLevelMigrationRules.v3_templates(lib).size() == 2632,
+		str(EquipmentLevelMigrationRules.v3_templates(lib).size()))
+	# v3 cycle1 首行 2744 → source 5 cycle 1 → 当前 id 2816
+	_remap_v3_case(lib, 2744, 5, 1, 8401, [2, 0, 0, 1, 0, 0, 0, 0, 0])
+	# v3 cycle2 首行 5280 → source 0 cycle 2 → 当前 id 5420
+	_remap_v3_case(lib, 5280, 0, 2, 8402, [0, 0, 2, 0, 0, 1, 0, 0, 0])
+	# v3 cycle3 首行 7912 → source 0 cycle 3 → 当前 id 8124
+	var v3_c3 := _legacy_item(7912, 8403, [0, 0, 0, 0, 0, 0, 0, 0, 0])
+	v3_c3["equip_row_layout"] = 3
+	check("v3 cycle3 id remapped", EquipmentLevelMigrationRules.remap_legacy_row_id(lib, v3_c3))
+	var v3_c3_info: Dictionary = EquipmentLevelRules.generated_info(lib, int(v3_c3.id))
+	check("v3 cycle3 source/cycle", int(v3_c3_info.get("source", -1)) == 0
+		and int(v3_c3_info.get("cycle", -1)) == 3, str(v3_c3_info))
+	# 当前布局（layout=4）物品即便 id 落在 v3 旧区间也不动
+	var cur_item := {"uid": 8404, "id": 2816, "equip_row_layout": 4}
+	check("layout=4 item untouched", not EquipmentLevelMigrationRules.remap_legacy_row_id(lib, cur_item)
+		and int(cur_item.id) == 2816)
+	# v3 静态 q5/q6 武器行（layout=3, id 2634）属于基线，不动
+	var static_v3 := {"uid": 8405, "id": 2634, "equip_row_layout": 3}
+	check("layout=3 baseline row untouched", not EquipmentLevelMigrationRules.remap_legacy_row_id(lib, static_v3)
+		and int(static_v3.id) == 2634)
+	# v3 动态物品经 migrate_item：id 重映射 + 数值迁移一次完成
+	var v3_mig := _legacy_item(2744, 8406, [5, 5, 5, 5, 5, 5, 5, 5, 5])
+	v3_mig["equip_row_layout"] = 3
+	check("v3 item migrate_item", EquipmentLevelMigrationRules.migrate_item(lib, v3_mig))
+	check("v3 item migrated id/layout", int(v3_mig.id) == 2816 and int(v3_mig.get("equip_row_layout", 0)) == 4,
+		"id=%d" % int(v3_mig.id))
+	check("v3 item base in mapped row range", _base_in_range(lib, 2816, v3_mig.base_stats))
 
 	print("EQUIPMENT_LEVEL_MIGRATION_UNIT passed=%d failed=%d" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -184,7 +214,7 @@ func _old_item(lib: LegacyLibrary, row_id: int, uid: int, deltas: Array) -> Dict
 		"uid": uid, "id": row_id, "level": 0, "refine": 1,
 		"stats": stats, "base_stats": base, "socket_count": 4,
 		"gems": [-1, -1, -1, -1], "rare_attributes": [], "strengthen_qualities": [1],
-		"generation_version": 1, "equip_row_layout": 3
+		"generation_version": 1, "equip_row_layout": 4
 	}
 
 func _base_in_range(lib: LegacyLibrary, row_id: int, base: Dictionary) -> bool:
@@ -286,7 +316,7 @@ func _remap_case(lib: LegacyLibrary, old_id: int, want_source: int, want_cycle: 
 	check("remap %s: cycle matches" % tag, int(info.get("cycle", -1)) == want_cycle)
 	check("remap %s: not new static weapon row" % tag, int(item.id) < 2634 or int(item.id) > 2743,
 		"new=%d" % int(item.id))
-	check("remap %s: layout marker=3" % tag, int(item.get("equip_row_layout", 0)) == 3)
+	check("remap %s: layout marker=4" % tag, int(item.get("equip_row_layout", 0)) == 4)
 	if armor_empty:
 		check("remap %s: armor no weapon effects" % tag, item.get("weapon_special_effects", []) == [])
 	check("remap %s: base in new row range" % tag, _base_in_range(lib, int(item.id), item.base_stats))
@@ -322,10 +352,31 @@ func _warehouse_remap_round_trip(lib: LegacyLibrary, old_id: int, want_source: i
 		var info: Dictionary = EquipmentLevelRules.generated_info(lib, int(stored.id))
 		check("warehouse remap: source/cycle match",
 			int(info.get("source", -1)) == want_source and int(info.get("cycle", -1)) == want_cycle)
-		check("warehouse remap: layout=3", int(stored.get("equip_row_layout", 0)) == 3)
+		check("warehouse remap: layout=4", int(stored.get("equip_row_layout", 0)) == 4)
 		var wh2 := SharedWarehouse.new(lib, dir)
 		var opened := wh2.open()
 		check("warehouse remap reopen ok", opened, wh2.last_error)
 		var reopened: Dictionary = wh2.state.storage_equipment[0]
 		check("warehouse remap reopen keeps new id", int(reopened.id) == int(stored.id))
-		check("warehouse remap reopen keeps layout", int(reopened.get("equip_row_layout", 0)) == 3)
+		check("warehouse remap reopen keeps layout", int(reopened.get("equip_row_layout", 0)) == 4)
+
+func _remap_v3_case(lib: LegacyLibrary, old_id: int, want_source: int, want_cycle: int,
+		uid: int, deltas: Array) -> void:
+	var item := _legacy_item(old_id, uid, deltas)
+	item["equip_row_layout"] = 3
+	var old_base: Dictionary = item.base_stats.duplicate(true)
+	var old_stats: Dictionary = item.stats.duplicate(true)
+	var changed := EquipmentLevelMigrationRules.migrate_item(lib, item)
+	var tag := "v3old%d" % old_id
+	check("remap %s: changed" % tag, changed)
+	check("remap %s: id rewritten to new range" % tag, int(item.id) >= 2816, "new=%d" % int(item.id))
+	var info: Dictionary = EquipmentLevelRules.generated_info(lib, int(item.id))
+	check("remap %s: source/cycle match" % tag, int(info.get("source", -1)) == want_source
+		and int(info.get("cycle", -1)) == want_cycle, str(info))
+	check("remap %s: layout marker=4" % tag, int(item.get("equip_row_layout", 0)) == 4)
+	check("remap %s: base in new row range" % tag, _base_in_range(lib, int(item.id), item.base_stats))
+	check("remap %s: stats delta preserved" % tag, _stats_delta_ok(item, old_base, old_stats))
+	var id_before := int(item.id)
+	var base_before: Dictionary = item.base_stats.duplicate(true)
+	EquipmentLevelMigrationRules.migrate_item(lib, item)
+	check("remap %s: second pass keeps id/values" % tag, int(item.id) == id_before and item.base_stats == base_before)

@@ -42,7 +42,7 @@ func _make_old_item ( row : Dictionary , uid : int , old_base : Dictionary ) -> 
 	return { "uid" : uid , "id" : int ( row . id ) , "level" : 4 , "refine" : 2 ,
 		"base_stats" : old_base . duplicate ( true ) , "stats" : stats ,
 		"gems" : [ 101 , 102 , -1 , -1 ] , "rare_attributes" : [ ] ,
-		"strengthen_qualities" : [ 1 , 2 ] , "generation_version" : 1 , "equip_row_layout" : 3 ,
+		"strengthen_qualities" : [ 1 , 2 ] , "generation_version" : 1 , "equip_row_layout" : 4 ,
 		"weapon_special_effects" : [ ] , "weapon_special_version" : 2 }
 
 func _v5_old_base ( library : LegacyLibrary , row : Dictionary ) -> Dictionary :
@@ -64,7 +64,7 @@ func _init ( ) -> void :
 	var lib := LegacyLibrary . new ( )
 	lib . load_tables ( )
 	var items : Array = lib . tables [ 2 ] . rows
-	check ( "table2 baseline 2744 rows" , items . size ( ) == 2744 , "size=%d" % items . size ( ) )
+	check ( "table2 baseline 2816 rows" , items . size ( ) == 2816 , "size=%d" % items . size ( ) )
 	check ( "table2 system version meta=7" , int ( lib . tables [ 2 ] . get ( StatRules . VERSION_KEY , 0 ) ) == 7 )
 	var anchor_map := StatRules . anchors ( lib )
 	check ( "20 role x slot anchors" , anchor_map . size ( ) == 20 , "count=%d" % anchor_map . size ( ) )
@@ -122,7 +122,7 @@ func _init ( ) -> void :
 					zero_mask_count += 1
 			if int ( v [ lo_col ] ) > int ( v [ hi_col ] ) or int ( v [ lo_col ] ) < 0 :
 				range_bad . append ( [ int ( row . id ) , si ] )
-	check ( "all Lv1-60 static rows checked" , row_count_checked == 2632 , "count=%d" % row_count_checked )
+	check ( "all Lv1-60 static rows checked" , row_count_checked == 2704 , "count=%d" % row_count_checked )
 	check ( "all static rows values[12..29] match anchor S(L) Q(q) formula" , formula_bad . is_empty ( ) , str ( formula_bad . slice ( 0 , 5 ) ) )
 	check ( "all static rows min<=max non-negative" , range_bad . is_empty ( ) , str ( range_bad . slice ( 0 , 5 ) ) )
 	check ( "original inactive columns remain 0 (low quality weapons etc)" , zero_mask_count > 0 , "zero_pairs=%d" % zero_mask_count )

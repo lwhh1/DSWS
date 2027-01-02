@@ -86,7 +86,7 @@ static func create ( library : LegacyLibrary , id : int , uid : int , random : R
  var socket_count = fixed_sockets if fixed_sockets > 0 else roll_value ( 0 , int ( row . values [ 35 ] ) , random )
  var item := { "uid" : uid , "id" : id , "level" : 0 , "refine" : 0 , "stats" : base . duplicate ( ) , "base_stats" : base ,
   "socket_count" : socket_count , "gems" : [ -1 , -1 , -1 , -1 ] , "rare_attributes" : roll_rare ( library , row , random , fixed_rare ) ,
-  "strengthen_qualities" : [ ] , "generation_version" : 1 , "equip_row_layout" : 3 }
+  "strengthen_qualities" : [ ] , "generation_version" : 1 , "equip_row_layout" : 4 }
  item [ "weapon_special_effects" ] = WeaponSpecialEffectRules . roll_for_item ( library , id , uid )
  item [ "weapon_special_version" ] = WeaponSpecialEffectRules . EFFECT_VERSION
  if EquipmentStatSystemRules . needs_migration ( library , id ) :

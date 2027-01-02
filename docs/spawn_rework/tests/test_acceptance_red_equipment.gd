@@ -29,12 +29,12 @@ func _init() -> void:
 
 	# ---------- A. 结构与计数 ----------
 	print("== A. 结构与计数 ==")
-	# v2 基线 2634 件；v3 武器品质扩展为每把 q4 金武追加 1 条 q5 绿武 + 1 条 q6 粉武（+110），新基线 2744。
-	check("table2 row count 2744 (v2 baseline 2634 + 110 weapon quality rows)", items.size() == 2744, str(items.size()))
+	# v2 基线 2634 件；v3 武器品质扩展 +110 → 2744；v4 神将变体武器 18 把 ×4 档 +72 → 2816。
+	check("table2 row count 2816 (v3 2744 + 72 shenjiang weapon variant rows)", items.size() == 2816, str(items.size()))
 	var qc := {0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0}
 	for row in items:
 		qc[int(row.values[2])] += 1
-	check("quality distribution", qc == {0:260,1:280,2:260,3:268,4:263,5:471,6:471,7:471}, str(qc))
+	check("quality distribution", qc == {0:260,1:280,2:260,3:268,4:281,5:489,6:489,7:489}, str(qc))
 
 	var red_set := 0
 	var red_nonset := 0
@@ -50,8 +50,8 @@ func _init() -> void:
 			if int(row.values[11]) == 0: red_weapon += 1
 			else: red_armor += 1
 	check("red set pieces 416 (208 old + 208 new suit covers)", red_set == 416, str(red_set))
-	check("red non-set 55 weapons (armor now in suits)", red_nonset == 55, str(red_nonset))
-	check("red weapon 55", red_weapon == 55, str(red_weapon))
+	check("red non-set 73 weapons (armor now in suits)", red_nonset == 73, str(red_nonset))
+	check("red weapon 73", red_weapon == 73, str(red_weapon))
 	check("red non-set armor 0 (all covered)", red_armor == 0, str(red_armor))
 
 	var gold_weapon := 0
@@ -62,9 +62,9 @@ func _init() -> void:
 		gold_by_id[int(row.id)] = row
 		if int(row.values[11]) == 0: gold_weapon += 1
 		else: gold_armor += 1
-	check("gold weapon 55", gold_weapon == 55, str(gold_weapon))
+	check("gold weapon 73", gold_weapon == 73, str(gold_weapon))
 	check("gold armor 208", gold_armor == 208, str(gold_armor))
-	check("gold non-set total 263", gold_by_id.size() == 263, str(gold_by_id.size()))
+	check("gold non-set total 281", gold_by_id.size() == 281, str(gold_by_id.size()))
 
 	check("table13 set count 352", sets.size() == 352, str(sets.size()))
 	var set_qc := {4:0,5:0,6:0,7:0}

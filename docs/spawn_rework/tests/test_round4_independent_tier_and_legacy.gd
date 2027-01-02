@@ -55,7 +55,7 @@ func _init() -> void:
 	check("table13 total 352 sets", sets.size() == 352, "sets=%d" % sets.size())
 	check("quality split q4=52 q5=100 q6=100 q7=100",
 		quality_sets == { 4: 52, 5: 100, 6: 100, 7: 100 }, str(quality_sets))
-	check("table2 total 2744 items", items.size() == 2744, "items=%d" % items.size())
+	check("table2 total 2816 items", items.size() == 2816, "items=%d" % items.size())
 
 	# ---------- 2. 矩阵：每角色每档 q5=q6=q7=[4,4,4,4,4,5] ----------
 	var TARGET := [4, 4, 4, 4, 4, 5]

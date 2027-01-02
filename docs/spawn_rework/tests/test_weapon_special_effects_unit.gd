@@ -93,20 +93,20 @@ func _init ( ) -> void :
 
 	print ( "== 2. q5/q6 武器行扩展 / 字段 / 倍率链路 / 旧行不偏移 ==" )
 	var items: Array = lib.tables [ 2 ].rows
-	check ( "表2 新基线 2744 (v2 2634 + 110)", items.size ( ) == V2_BASELINE + 110, "size=%d" % items.size ( ) )
+	check ( "表2 新基线 2816 (v2 2634 + 110 + 神将变体武器 72)", items.size ( ) == V2_BASELINE + 110 + 72, "size=%d" % items.size ( ) )
 	var q5w := _weapon_ids ( lib, 5 )
 	var q6w := _weapon_ids ( lib, 6 )
 	var q4w := _weapon_ids ( lib, 4 )
 	var q7w := _weapon_ids ( lib, 7 )
-	check ( "q5 绿武 55 条", q5w.size ( ) == 55, str ( q5w.size ( ) ) )
-	check ( "q6 粉武 55 条", q6w.size ( ) == 55, str ( q6w.size ( ) ) )
-	check ( "q4 金武仍 55 条", q4w.size ( ) == 55, str ( q4w.size ( ) ) )
-	check ( "q7 红武仍 55 条", q7w.size ( ) == 55, str ( q7w.size ( ) ) )
+	check ( "q5 绿武 73 条", q5w.size ( ) == 73, str ( q5w.size ( ) ) )
+	check ( "q6 粉武 73 条", q6w.size ( ) == 73, str ( q6w.size ( ) ) )
+	check ( "q4 金武 73 条", q4w.size ( ) == 73, str ( q4w.size ( ) ) )
+	check ( "q7 红武 73 条", q7w.size ( ) == 73, str ( q7w.size ( ) ) )
 	var slot0_qc := { 0:0, 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0 }
 	for row in items :
 		var v: Array = row.values
 		if int ( v [ 11 ] ) == 0 : slot0_qc [ int ( v [ 2 ] ) ] += 1
-	check ( "槽位0 品质分布 52/56/52/60/55/55/55/55", slot0_qc == { 0:52, 1:56, 2:52, 3:60, 4:55, 5:55, 6:55, 7:55 }, str ( slot0_qc ) )
+	check ( "槽位0 品质分布 52/56/52/60/73/73/73/73", slot0_qc == { 0:52, 1:56, 2:52, 3:60, 4:73, 5:73, 6:73, 7:73 }, str ( slot0_qc ) )
 	var field_bad := [ ]
 	var chain_bad := [ ]
 	for gid in q4w :
@@ -147,7 +147,8 @@ func _init ( ) -> void :
 		if int ( items [ i ].id ) != i : offset_bad += 1
 	check ( "旧行 0..2633 id 与行号对齐", offset_bad == 0, str ( offset_bad ) )
 	check ( "首条新行 id=2634", int ( items [ V2_BASELINE ].id ) == V2_BASELINE, str ( items [ V2_BASELINE ].id ) )
-	check ( "末条新行 id=2743", int ( items [-1].id ) == V2_BASELINE + 109, str ( items [-1].id ) )
+	check ( "v3 追加块末行 id=2743", int ( items [ V2_BASELINE + 109 ].id ) == V2_BASELINE + 109, str ( items [ V2_BASELINE + 109 ].id ) )
+	check ( "v4 变体武器末行 id=2815", int ( items [-1].id ) == 2815 and str ( items [-1].values [ 0 ] ) == "红·玄铁虎符枪", str ( items [-1].id ) )
 	var gold_sample = lib.row ( 2, 4 )
 	check ( "旧金武 id4 名称/等级不变", str ( gold_sample.values [ 0 ] ) == "紫霄连环枪" and int ( gold_sample.values [ 5 ] ) == 5, str ( gold_sample.values [ 0 ] ) )
 	var red_sample = lib.row ( 2, 1891 )
@@ -170,7 +171,7 @@ func _init ( ) -> void :
 	check ( "固定 uid/id 抽取结果确定", d1 == d2 and d1 == d3, "n=%d" % d1.size ( ) )
 	var item := EquipmentRules.create ( lib, det_id, 9001, _rng ( 9001 ) )
 	var eff_snap: Array = item [ "weapon_special_effects" ].duplicate ( )
-	check ( "create 写入特效列表与版本标记", item [ "weapon_special_version" ] == WeaponSpecialEffectRules.EFFECT_VERSION and item [ "equip_row_layout" ] == 3 )
+	check ( "create 写入特效列表与版本标记", item [ "weapon_special_version" ] == WeaponSpecialEffectRules.EFFECT_VERSION and item [ "equip_row_layout" ] == 4 )
 	EquipmentRules.complete_instance ( lib, item )
 	check ( "complete_instance 不重 roll 不叠加", item [ "weapon_special_effects" ] == eff_snap )
 	var packed := JSON.stringify ( item )
@@ -372,8 +373,8 @@ func _ui_checks ( lib : LegacyLibrary, q7w : Array, q6w : Array, q5w : Array, q4
 	wia.configure ( lib, wa, profile, Vector2i ( 710, 900 ) )
 	var wib := _fresh_wiki ( )
 	wib.configure ( lib, wb, profile, Vector2i ( 710, 900 ) )
-	var na := str ( wia.labels.get ( "weapon_special_name_0", { } ).get ( "text", "" ) ) if wia.labels.has ( "weapon_special_name_0" ) else ""
-	var nb := str ( wib.labels.get ( "weapon_special_name_0", { } ).get ( "text", "" ) ) if wib.labels.has ( "weapon_special_name_0" ) else ""
+	var na := str ( wia.labels [ "weapon_special_name_0" ].text ) if wia.labels.has ( "weapon_special_name_0" ) else ""
+	var nb := str ( wib.labels [ "weapon_special_name_0" ].text ) if wib.labels.has ( "weapon_special_name_0" ) else ""
 	check ( "切换武器后效果名随之切换", na != nb, "a=%s b=%s" % [ na, nb ] )
 	var forged := { "uid": 9208, "id": q7w [ 2 ], "level": 0, "stats": { }, "base_stats": { }, "socket_count": 0, "gems": [-1,-1,-1,-1], "rare_attributes": [ ], "strengthen_qualities": [ ], "generation_version": 1 }
 	profile [ "equipment" ] = [ forged ]
