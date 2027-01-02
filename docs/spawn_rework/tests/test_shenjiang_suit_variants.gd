@@ -146,9 +146,9 @@ func _initialize ( ) -> void :
 			if int ( lib . variant_graphic_source . get ( virtual , - 1 ) ) != source : hero_ok = false
 	check ( "动画22 skin_maps 24 皮肤 + 虚拟图号映射" , hero_ok )
 
-	# 6. 动画 27：每个变体 4 个新图标 action，可正常解析到变体贴图
+	# 6. 动画 27：每个变体 4 个套装图标 action + 1 个武器图标 action（187..204），可正常解析到变体贴图
 	var icons : Dictionary = lib . animation ( 27 )
-	check ( "动画27 action 数 = 115 + 18×4" , icons . action_lengths . size ( ) == ShenjiangSuitVariants . ICON_ACTION_BASE + ShenjiangSuitVariants . VARIANTS . size ( ) * 4 , str ( icons . action_lengths . size ( ) ) )
+	check ( "动画27 action 数 = 115 + 18×5" , icons . action_lengths . size ( ) == ShenjiangSuitVariants . WEAPON_ICON_ACTION_BASE + ShenjiangSuitVariants . VARIANTS . size ( ) , str ( icons . action_lengths . size ( ) ) )
 	var icon_ok := true
 	var sample_frame := - 1
 	for variant in ShenjiangSuitVariants . VARIANTS . size ( ) :
@@ -247,7 +247,7 @@ func _initialize ( ) -> void :
 	var hero_again : Dictionary = lib . animation ( 22 )
 	var icons_again : Dictionary = lib . animation ( 27 )
 	check ( "缓存清空后动画22仍为 24 皮肤" , hero_again . skin_maps [ 1 ] . size ( ) == 24 )
-	check ( "缓存清空后动画27仍为 187 action" , icons_again . action_lengths . size ( ) == 187 , str ( icons_again . action_lengths . size ( ) ) )
+	check ( "缓存清空后动画27仍为 205 action" , icons_again . action_lengths . size ( ) == 205 , str ( icons_again . action_lengths . size ( ) ) )
 	var icon_after_ok := true
 	for variant in ShenjiangSuitVariants . VARIANTS . size ( ) :
 		for group in ShenjiangSuitVariants . ICON_GROUPS :

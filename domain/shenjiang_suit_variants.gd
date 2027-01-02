@@ -13,6 +13,10 @@ const VARIANT_SKIN_BASE = 6
 const HERO_ANIMATION_KEY = "animations/22.json"
 const ICON_ANIMATION_KEY = "animations/27.json"
 const ICON_ACTION_BASE = 115
+## 变体武器图标 action 起点（= ICON_ACTION_BASE + 18 变体 × 4 套装图标 = 187），共 18 帧（187..204）
+const WEAPON_ICON_ACTION_BASE = 187
+## 原版皮肤号 → 该套原版武器图标 action（anim27 各动作 1 帧 1 部件，部件 module 对应原版武器图标裁切区）
+const WEAPON_ICON_SOURCE_ACTIONS = { 1 : 1 , 2 : 2 , 3 : 3 , 4 : 4 , 5 : 75 , 6 : 84 }
 const ICON_SOURCE_GRAPHIC = 158
 const ICON_GROUPS = [ 2 , 3 , 4 , 5 ]
 const SUIT_GROUPS = [ 1 , 2 , 3 , 4 , 5 ]
@@ -97,6 +101,10 @@ static func variant_skin ( variant : int ) -> int :
 static func icon_action ( variant : int , group : int ) -> int :
 	return ICON_ACTION_BASE + variant * ICON_GROUPS . size ( ) + ICON_GROUPS . find ( group )
 
+## 变体 variant 的武器图标 action 序号（187 + variant，紧接 72 个套装图标之后 append）
+static func weapon_icon_action ( variant : int ) -> int :
+	return WEAPON_ICON_ACTION_BASE + variant
+
 static func family_name ( set_name : String ) -> String :
 	var result = set_name . strip_edges ( )
 	for prefix in PREFIXES :
@@ -177,10 +185,14 @@ static func _append_icon_frames ( library : LegacyLibrary , record : Dictionary 
 		var skin := int ( VARIANTS [ variant ] . skin )
 		for group in ICON_GROUPS :
 			if not original_actions . has ( "%d:%d" % [ skin , group ] ) : return
+		if not WEAPON_ICON_SOURCE_ACTIONS . has ( skin ) : return
 	for variant in VARIANTS . size ( ) :
 		var skin := int ( VARIANTS [ variant ] . skin )
 		for group in ICON_GROUPS :
 			_append_icon_action ( record , int ( original_actions [ "%d:%d" % [ skin , group ] ] ) , icon_graphic ( variant ) )
+	for variant in VARIANTS . size ( ) :
+		var skin := int ( VARIANTS [ variant ] . skin )
+		_append_icon_action ( record , int ( WEAPON_ICON_SOURCE_ACTIONS [ skin ] ) , icon_graphic ( variant ) )
 
 static func _append_icon_action ( record : Dictionary , source_action : int , graphic : int ) -> void :
 	var slot := int ( record . action_offsets [ source_action ] ) / 2

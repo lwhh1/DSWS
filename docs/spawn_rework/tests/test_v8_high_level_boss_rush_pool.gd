@@ -1,14 +1,14 @@
 extends SceneTree
 ## v8 高等级 Boss 连战（L=1000/1005/1020/1021/5000）行为与性能验收：
-## - 装备动态生成保持确定性 ID 布局/旧结果（模板 2632、cycle1=2536、cycle2+=2632、baseline=2744）；
+## - 装备动态生成保持确定性 ID 布局/旧结果（模板 2704、cycle1=2604、cycle2+=2704、baseline=2816）；
 ## - Boss 等级 = stage.attributes.level（所有 Boss/模式一致），掉落 = 本阶段>=L窗口 ∪ 下一阶段 probe L+10 并集；
 ## - 高等级进入 ensure_for_level/预览 collect_room_art 在可控时间/内存内完成且无重复生成；
 ## - 实际 select_good / 结算路径仍走两阶段并集、q4-q7 无 q3。
 
 const PoolRef = preload ( "res://docs/spawn_rework/tests/boss_rush_pool_reference.gd" )
-const BASELINE_ROWS := 2744
-const TEMPLATE_COUNT := 2632
-const CYCLE1_ROWS := 2536
+const BASELINE_ROWS := 2816
+const TEMPLATE_COUNT := 2704
+const CYCLE1_ROWS := 2604
 
 var failed := 0
 var passed := 0
@@ -81,31 +81,31 @@ func _init ( ) -> void :
 	var t_load := Time . get_ticks_msec ( )
 	lib . load_tables ( )
 	print ( "LOAD ms=%d baseline=%d" % [ Time . get_ticks_msec ( ) - t_load , lib . tables [ 2 ] . rows . size ( ) ] )
-	check ( "基线行数仍为 2744（静态 1-60 + 静态65）" , lib . tables [ 2 ] . rows . size ( ) == BASELINE_ROWS , str ( lib . tables [ 2 ] . rows . size ( ) ) )
+	check ( "基线行数仍为 2816（静态 1-60 + 静态65 + 神将变体武器 72）" , lib . tables [ 2 ] . rows . size ( ) == BASELINE_ROWS , str ( lib . tables [ 2 ] . rows . size ( ) ) )
 	var t0 := Time . get_ticks_msec ( )
 	EquipmentLevelRules . ensure_for_level ( lib , 1010 )
 	var ms_1010 := Time . get_ticks_msec ( ) - t0
 	print ( "ENSURE_1010 ms=%d rows=%d gen=%d" % [ ms_1010 , lib . tables [ 2 ] . rows . size ( ) , EquipmentLevelRules . state_generated ( lib ) . size ( ) ] )
 	check ( "ensure_for_level(1010) 耗时可接受 <=5000ms" , ms_1010 <= 5000 , str ( ms_1010 ) )
-	check ( "ensure(1010) 行数=44760 / 生成=42016 / cycle_done=16" , lib . tables [ 2 ] . rows . size ( ) == 44760 and EquipmentLevelRules . state_generated ( lib ) . size ( ) == 42016 and int ( lib . get_meta ( EquipmentLevelRules . BASELINE_META ) . get ( "cycle_done" , 0 ) ) == 16 )
+	check ( "ensure(1010) 行数=45980 / 生成=43164 / cycle_done=16" , lib . tables [ 2 ] . rows . size ( ) == 45980 and EquipmentLevelRules . state_generated ( lib ) . size ( ) == 43164 and int ( lib . get_meta ( EquipmentLevelRules . BASELINE_META ) . get ( "cycle_done" , 0 ) ) == 16 )
 	var state_meta : Dictionary = lib . get_meta ( EquipmentLevelRules . BASELINE_META )
 	var maps : Dictionary = state_meta . get ( "generated_by_source" , { } )
-	check ( "cycle1 生成 2536 行（静态65碰撞跳过96），cycle2..16 每周期 2632 行" , int ( maps . get ( 1 , { } ) . size ( ) ) == CYCLE1_ROWS and int ( maps . get ( 2 , { } ) . size ( ) ) == TEMPLATE_COUNT and int ( maps . get ( 16 , { } ) . size ( ) ) == TEMPLATE_COUNT )
+	check ( "cycle1 生成 2604 行（静态65碰撞跳过100），cycle2..16 每周期 2704 行" , int ( maps . get ( 1 , { } ) . size ( ) ) == CYCLE1_ROWS and int ( maps . get ( 2 , { } ) . size ( ) ) == TEMPLATE_COUNT and int ( maps . get ( 16 , { } ) . size ( ) ) == TEMPLATE_COUNT )
 	var gen_ids := EquipmentLevelRules . generated_ids ( lib )
 	var gen_unique : Dictionary = { }
 	for gid in gen_ids : gen_unique [ int ( gid ) ] = true
 	check ( "生成 id 无重复且连续追加" , gen_unique . size ( ) == gen_ids . size ( ) and int ( gen_ids [ 0 ] ) == BASELINE_ROWS and int ( gen_ids [ gen_ids . size ( ) - 1 ] ) == lib . tables [ 2 ] . rows . size ( ) - 1 )
-	# 确定性旧布局样例：source=5 base req=10，cycle1→70 级 id=2744；cycle16→970 级 id=42133。
+	# 确定性布局样例：source=5 base req=10，cycle1→70 级 id=2816；cycle16→970 级 id=43281。
 	var id_5_1 := EquipmentLevelRules . generated_id_for ( lib , 5 , 1 )
 	var id_5_16 := EquipmentLevelRules . generated_id_for ( lib , 5 , 16 )
-	check ( "确定性 id 样例 source5 cycle1=2744 / cycle16=42133" , id_5_1 == 2744 and id_5_16 == 42133 , "%d/%d" % [ id_5_1 , id_5_16 ] )
+	check ( "确定性 id 样例 source5 cycle1=2816 / cycle16=43281" , id_5_1 == 2816 and id_5_16 == 43281 , "%d/%d" % [ id_5_1 , id_5_16 ] )
 	var r5_1 : Dictionary = lib . row ( 2 , id_5_1 )
 	check ( "确定性行样例 source5 cycle1 lv=70 / cycle=1 / source=5" , int ( r5_1 . values [ 5 ] ) == 70 and int ( r5_1 . get ( "level_rule_cycle" , - 1 ) ) == 1 and int ( r5_1 . get ( "level_rule_source" , - 1 ) ) == 5 , str ( r5_1 . get ( "level_rule_source" , - 1 ) ) )
 	var t1 := Time . get_ticks_msec ( )
 	EquipmentLevelRules . ensure_for_level ( lib , 1040 )
 	var ms_1040 := Time . get_ticks_msec ( ) - t1
 	print ( "ENSURE_1040 ms=%d rows=%d cycle_done=%d" % [ ms_1040 , lib . tables [ 2 ] . rows . size ( ) , int ( lib . get_meta ( EquipmentLevelRules . BASELINE_META ) . get ( "cycle_done" , 0 ) ) ] )
-	check ( "ensure(1040) 增量 cycle17 生成 2632 行(总47392) 且耗时 <=3000ms" , lib . tables [ 2 ] . rows . size ( ) == 47392 and int ( lib . get_meta ( EquipmentLevelRules . BASELINE_META ) . get ( "cycle_done" , 0 ) ) == 17 and ms_1040 <= 3000 , str ( ms_1040 ) )
+	check ( "ensure(1040) 增量 cycle17 生成 2704 行(总48684) 且耗时 <=3000ms" , lib . tables [ 2 ] . rows . size ( ) == 48684 and int ( lib . get_meta ( EquipmentLevelRules . BASELINE_META ) . get ( "cycle_done" , 0 ) ) == 17 and ms_1040 <= 3000 , str ( ms_1040 ) )
 
 	print ( "== 2. L=1000/1005/1020/1021 精确两阶段并集 + Boss 等级=出战等级 ==" )
 	for L in [ 1000 , 1005 , 1020 , 1021 ] :
@@ -203,7 +203,7 @@ func _init ( ) -> void :
 	var ms_5000 := Time . get_ticks_msec ( ) - t5
 	print ( "ENSURE_5010 ms=%d rows=%d gen=%d" % [ ms_5000 , lib5 . tables [ 2 ] . rows . size ( ) , EquipmentLevelRules . state_generated ( lib5 ) . size ( ) ] )
 	check ( "ensure_for_level(5010) 耗时 <=15000ms" , ms_5000 <= 15000 , str ( ms_5000 ) )
-	check ( "ensure(5010) 行数=221104 / 生成=218360 / cycle_done=83" , lib5 . tables [ 2 ] . rows . size ( ) == 221104 and EquipmentLevelRules . state_generated ( lib5 ) . size ( ) == 218360 and int ( lib5 . get_meta ( EquipmentLevelRules . BASELINE_META ) . get ( "cycle_done" , 0 ) ) == 83 )
+	check ( "ensure(5010) 行数=227148 / 生成=224332 / cycle_done=83" , lib5 . tables [ 2 ] . rows . size ( ) == 227148 and EquipmentLevelRules . state_generated ( lib5 ) . size ( ) == 224332 and int ( lib5 . get_meta ( EquipmentLevelRules . BASELINE_META ) . get ( "cycle_done" , 0 ) ) == 83 )
 	var g5 := EquipmentLevelRules . generated_ids ( lib5 )
 	var g5set : Dictionary = { }
 	for gid in g5 : g5set [ int ( gid ) ] = true
