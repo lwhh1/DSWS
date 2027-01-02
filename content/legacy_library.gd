@@ -18,6 +18,7 @@ const ATLAS_IN_FLIGHT_LIMIT = 2
 const ATLAS_READY_LIMIT = 12
 var tables : Array = [ ]
 var _json : Dictionary = { }
+var variant_graphic_source : Dictionary = { }
 var _textures : Dictionary = { }
 var _modules : Dictionary = { }
 var _frames : Dictionary = { }
@@ -190,6 +191,8 @@ func adopt_room_atlases ( prepared : Dictionary ) -> void :
    _textures [ "heads/ani/" + path . get_file ( ) . trim_suffix ( ".png" ) ] = prepared [ path ]
   elif path . begins_with ( LegacyHandArt . ROOT ) :
    _textures [ "hands/ani/" + path . get_file ( ) . trim_suffix ( ".png" ) ] = prepared [ path ]
+  elif path . begins_with ( ShenjiangSuitVariants . ATLAS_ROOT ) :
+   _textures [ "graphics/ani/" + path . get_file ( ) . trim_suffix ( ".png" ) ] = prepared [ path ]
   elif path . begins_with ( ROOT + "graphics/" ) or path . begins_with ( ROOT + "ui/graphics/" ) or path . begins_with ( ROOT + "particles/" ) :
    var base = path . trim_prefix ( ROOT ) . trim_suffix ( ".png" )
    if sprite_hd_enabled and base . begins_with ( "graphics/ani/" ) and LegacySpriteArt . has_atlas ( base . get_file ( ) . to_int ( ) ) :
@@ -278,7 +281,8 @@ func _collect_atlas ( base : String , demand : bool = false ) -> Texture2D :
  elif not demand and request . generation == _atlas_generation and not _textures . has ( base ) :
   if _atlas_ready . size ( ) >= ATLAS_READY_LIMIT : _atlas_ready . erase ( _atlas_ready . keys ( ) [ 0 ] )
   _atlas_ready [ base ] = texture
-  read_json ( ( "graphics/ani/" + base . get_file ( ) if base . begins_with ( "source/ani/" ) or base . begins_with ( "heads/ani/" ) or base . begins_with ( "hands/ani/" ) else base ) + ".json" )
+  if not variant_graphic_source . has ( base . get_file ( ) . to_int ( ) ) :
+   read_json ( ( "graphics/ani/" + base . get_file ( ) if base . begins_with ( "source/ani/" ) or base . begins_with ( "heads/ani/" ) or base . begins_with ( "hands/ani/" ) else base ) + ".json" )
   status = "ready"
  print ( "DSXY_ATLAS_PREFETCH " + JSON . stringify ( { "atlas" : base , "source" : request . source , "status" : status ,
   "elapsed_usec" : now - int ( request . started ) , "get_usec" : now - started } ) )
@@ -310,6 +314,8 @@ func read_json ( relative : String ) -> Variant :
    var source = file . get_as_text ( )
    read_at = Time . get_ticks_usec ( ) if profile_loading else 0
    _json [ relative ] = JSON . parse_string ( source )
+  if ShenjiangSuitVariants . applies ( relative ) :
+   ShenjiangSuitVariants . apply_record ( self , relative , _json [ relative ] )
   loading_totals . content_usec += Time . get_ticks_usec ( ) - started
   loading_totals . content_files += 1
   last_content_loaded = relative
@@ -334,6 +340,7 @@ func load_tables ( ) -> void :
  EquipmentStatSystemRules . rebuild_tables ( self )
  CombatControlRules . normalize_periodic_effects ( tables [ 5 ] . rows )
  EnemyDropRules . extend_tables ( tables )
+ ShenjiangSuitVariants . apply ( self )
 func row ( table_id : int , row_id : int ) -> Dictionary :
  return tables [ table_id ] . rows [ row_id ]
 func ai_machine ( id : int ) -> Dictionary :
@@ -367,22 +374,26 @@ func module ( asset_group : String , graphic_id : int , module_id : int , inheri
  var key = "%s/%d/%d/%d" % [ asset_group , graphic_id , module_id , inherited_graphic ]
  if _modules . has ( key ) :
   return _modules [ key ]
- var base = graphic_path ( asset_group ) + str ( graphic_id )
+ var variant_id = graphic_id if variant_graphic_source . has ( graphic_id ) else - 1
+ var art_id = int ( variant_graphic_source . get ( graphic_id , graphic_id ) )
+ var base = graphic_path ( asset_group ) + str ( art_id )
  if asset_group == "ui" : return _interface_module ( "ui" , graphic_id , module_id )
  var metadata : Dictionary = read_json ( base + ".json" )
  var original_size = Vector2 ( metadata . image_size [ 0 ] , metadata . image_size [ 1 ] )
  if int ( metadata . flag ) == 1 and inherited_graphic >= 0 :
   metadata = read_json ( graphic_path ( asset_group ) + str ( inherited_graphic ) + ".json" )
- var enhanced = asset_group == "ani" and sprite_hd_enabled and LegacySpriteArt . has_atlas ( graphic_id )
- var refined_head = asset_group == "ani" and sprite_hd_enabled and head_refinement_enabled and LegacyHeadArt . has_module ( graphic_id , module_id )
- var refined_hand = asset_group == "ani" and sprite_hd_enabled and hand_refinement_enabled and LegacyHandArt . has_module ( graphic_id , module_id )
+ var enhanced = asset_group == "ani" and sprite_hd_enabled and LegacySpriteArt . has_atlas ( art_id )
+ var refined_head = asset_group == "ani" and sprite_hd_enabled and head_refinement_enabled and LegacyHeadArt . has_module ( art_id , module_id )
+ var refined_hand = asset_group == "ani" and sprite_hd_enabled and hand_refinement_enabled and LegacyHandArt . has_module ( art_id , module_id )
  if refined_head :
-  base = "heads/ani/%d" % graphic_id
+  base = "heads/ani/%d" % art_id
  elif refined_hand :
-  base = "hands/ani/%d" % graphic_id
- elif enhanced and LegacySpriteArt . uses_original ( graphic_id , module_id ) :
-  base = "source/ani/%d" % graphic_id
+  base = "hands/ani/%d" % art_id
+ elif enhanced and LegacySpriteArt . uses_original ( art_id , module_id ) :
+  base = "source/ani/%d" % art_id
   enhanced = false
+ elif variant_id >= 0 and enhanced :
+  base = "graphics/ani/%d" % variant_id
  var texture = _atlas_texture ( base )
  var region = Rect2 ( Vector2 . ZERO , original_size )
  if int ( metadata . flag ) == 0 :
@@ -390,11 +401,11 @@ func module ( asset_group : String , graphic_id : int , module_id : int , inheri
   region = Rect2 ( m . x , m . y , m . width , m . height )
  var result = [ texture , region ]
  if refined_head :
-  result = LegacyHeadArt . restored_module ( texture , graphic_id , module_id , region )
+  result = LegacyHeadArt . restored_module ( texture , art_id , module_id , region )
  elif refined_hand :
-  result = LegacyHandArt . restored_module ( texture , graphic_id , module_id , region )
+  result = LegacyHandArt . restored_module ( texture , art_id , module_id , region )
  elif enhanced :
-  result = LegacySpriteArt . restored_module ( texture , graphic_id , module_id , region )
+  result = LegacySpriteArt . restored_module ( texture , art_id , module_id , region )
  _modules [ key ] = result
  return result
 func _atlas_texture ( base : String ) -> Texture2D :
@@ -425,6 +436,8 @@ func _atlas_path ( base : String ) -> String :
  if base . begins_with ( "source/ani/" ) : return ROOT + "graphics/ani/" + base . get_file ( ) + ".png"
  if base . begins_with ( "heads/ani/" ) : return LegacyHeadArt . ROOT + base . get_file ( ) + ".png"
  if base . begins_with ( "hands/ani/" ) : return LegacyHandArt . ROOT + base . get_file ( ) + ".png"
+ if base . begins_with ( "graphics/ani/" ) and variant_graphic_source . has ( base . get_file ( ) . to_int ( ) ) :
+  return ShenjiangSuitVariants . ATLAS_ROOT + base . get_file ( ) + ".png"
  if sprite_hd_enabled and base . begins_with ( "graphics/ani/" ) and LegacySpriteArt . has_atlas ( base . get_file ( ) . to_int ( ) ) :
   return LegacySpriteArt . ROOT + base . get_file ( ) + ".png"
  return ROOT + base + ".png"

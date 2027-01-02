@@ -144,7 +144,6 @@ func item_icon ( table : int , item : int , point : Vector2 , parent : Node = se
  icon . skill_icon = table == 6
  icon . configure ( library , int ( reference [ 0 ] ) , false , -1 )
  icon . show_sequence ( int ( reference [ 1 ] ) , 0 )
- EquipmentIconStyle . apply ( icon , library , table , item )
  icon . position = point
  icon . z_index = 20
  parent . add_child ( icon )
